@@ -24,3 +24,24 @@ Raw times and identities are in `build/aarch64-bench/run-*/report.json`.
 The ratio is Fenrir time divided by C time. This is a narrow baseline,
 not a qualification, hardware proof, or performance measurement of the
 Solo5 guest, allocator, handlers, channels, or service runtime.
+
+## First VM smoke
+
+Clean source `8678c3a`, Linux AArch64 in a VM, GCC 12.2.0, Node 22.23.5,
+one million calls per trial. Each kernel passed 260 pre-timing probes.
+These figures include harness overhead and are not publishable as a
+physical-hardware baseline.
+
+| Kernel | Fenrir ns/call | C ns/call | Fenrir/C |
+| --- | ---: | ---: | ---: |
+| Checked square plus one | 1.84 | 0.66 | 2.79× |
+| Chain of checked first-order calls | 3.69 | 0.96 | 3.86× |
+| Checked Collatz tail loop | 170.67 | 16.27 | 10.49× |
+
+Geometric mean: **4.83×**. The C disassembly uses shifts rather than
+`sdiv` for the Collatz kernel; the current Fenrir emitter uses its general
+checked division sequence and stack-based operands. This suggests a first
+optimization experiment: constant-divisor lowering with signed rounding and
+trap preservation, measured separately from register allocation or tail-loop
+lowering. The absolute sub-nanosecond C figure is amortized throughput, not
+isolated call latency.
