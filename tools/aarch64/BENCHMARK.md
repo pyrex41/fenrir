@@ -45,3 +45,13 @@ optimization experiment: constant-divisor lowering with signed rounding and
 trap preservation, measured separately from register allocation or tail-loop
 lowering. The absolute sub-nanosecond C figure is amortized throughput, not
 isolated call latency.
+
+`div2.mjs` records the candidate rule for the literal divisor 2. Bias by
+one only for negative inputs, then arithmetic-shift right: a negative odd
+value rounds toward zero instead of toward minus infinity, and a negative
+even value keeps its quotient. Adding the bias cannot overflow because
+it is zero on nonnegative inputs and moves negative inputs toward zero.
+The tests check boundary values, a fixed sample, and a negative control.
+The existing compiler and its proof model are unchanged. Before enabling
+this in the proved profile, model and check the encodings and prove this
+rule preserves the result and trap observations.
