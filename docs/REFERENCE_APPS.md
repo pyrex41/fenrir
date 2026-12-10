@@ -73,7 +73,7 @@ A stateful JSON/KV HTTP/1.1 API server supporting persistent keep-alive connecti
 
 **Status:** **Done** ([benchmarks/kv-broker/](../benchmarks/kv-broker/))
 
-### Recorded macOS ARM64 Results (1 core, 5 paired trials, 270/270 shared E2E assertions passing)
+### Recorded macOS ARM64 Results (1 core, 5 paired trials, 2,672/2,672 shared Redis + `im-rc` E2E assertions passing)
 
 **Regime A — Steady-State 50/50 `SET`/`GET` (0 active snapshots, 16 conns × 10k = 160k ops/trial):**
 

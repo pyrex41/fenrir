@@ -113,10 +113,20 @@
                   (parse-uint buf (+ pos 1) end (+ (* acc 10) d) true))))
             (tuple acc pos any)))))
 
+(define parse-neg {(Tuple Bytes I64 I64 I64 Bool) --> (Tuple I64 I64 Bool)}
+  buf pos end acc any ->
+    (if (>= pos end) (tuple acc pos any)
+      (let b (bytes-index buf pos)
+        (if (if (>= b 48) (<= b 57) false)
+            (let d (- b 48)
+              (if (< acc -922337203685477580) (tuple 0 pos false)
+                (if (if (= acc -922337203685477580) (> d 8) false) (tuple 0 pos false)
+                  (parse-neg buf (+ pos 1) end (- (* acc 10) d) true))))
+            (tuple acc pos any)))))
+
 (define parse-i64 {(Tuple Bytes I64 I64) --> (Tuple I64 I64 Bool)}
   buf pos end ->
     (if (>= pos end) (tuple 0 pos false)
       (if (= (bytes-index buf pos) 45)
-          (let r (parse-uint buf (+ pos 1) end 0 false)
-            (tuple (neg (project r 0)) (project r 1) (project r 2)))
+          (parse-neg buf (+ pos 1) end 0 false)
           (parse-uint buf pos end 0 false))))
