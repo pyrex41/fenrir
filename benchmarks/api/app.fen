@@ -1,0 +1,83 @@
+(library "framework.fen")
+
+(define err-reply {(Tuple AppState I64 Bool I64) --> ApiReply}
+  state st close k -> (ApiReply state st close k 0 0 0))
+
+(define dispatch-protected {(Tuple AppState Route Bool Bool Bool Bool I64) --> ApiReply}
+  state route close authed is-head json-ct cid ->
+    (let h (if is-head 16 0)
+      (match state
+        ((AppState tree cnt total reqs c999) ->
+          (do (perform Auth require_auth authed)
+              (perform RateLimit check_limit cid c999)
+              (let nc (if (= cid 999) (+ c999 1) c999)
+                   nr (+ reqs 1)
+                   st-next (AppState tree cnt total nr nc)
+                (match route
+                  ((CreateOrder jok jid jamt) ->
+                    (if (not json-ct) (err-reply st-next 415 close (+ 9 h))
+                      (if (if (not jok) true (if (< jid 0) true (>= jid 64)))
+                          (err-reply st-next 400 close (+ 7 h))
+                          (let d (match (tree-get tree jid)
+                                   (EmptySlot -> (tuple 1 jamt))
+                                   ((OrderVal prev) -> (tuple 0 (- jamt prev))))
+                               nt (tree-set tree jid (OrderVal jamt))
+                            (ApiReply (AppState nt (+ cnt (project d 0)) (+ total (project d 1)) nr nc)
+                                      201 close (+ 1 h) jid jamt 0)))))
+                  ((GetOrder id) ->
+                    (match (tree-get tree id)
+                      (EmptySlot -> (err-reply st-next 404 close (+ 6 h)))
+                      ((OrderVal amt) -> (ApiReply st-next 200 close (+ 1 h) id amt 0))))
+                  ((DelOrder id) ->
+                    (if (if (< id 0) true (>= id 64)) (err-reply st-next 404 close (+ 6 h))
+                      (match (tree-get tree id)
+                        (EmptySlot -> (err-reply st-next 404 close (+ 6 h)))
+                        ((OrderVal prev) ->
+                          (ApiReply (AppState (tree-set tree id EmptySlot) (+ cnt -1) (- total prev) nr nc)
+                                    200 close (+ 2 h) id 0 0)))))
+                  (Health -> (err-reply st-next 200 close h))
+                  (Stats -> (ApiReply st-next 200 close (+ 3 h) cnt total nr))
+                  (NotFound -> (err-reply st-next 404 close (+ 6 h)))
+                  (MethodNotAllowed -> (err-reply st-next 405 close (+ 8 h))))))))))
+
+(define run-protected {(Tuple AppState Route Bool Bool Bool Bool I64) --> ApiReply}
+  state route close authed is-head json-ct cid ->
+    (with-rate-limit state close is-head
+      (lambda (u : Unit)
+        (with-auth state close is-head
+          (lambda (v : Unit)
+            (dispatch-protected state route close authed is-head json-ct cid))))))
+
+(define bump-reqs {AppState --> (Tuple AppState I64 I64 I64)}
+  state ->
+    (match state
+      ((AppState tree cnt total reqs c999) ->
+        (let nr (+ reqs 1)
+          (tuple (AppState tree cnt total nr c999) cnt total nr)))))
+
+(define api-handle {(Tuple AppState Bytes) --> ApiReply}
+  state req ->
+    (match (parse-request req)
+      (BadReq -> (err-reply state 400 true 7))
+      ((ValidReq route close authed is-head json-ct cid) ->
+        (let h (if is-head 16 0)
+          (match route
+            (Health -> (err-reply (project (bump-reqs state) 0) 200 close h))
+            (Stats -> (let b (bump-reqs state) (ApiReply (project b 0) 200 close (+ 3 h) (project b 1) (project b 2) (project b 3))))
+            (NotFound -> (err-reply (project (bump-reqs state) 0) 404 close (+ 6 h)))
+            (MethodNotAllowed -> (err-reply (project (bump-reqs state) 0) 405 close (+ 8 h)))
+            ((CreateOrder jok jid jamt) -> (run-protected state (CreateOrder jok jid jamt) close authed is-head json-ct cid))
+            ((GetOrder id) -> (run-protected state (GetOrder id) close authed is-head json-ct cid))
+            ((DelOrder id) -> (run-protected state (DelOrder id) close authed is-head json-ct cid)))))))
+
+(define api-init {I64 --> AppState}
+  n ->
+    (let l (Leaf4 EmptySlot EmptySlot EmptySlot EmptySlot)
+         m (Mid4 l l l l)
+      (AppState (Root4 m m m m) 0 0 0 0)))
+
+(define main {I64 --> I64}
+  n ->
+    (let s0 (api-init n)
+         r1 (api-handle s0 "GET /health HTTP/1.1\n")
+      (match r1 ((ApiReply _ st _ _ _ _ _) -> st))))

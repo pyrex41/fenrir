@@ -1,0 +1,125 @@
+# Fenrir Reference Applications: Rust & C Comparison Roadmap
+
+A structured plan for four end-to-end reference applications comparing **Fenrir (Perceus RC + generic hot-path ARM64)** against idiomatic **Rust** and **C** on macOS ARM64 (and Solo5 ARM64 SPT where applicable).
+
+Each application tests a distinct strength of Fenrir’s architecture—zero-GC deterministic memory, in-place Perceus reuse, one-shot algebraic effects, and structured concurrency—under identical wire contracts, output verification, and paired measurement rules.
+
+---
+
+## HTTP Server vs. API Framework (Where Woo & Axum Fit)
+
+Before App #1, it helps to separate the two layers cleanly:
+
+| Layer | Examples | Owns |
+| --- | --- | --- |
+| **HTTP Server** | **Woo** (CL + `libev`), **Hyper** (Rust), **h2o** (C) | Non-blocking event loop (`kqueue`/`epoll`), TCP accept, keep-alive, pipelining, HTTP/1.1 framing, read/write timeouts, backpressure, graceful shutdown. |
+| **API Framework** | **Axum** (Rust, on Hyper + Tower), **Plug** (Elixir, on Bandit) | Routing & path/query extraction, composable middleware (auth, rate-limiting, logging, timeouts), request/response body decoding, shared state, structured error & cancellation handling. |
+
+For Fenrir, the cleanest architecture mirrors **Woo + Axum**:
+- **Transport / Event Loop (thin C host adapter, `kqueue` on macOS / Solo5 net on SPT):** handles non-blocking sockets, chunked reads/writes, and multi-core `SO_REUSEPORT` worker processes (one single-threaded Fenrir image per core, zero locks).
+- **HTTP Parser + API Framework (compiled Fenrir, Perceus RC):** parses HTTP/1.1 heads & bodies, dispatches routes, composes middleware via **one-shot algebraic effects** (`Auth`, `RateLimit`, `Timeout`, `Store`), and mutates in-memory state in place when unique (`rc == 1`).
+
+---
+
+## Shared Measurement & Fairness Rules
+
+Every reference application must satisfy:
+1. **Identical externally visible contract:** One shared test harness verifies byte-exact (or canonical) responses, error codes, edge cases, and failure/cancellation behavior across Fenrir, Rust, and C.
+2. **Matched compiler flags:**
+   - **Fenrir:** default Perceus RC (`FENRIR_MEMORY=rc`), checked `I64` arithmetic, verified with `FENRIR_RC_CHECK=1` (0 leaks on normal return, error, trap, and cancellation).
+   - **Rust:** `rustc --edition=2021 -O -C overflow-checks=yes` (or `cargo build --release` with `overflow-checks = true` so arithmetic safety matches Fenrir).
+   - **C:** `clang -O2 -arch arm64` with explicit bounds/overflow checks at wire boundaries.
+3. **Core parity:** Report **single-core matched** results first (1 Fenrir worker vs. 1-thread Tokio/Axum vs. 1-thread C `kqueue`), then **N-core scaling** (`N` Fenrir `SO_REUSEPORT` workers vs. multi-threaded Tokio vs. `N`-process/thread C).
+4. **Published metrics:** Throughput (req/s or ops/s), latency (p50 / p99 / p999), peak RSS, heap allocations & GC pauses (`0` for Fenrir RC), binary size, and lines of code (LOC).
+
+---
+
+## App 1: Woo-Style HTTP Server + Axum-Comparable API Service
+
+**Status:** **Done** ([benchmarks/api/](../benchmarks/api/))
+
+### Recorded macOS ARM64 Results (1 core, 16 keep-alive conns × 10k mixed POST/GET = 160k reqs/trial, 5 paired trials)
+
+| Server | Req/s | p50 (µs) | p99 (µs) | p999 (µs) | RSS | Binary |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Fenrir-RC** (`kqueue` + Effects + Perceus store) | **104,558** | **141.2** | 301.8 | 345.6 | **1,904 KB** | **102 KB** |
+| **Fenrir-GC** (`kqueue` + Effects + Tracing GC) | 96,415 | 150.7 | 324.6 | 363.2 | 1,968 KB | 101 KB |
+| **Rust Axum 0.8 + Tokio** (`current_thread`, `overflow-checks=true`) | 99,163 | 160.8 | 244.3 | 285.0 | 3,680 KB | 1,771 KB |
+| **C (`kqueue`)** (hand-written zero-alloc) | 133,820 | 114.9 | 242.8 | 287.9 | 1,824 KB | 50 KB |
+
+- **Fenrir-RC vs. Rust Axum (1-core):** **1.05× throughput** (beats Axum on req/s and p50, **0.52× RSS**, **17× smaller binary**).
+- **Fenrir-RC vs. C `kqueue`:** **0.78× throughput** (1.24× p99), with full algebraic-effect middleware and persistent radix-tree store.
+- **Fenrir-RC vs. Fenrir-GC:** **1.08× throughput**, **0.93× p99**, 0 GC collections, 0 leaks (`FENRIR_RC_CHECK=1`).
+- **Reproduce:** `python3 benchmarks/api/bench.py 16 10000 5`
+
+### Workload & Wire Contract
+A stateful JSON/KV HTTP/1.1 API server supporting persistent keep-alive connections, pipelining, and bounded headers/bodies:
+- `POST /orders` — validates bearer token, enforces per-client rate limit, parses payload, inserts/updates order in in-memory store, returns `201 Created`.
+- `GET /orders/:id` — path parameter extraction, store lookup, returns `200 OK` or `404 Not Found`.
+- `DELETE /orders/:id` — removes order, returns `200 OK` or `404 Not Found`.
+- `GET /stats` — returns live counts/aggregates.
+- Middleware short-circuiting (`401 Unauthorized`, `429 Too Many Requests`, `408 Request Timeout`, `400 Bad Request`, `413 Payload Too Large`).
+
+### Implementations to Compare
+| Target | Stack | What It Contrasts |
+| --- | --- | --- |
+| **Fenrir** | Thin `kqueue` C event loop (Woo-style) + Fenrir HTTP/1.1 parser, router, effect-based middleware (`Auth`, `RateLimit`, `Store`, `Timeout`), Perceus-reused persistent store | Algebraic effect middleware (`discontinue k` short-circuiting) vs. Tower traits; zero-GC tail latency; no `Arc<RwLock>` locking per core. |
+| **Rust** | `axum` + `tokio` + `tower` + `serde_json` (`overflow-checks = true`) | Industry-standard async Rust web framework; `Service`/`Layer` composition; `Arc<RwLock<HashMap>>` vs. shard-per-core. |
+| **C** | Single-file `kqueue` non-blocking server + zero-alloc HTTP/1.1 parser + open-addressed hash table | Raw systems ceiling for latency, throughput, RSS, and binary size (and manual lifecycle/error-handling complexity). |
+
+---
+
+## App 2: Snapshotable In-Memory KV & Pub-Sub Broker (Redis-Lite)
+
+**Status:** Planned
+
+### Workload & Wire Contract
+A framed/RESP-style TCP server supporting:
+- `GET <key>`, `SET <key> <val>`, `DEL <key>`
+- `SNAPSHOT` / `SNAP_GET <id> <key>` / `SNAP_CLOSE <id>` — O(1) point-in-time consistent read snapshots while writes continue concurrently.
+- `SUBSCRIBE <topic>` / `PUBLISH <topic> <msg>` — bounded-channel fan-out with slow-subscriber backpressure.
+
+### Why It Highlights Perceus RC
+- **No active snapshot (`rc == 1`):** Perceus mutates the radix/HAMT store **in place** with zero heap allocations.
+- **Snapshot active (`rc >= 2`):** Updates automatically copy-on-write **only the modified path**, then drop back to in-place mutation the instant `SNAP_CLOSE` drops the snapshot reference.
+- **Rust reference:** `tokio` + `im::OrdMap` (persistent CoW with atomic `Arc`) vs. `RwLock<HashMap>` (blocking writers).
+- **C reference:** `kqueue` + hand-written CoW tree with manual refcounting (demonstrates the complexity & bug surface Perceus automates).
+
+---
+
+## App 3: AST Optimizer, Typechecker & Bytecode Compiler (FP² Home Turf)
+
+**Status:** Planned
+
+### Workload & Contract
+Parse, typecheck, and run multi-pass AST optimizations (constant folding, dead-code elimination, alpha-renaming, beta-reduction/inlining) over a fixed corpus of large expression trees, emitting canonical bytecode + SHA-256 digest.
+
+### Why It Highlights Perceus & FP²
+- Purely functional recursive ADT traversals that Perceus compiles down to **in-place tree mutations** without manual lifetime annotations or arena plumbing.
+- **Rust reference:** Two idiomatic variants—(a) standard `Box<Expr>` recursive enums, and (b) `bumpalo` arena-allocated ASTs.
+- **C reference:** `malloc`/`free` recursive AST vs. bump-arena C AST.
+- **Metrics:** Nodes/sec, allocations/tree, peak RSS, and code complexity (LOC).
+
+---
+
+## App 4: Structured-Concurrency Hedged-Request Proxy
+
+**Status:** Planned
+
+### Workload & Contract
+An ingress proxy that fans each incoming request out to `K` upstream backends (with simulated tail latency, stalls, and errors), returns the first valid reply, **cancels and joins all losing upstream tasks** before responding, and enforces strict bounded channel capacity and global timeouts.
+
+### Why It Highlights `C1` Tasks & Zero-Leak RC
+- Exercises Fenrir’s `scope`, `spawn`, `cancel`, `await`, `sleep`, and bounded `channel` under `FENRIR_RC_CHECK=1` (proving **zero leaked heap objects** and **zero orphaned child events** across random cancellation schedules).
+- **Rust reference:** `tokio` + `hyper` with `tokio::select!` / `JoinSet` cancellation.
+- **C reference:** `kqueue` event-driven state machine with manual timer/socket teardown.
+- **Metrics:** Tail latency reduction (p99/p999 under injected upstream stalls), memory stability under 100k+ cancelled requests, and cancellation-leak audit.
+
+---
+
+## Execution Order
+
+1. **App 1** — Woo-style `kqueue` HTTP server + Axum-comparable API framework (`benchmarks/api/`).
+2. **App 2** — Snapshotable KV & Pub-Sub broker (`benchmarks/kv-broker/`).
+3. **App 3** — AST optimizer & bytecode compiler (`benchmarks/compiler-bench/`).
+4. **App 4** — Structured-concurrency hedged-request proxy (`benchmarks/hedged-proxy/`).

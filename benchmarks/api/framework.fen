@@ -1,0 +1,260 @@
+\\ Fenrir Effect-Driven API Framework (Woo-style HTTP/1.1 + Axum-parity routing/middleware).
+\\ Supports GET, HEAD, POST, DELETE, 405 Method Not Allowed, 415 Unsupported Media Type,
+\\ query string stripping, HTTP/1.0 & HTTP/1.1 Host/Connection rules, overflow-safe JSON,
+\\ one-shot Auth & RateLimit effects, and Perceus-reused persistent 64-slot radix store.
+
+(datatype OrderSlot EmptySlot (OrderVal I64))
+(datatype Leaf4 (Leaf4 OrderSlot OrderSlot OrderSlot OrderSlot))
+(datatype Mid4 (Mid4 Leaf4 Leaf4 Leaf4 Leaf4))
+(datatype Root4 (Root4 Mid4 Mid4 Mid4 Mid4))
+(datatype AppState (AppState Root4 I64 I64 I64 I64))
+
+(datatype Route Health Stats (CreateOrder Bool I64 I64) (GetOrder I64) (DelOrder I64) NotFound MethodNotAllowed)
+(datatype Hdrs BadHdrs (OkHdrs I64 Bool Bool Bool Bool I64))
+(datatype ParsedReq BadReq (ValidReq Route Bool Bool Bool Bool I64))
+(datatype ApiReply (ApiReply AppState I64 Bool I64 I64 I64 I64))
+
+(effect Auth (require_auth Bool --> Unit))
+(effect RateLimit (check_limit (Tuple I64 I64) --> Unit))
+
+\\ ---- Persistent 64-slot 4-way radix store (Perceus in-place reuse) ----
+
+(define leaf-get {(Tuple Leaf4 I64) --> OrderSlot}
+  leaf i ->
+    (match leaf
+      ((Leaf4 a b c d) ->
+        (if (= i 0) a (if (= i 1) b (if (= i 2) c d))))))
+
+(define mid-get {(Tuple Mid4 I64) --> OrderSlot}
+  mid idx ->
+    (let q (/ idx 4) r (- idx (* q 4))
+      (match mid
+        ((Mid4 a b c d) ->
+          (leaf-get (if (= q 0) a (if (= q 1) b (if (= q 2) c d))) r)))))
+
+(define tree-get {(Tuple Root4 I64) --> OrderSlot}
+  root id ->
+    (if (if (< id 0) true (>= id 64))
+        EmptySlot
+        (let q (/ id 16) r (- id (* q 16))
+          (match root
+            ((Root4 a b c d) ->
+              (mid-get (if (= q 0) a (if (= q 1) b (if (= q 2) c d))) r))))))
+
+(define leaf-set {(Tuple Leaf4 I64 OrderSlot) --> Leaf4}
+  leaf i v ->
+    (match leaf
+      ((Leaf4 a b c d) ->
+        (if (= i 0) (Leaf4 v b c d)
+          (if (= i 1) (Leaf4 a v c d)
+            (if (= i 2) (Leaf4 a b v d)
+              (Leaf4 a b c v)))))))
+
+(define mid-set {(Tuple Mid4 I64 OrderSlot) --> Mid4}
+  mid idx v ->
+    (let q (/ idx 4) r (- idx (* q 4))
+      (match mid
+        ((Mid4 a b c d) ->
+          (if (= q 0) (Mid4 (leaf-set a r v) b c d)
+            (if (= q 1) (Mid4 a (leaf-set b r v) c d)
+              (if (= q 2) (Mid4 a b (leaf-set c r v) d)
+                (Mid4 a b c (leaf-set d r v)))))))))
+
+(define tree-set {(Tuple Root4 I64 OrderSlot) --> Root4}
+  root id v ->
+    (let q (/ id 16) r (- id (* q 16))
+      (match root
+        ((Root4 a b c d) ->
+          (if (= q 0) (Root4 (mid-set a r v) b c d)
+            (if (= q 1) (Root4 a (mid-set b r v) c d)
+              (if (= q 2) (Root4 a b (mid-set c r v) d)
+                (Root4 a b c (mid-set d r v)))))))))
+
+\\ ---- Byte scanning & HTTP/1.1 + JSON parsing helpers ----
+
+(define eq-bytes-at {(Tuple Bytes I64 Bytes I64 I64) --> Bool}
+  buf pos pat i len ->
+    (if (= i len) true
+      (if (= (bytes-index buf (+ pos i)) (bytes-index pat i))
+          (eq-bytes-at buf pos pat (+ i 1) len)
+          false)))
+
+(define match-lit {(Tuple Bytes I64 Bytes) --> Bool}
+  buf pos pat ->
+    (let plen (bytes-length pat)
+      (if (> (+ pos plen) (bytes-length buf)) false
+        (eq-bytes-at buf pos pat 0 plen))))
+
+(define eq-bytes-ci-at {(Tuple Bytes I64 Bytes I64 I64) --> Bool}
+  buf pos pat i len ->
+    (if (= i len) true
+      (let b (bytes-index buf (+ pos i))
+           lb (if (if (>= b 65) (<= b 90) false) (+ b 32) b)
+        (if (= lb (bytes-index pat i))
+            (eq-bytes-ci-at buf pos pat (+ i 1) len)
+            false))))
+
+(define match-ci {(Tuple Bytes I64 Bytes) --> Bool}
+  buf pos pat ->
+    (let plen (bytes-length pat)
+      (if (> (+ pos plen) (bytes-length buf)) false
+        (eq-bytes-ci-at buf pos pat 0 plen))))
+
+(define skip-ws {(Tuple Bytes I64 I64) --> I64}
+  buf pos end ->
+    (if (>= pos end) pos
+      (let b (bytes-index buf pos)
+        (if (if (= b 32) true (if (= b 9) true (if (= b 10) true (= b 13))))
+            (skip-ws buf (+ pos 1) end)
+            pos))))
+
+(define parse-uint-loop {(Tuple Bytes I64 I64 I64 Bool) --> (Tuple I64 I64 Bool)}
+  buf pos end acc any ->
+    (if (>= pos end) (tuple acc pos any)
+      (let b (bytes-index buf pos)
+        (if (if (>= b 48) (<= b 57) false)
+            (let d (- b 48)
+              (if (> acc 922337203685477580) (tuple 0 pos false)
+                (if (if (= acc 922337203685477580) (> d 7) false)
+                    (tuple 0 pos false)
+                    (parse-uint-loop buf (+ pos 1) end (+ (* acc 10) d) true))))
+            (tuple acc pos any)))))
+
+(define parse-int {(Tuple Bytes I64 I64) --> (Tuple I64 I64 Bool)}
+  buf pos end ->
+    (if (>= pos end) (tuple 0 pos false)
+      (if (= (bytes-index buf pos) 45)
+          (let r (parse-uint-loop buf (+ pos 1) end 0 false)
+            (tuple (neg (project r 0)) (project r 1) (project r 2)))
+          (parse-uint-loop buf pos end 0 false))))
+
+(define find-crlf {(Tuple Bytes I64 I64) --> I64}
+  buf pos end ->
+    (if (>= (+ pos 1) end) -1
+      (if (if (= (bytes-index buf pos) 13) (= (bytes-index buf (+ pos 1)) 10) false)
+          pos
+          (find-crlf buf (+ pos 1) end))))
+
+(define find-byte {(Tuple Bytes I64 I64 I64) --> I64}
+  buf pos end target ->
+    (if (>= pos end) -1
+      (if (= (bytes-index buf pos) target) pos (find-byte buf (+ pos 1) end target))))
+
+(define parse-json-kv {(Tuple Bytes I64 I64) --> (Tuple Bool I64 I64 I64)}
+  buf pos end ->
+    (let p (skip-ws buf pos end)
+         k (if (match-lit buf p "\"id\"") (tuple 1 (+ p 4))
+             (if (match-lit buf p "\"amount\"") (tuple 2 (+ p 8)) (tuple 0 p)))
+         kind (project k 0)
+      (if (= kind 0) (tuple false 0 0 p)
+        (let p2 (skip-ws buf (project k 1) end)
+          (if (not (match-lit buf p2 ":")) (tuple false 0 0 p2)
+            (let p3 (skip-ws buf (+ p2 1) end)
+                 r (if (= kind 1) (parse-uint-loop buf p3 end 0 false) (parse-int buf p3 end))
+              (tuple (project r 2) kind (project r 0) (project r 1))))))))
+
+(define parse-order-json {(Tuple Bytes I64 I64) --> Route}
+  buf pos end ->
+    (let p0 (skip-ws buf pos end)
+      (if (not (match-lit buf p0 "{")) (CreateOrder false 0 0)
+        (let kv1 (parse-json-kv buf (+ p0 1) end)
+          (if (not (project kv1 0)) (CreateOrder false 0 0)
+            (let p1 (skip-ws buf (project kv1 3) end)
+              (if (not (match-lit buf p1 ",")) (CreateOrder false 0 0)
+                (let kv2 (parse-json-kv buf (+ p1 1) end)
+                  (if (if (not (project kv2 0)) true (= (project kv1 1) (project kv2 1)))
+                      (CreateOrder false 0 0)
+                      (let p2 (skip-ws buf (project kv2 3) end)
+                        (if (not (match-lit buf p2 "}")) (CreateOrder false 0 0)
+                          (if (= (skip-ws buf (+ p2 1) end) end)
+                              (if (= (project kv1 1) 1)
+                                  (CreateOrder true (project kv1 2) (project kv2 2))
+                                  (CreateOrder true (project kv2 2) (project kv1 2)))
+                              (CreateOrder false 0 0)))))))))))))
+
+\\ method: 1=GET, 2=POST, 3=DELETE, 4=HEAD, 5=OTHER
+(define parse-path-route {(Tuple Bytes I64 I64 I64 I64 I64) --> Route}
+  buf pstart pend method bpos end ->
+    (let qpos (find-byte buf pstart pend 63)
+         eff-end (if (< qpos 0) pend qpos)
+         plen (- eff-end pstart)
+         is-get (if (= method 1) true (= method 4))
+      (if (if (= plen 7) (match-lit buf pstart "/health") false)
+          (if is-get Health MethodNotAllowed)
+        (if (if (= plen 6) (match-lit buf pstart "/stats") false)
+            (if is-get Stats MethodNotAllowed)
+          (if (if (= plen 7) (match-lit buf pstart "/orders") false)
+              (if (= method 2) (parse-order-json buf bpos end) MethodNotAllowed)
+            (if (if (> plen 8) (match-lit buf pstart "/orders/") false)
+                (let r (parse-uint-loop buf (+ pstart 8) eff-end 0 false)
+                  (if (if (project r 2) (= (project r 1) eff-end) false)
+                      (if is-get (GetOrder (project r 0))
+                        (if (= method 3) (DelOrder (project r 0)) MethodNotAllowed))
+                      NotFound))
+                NotFound))))))
+
+(define scan-headers {(Tuple Bytes I64 I64 Bool Bool Bool Bool I64) --> Hdrs}
+  buf pos end close authed json-ct has-host cid ->
+    (let cr (find-crlf buf pos end)
+      (if (< cr 0) BadHdrs
+        (if (= cr pos)
+            (OkHdrs (+ cr 2) close authed json-ct has-host cid)
+            (let next (+ cr 2)
+                 a2 (if authed true (match-ci buf pos "authorization: bearer secret-token"))
+                 c2 (if (match-ci buf pos "connection: close") true
+                      (if (match-ci buf pos "connection: keep-alive") false close))
+                 j2 (if json-ct true
+                      (if (match-ci buf pos "content-type:")
+                          (match-ci buf (skip-ws buf (+ pos 13) cr) "application/json")
+                          false))
+                 h2 (if has-host true (match-ci buf pos "host:"))
+                 cid2 (if (match-ci buf pos "x-client-id:")
+                          (let r (parse-uint-loop buf (skip-ws buf (+ pos 12) cr) cr 0 false)
+                            (if (project r 2) (project r 0) cid))
+                          cid)
+              (scan-headers buf next end c2 a2 j2 h2 cid2))))))
+
+(define parse-request {Bytes --> ParsedReq}
+  buf ->
+    (let len (bytes-length buf)
+         m (if (match-lit buf 0 "GET ") (tuple 1 4)
+             (if (match-lit buf 0 "POST ") (tuple 2 5)
+               (if (match-lit buf 0 "DELETE ") (tuple 3 7)
+                 (if (match-lit buf 0 "HEAD ") (tuple 4 5)
+                   (if (match-lit buf 0 "PUT ") (tuple 5 4) (tuple 0 0))))))
+         method (project m 0)
+         pstart (project m 1)
+      (if (= method 0) BadReq
+        (let sp (find-byte buf pstart len 32)
+             cr (if (< sp 0) -1 (find-crlf buf (+ sp 1) len))
+          (if (if (<= sp pstart) true (< cr 0)) BadReq
+            (let is11 (if (= (- cr (+ sp 1)) 8) (match-lit buf (+ sp 1) "HTTP/1.1") false)
+                 is10 (if (= (- cr (+ sp 1)) 8) (match-lit buf (+ sp 1) "HTTP/1.0") false)
+              (if (if is11 false (not is10)) BadReq
+                (match (scan-headers buf (+ cr 2) len is10 false false false 0)
+                  (BadHdrs -> BadReq)
+                  ((OkHdrs bpos close authed json-ct has-host cid) ->
+                    (if (if is11 (not has-host) false) BadReq
+                      (ValidReq (parse-path-route buf pstart sp method bpos len)
+                                close authed (= method 4) json-ct cid)))))))))))
+
+\\ ---- Effect-based middleware handlers (one-shot resume / discontinue) ----
+
+(define with-auth {(Tuple AppState Bool Bool (Unit --> ApiReply ! Auth RateLimit)) --> ApiReply}
+  state close is-head next ->
+    (handle Auth
+      ((require_auth ok k) ->
+        (if ok
+            (resume k unit)
+            (do (discontinue k) (ApiReply state 401 close (if is-head 20 4) 0 0 0))))
+      (next unit)))
+
+(define with-rate-limit {(Tuple AppState Bool Bool (Unit --> ApiReply ! RateLimit)) --> ApiReply}
+  state close is-head next ->
+    (handle RateLimit
+      ((check_limit pair k) ->
+        (let cid (project pair 0) used (project pair 1)
+          (if (if (= cid 999) (>= used 3) false)
+              (do (discontinue k) (ApiReply state 429 close (if is-head 21 5) 0 0 0))
+              (resume k unit))))
+      (next unit)))

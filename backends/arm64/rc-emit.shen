@@ -406,6 +406,14 @@
                           (do (arm.line "mov x1, #0") (arm.line (cn "b " (value mg.*return*))))
                           (rc.save (arm.field "result_type" F)))))))))
 
+(define rc.remaining-clauses-free
+  [] _ -> []
+  [Op | Ops] Clauses ->
+    (let Fields (mg.clause [(arm.field "name" Op)] Clauses)
+         Body (hd (reverse Fields))
+         Binders (if (= 3 (length Fields)) [(hd Fields) (mg.nth 1 Fields)] [(hd Fields)])
+      (pc.union (pc.diff (pc.free Body) Binders) (rc.remaining-clauses-free Ops Clauses))))
+
 (define rc.closures
   [] _ _ _ _ _ -> []
   [Op | Ops] Clauses Id Env Live N ->
@@ -414,7 +422,7 @@
          Saved (set mg.*origins* [[Label Id] | (value mg.*origins*)])
          Explicit (if (= 3 (length Fields))
                      (set mg.*clause-keys* [[Label (mg.nth 1 Fields)] | (value mg.*clause-keys*)]) skip)
-         AfterOps (pc.union (pc.free-clauses Clauses) Live)
+         AfterOps (pc.union (rc.remaining-clauses-free Ops Clauses) Live)
          S (rc.lambda Label (hd Fields) (arm.field "argument_type" Op)
                       (arm.field "result_type" Op) [] (hd (reverse Fields)) Env AfterOps)
       [S | (rc.closures Ops Clauses Id Env Live (+ N 1))]))
