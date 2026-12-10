@@ -34,6 +34,8 @@
              (arm.operands [Tag Id (hd Args) (hd (tl Args))] (tl (tl Args)) [] Id 4 K Tasks)
            (element? Tag ["project" "if" "match"])
              (arm.operands [Tag Id] [(hd Args)] (tl Args) Id 2 K Tasks)
+           (= Tag "match-rc")
+             (arm.operands [Tag Id (hd Args)] [(hd (tl Args))] (tl (tl Args)) Id 3 K Tasks)
            (= Tag "let")
              (arm.operands [Tag Id (hd Args)] [(hd (tl Args))] (tl (tl Args)) Id 3 K Tasks)
            (= Tag "perform")

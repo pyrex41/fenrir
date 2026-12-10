@@ -416,7 +416,8 @@
               \\ Owned in caller and still live -> pass borrowed directly; keep V live for sibling args!
               (let V (mg.nth 2 E) S (arm.lookup V Env)
                    Rest (rc.eval-direct-args Es Flags Env (pc.union [V] Live) IsSelfTail)
-                [[[S borrow] | (hd Rest)] (hd (tl Rest))])
+                   Drops (if (element? V Live) (hd (tl Rest)) [S | (hd (tl Rest))])
+                [[[S borrow] | (hd Rest)] Drops])
               \\ Fresh temp or last-use owned var -> evaluate, pass borrowed, drop after call
               (let S (rc.expr E Env After)
                    Rest (rc.eval-direct-args Es Flags Env Live IsSelfTail)
@@ -509,6 +510,10 @@
                       (arm.field "result_type" Op) [] (hd (reverse Fields)) Env AfterOps)
       [S | (rc.closures Ops Clauses Id Env Live (+ N 1))]))
 
+(define rc.drop-root-range
+  I End -> skip where (>= I End)
+  I End -> (do (rc.drop-slot ["Tuple" I]) (rc.drop-root-range (+ I 1) End)))
+
 (define rc.handle
   Id Effect Cs Body Env Live ->
     (let Decl (arm.lookup Effect (value mg.*effects*))
@@ -528,13 +533,18 @@
                                    (make-string "add x3, x19, #~A" (* 8 (mg.nth 1 Pending)))])
                        (mg.runtime "install_handler")
                        (rc.drop-slot Table))
+         RootsBefore (value mg.*roots*)
          Unwind (set mg.*unwind* Landing)
          Value (rc.expr Body Env Live)
+         RootsAfter (value mg.*peak*)
          Answer (mg.set-answers Cs (hd Value))
          Restore (set mg.*unwind* Outer)
          Out (rc.slot (hd Value))
       (do (rc.consume-slot "x0" Value)
           (arm.lines [(cn "b " (cn Landing "finish")) (cn Landing ":")
+                      "stp x0, x1, [sp, #-16]!"])
+          (rc.drop-root-range RootsBefore RootsAfter)
+          (arm.lines ["ldp x0, x1, [sp], #16"
                       (make-string "add x2, x20, #~A" Offset) "cmp x1, x2"
                       (cn "b.eq " (cn Landing "finish")) "stp x0, x1, [sp, #-16]!" "ldr x0, [x2]"])
           (mg.runtime "restore_handler")
@@ -685,6 +695,14 @@
           [S true]))
   E Env Live -> [(rc.expr E Env Live) true])
 
+(define rc.eval-borrowed-before
+  ["var" _ V] B Env Live ->
+    (let S (arm.lookup V Env)
+      (if (and (rc.slot-owned? S) (and (element? V (pc.free B)) (not (element? V Live))))
+          [(rc.expr ["var" "" V] Env (pc.union (pc.free B) Live)) true]
+          (rc.eval-borrowed ["var" "" V] Env (pc.union (pc.free B) Live))))
+  A B Env Live -> (rc.eval-borrowed A Env (pc.union (pc.free B) Live)))
+
 (define rc.expression
   ["handle" Id Effect Cs Body] Env Live -> (rc.handle Id Effect Cs Body Env Live)
   ["perform" _ Effect Op E] Env Live -> (rc.perform Effect Op E Env Live)
@@ -713,13 +731,13 @@
           (if Drop (do (arm.line "str x0, [sp, #-16]!") (rc.drop-slot S) (arm.line "ldr x0, [sp], #16")) skip)
           (rc.save "I64")))
   ["prim" Id "bytes_index" A B] Env Live ->
-    (let BA (rc.eval-borrowed A Env (pc.union (pc.free B) Live)) S (hd BA) Drop (hd (tl BA))
+    (let BA (rc.eval-borrowed-before A B Env Live) S (hd BA) Drop (hd (tl BA))
          I (rc.expr B Env Live)
       (do (rc.access "ldr" "x0" S) (rc.access "ldr" "x1" I) (mg.runtime "bytes_index")
           (if Drop (do (arm.line "str x0, [sp, #-16]!") (rc.drop-slot S) (arm.line "ldr x0, [sp], #16")) skip)
           (arm.line "tbz x0, #63, 3f") (arm.trap 4 Id) (arm.line "3:") (rc.save "I64")))
   ["prim" Id "bytes_concat" A B] Env Live ->
-    (let BA (rc.eval-borrowed A Env (pc.union (pc.free B) Live)) L (hd BA) DropL (hd (tl BA))
+    (let BA (rc.eval-borrowed-before A B Env Live) L (hd BA) DropL (hd (tl BA))
          BB (rc.eval-borrowed B Env Live) R (hd BB) DropR (hd (tl BB))
       (do (rc.access "ldr" "x0" L) (rc.access "ldr" "x1" R) (mg.runtime "bytes_concat")
           (if (or DropL DropR)
@@ -795,7 +813,7 @@
         (rc.emit-const-div (mg.index N 0)) (rc.save "I64"))
     where (rc.pos-i31? N)
   ["prim" Id "eq" A B] Env Live ->
-    (let BA (rc.eval-borrowed A Env (pc.union (pc.free B) Live)) L (hd BA) DropL (hd (tl BA))
+    (let BA (rc.eval-borrowed-before A B Env Live) L (hd BA) DropL (hd (tl BA))
          BB (rc.eval-borrowed B Env Live) R (hd BB) DropR (hd (tl BB))
       (if (mg.pointer? (hd L))
           (do (rc.access "ldr" "x1" L) (rc.access "ldr" "x0" R) (mg.runtime "equal")
