@@ -354,13 +354,13 @@
     (let After (pc.union (pc.free-list Es) Live)
       (if (and (= (hd E) "var") (let S (arm.lookup (mg.nth 2 E) Env) (not (rc.slot-owned? S))))
           \\ Already borrowed in caller -> zero dup, zero drop!
-          (let S (arm.lookup (mg.nth 2 E) Env)
-               Rest (rc.eval-direct-args Es Flags Env Live IsSelfTail)
+          (let V (mg.nth 2 E) S (arm.lookup V Env)
+               Rest (rc.eval-direct-args Es Flags Env (pc.union [V] Live) IsSelfTail)
             [[[S borrow] | (hd Rest)] (hd (tl Rest))])
           (if (and (= (hd E) "var") (and (not IsSelfTail) (element? (mg.nth 2 E) After)))
-              \\ Owned in caller and still live after call -> pass borrowed directly, zero dup!
-              (let S (arm.lookup (mg.nth 2 E) Env)
-                   Rest (rc.eval-direct-args Es Flags Env Live IsSelfTail)
+              \\ Owned in caller and still live -> pass borrowed directly; keep V live for sibling args!
+              (let V (mg.nth 2 E) S (arm.lookup V Env)
+                   Rest (rc.eval-direct-args Es Flags Env (pc.union [V] Live) IsSelfTail)
                 [[[S borrow] | (hd Rest)] (hd (tl Rest))])
               \\ Fresh temp or last-use owned var -> evaluate, pass borrowed, drop after call
               (let S (rc.expr E Env After)

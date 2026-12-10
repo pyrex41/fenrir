@@ -71,7 +71,32 @@ A stateful JSON/KV HTTP/1.1 API server supporting persistent keep-alive connecti
 
 ## App 2: Snapshotable In-Memory KV & Pub-Sub Broker (Redis-Lite)
 
-**Status:** Planned
+**Status:** **Done** ([benchmarks/kv-broker/](../benchmarks/kv-broker/))
+
+### Recorded macOS ARM64 Results (1 core, 5 paired trials, 270/270 shared E2E assertions passing)
+
+**Regime A — Steady-State 50/50 `SET`/`GET` (0 active snapshots, 16 conns × 10k = 160k ops/trial):**
+
+| Server | Req/s | p50 (µs) | p99 (µs) | p999 (µs) | RSS | Binary |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Fenrir-RC** (`kqueue` + Perceus 4-way radix store) | **118,987** | **126.0** | 265.0 | 487.0 | **1.86 MB** | **86 KB** |
+| **Fenrir-GC** (`kqueue` + Tracing GC) | 119,850 | 127.0 | 252.0 | 301.0 | 2.16 MB | 85 KB |
+| **Rust `tokio` + `im-rc::OrdMap`** (`current_thread`, `overflow-checks=true`) | 107,522 | 145.0 | 248.0 | 302.0 | 2.16 MB | 829 KB |
+| **C (`kqueue` + manual-RC CoW radix tree)** | 122,997 | 123.0 | 245.0 | 293.0 | 1.80 MB | 50 KB |
+
+**Regime B — Concurrent O(1) Snapshots + CoW Writes (`SNAPSHOT` → 5× `SET` → `SNAP_GET` → `SNAP_CLOSE`, 16 conns × 5k = 80k ops/trial):**
+
+| Server | Req/s | p50 (µs) | p99 (µs) | p999 (µs) | RSS | Binary |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Fenrir-RC** (`kqueue` + Perceus CoW) | **117,666** | **124.0** | 288.0 | **470.0** | **1.88 MB** | **86 KB** |
+| **Fenrir-GC** (`kqueue` + Tracing GC) | 118,365 | 126.0 | 260.0 | 332.0 | 2.16 MB | 85 KB |
+| **Rust `tokio` + `im-rc::OrdMap`** (`current_thread`, `overflow-checks=true`) | 114,301 | 137.0 | 258.0 | 438.0 | 2.25 MB | 829 KB |
+| **C (`kqueue` + manual-RC CoW radix tree)** | 119,172 | 125.0 | 278.0 | 688.0 | 1.91 MB | 50 KB |
+
+- **Fenrir-RC vs. Rust `im-rc` (1-core):** **1.11× throughput** in Regime A (**1.03×** in Regime B), **0.84×–0.86× RSS**, **9.6× smaller binary**.
+- **Fenrir-RC vs. C manual-RC CoW:** **0.97× throughput** in Regime A and **0.99× throughput** in Regime B (with lower RSS `1.88 vs 1.91 MB` and lower p999 `470 vs 688 µs` in Regime B), without writing manual refcount/CoW plumbing.
+- **Fenrir-RC vs. Fenrir-GC:** **0.86× RSS** (`1.86 vs 2.16 MB`), 0 GC pauses, 0 leaks (`FENRIR_RC_CHECK=1`).
+- **Reproduce:** `python3 benchmarks/kv-broker/e2e_suite.py` and `python3 benchmarks/kv-broker/bench.py`
 
 ### Workload & Wire Contract
 A framed/RESP-style TCP server supporting:

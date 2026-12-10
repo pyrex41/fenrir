@@ -1,0 +1,122 @@
+\\ Persistent 256-key 4-level radix tree (4^4 = 256) with O(1) snapshots.
+\\ When no snapshot shares the root (rc == 1), Perceus RC mutates all 4 tree
+\\ levels in place with zero heap allocations. When SNAPSHOT bumps rc >= 2,
+\\ Perceus automatically copies only the modified 4-node spine (CoW), and
+\\ reverts to in-place mutation as soon as SNAP_CLOSE drops the snapshot.
+
+(datatype Slot Empty (Val I64))
+(datatype L1 (L1 Slot Slot Slot Slot))
+(datatype L2 (L2 L1 L1 L1 L1))
+(datatype L3 (L3 L2 L2 L2 L2))
+(datatype Tree (Tree L3 L3 L3 L3))
+
+(datatype SnapSlot NoSnap (Snap Tree))
+(datatype SnapTable (SnapTable SnapSlot SnapSlot SnapSlot SnapSlot))
+
+\\ BrokerState: (BrokerState live_tree snap_table key_count ops_count active_snaps)
+(datatype BrokerState (BrokerState Tree SnapTable I64 I64 I64))
+
+\\ Reply: (KvReply new_state kind v1 v2 v3)
+\\ kind: 0=+OK, 1=$v1, 2=$-1, 3=:v1, 4=+PONG, 5=*v1 v2 v3 (STATS), 6=-ERR no_snapshot, 7=-ERR bad_cmd, 8=+BYE
+(datatype KvReply (KvReply BrokerState I64 I64 I64 I64))
+
+(define l1-get {(Tuple L1 I64) --> Slot}
+  n i -> (match n ((L1 a b c d) -> (if (= i 0) a (if (= i 1) b (if (= i 2) c d))))))
+
+(define l2-get {(Tuple L2 I64) --> Slot}
+  n idx ->
+    (let q (/ idx 4) r (- idx (* q 4))
+      (match n ((L2 a b c d) -> (l1-get (if (= q 0) a (if (= q 1) b (if (= q 2) c d))) r)))))
+
+(define l3-get {(Tuple L3 I64) --> Slot}
+  n idx ->
+    (let q (/ idx 16) r (- idx (* q 16))
+      (match n ((L3 a b c d) -> (l2-get (if (= q 0) a (if (= q 1) b (if (= q 2) c d))) r)))))
+
+(define tree-get {(Tuple Tree I64) --> Slot}
+  t k ->
+    (if (if (< k 0) true (>= k 256)) Empty
+      (let q (/ k 64) r (- k (* q 64))
+        (match t ((Tree a b c d) -> (l3-get (if (= q 0) a (if (= q 1) b (if (= q 2) c d))) r))))))
+
+(define l1-set {(Tuple L1 I64 Slot) --> L1}
+  n i v ->
+    (match n
+      ((L1 a b c d) ->
+        (if (= i 0) (L1 v b c d) (if (= i 1) (L1 a v c d) (if (= i 2) (L1 a b v d) (L1 a b c v)))))))
+
+(define l2-set {(Tuple L2 I64 Slot) --> L2}
+  n idx v ->
+    (let q (/ idx 4) r (- idx (* q 4))
+      (match n
+        ((L2 a b c d) ->
+          (if (= q 0) (L2 (l1-set a r v) b c d)
+            (if (= q 1) (L2 a (l1-set b r v) c d)
+              (if (= q 2) (L2 a b (l1-set c r v) d) (L2 a b c (l1-set d r v)))))))))
+
+(define l3-set {(Tuple L3 I64 Slot) --> L3}
+  n idx v ->
+    (let q (/ idx 16) r (- idx (* q 16))
+      (match n
+        ((L3 a b c d) ->
+          (if (= q 0) (L3 (l2-set a r v) b c d)
+            (if (= q 1) (L3 a (l2-set b r v) c d)
+              (if (= q 2) (L3 a b (l2-set c r v) d) (L3 a b c (l2-set d r v)))))))))
+
+(define tree-set {(Tuple Tree I64 Slot) --> Tree}
+  t k v ->
+    (let q (/ k 64) r (- k (* q 64))
+      (match t
+        ((Tree a b c d) ->
+          (if (= q 0) (Tree (l3-set a r v) b c d)
+            (if (= q 1) (Tree a (l3-set b r v) c d)
+              (if (= q 2) (Tree a b (l3-set c r v) d) (Tree a b c (l3-set d r v)))))))))
+
+(define snap-get-slot {(Tuple SnapTable I64) --> SnapSlot}
+  tbl sid -> (match tbl ((SnapTable a b c d) -> (if (= sid 0) a (if (= sid 1) b (if (= sid 2) c d))))))
+
+(define snap-set-slot {(Tuple SnapTable I64 SnapSlot) --> SnapTable}
+  tbl sid s ->
+    (match tbl
+      ((SnapTable a b c d) ->
+        (if (= sid 0) (SnapTable s b c d)
+          (if (= sid 1) (SnapTable a s c d)
+            (if (= sid 2) (SnapTable a b s d) (SnapTable a b c s)))))))
+
+\\ ---- Fast line-protocol command parser ----
+
+(define eq-at {(Tuple Bytes I64 Bytes I64 I64) --> Bool}
+  buf pos pat i len ->
+    (if (= i len) true
+      (if (= (bytes-index buf (+ pos i)) (bytes-index pat i))
+          (eq-at buf pos pat (+ i 1) len) false)))
+
+(define has-prefix {(Tuple Bytes I64 Bytes) --> Bool}
+  buf pos pat ->
+    (let plen (bytes-length pat)
+      (if (> (+ pos plen) (bytes-length buf)) false (eq-at buf pos pat 0 plen))))
+
+(define skip-sp {(Tuple Bytes I64 I64) --> I64}
+  buf pos end ->
+    (if (>= pos end) pos
+      (let b (bytes-index buf pos)
+        (if (if (= b 32) true (if (= b 13) true (= b 10))) (skip-sp buf (+ pos 1) end) pos))))
+
+(define parse-uint {(Tuple Bytes I64 I64 I64 Bool) --> (Tuple I64 I64 Bool)}
+  buf pos end acc any ->
+    (if (>= pos end) (tuple acc pos any)
+      (let b (bytes-index buf pos)
+        (if (if (>= b 48) (<= b 57) false)
+            (let d (- b 48)
+              (if (> acc 922337203685477580) (tuple 0 pos false)
+                (if (if (= acc 922337203685477580) (> d 7) false) (tuple 0 pos false)
+                  (parse-uint buf (+ pos 1) end (+ (* acc 10) d) true))))
+            (tuple acc pos any)))))
+
+(define parse-i64 {(Tuple Bytes I64 I64) --> (Tuple I64 I64 Bool)}
+  buf pos end ->
+    (if (>= pos end) (tuple 0 pos false)
+      (if (= (bytes-index buf pos) 45)
+          (let r (parse-uint buf (+ pos 1) end 0 false)
+            (tuple (neg (project r 0)) (project r 1) (project r 2)))
+          (parse-uint buf pos end 0 false))))

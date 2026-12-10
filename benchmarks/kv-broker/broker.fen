@@ -1,0 +1,98 @@
+(library "store.fen")
+
+(define kv-init {I64 --> BrokerState}
+  n ->
+    (let l1 (L1 Empty Empty Empty Empty)
+         l2 (L2 l1 l1 l1 l1)
+         l3 (L3 l2 l2 l2 l2)
+         t (Tree l3 l3 l3 l3)
+      (BrokerState t (SnapTable NoSnap NoSnap NoSnap NoSnap) 0 0 0)))
+
+(define kv-exec {(Tuple BrokerState Bytes) --> KvReply}
+  state line ->
+    (let len (bytes-length line)
+      (match state
+        ((BrokerState tree snaps cnt ops nsnaps) ->
+          (if (has-prefix line 0 "GET ")
+              (let r (parse-i64 line (skip-sp line 4 len) len)
+                   k (project r 0)
+                (if (not (project r 2)) (KvReply (BrokerState tree snaps cnt ops nsnaps) 7 0 0 0)
+                  (match (tree-get tree k)
+                    (Empty -> (KvReply (BrokerState tree snaps cnt (+ ops 1) nsnaps) 2 0 0 0))
+                    ((Val v) -> (KvReply (BrokerState tree snaps cnt (+ ops 1) nsnaps) 1 v 0 0)))))
+            (if (has-prefix line 0 "SET ")
+                (let r1 (parse-i64 line (skip-sp line 4 len) len)
+                     k (project r1 0)
+                     r2 (parse-i64 line (skip-sp line (project r1 1) len) len)
+                     v (project r2 0)
+                  (if (if (not (project r1 2)) true (if (not (project r2 2)) true (if (< k 0) true (>= k 256))))
+                      (KvReply (BrokerState tree snaps cnt ops nsnaps) 7 0 0 0)
+                      (let delta (match (tree-get tree k) (Empty -> 1) ((Val _) -> 0))
+                           nt (tree-set tree k (Val v))
+                        (KvReply (BrokerState nt snaps (+ cnt delta) (+ ops 1) nsnaps) 0 0 0 0))))
+              (if (has-prefix line 0 "DEL ")
+                  (let r (parse-i64 line (skip-sp line 4 len) len)
+                       k (project r 0)
+                    (if (if (not (project r 2)) true (if (< k 0) true (>= k 256)))
+                        (KvReply (BrokerState tree snaps cnt ops nsnaps) 3 0 0 0)
+                        (match (tree-get tree k)
+                          (Empty -> (KvReply (BrokerState tree snaps cnt (+ ops 1) nsnaps) 3 0 0 0))
+                          ((Val _) -> (KvReply (BrokerState (tree-set tree k Empty) snaps (+ cnt -1) (+ ops 1) nsnaps) 3 1 0 0)))))
+                (if (has-prefix line 0 "SNAPSHOT ")
+                    (let r (parse-i64 line (skip-sp line 9 len) len)
+                         sid (project r 0)
+                      (if (if (not (project r 2)) true (if (< sid 0) true (>= sid 4)))
+                          (KvReply (BrokerState tree snaps cnt ops nsnaps) 7 0 0 0)
+                          (let delta (match (snap-get-slot snaps sid) (NoSnap -> 1) ((Snap _) -> 0))
+                               ns (snap-set-slot snaps sid (Snap tree))
+                            (KvReply (BrokerState tree ns cnt (+ ops 1) (+ nsnaps delta)) 0 0 0 0))))
+                  (if (has-prefix line 0 "SNAP_GET ")
+                      (let r1 (parse-i64 line (skip-sp line 9 len) len)
+                           sid (project r1 0)
+                           r2 (parse-i64 line (skip-sp line (project r1 1) len) len)
+                           k (project r2 0)
+                        (if (if (not (project r1 2)) true (if (not (project r2 2)) true (if (< sid 0) true (>= sid 4))))
+                            (KvReply (BrokerState tree snaps cnt ops nsnaps) 7 0 0 0)
+                            (match (snap-get-slot snaps sid)
+                              (NoSnap -> (KvReply (BrokerState tree snaps cnt (+ ops 1) nsnaps) 6 0 0 0))
+                              ((Snap st) ->
+                                (match (tree-get st k)
+                                  (Empty -> (KvReply (BrokerState tree snaps cnt (+ ops 1) nsnaps) 2 0 0 0))
+                                  ((Val v) -> (KvReply (BrokerState tree snaps cnt (+ ops 1) nsnaps) 1 v 0 0)))))))
+                    (if (has-prefix line 0 "SNAP_CLOSE ")
+                        (let r (parse-i64 line (skip-sp line 11 len) len)
+                             sid (project r 0)
+                          (if (if (not (project r 2)) true (if (< sid 0) true (>= sid 4)))
+                              (KvReply (BrokerState tree snaps cnt ops nsnaps) 7 0 0 0)
+                              (let delta (match (snap-get-slot snaps sid) (NoSnap -> 0) ((Snap _) -> -1))
+                                   ns (snap-set-slot snaps sid NoSnap)
+                                (KvReply (BrokerState tree ns cnt (+ ops 1) (+ nsnaps delta)) 0 0 0 0))))
+                      (if (has-prefix line 0 "PING")
+                          (KvReply (BrokerState tree snaps cnt ops nsnaps) 4 0 0 0)
+                        (if (has-prefix line 0 "STATS")
+                            (KvReply (BrokerState tree snaps cnt ops nsnaps) 5 cnt ops nsnaps)
+                          (if (has-prefix line 0 "QUIT")
+                              (KvReply (BrokerState tree snaps cnt ops nsnaps) 8 0 0 0)
+                              (KvReply (BrokerState tree snaps cnt ops nsnaps) 7 0 0 0))))))))))))))
+
+(define main {I64 --> (Tuple I64 I64 I64)}
+  n ->
+    (let s0 (kv-init n)
+         r1 (kv-exec s0 "SET 42 100")
+      (match r1
+        ((KvReply s1 _ _ _ _) ->
+          (let r2 (kv-exec s1 "SNAPSHOT 0")
+            (match r2
+              ((KvReply s2 _ _ _ _) ->
+                (let r3 (kv-exec s2 "SET 42 999")
+                  (match r3
+                    ((KvReply s3 _ _ _ _) ->
+                      (let r4 (kv-exec s3 "SNAP_GET 0 42")
+                        (match r4
+                          ((KvReply s4 _ v-snap _ _) ->
+                            (let r5 (kv-exec s4 "GET 42")
+                              (match r5
+                                ((KvReply s5 _ v-live _ _) ->
+                                  (let r6 (kv-exec s5 "SNAP_CLOSE 0")
+                                    (match r6
+                                      ((KvReply _ k6 _ _ _) -> (tuple v-snap v-live k6))))))))))))))))))))
