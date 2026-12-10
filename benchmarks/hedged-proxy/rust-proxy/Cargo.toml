@@ -1,0 +1,12 @@
+[package]
+name = "rust-proxy"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tokio = { version = "1", features = ["rt", "time", "sync", "macros", "test-util"] }
+
+[profile.release]
+opt-level = 3
+overflow-checks = true
+lto = "thin"

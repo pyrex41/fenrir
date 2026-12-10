@@ -1,0 +1,107 @@
+\\ App 4: Structured-Concurrency Hedged-Request Proxy (C1 Tasks + Zero-Leak Perceus RC).
+\\ Fans each request out to K=3 upstream replicas + 1 timeout watchdog inside a structured
+\\ scope over a bounded channel (capacity 4). Returns the first valid reply, cancels and
+\\ joins all losing tasks before returning, and proves 0 leaked objects under FENRIR_RC_CHECK=1.
+
+(datatype Reply
+  (OkReply I64 I64 I64)
+  (ErrReply I64)
+  Timeout)
+
+(define next-rng {I64 --> I64}
+  s ->
+    (let v (+ (* s 1103515245) 12345)
+         q (/ v 2147483647)
+         r (- v (* q 2147483647))
+      (if (< r 0) (+ r 2147483647) r)))
+
+(define mod-pos {(Tuple I64 I64) --> I64}
+  x m ->
+    (let q (/ x m)
+         r (- x (* q m))
+      (if (< r 0) (+ r m) r)))
+
+(define hash-step {(Tuple I64 I64) --> I64}
+  h x ->
+    (let v (+ (* h 131) (+ x 1000007))
+         q (/ v 1000000007)
+         r (- v (* q 1000000007))
+      (if (< r 0) (+ r 1000000007) r)))
+
+\\ Deterministic replica latency (in microseconds) & status:
+\\ 15% tail stall (5000..24999 us), 85% fast (100..499 us); 10% transient error.
+(define replica-lat {I64 --> I64}
+  s ->
+    (if (< (mod-pos s 100) 15)
+        (+ 5000 (mod-pos (next-rng s) 20000))
+        (+ 100 (mod-pos (next-rng s) 400))))
+
+(define replica-err {I64 --> Bool}
+  s -> (< (mod-pos (next-rng (next-rng s)) 100) 10))
+
+(define recv-winner {(Tuple (Channel Reply) I64) --> Reply}
+  ch errs ->
+    (if (>= errs 3) (ErrReply 3)
+      (match (receive ch)
+        (End -> Timeout)
+        ((Item msg) ->
+          (match msg
+            ((OkReply rid val lat) -> (OkReply rid val lat))
+            ((ErrReply _) -> (recv-winner ch (+ errs 1)))
+            (Timeout -> Timeout))))))
+
+(define hedge-one {(Tuple I64 I64) --> (Tuple I64 I64 I64)}
+  req-id seed ->
+    (let s0 (next-rng seed)
+         s1 (next-rng s0)
+         s2 (next-rng s1)
+         lat0 (replica-lat s0) err0 (replica-err s0)
+         lat1 (replica-lat s1) err1 (replica-err s1)
+         lat2 (replica-lat s2) err2 (replica-err s2)
+         ch (channel Reply 4)
+      (scope
+        (let t0 (spawn (lambda (_ : Unit)
+                         (do (sleep (* lat0 1000))
+                             (send ch (if err0 (ErrReply 0) (OkReply 0 (+ (* req-id 10) 0) lat0)))
+                             0)))
+             t1 (spawn (lambda (_ : Unit)
+                         (do (sleep (* lat1 1000))
+                             (send ch (if err1 (ErrReply 1) (OkReply 1 (+ (* req-id 10) 1) lat1)))
+                             0)))
+             t2 (spawn (lambda (_ : Unit)
+                         (do (sleep (* lat2 1000))
+                             (send ch (if err2 (ErrReply 2) (OkReply 2 (+ (* req-id 10) 2) lat2)))
+                             0)))
+             td (spawn (lambda (_ : Unit)
+                         (do (sleep 3000000)
+                             (send ch Timeout)
+                             0)))
+             win (recv-winner ch 0)
+          (do (cancel t0)
+              (cancel t1)
+              (cancel t2)
+              (cancel td)
+              (close ch)
+              (match win
+                ((OkReply _ val lat) -> (tuple 0 val lat))
+                (Timeout -> (tuple 1 0 3000))
+                ((ErrReply _) -> (tuple 2 0 0))))))))
+
+(define run-loop {(Tuple I64 I64 I64 I64 I64 I64 I64) --> (Tuple I64 I64 I64 I64 I64)}
+  i total ok-cnt to-cnt err-cnt sum-lat acc-hash ->
+    (if (>= i total)
+        (tuple ok-cnt to-cnt err-cnt sum-lat acc-hash)
+        (let r (hedge-one i (+ 1000 (* i 7919)))
+             st (project r 0)
+             val (project r 1)
+             lat (project r 2)
+          (run-loop (+ i 1) total
+            (+ ok-cnt (if (= st 0) 1 0))
+            (+ to-cnt (if (= st 1) 1 0))
+            (+ err-cnt (if (= st 2) 1 0))
+            (+ sum-lat lat)
+            (hash-step (hash-step acc-hash st) val)))))
+
+(define main {I64 --> (Tuple I64 I64 I64 I64 I64)}
+  n ->
+    (run-loop 0 n 0 0 0 0 17))
