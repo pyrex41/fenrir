@@ -50,6 +50,7 @@
   ["now" _] -> []
   ["channel" _ _ _] -> []
   ["let" _ V E Body] -> (pc.union (pc.free E) (pc.remove V (pc.free Body)))
+  ["let-unbox2" _ V0 V1 _ Arg Body] -> (pc.union (pc.free Arg) (pc.remove V0 (pc.remove V1 (pc.free Body))))
   ["if" _ C Y N] -> (pc.union (pc.free C) (pc.union (pc.free Y) (pc.free N)))
   ["match" _ E | Arms] -> (pc.union (pc.free E) (pc.free-arms Arms))
   ["match-rc" _ _ E | Arms] -> (pc.union (pc.free E) (pc.free-arms Arms))
@@ -104,6 +105,11 @@
       (if (hd Paired)
           [true ["let" Id V E (hd (tl Paired))]]
           [false ["let" Id V E Body]]))
+  Tok ["let-unbox2" Id V0 V1 Name Arg Body] ->
+    (let Paired (pc.pair-reuse Tok Body)
+      (if (hd Paired)
+          [true ["let-unbox2" Id V0 V1 Name Arg (hd (tl Paired))]]
+          [false ["let-unbox2" Id V0 V1 Name Arg Body]]))
   Tok ["if" Id C Y N] ->
     (let PY (pc.pair-reuse Tok Y)
          PN (pc.pair-reuse Tok N)
@@ -147,6 +153,9 @@
   ["let" Id V E Body] Live ->
     (let After (pc.union (pc.remove V (pc.free Body)) Live)
       ["let" Id V (pc.rewrite-with E After) (pc.rewrite-with Body Live)])
+  ["let-unbox2" Id V0 V1 Name Arg Body] Live ->
+    (let After (pc.union (pc.remove V0 (pc.remove V1 (pc.free Body))) Live)
+      ["let-unbox2" Id V0 V1 Name (pc.rewrite-with Arg After) (pc.rewrite-with Body Live)])
   ["if" Id C Y N] Live ->
     (let AfterC (pc.union (pc.free Y) (pc.union (pc.free N) Live))
       ["if" Id (pc.rewrite-with C AfterC) (pc.rewrite-with Y Live) (pc.rewrite-with N Live)])
@@ -242,6 +251,9 @@
   P ["let" _ P E _] Table _ -> (pc.escapes? P E Table false)
   P ["let" _ V E Body] Table Tail ->
     (or (pc.escapes? P E Table true) (pc.escapes? P Body Table Tail))
+  P ["let-unbox2" _ V0 V1 Name Arg Body] Table Tail ->
+    (or (pc.escaping-direct-args? P Name (tl (tl Arg)) 0 Table)
+        (if (or (= P V0) (= P V1)) false (pc.escapes? P Body Table Tail)))
   P ["if" _ C Y N] Table Tail ->
     (or (pc.escapes? P C Table false)
         (or (pc.escapes? P Y Table Tail) (pc.escapes? P N Table Tail)))
@@ -292,6 +304,7 @@
 (define pc.tail-construct?
   ["construct" _ _ _ | Es] -> (> (length Es) 0)
   ["let" _ _ _ Body] -> (pc.tail-construct? Body)
+  ["let-unbox2" _ _ _ _ _ Body] -> (pc.tail-construct? Body)
   ["if" _ _ Y N] -> (and (pc.tail-construct? Y) (pc.tail-construct? N))
   _ -> false)
 
@@ -321,7 +334,7 @@
          Shape (mg.optional Name (value mg.*shapes*) none)
          OldFlags (pc.borrow-entry Name Table)
          NewFlags (if (= Shape none) []
-                      (pc.refine-flags (hd Shape) OldFlags (hp.sink (mg.nth 1 Shape)) Table))
+                      (pc.refine-flags (hd Shape) OldFlags (mg.optional Name (value hp.*opt-bodies*) (hp.sink (mg.nth 1 Shape))) Table))
       [[Name NewFlags] | (pc.refine-borrows Fs Table)]))
 
 (define pc.fixpoint-borrows

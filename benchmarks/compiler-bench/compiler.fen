@@ -1,0 +1,382 @@
+\\ App 3: Multi-pass AST Optimizer, Typechecker & Bytecode Compiler (FP^2 Home Turf).
+\\ Passes:
+\\   1. check-expr  -- lexical scope / binding validator (read-only, borrow-inferred)
+\\   2. opt-fold    -- constant folding, algebraic identities, dead-branch elimination (in-place Perceus reuse)
+\\   3. opt-inline  -- constant Let propagation & shadowing-safe substitution
+\\   4. opt-dce     -- unused Let elimination (borrow-inferred uses-var)
+\\   5. emit-bc     -- stack-machine bytecode emission with canonical FNV-1a 64-bit hash
+\\
+\\ Note: All arithmetic stays within safe 32-bit value ranges during tree generation/eval
+\\ so checked I64 arithmetic matches Rust (overflow-checks=true) and C identically.
+
+(datatype Expr
+  (Lit I64)
+  (Var I64)
+  (Neg Expr)
+  (Add Expr Expr)
+  (Sub Expr Expr)
+  (Mul Expr Expr)
+  (IfZ Expr Expr Expr)
+  (Let I64 Expr Expr))
+
+(datatype Env Nil (Bind I64 I64 Env))
+(datatype MaybeI64 None (Some I64))
+
+(define as-lit {Expr --> MaybeI64}
+  e ->
+    (match e
+      ((Lit n) -> (Some n))
+      ((Var _) -> None)
+      ((Neg _) -> None)
+      ((Add _ _) -> None)
+      ((Sub _ _) -> None)
+      ((Mul _ _) -> None)
+      ((IfZ _ _ _) -> None)
+      ((Let _ _ _) -> None)))
+
+\\ ---- Read-only AST utilities (borrow-inferred, zero RC traffic) ----
+
+(define env-has {(Tuple Env I64) --> Bool}
+  env id ->
+    (match env
+      (Nil -> false)
+      ((Bind k _ rest) -> (if (= k id) true (env-has rest id)))))
+
+(define env-get {(Tuple Env I64) --> I64}
+  env id ->
+    (match env
+      (Nil -> 0)
+      ((Bind k v rest) -> (if (= k id) v (env-get rest id)))))
+
+(define check-expr {(Tuple Expr Env) --> Bool}
+  e env ->
+    (match e
+      ((Lit _) -> true)
+      ((Var id) -> (env-has env id))
+      ((Neg a) -> (check-expr a env))
+      ((Add a b) -> (if (check-expr a env) (check-expr b env) false))
+      ((Sub a b) -> (if (check-expr a env) (check-expr b env) false))
+      ((Mul a b) -> (if (check-expr a env) (check-expr b env) false))
+      ((IfZ c t f) ->
+        (if (check-expr c env)
+            (if (check-expr t env) (check-expr f env) false)
+            false))
+      ((Let id rhs body) ->
+        (if (check-expr rhs env)
+            (check-expr body (Bind id 0 env))
+            false))))
+
+(define count-nodes {Expr --> I64}
+  e ->
+    (match e
+      ((Lit _) -> 1)
+      ((Var _) -> 1)
+      ((Neg a) -> (+ 1 (count-nodes a)))
+      ((Add a b) -> (+ 1 (+ (count-nodes a) (count-nodes b))))
+      ((Sub a b) -> (+ 1 (+ (count-nodes a) (count-nodes b))))
+      ((Mul a b) -> (+ 1 (+ (count-nodes a) (count-nodes b))))
+      ((IfZ c t f) -> (+ 1 (+ (count-nodes c) (+ (count-nodes t) (count-nodes f)))))
+      ((Let _ r b) -> (+ 1 (+ (count-nodes r) (count-nodes b))))))
+
+(define uses-var {(Tuple Expr I64) --> Bool}
+  e target ->
+    (match e
+      ((Lit _) -> false)
+      ((Var id) -> (= id target))
+      ((Neg a) -> (uses-var a target))
+      ((Add a b) -> (if (uses-var a target) true (uses-var b target)))
+      ((Sub a b) -> (if (uses-var a target) true (uses-var b target)))
+      ((Mul a b) -> (if (uses-var a target) true (uses-var b target)))
+      ((IfZ c t f) ->
+        (if (uses-var c target) true
+          (if (uses-var t target) true (uses-var f target))))
+      ((Let id rhs body) ->
+        (if (uses-var rhs target) true
+          (if (= id target) false (uses-var body target))))))
+
+\\ Keep arithmetic results in [-1000000, 1000000] via mod 1000003 so deep trees never overflow I64
+(define clamp-mod {I64 --> I64}
+  x ->
+    (let q (/ x 1000003)
+      (- x (* q 1000003))))
+
+(define eval-expr {(Tuple Expr Env) --> I64}
+  e env ->
+    (match e
+      ((Lit n) -> (clamp-mod n))
+      ((Var id) -> (env-get env id))
+      ((Neg a) -> (clamp-mod (neg (eval-expr a env))))
+      ((Add a b) -> (clamp-mod (+ (eval-expr a env) (eval-expr b env))))
+      ((Sub a b) -> (clamp-mod (- (eval-expr a env) (eval-expr b env))))
+      ((Mul a b) -> (clamp-mod (* (eval-expr a env) (eval-expr b env))))
+      ((IfZ c t f) ->
+        (if (= (eval-expr c env) 0) (eval-expr t env) (eval-expr f env)))
+      ((Let id rhs body) ->
+        (let v (eval-expr rhs env)
+          (eval-expr body (Bind id v env))))))
+
+\\ ---- Pass 2: Algebraic Simplification & Constant Folding (FP^2 in-place reuse) ----
+
+(define mk-neg {Expr --> Expr}
+  a ->
+    (match a
+      ((Lit n) -> (Lit (clamp-mod (neg n))))
+      ((Neg x) -> x)
+      ((Var id) -> (Neg (Var id)))
+      ((Add x y) -> (Neg (Add x y)))
+      ((Sub x y) -> (Neg (Sub x y)))
+      ((Mul x y) -> (Neg (Mul x y)))
+      ((IfZ c t f) -> (Neg (IfZ c t f)))
+      ((Let id r b) -> (Neg (Let id r b)))))
+
+(define mk-add {(Tuple Expr Expr) --> Expr}
+  a b ->
+    (match (as-lit a)
+      ((Some x) ->
+        (if (= x 0) b
+          (match (as-lit b)
+            ((Some y) -> (Lit (clamp-mod (+ x y))))
+            (None -> (Add a b)))))
+      (None ->
+        (match (as-lit b)
+          ((Some y) -> (if (= y 0) a (Add a b)))
+          (None -> (Add a b))))))
+
+(define mk-sub {(Tuple Expr Expr) --> Expr}
+  a b ->
+    (match (as-lit b)
+      ((Some y) ->
+        (if (= y 0) a
+          (match (as-lit a)
+            ((Some x) -> (Lit (clamp-mod (- x y))))
+            (None -> (Sub a b)))))
+      (None -> (Sub a b))))
+
+(define mk-mul {(Tuple Expr Expr) --> Expr}
+  a b ->
+    (match (as-lit a)
+      ((Some x) ->
+        (if (= x 0) (Lit 0)
+          (if (= x 1) b
+            (match (as-lit b)
+              ((Some y) -> (Lit (clamp-mod (* x y))))
+              (None -> (Mul a b))))))
+      (None ->
+        (match (as-lit b)
+          ((Some y) ->
+            (if (= y 0) (Lit 0)
+              (if (= y 1) a (Mul a b))))
+          (None -> (Mul a b))))))
+
+(define opt-fold {Expr --> Expr}
+  e ->
+    (match e
+      ((Lit n) -> (Lit (clamp-mod n)))
+      ((Var id) -> (Var id))
+      ((Neg a) -> (mk-neg (opt-fold a)))
+      ((Add a b) -> (mk-add (opt-fold a) (opt-fold b)))
+      ((Sub a b) -> (mk-sub (opt-fold a) (opt-fold b)))
+      ((Mul a b) -> (mk-mul (opt-fold a) (opt-fold b)))
+      ((IfZ c t f) ->
+        (let c2 (opt-fold c)
+          (match (as-lit c2)
+            ((Some n) -> (if (= n 0) (opt-fold t) (opt-fold f)))
+            (None -> (IfZ c2 (opt-fold t) (opt-fold f))))))
+      ((Let id rhs body) ->
+        (Let id (opt-fold rhs) (opt-fold body)))))
+
+\\ ---- Pass 3: Constant Propagation / Let-Inlining (shadowing-safe) ----
+
+(define subst-lit {(Tuple Expr I64 I64) --> Expr}
+  e target val ->
+    (match e
+      ((Lit n) -> (Lit n))
+      ((Var id) -> (if (= id target) (Lit val) (Var id)))
+      ((Neg a) -> (Neg (subst-lit a target val)))
+      ((Add a b) -> (Add (subst-lit a target val) (subst-lit b target val)))
+      ((Sub a b) -> (Sub (subst-lit a target val) (subst-lit b target val)))
+      ((Mul a b) -> (Mul (subst-lit a target val) (subst-lit b target val)))
+      ((IfZ c t f) ->
+        (IfZ (subst-lit c target val) (subst-lit t target val) (subst-lit f target val)))
+      ((Let id rhs body) ->
+        (let r2 (subst-lit rhs target val)
+          (if (= id target)
+              (Let id r2 body)
+              (Let id r2 (subst-lit body target val)))))))
+
+(define opt-inline {Expr --> Expr}
+  e ->
+    (match e
+      ((Lit n) -> (Lit n))
+      ((Var id) -> (Var id))
+      ((Neg a) -> (Neg (opt-inline a)))
+      ((Add a b) -> (Add (opt-inline a) (opt-inline b)))
+      ((Sub a b) -> (Sub (opt-inline a) (opt-inline b)))
+      ((Mul a b) -> (Mul (opt-inline a) (opt-inline b)))
+      ((IfZ c t f) -> (IfZ (opt-inline c) (opt-inline t) (opt-inline f)))
+      ((Let id rhs body) ->
+        (let r2 (opt-inline rhs)
+          (match (as-lit r2)
+            ((Some v) -> (opt-inline (subst-lit body id v)))
+            (None -> (Let id r2 (opt-inline body))))))))
+
+\\ ---- Pass 4: Dead-Code Elimination (unused pure Let bindings) ----
+
+(define opt-dce {Expr --> Expr}
+  e ->
+    (match e
+      ((Lit n) -> (Lit n))
+      ((Var id) -> (Var id))
+      ((Neg a) -> (Neg (opt-dce a)))
+      ((Add a b) -> (Add (opt-dce a) (opt-dce b)))
+      ((Sub a b) -> (Sub (opt-dce a) (opt-dce b)))
+      ((Mul a b) -> (Mul (opt-dce a) (opt-dce b)))
+      ((IfZ c t f) -> (IfZ (opt-dce c) (opt-dce t) (opt-dce f)))
+      ((Let id rhs body) ->
+        (let b2 (opt-dce body)
+          (if (uses-var b2 id)
+              (Let id (opt-dce rhs) b2)
+              b2)))))
+
+\\ ---- Pass 5: Bytecode Emission + Canonical Rolling Hash ----
+\\ Uses positive-only mod 1000000007 polynomial rolling hash (overflow-safe under checked I64)
+
+(define hash-step {(Tuple I64 I64) --> I64}
+  h op ->
+    (let v (+ (* h 131) (+ op 1000007))
+         q (/ v 1000000007)
+         r (- v (* q 1000000007))
+      (if (< r 0) (+ r 1000000007) r)))
+
+(define emit-bc {(Tuple Expr I64 I64) --> (Tuple I64 I64)}
+  e h cnt ->
+    (match e
+      ((Lit n) -> (tuple (hash-step (hash-step h 1) n) (+ cnt 1)))
+      ((Var id) -> (tuple (hash-step (hash-step h 2) id) (+ cnt 1)))
+      ((Neg a) ->
+        (let r (emit-bc a h cnt)
+          (tuple (hash-step (project r 0) 3) (+ (project r 1) 1))))
+      ((Add a b) ->
+        (let r1 (emit-bc a h cnt)
+             r2 (emit-bc b (project r1 0) (project r1 1))
+          (tuple (hash-step (project r2 0) 4) (+ (project r2 1) 1))))
+      ((Sub a b) ->
+        (let r1 (emit-bc a h cnt)
+             r2 (emit-bc b (project r1 0) (project r1 1))
+          (tuple (hash-step (project r2 0) 5) (+ (project r2 1) 1))))
+      ((Mul a b) ->
+        (let r1 (emit-bc a h cnt)
+             r2 (emit-bc b (project r1 0) (project r1 1))
+          (tuple (hash-step (project r2 0) 6) (+ (project r2 1) 1))))
+      ((IfZ c t f) ->
+        (let r1 (emit-bc c h cnt)
+             r2 (emit-bc t (hash-step (project r1 0) 7) (+ (project r1 1) 1))
+             r3 (emit-bc f (hash-step (project r2 0) 8) (+ (project r2 1) 1))
+          (tuple (hash-step (project r3 0) 9) (+ (project r3 1) 1))))
+      ((Let id rhs body) ->
+        (let r1 (emit-bc rhs h cnt)
+             r2 (emit-bc body (hash-step (hash-step (project r1 0) 10) id) (+ (project r1 1) 1))
+          (tuple (hash-step (project r2 0) 11) (+ (project r2 1) 1))))))
+
+\\ ---- Deterministic Corpus Generator (LCG, overflow-safe in I64) ----
+
+(define next-rng {I64 --> I64}
+  s ->
+    (let v (+ (* s 1103515245) 12345)
+         q (/ v 2147483647)
+         r (- v (* q 2147483647))
+      (if (< r 0) (+ r 2147483647) r)))
+
+(define mod-pos {(Tuple I64 I64) --> I64}
+  x m ->
+    (let q (/ x m)
+         r (- x (* q m))
+      (if (< r 0) (+ r m) r)))
+
+(define gen-expr {(Tuple I64 I64 I64) --> (Tuple Expr I64)}
+  depth nvars seed ->
+    (let s1 (next-rng seed)
+      (if (<= depth 0)
+          (if (if (> nvars 0) (= (mod-pos s1 3) 0) false)
+              (tuple (Var (mod-pos s1 nvars)) s1)
+              (tuple (Lit (- (mod-pos s1 21) 10)) s1))
+          (let tag (mod-pos s1 10)
+            (if (= tag 0)
+                (let r (gen-expr (- depth 1) nvars s1)
+                  (tuple (Neg (project r 0)) (project r 1)))
+              (if (= tag 1)
+                  (let r1 (gen-expr (- depth 1) nvars s1)
+                       r2 (gen-expr (- depth 1) nvars (project r1 1))
+                    (tuple (Add (project r1 0) (project r2 0)) (project r2 1)))
+                (if (= tag 2)
+                    (let r1 (gen-expr (- depth 1) nvars s1)
+                         r2 (gen-expr (- depth 1) nvars (project r1 1))
+                      (tuple (Sub (project r1 0) (project r2 0)) (project r2 1)))
+                  (if (= tag 3)
+                      (let r1 (gen-expr (- depth 1) nvars s1)
+                           r2 (gen-expr (- depth 1) nvars (project r1 1))
+                        (tuple (Mul (project r1 0) (project r2 0)) (project r2 1)))
+                    (if (= tag 4)
+                        (let r1 (gen-expr (- depth 1) nvars s1)
+                             r2 (gen-expr (- depth 1) nvars (project r1 1))
+                             r3 (gen-expr (- depth 1) nvars (project r2 1))
+                          (tuple (IfZ (project r1 0) (project r2 0) (project r3 0)) (project r3 1)))
+                      (if (= tag 5)
+                          (let r1 (gen-expr (- depth 1) nvars s1)
+                               r2 (gen-expr (- depth 1) (+ nvars 1) (project r1 1))
+                            (tuple (Let nvars (project r1 0) (project r2 0)) (project r2 1)))
+                        (if (= tag 6)
+                            \\ Identity pattern: (Add e (Lit 0)) or (Mul e (Lit 1))
+                            (let r1 (gen-expr (- depth 1) nvars s1)
+                              (tuple (Add (project r1 0) (Lit 0)) (project r1 1)))
+                          (if (= tag 7)
+                              \\ Dead-let / constant-inline pattern: (Let id (Lit k) body)
+                              (let r2 (gen-expr (- depth 1) (+ nvars 1) s1)
+                                (tuple (Let nvars (Lit (- (mod-pos s1 11) 5)) (project r2 0)) (project r2 1)))
+                            (if (= tag 8)
+                                \\ Double negation pattern
+                                (let r1 (gen-expr (- depth 1) nvars s1)
+                                  (tuple (Neg (Neg (project r1 0))) (project r1 1)))
+                              \\ Constant-foldable binary expr
+                              (let r1 (gen-expr (- depth 1) nvars s1)
+                                   r2 (gen-expr (- depth 1) nvars (project r1 1))
+                                (tuple (Mul (project r1 0) (project r2 0)) (project r2 1))))))))))))))))
+
+\\ ---- Full Pipeline Driver ----
+
+(define compile-one {(Tuple I64 I64) --> (Tuple I64 I64 I64 I64 I64)}
+  depth seed ->
+    (let gen (gen-expr depth 1 seed)
+         e0 (project gen 0)
+         init-env (Bind 0 7 Nil)
+         ok (check-expr e0 init-env)
+         n0 (count-nodes e0)
+         v0 (eval-expr e0 init-env)
+         e1 (opt-fold e0)
+         e2 (opt-inline e1)
+         e3 (opt-fold e2)
+         e4 (opt-dce e3)
+         n1 (count-nodes e4)
+         v1 (eval-expr e4 init-env)
+         bc (emit-bc e4 17 0)
+         ok-i (if (if ok (= v0 v1) false) 1 0)
+      (tuple n0 n1 (project bc 1) (project bc 0) ok-i)))
+
+(define bench-loop {(Tuple I64 I64 I64 I64 I64 I64 I64) --> (Tuple I64 I64 I64 I64 I64)}
+  i total depth acc-orig acc-opt acc-bc acc-hash ->
+    (if (>= i total) (tuple acc-orig acc-opt acc-bc acc-hash 1)
+      (let r (compile-one depth (+ 1000 (* i 7919)))
+        (if (= (project r 4) 0) (tuple 0 0 0 0 0)
+          (bench-loop (+ i 1) total depth
+            (+ acc-orig (project r 0))
+            (+ acc-opt (project r 1))
+            (+ acc-bc (project r 2))
+            (hash-step acc-hash (project r 3)))))))
+
+(define bench-run {(Tuple I64 I64) --> (Tuple I64 I64 I64 I64 I64)}
+  iters depth ->
+    (bench-loop 0 iters depth 0 0 0 17))
+
+(define main {I64 --> (Tuple I64 I64 I64 I64 I64)}
+  iters ->
+    (bench-run iters 9))

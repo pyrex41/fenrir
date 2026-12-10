@@ -1,0 +1,12 @@
+[package]
+name = "rust-compiler"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+bumpalo = "3"
+
+[profile.release]
+opt-level = 3
+overflow-checks = true
+lto = "thin"

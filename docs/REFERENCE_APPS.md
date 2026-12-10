@@ -114,7 +114,23 @@ A framed/RESP-style TCP server supporting:
 
 ## App 3: AST Optimizer, Typechecker & Bytecode Compiler (FP² Home Turf)
 
-**Status:** Planned
+**Status:** **Done** ([benchmarks/compiler-bench/](../benchmarks/compiler-bench/))
+
+### Recorded macOS ARM64 Results (2,000 depth-9 trees = 670,436 → 165,213 AST nodes, 5 passes, 7 paired trials, 409/409 differential parity assertions passing)
+
+| Target | Med ms | M nodes/s | Allocs/tree | GCs | Peak RSS | Binary | LOC |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Fenrir-RC** (Perceus RC + borrow inference + Opts 1–3) | **85.04** | **7.88** | **663.5** | **0** | **1.50 MB** | **101 KB** | **382** |
+| **Fenrir-GC** (Tracing GC) | 127.15 | 5.27 | 1,677.7 | 51 | 6.39 MB | 84 KB | 382 |
+| **Rust `Box<Expr>`** (`opt-level=3`, `overflow-checks=true`) | 71.29 | 9.40 | 957.5 | 0 | 1.66 MB | 470 KB | 506 |
+| **Rust `bumpalo`** (`opt-level=3`, `overflow-checks=true`) | 36.20 | 18.52 | 843.2 | 0 | 1.66 MB | 455 KB | 492 |
+| **C `malloc`/`free`** (`clang -O2 -arch arm64`) | 56.42 | 11.88 | 466.7 | 0 | 1.50 MB | 34 KB | 497 |
+| **C bump-arena** (`clang -O2 -DUSE_ARENA`) | 34.64 | 19.35 | 466.7 | 0 | 1.42 MB | 34 KB | 497 |
+
+- **Fenrir-RC vs. Fenrir-GC:** **1.50× faster**, **60.5% fewer allocations** (`663.5 vs 1,677.7` allocs/tree), **4.26× lower peak RSS** (`1.50 vs 6.39 MB`), **0 GC pauses** (vs 51), and **0 RC leaks** (`FENRIR_RC_CHECK=1`).
+- **Fenrir-RC vs. Rust `Box<Expr>`:** **1.19× time** (`85.04 vs 71.29 ms`), **30.7% fewer allocations/tree**, **0.90× RSS**, **4.7× smaller binary**, **25% fewer LOC** (`382 vs 506`, purely functional with no `Box::new` or lifetime annotations).
+- **Fenrir-RC vs. C `malloc`/`free` & Bump Arenas:** **1.51×** of C `malloc`/`free` (matched `1.50 MB` RSS, 23% fewer LOC), **2.35×** of Rust `bumpalo` (**21.3% fewer allocations/tree**), and **2.45×** of C bump-arena.
+- **Reproduce:** `python3 benchmarks/compiler-bench/e2e_suite.py` and `python3 benchmarks/compiler-bench/bench.py`
 
 ### Workload & Contract
 Parse, typecheck, and run multi-pass AST optimizations (constant folding, dead-code elimination, alpha-renaming, beta-reduction/inlining) over a fixed corpus of large expression trees, emitting canonical bytecode + SHA-256 digest.

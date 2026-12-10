@@ -388,7 +388,12 @@
          (do
              (arm.lines [".text" ".p2align 2"]) (if (value mg.*tasks*) skip (arm.line (cn ".globl " (value arm.*entry*))))
              (if (= (value arm.*memory*) "rc")
-                 (do (set pc.*borrows* (pc.infer-borrows Fs))
+                 (do (set hp.*inline-seq* 0)
+                     (set hp.*inlines* (hp.build-inlines Fs Fs))
+                     (let Opt1 (hp.opt-all Fs)
+                          Unbox2 (set hp.*unbox2-fns* (hp.find-unbox2-fns Fs Entry Opt1))
+                       (set hp.*opt-bodies* (hp.rewrite-all-unbox2 Unbox2 Opt1)))
+                     (set pc.*borrows* (pc.infer-borrows Fs))
                      (map (/. F (rc.emit-function F Entry [] (cn "Lfn" (arm.field "id" F)) false)) Fs)
                      (rc.emit-lambdas (value mg.*lambdas*)))
                  (do (map (/. F (mg.function F Entry)) Fs)

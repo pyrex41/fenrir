@@ -64,6 +64,61 @@
             (and (not (= "-" (pos S 0)))
                  (let N (mg.index S 0) (and (> N 0) (<= N 65535))))))
 
+(define rc.pos-i31?
+  S -> (and (<= (buffer.length (buffer.from-string S)) 10)
+            (and (not (= "-" (pos S 0)))
+                 (let N (mg.index S 0) (and (> N 0) (<= N 2147483647))))))
+
+(define rc.pow2-log-iter
+  D P K -> K where (= D P)
+  D P _ -> -1 where (> P D)
+  D P K -> (rc.pow2-log-iter D (* P 2) (+ K 1)))
+
+(define rc.log2-floor-iter
+  D P K -> K where (> (* P 2) D)
+  D P K -> (rc.log2-floor-iter D (* P 2) (+ K 1)))
+
+(define rc.limbs-shl1
+  [] Carry -> []
+  [W | Ws] Carry ->
+    (let V (+ (* W 2) Carry)
+      (if (>= V 65536) [(- V 65536) | (rc.limbs-shl1 Ws 1)]
+          [V | (rc.limbs-shl1 Ws 0)])))
+
+(define rc.limbs-add1
+  [] _ -> []
+  [W | Ws] 0 -> [W | Ws]
+  [W | Ws] 1 ->
+    (let V (+ W 1)
+      (if (>= V 65536) [(- V 65536) | (rc.limbs-add1 Ws 1)]
+          [V | Ws])))
+
+\\ Compute 4x16-bit limbs of floor(2^Steps / D) + 1 by binary long division.
+(define rc.magic-div-loop
+  0 _ _ Limbs -> (rc.limbs-add1 Limbs 1)
+  Steps D Rem Limbs ->
+    (let R2 (* Rem 2)
+      (if (>= R2 D)
+          (rc.magic-div-loop (- Steps 1) D (- R2 D) (rc.limbs-shl1 Limbs 1))
+          (rc.magic-div-loop (- Steps 1) D R2 (rc.limbs-shl1 Limbs 0)))))
+
+(define rc.emit-const-div
+  1 -> (arm.line "mov x0, x1")
+  D ->
+    (let K (rc.pow2-log-iter D 1 0)
+      (if (> K 0)
+          (arm.lines ["asr x2, x1, #63"
+                      (make-string "add x0, x1, x2, lsr #~A" (- 64 K))
+                      (make-string "asr x0, x0, #~A" K)])
+          (let S (rc.log2-floor-iter D 1 0)
+               Limbs (rc.magic-div-loop (+ 64 S) D 1 [0 0 0 0])
+               W3 (mg.nth 3 Limbs)
+            (do (rc.literal-words Limbs)
+                (arm.line "smulh x0, x1, x0")
+                (if (>= W3 32768) (arm.line "add x0, x0, x1") skip)
+                (if (> S 0) (arm.line (make-string "asr x0, x0, #~A" S)) skip)
+                (arm.line "sub x0, x0, x1, asr #63"))))))
+
 (define rc.dup-x0
   -> (arm.lines ["cbz x0, 9f" "ldr x2, [x0, #64]" "cbz x2, 9f"
                  "add x2, x2, #1" "str x2, [x0, #64]" "9:"]))
@@ -399,12 +454,39 @@
                   (do (arm.line (cn "bl " Label))
                       (arm.line (cn "cbnz x1, " (value mg.*unwind*)))
                       (if (= PostDrops []) skip
-                          (do (arm.line "str x0, [sp, #-16]!")
-                              (rc.drop-list PostDrops)
-                              (arm.line "ldr x0, [sp], #16")))
+                          (if (and Tail (value rc.*unbox2*))
+                              (do (arm.line "stp x0, x2, [sp, #-16]!")
+                                  (rc.drop-list PostDrops)
+                                  (arm.line "ldp x0, x2, [sp], #16"))
+                              (do (arm.line "str x0, [sp, #-16]!")
+                                  (rc.drop-list PostDrops)
+                                  (arm.line "ldr x0, [sp], #16"))))
                       (if Tail
                           (do (arm.line "mov x1, #0") (arm.line (cn "b " (value mg.*return*))))
                           (rc.save (arm.field "result_type" F)))))))))
+
+(define rc.direct-call-unbox2
+  Name Es Env Live ->
+    (let F (arm.lookup Name (value mg.*functions*))
+         Label (cn "Ldirect" (arm.field "id" F))
+         Flags (pc.borrow-entry Name (value pc.*borrows*))
+         Res (arm.field "result_type" F)
+         T0 (mg.nth 1 Res) T1 (mg.nth 2 Res)
+         Evald (rc.eval-direct-args Es Flags Env Live false)
+         ArgPairs (hd Evald)
+         PostDrops (hd (tl Evald))
+      (do (rc.load-direct-args ArgPairs 0)
+          (arm.line (cn "bl " Label))
+          (arm.line (cn "cbnz x1, " (value mg.*unwind*)))
+          (if (= PostDrops []) skip
+              (do (arm.line "stp x0, x2, [sp, #-16]!")
+                  (rc.drop-list PostDrops)
+                  (arm.line "ldp x0, x2, [sp], #16")))
+          (let S0 (rc.slot T0)
+               S1 (rc.slot T1)
+            (do (rc.access "str" "x0" S0)
+                (rc.access "str" "x2" S1)
+                [S0 S1])))))
 
 (define rc.remaining-clauses-free
   [] _ -> []
@@ -656,6 +738,13 @@
       (if (pc.live? V Body)
           (rc.expr Body [[V S] | Env] Live)
           (do (rc.drop-slot S) (rc.expr Body Env Live))))
+  ["let-unbox2" _ V0 V1 Name Arg Body] Env Live ->
+    (let After (pc.union (pc.remove V0 (pc.remove V1 (pc.free Body))) Live)
+         Pair (rc.direct-call-unbox2 Name (tl (tl Arg)) Env After)
+         S0 (hd Pair) S1 (hd (tl Pair))
+         Env1 (if (pc.live? V0 Body) [[V0 S0] | Env] (do (rc.drop-slot S0) Env))
+         Env2 (if (pc.live? V1 Body) [[V1 S1] | Env1] (do (rc.drop-slot S1) Env1))
+      (rc.expr Body Env2 Live))
   ["tuple" Id | Es] Env Live ->
     (let E ["tuple" Id | Es] Literal (mg.static E)
       (if (= Literal none)
@@ -703,8 +792,8 @@
     where (rc.small-imm? N)
   ["prim" Id "div" A ["int" _ N]] Env Live ->
     (do (rc.access "ldr" "x1" (rc.expr A Env Live))
-        (arm.lines [(make-string "movz x0, #~A" N) "sdiv x0, x1, x0"]) (rc.save "I64"))
-    where (rc.pos-u16? N)
+        (rc.emit-const-div (mg.index N 0)) (rc.save "I64"))
+    where (rc.pos-i31? N)
   ["prim" Id "eq" A B] Env Live ->
     (let BA (rc.eval-borrowed A Env (pc.union (pc.free B) Live)) L (hd BA) DropL (hd (tl BA))
          BB (rc.eval-borrowed B Env Live) R (hd BB) DropR (hd (tl BB))
@@ -858,6 +947,21 @@
           (arm.line (cn (rc.lbl "Lelse" Id) ":"))
           (rc.drop-branch-dead Env BothLive LiveN [])
           (rc.tail No Env Live)))
+  ["tuple" _ E0 E1] Env Live ->
+    (let S0 (rc.expr E0 Env (pc.union (pc.free E1) Live))
+         S1 (rc.expr E1 Env Live)
+      (do (rc.consume-slot "x0" S0)
+          (rc.consume-slot "x2" S1)
+          (arm.line "mov x1, #0")
+          (arm.line (cn "b " (value mg.*return*)))))
+    where (value rc.*unbox2*)
+  ["let-unbox2" _ V0 V1 Name Arg Body] Env Live ->
+    (let After (pc.union (pc.remove V0 (pc.remove V1 (pc.free Body))) Live)
+         Pair (rc.direct-call-unbox2 Name (tl (tl Arg)) Env After)
+         S0 (hd Pair) S1 (hd (tl Pair))
+         Env1 (if (pc.live? V0 Body) [[V0 S0] | Env] (do (rc.drop-slot S0) Env))
+         Env2 (if (pc.live? V1 Body) [[V1 S1] | Env1] (do (rc.drop-slot S1) Env1))
+      (rc.tail Body Env2 Live))
   ["let" _ V E Body] Env Live ->
     (let AfterE (pc.union (pc.remove V (pc.free Body)) Live)
          S (rc.expr E Env AfterE)
@@ -987,6 +1091,7 @@
          Self (set mg.*self* Name)
          Loops (set mg.*loops* false)
          Key (set mg.*key* (mg.optional Id (value mg.*clause-keys*) none))
+         Unbox2 (set rc.*unbox2* (and (not IsLambda) (not (= (mg.optional Name (value hp.*unbox2-fns*) none) none))))
          Unwind (set mg.*unwind* (cn "Lunwind" Id))
          WordPeak (set mg.*word-peak* 0) Peak (set mg.*peak* 0) Roots (set mg.*roots* 0) Words (set mg.*words* 0)
          RegPeak (set rc.*reg-peak* 0) Regs (set rc.*regs* 0)
@@ -1001,7 +1106,8 @@
          BaseRegs (value rc.*regs*)
          InitEnv (if (= Shape none) [[(arm.field "parameter_id" F) Arg] | Scope] Fields)
          RawBody (if (= Shape none) (arm.field "body" F) (mg.nth 1 Shape))
-         SunkBody (hp.sink RawBody)
+         SunkBody (if IsLambda (hp.sink (arm.field "body" F))
+                      (mg.optional Name (value hp.*opt-bodies*) (hp.sink RawBody)))
          RcBody (pc.rewrite-borrowed SunkBody BorrowedVars)
          Guarded (if (= Key none) (hp.unique-loop-param Name (if (= Shape none) none (hd Shape)) RcBody) none)
          \\ Emit standard Perceus body into buffer
