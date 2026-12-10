@@ -7,7 +7,64 @@
 static fen_object storage[FEN_HEAP_SLOTS];
 static fen_heap heap = {.storage = storage, .capacity = FEN_HEAP_SLOTS};
 
-void fen_collect(void) { fen_heap_collect(&heap); }
+void fen_collect(void) {
+#ifndef FEN_MEM_RC
+    fen_heap_collect(&heap);
+#endif
+}
+
+#ifdef FEN_MEM_RC
+void fen_dup(fen_object *obj) {
+    if (obj && obj->rc) ++obj->rc;
+}
+
+void fen_drop_slow(fen_object *obj) {
+    fen_heap_drop_slow(&heap, obj);
+}
+
+void fen_drop(fen_object *obj) {
+    if (obj && obj->rc && --obj->rc == 0) fen_heap_drop_slow(&heap, obj);
+}
+
+fen_object *fen_reuse_or_drop(fen_object *obj, unsigned keep_mask) {
+    return fen_heap_reuse_or_drop(&heap, obj, (uint8_t)keep_mask);
+}
+
+fen_object *fen_split_reuse(fen_object *obj, unsigned used_mask) {
+    return fen_heap_split_reuse(&heap, obj, (uint8_t)used_mask);
+}
+
+void fen_split_drop(fen_object *obj, unsigned used_mask) {
+    fen_heap_split_drop(&heap, obj, (uint8_t)used_mask);
+}
+
+void fen_drop_frame(fen_object **slots, size_t count) {
+    for (size_t i = 0; i < count; ++i) {
+        if (slots[i]) {
+            fen_drop(slots[i]);
+            slots[i] = NULL;
+        }
+    }
+}
+
+void fen_drop_active_frames(void) {
+    for (fen_roots *f = heap.roots; f; f = f->previous) {
+        fen_drop_frame(f->slots, f->count);
+    }
+}
+
+void fen_heap_set_on_free(void (*fn)(fen_object *)) {
+    heap.on_free = fn;
+}
+
+size_t fen_live_objects(void) {
+    return heap.live_count;
+}
+
+__attribute__((weak)) void fen_drop_result(uintptr_t value) {
+    (void)value;
+}
+#endif
 
 void fen_enter(fen_roots *frame, fen_object **slots, size_t count) {
     *frame = (fen_roots){heap.roots, slots, count};
@@ -90,8 +147,18 @@ fen_byte_sum_result fen_try_byte_sum(const fen_object *bytes, uintptr_t start,
 }
 
 fen_object *fen_bytes_concat(fen_object *a, fen_object *b) {
-    if (!a->fields[0]) return b;
-    if (!b->fields[0]) return a;
+    if (!a->fields[0]) {
+#ifdef FEN_MEM_RC
+        fen_dup(b);
+#endif
+        return b;
+    }
+    if (!b->fields[0]) {
+#ifdef FEN_MEM_RC
+        fen_dup(a);
+#endif
+        return a;
+    }
     if (a->fields[0] > INT64_MAX - b->fields[0]) return NULL;
     uintptr_t length = a->fields[0] + b->fields[0];
     if (length <= sizeof a->fields - sizeof a->fields[0] && a->tag != BYTE_JOIN && b->tag != BYTE_JOIN) {
@@ -109,6 +176,10 @@ fen_object *fen_bytes_concat(fen_object *a, fen_object *b) {
         out->fields[0] = a->fields[0] + b->fields[0];
         out->fields[1] = (uintptr_t)a;
         out->fields[2] = (uintptr_t)b;
+#ifdef FEN_MEM_RC
+        fen_dup(a);
+        fen_dup(b);
+#endif
     }
     return out;
 }
@@ -190,9 +261,24 @@ void fen_set_location(const char *location) { fen_trap_location = location; }
  * The descriptor itself lives in that frame, including during a clause call. */
 static fen_handler *active_handler;
 fen_handler *fen_current_handler(void) { return active_handler; }
-void fen_restore_handler(fen_handler *outer) { active_handler = outer; }
+void fen_restore_handler(fen_handler *outer) {
+#ifdef FEN_MEM_RC
+    if (active_handler && active_handler->outer == outer) {
+        fen_drop(active_handler->clauses);
+        active_handler->clauses = NULL;
+        if (active_handler->pending && *active_handler->pending) {
+            fen_drop(*active_handler->pending);
+            *active_handler->pending = NULL;
+        }
+    }
+#endif
+    active_handler = outer;
+}
 void fen_install_handler(fen_handler *frame, fen_object *clauses, uintptr_t effect, fen_object **pending) {
     *pending = NULL;
+#ifdef FEN_MEM_RC
+    fen_dup(clauses);
+#endif
     *frame = (fen_handler){active_handler, clauses, effect, pending};
     active_handler = frame;
 }
@@ -209,6 +295,9 @@ int fen_task_inherit(fen_task_state *child, fen_inherited_handler *storage, size
     fen_handler *frame = active_handler;
     for (size_t i = 0; i < depth; ++i, frame = frame->outer) {
         fen_inherited_handler *copy = &storage[i];
+#ifdef FEN_MEM_RC
+        fen_dup(frame->clauses);
+#endif
         copy->slots[0] = frame->clauses;
         copy->slots[1] = NULL;
         copy->handler = (fen_handler){i + 1 < depth ? &storage[i + 1].handler : NULL,
@@ -252,6 +341,9 @@ static unsigned defer_clause(fen_object *closure, unsigned mode) {
     if (!selected_handler || !current_use || *current_use) return 6;
     fen_object *link = fen_allocate(3, 0);
     if (!link) return 3;
+#ifdef FEN_MEM_RC
+    fen_dup(closure);
+#endif
     link->fields[0] = (uintptr_t)closure;
     link->fields[1] = (uintptr_t)*selected_handler->pending;
     *selected_handler->pending = link;
@@ -284,6 +376,9 @@ struct fen_outcome fen_perform(uintptr_t arg, uintptr_t effect, uintptr_t operat
     selected_handler = handler;
     current_use = &use;
     active_handler = handler->outer;
+#ifdef FEN_MEM_RC
+    fen_dup(closure);
+#endif
     struct fen_outcome out = ((clause_fn)closure->fields[0])(arg, closure);
     active_handler = saved;
     current_use = previous_use;
@@ -299,8 +394,21 @@ struct fen_outcome fen_finish_handler(uintptr_t value, fen_handler *frame) {
         fen_object *link = *frame->pending;
         fen_object *closure = (fen_object *)link->fields[0];
         *frame->pending = (fen_object *)link->fields[1];
+#ifdef FEN_MEM_RC
+        fen_dup(closure);
+        link->fields[1] = 0;
+        fen_drop(link);
+#endif
         typedef struct fen_outcome (*continuation_fn)(uintptr_t, fen_object *);
         out = ((continuation_fn)closure->fields[0])(out.value, closure);
     }
+#ifdef FEN_MEM_RC
+    if (*frame->pending) {
+        fen_drop(*frame->pending);
+        *frame->pending = NULL;
+    }
+    fen_drop(frame->clauses);
+    frame->clauses = NULL;
+#endif
     return out;
 }

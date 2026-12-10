@@ -11,12 +11,18 @@
 (load (cn (hd (tl (value arm.*args*))) "/arguments.shen"))
 (load (cn (hd (tl (value arm.*args*))) "/constants.shen"))
 (load (cn (hd (tl (value arm.*args*))) "/byte-scan.shen"))
+(load (cn (hd (tl (value arm.*args*))) "/perceus.shen"))
+(load (cn (hd (tl (value arm.*args*))) "/hotpath.shen"))
+(load (cn (hd (tl (value arm.*args*))) "/rc-emit.shen"))
 (define arm.compile-file
   [Input Output Entry Exports Operations Profile Kind] ->
+    (arm.compile-file [Input Output Entry Exports Operations Profile Kind "rc"])
+  [Input Output Entry Exports Operations Profile Kind Memory] ->
     (let Artifact (json.parse (read-file-as-string Input) [[byte-limit 16777216]])
          Descriptor (json.parse (read-file-as-string Profile) [])
          Limits (set arm.*limits* (arm.field "limits" Descriptor))
          ImageKind (set arm.*image-kind* (intern Kind))
+         MemMode (set arm.*memory* Memory)
          Name (set arm.*profile* (arm.field "id" Descriptor))
          ErrorFile (set arm.*error* (cn Output ".error"))
          Locations (set arm.*positions* (map (/. P [(arm.field "id" P) P]) (arm.field "source_map" Artifact)))

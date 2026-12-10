@@ -5,6 +5,10 @@ set -eu
 assembly=$1
 output=$2
 if [ "$#" = 3 ]; then set -- -include "$3"; else set --; fi
+if [ "${FENRIR_MEMORY:-rc}" = rc ]; then
+    set -- "$@" -DFEN_MEM_RC
+    if [ "${FENRIR_RC_CHECK:-0}" = 1 ]; then set -- "$@" -DFEN_RC_CHECK; fi
+fi
 root=$(cd "$(dirname "$0")" && pwd)
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
@@ -15,7 +19,7 @@ runtime=${FENRIR_NATIVE_RUNTIME:-$root/../../runtime/native}
 "$cc" -O2 -I"$runtime" -c "$assembly" -o "$work/program.o"
 "$cc" -O2 -c "${FENRIR_SOLO5_MAIN:-$root/solo5-main.c}" -o "$work/main.o"
 "$cc" -c "$work/manifest.c" -o "$work/manifest.o"
-"$cc" -O2 -c "$runtime/heap.c" -o "$work/heap.o"
+"$cc" "$@" -O2 -c "$runtime/heap.c" -o "$work/heap.o"
 "$cc" "$@" -O2 -c "$runtime/managed.c" -o "$work/managed.o"
 if grep -q '^fenrir_task_entry:$' "$assembly"; then
     for unit in task-entry.c scheduler.c context.S; do

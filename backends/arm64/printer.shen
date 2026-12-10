@@ -53,7 +53,13 @@
 
 (define mg.result-printer
   T -> (let Symbol (if (= (value arm.*entry*) "_fenrir_entry") "_fen_print_result" "fen_print_result")
+            DropSym (if (= (value arm.*entry*) "_fenrir_entry") "_fen_drop_result" "fen_drop_result")
+            DropFn (if (= (value arm.*entry*) "_fenrir_entry") "_fen_drop" "fen_drop")
          (do (arm.lines [".p2align 2" (cn ".globl " Symbol) (cn Symbol ":")
                          (cn "b " (mg.printer (if (= T "Bool") "I64" T)))])
+             (if (= (value arm.*memory*) "rc")
+                 (arm.lines [".p2align 2" (cn ".globl " DropSym) (cn DropSym ":")
+                             (if (mg.pointer? T) (cn "b " DropFn) "ret")])
+                 skip)
              (mg.emit-printers (value mg.*pending*))
              (map (function mg.text-data) (value mg.*texts*)))))

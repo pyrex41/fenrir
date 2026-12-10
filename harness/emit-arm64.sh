@@ -17,7 +17,7 @@ if [ "$kind" = standalone ] && [ "$profile" != --application ]; then
     node "$root/tools/aarch64/shen-profile.mjs" "$target" "$artifact" "$output.stamp" "$profile"
 fi
 "$jit/bin/shen-jit" script "$root/backends/arm64/emit.shen" "$jit/lib/" \
-    "$root/backends/arm64" "$artifact" "$output" "$entry" "$exports" "${6:-[]}" "$root/spec/native/standalone-v1.json" "$kind" > "$output.log" 2>&1 || {
+    "$root/backends/arm64" "$artifact" "$output" "$entry" "$exports" "${6:-[]}" "$root/spec/native/standalone-v1.json" "$kind" "${FENRIR_MEMORY:-rc}" > "$output.log" 2>&1 || {
     if [ -s "$output.error" ]; then cat "$output.error" >&2; else tail -8 "$output.log" >&2; fi
     exit 1
 }

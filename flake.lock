@@ -61,16 +61,16 @@
     "shen-jit-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1795469027,
-        "narHash": "sha256-91m0hTOAY/PaiTC/PwQZ3EVBog4YOQTYOhjqOOXNYI4=",
+        "lastModified": 1796911367,
+        "narHash": "sha256-FNnzWcSIIt14n58wD3Nj6WCB2FWk/IHRwJBRjgylPiA=",
         "ref": "refs/heads/main",
-        "rev": "02c7dd31ff9402c1e00f6bd2823bca591d5ddbb5",
-        "revCount": 457,
+        "rev": "c25f594870b85b09373ed5e88691a86ad61db041",
+        "revCount": 653,
         "type": "git",
         "url": "https://github.com/tizoc/shen-jit"
       },
       "original": {
-        "rev": "02c7dd31ff9402c1e00f6bd2823bca591d5ddbb5",
+        "rev": "c25f594870b85b09373ed5e88691a86ad61db041",
         "type": "git",
         "url": "https://github.com/tizoc/shen-jit"
       }

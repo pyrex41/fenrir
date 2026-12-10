@@ -18,8 +18,8 @@
     # Sources fetched by Nix itself and locked by NAR hash in flake.lock.
     shen-cl-src = { url = "git+https://github.com/Shen-Language/shen-cl?rev=dff7445e6cd3ed9c021fdf6e8a45ffafa3128347"; flake = false; };
     yggdrasil-src = { url = "git+https://github.com/pyrex41/yggdrasil?rev=a40d8c5b6ed1eb2b5d7a4511e61d0304ce9a2e3d"; flake = false; };
-    # Shen/JIT v0.12: host of the Shen harness (harness/) and of the model it runs.
-    shen-jit-src = { url = "git+https://github.com/tizoc/shen-jit?rev=02c7dd31ff9402c1e00f6bd2823bca591d5ddbb5"; flake = false; };
+    # Shen/JIT v0.16 (latest HEAD): host of the Shen harness (harness/) and of the model it runs.
+    shen-jit-src = { url = "git+https://github.com/tizoc/shen-jit?rev=c25f594870b85b09373ed5e88691a86ad61db041"; flake = false; };
     # Solo5 v0.9.3, the commit tools/solo5/freerun.mjs pins as SOLO5_COMMIT.
     solo5-src = { url = "git+https://github.com/Solo5/solo5?ref=refs/tags/v0.9.3&rev=38e0c348be231a2a3c59510a5caabf562792679f"; flake = false; };
     # The V9.2.0 standard library source used by the historical Rocq 9.3 run.
@@ -63,7 +63,7 @@
           };
         in pkgs.stdenv.mkDerivation {
           pname = "shen-jit";
-          version = "0.12";
+          version = "0.16";
           src = shen-jit-src;
           buildPhase = ''
             mkdir -p .deps/kernel .deps/shen-jit

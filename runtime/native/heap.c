@@ -66,7 +66,9 @@ void fen_heap_collect(fen_heap *heap) {
 }
 
 static inline fen_object *take_slot(fen_heap *heap) {
+#ifndef FEN_MEM_RC
     if (heap->used == heap->capacity && !heap->free_list) fen_heap_collect(heap);
+#endif
     fen_object *slot;
     if (heap->free_list) {
         slot = heap->free_list;
@@ -76,6 +78,9 @@ static inline fen_object *take_slot(fen_heap *heap) {
     } else {
         return NULL;
     }
+#ifdef FEN_MEM_RC
+    ++heap->live_count;
+#endif
 #ifdef FEN_PROFILE_HEAP
     ++fen_profile_allocations;
 #endif
@@ -85,7 +90,11 @@ static inline fen_object *take_slot(fen_heap *heap) {
 fen_object *fen_heap_alloc_full(fen_heap *heap, uint32_t tag, uint8_t pointer_mask) {
     fen_object *slot = take_slot(heap);
     if (!slot) return NULL;
+#ifdef FEN_MEM_RC
+    slot->rc = 1;
+#else
     slot->next = NULL;
+#endif
     slot->tag = tag;
     slot->pointer_mask = pointer_mask;
     slot->live = 1;
@@ -97,5 +106,97 @@ fen_object *fen_heap_alloc(fen_heap *heap, uint32_t tag, uint8_t pointer_mask) {
     fen_object *slot = take_slot(heap);
     if (!slot) return NULL;
     *slot = (fen_object){.tag = tag, .pointer_mask = pointer_mask, .live = 1};
+#ifdef FEN_MEM_RC
+    slot->rc = 1;
+#endif
     return slot;
 }
+
+#ifdef FEN_MEM_RC
+void fen_heap_drop_slow(fen_heap *heap, fen_object *root) {
+    fen_object *work = root;
+    work->next = NULL;
+    while (work) {
+        fen_object *obj = work;
+        work = obj->next;
+        if (heap->on_free) heap->on_free(obj);
+        for (unsigned mask = obj->pointer_mask; mask; mask &= mask - 1) {
+            unsigned field = (unsigned)__builtin_ctz(mask);
+            fen_object *child = (fen_object *)obj->fields[field];
+            if (child && child->rc && --child->rc == 0) {
+                child->next = work;
+                work = child;
+            }
+        }
+        obj->live = 0;
+        --heap->live_count;
+        obj->next = heap->free_list;
+        heap->free_list = obj;
+    }
+}
+
+fen_object *fen_heap_reuse_or_drop(fen_heap *heap, fen_object *obj, uint8_t keep_mask) {
+    if (!obj) return NULL;
+    if (obj->rc == 1) {
+        unsigned drop_mask = obj->pointer_mask & (unsigned)~keep_mask;
+        for (; drop_mask; drop_mask &= drop_mask - 1) {
+            unsigned field = (unsigned)__builtin_ctz(drop_mask);
+            fen_object *child = (fen_object *)obj->fields[field];
+            if (child && child->rc && --child->rc == 0)
+                fen_heap_drop_slow(heap, child);
+        }
+        return obj;
+    }
+    if (obj->rc && --obj->rc == 0) fen_heap_drop_slow(heap, obj);
+    return NULL;
+}
+
+fen_object *fen_heap_split_reuse(fen_heap *heap, fen_object *obj, uint8_t used_mask) {
+    if (!obj || !obj->rc) return NULL;
+    if (obj->rc == 1) {
+        unsigned drop_mask = obj->pointer_mask & (unsigned)~used_mask;
+        for (; drop_mask; drop_mask &= drop_mask - 1) {
+            unsigned field = (unsigned)__builtin_ctz(drop_mask);
+            fen_object *child = (fen_object *)obj->fields[field];
+            if (child && child->rc && --child->rc == 0)
+                fen_heap_drop_slow(heap, child);
+        }
+        obj->pointer_mask = 0;
+        return obj;
+    }
+    unsigned dup_mask = obj->pointer_mask & (unsigned)used_mask;
+    for (; dup_mask; dup_mask &= dup_mask - 1) {
+        unsigned field = (unsigned)__builtin_ctz(dup_mask);
+        fen_object *child = (fen_object *)obj->fields[field];
+        if (child && child->rc) ++child->rc;
+    }
+    if (--obj->rc == 0) fen_heap_drop_slow(heap, obj);
+    return NULL;
+}
+
+void fen_heap_split_drop(fen_heap *heap, fen_object *obj, uint8_t used_mask) {
+    if (!obj || !obj->rc) return;
+    if (obj->rc == 1) {
+        if (heap->on_free) heap->on_free(obj);
+        unsigned drop_mask = obj->pointer_mask & (unsigned)~used_mask;
+        for (; drop_mask; drop_mask &= drop_mask - 1) {
+            unsigned field = (unsigned)__builtin_ctz(drop_mask);
+            fen_object *child = (fen_object *)obj->fields[field];
+            if (child && child->rc && --child->rc == 0)
+                fen_heap_drop_slow(heap, child);
+        }
+        obj->live = 0;
+        --heap->live_count;
+        obj->next = heap->free_list;
+        heap->free_list = obj;
+        return;
+    }
+    unsigned dup_mask = obj->pointer_mask & (unsigned)used_mask;
+    for (; dup_mask; dup_mask &= dup_mask - 1) {
+        unsigned field = (unsigned)__builtin_ctz(dup_mask);
+        fen_object *child = (fen_object *)obj->fields[field];
+        if (child && child->rc) ++child->rc;
+    }
+    if (--obj->rc == 0) fen_heap_drop_slow(heap, obj);
+}
+#endif

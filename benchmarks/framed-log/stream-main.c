@@ -42,6 +42,9 @@ int stream_process(size_t capacity) {
         fen_object args = {.fields = {(uintptr_t)state, (uintptr_t)&input.header},
                            .live = FEN_IMAGE_OBJECT};
         state = (fen_object *)checked(stream_feed((uintptr_t)&args));
+#ifdef FEN_MEM_RC
+        fen_dup(state);
+#endif
         offset = (int64_t)checked(stream_invalid_offset((uintptr_t)state));
         if (offset >= 0) break;
     }
@@ -49,22 +52,47 @@ int stream_process(size_t capacity) {
     if (n < 0) { rc = 2; goto done; }
     if (offset < 0) {
         state = (fen_object *)checked(stream_finish((uintptr_t)state));
+#ifdef FEN_MEM_RC
+        fen_dup(state);
+#endif
         offset = (int64_t)checked(stream_final_offset((uintptr_t)state));
     }
     if (offset >= 0) {
         fen_object *line = (fen_object *)checked(stream_rejection_line((uintptr_t)offset));
         rc = write_bytes(1, line) ? 2 : 1;
+#ifdef FEN_MEM_RC
+        fen_drop(line);
+#endif
         goto done;
     }
     state = (fen_object *)checked(stream_summary_keys((uintptr_t)state));
     for (;;) {
         state = (fen_object *)checked(stream_next_line((uintptr_t)state));
+#ifdef FEN_MEM_RC
+        fen_dup(state);
+#endif
         fen_object *bytes = (fen_object *)checked(stream_line_bytes((uintptr_t)state));
-        if (!bytes->fields[0]) break;
-        if (write_bytes(0, bytes)) { rc = 2; break; }
+        if (!bytes->fields[0]) {
+#ifdef FEN_MEM_RC
+            fen_drop(bytes);
+#endif
+            break;
+        }
+        if (write_bytes(0, bytes)) {
+#ifdef FEN_MEM_RC
+            fen_drop(bytes);
+#endif
+            rc = 2; break;
+        }
+#ifdef FEN_MEM_RC
+        fen_drop(bytes);
+#endif
         state = (fen_object *)checked(stream_remaining_keys((uintptr_t)state));
     }
 done:
+#ifdef FEN_MEM_RC
+    fen_drop(state);
+#endif
     fen_leave();
     return rc;
 }

@@ -10,8 +10,16 @@ struct outcome http_benchmark_entry(int64_t rounds) {
             struct reply reply = http_response(&args);
             if (reply.status) return (struct outcome){0, 1};
             for (unsigned j = 0; j < 4; ++j) {
-                if (reply.result->fields[j] != cases[i].expected[j]) return (struct outcome){0, 1};
+                if (reply.result->fields[j] != cases[i].expected[j]) {
+#ifdef FEN_MEM_RC
+                    fen_drop(reply.result);
+#endif
+                    return (struct outcome){0, 1};
+                }
             }
+#ifdef FEN_MEM_RC
+            fen_drop(reply.result);
+#endif
             ++completed;
         }
     }

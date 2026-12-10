@@ -11,6 +11,10 @@ extern struct outcome fenrir_entry(int64_t argument);
 extern const char *fen_trap_location;
 extern const char *fen_schedule_request;
 extern void fen_print_result(uintptr_t value);
+#ifdef FEN_RC_CHECK
+extern void fen_drop_result(uintptr_t value);
+extern size_t fen_live_objects(void);
+#endif
 void fen_write(const char *s, size_t n) { fwrite(s, 1, n, stdout); }
 void fen_write_i64(int64_t n) { printf("%" PRId64, n); }
 
@@ -50,9 +54,22 @@ int main(int argc, char **argv) {
                 result.status == 5 ? "ChildFailed" : result.status == 7 ? "TaskLimit" :
                 result.status == 9 ? "InvalidDuration" : "invalid native status");
         if (fen_trap_location) fputs(fen_trap_location, stderr);
+#ifdef FEN_RC_CHECK
+        if (fen_live_objects() != 0) {
+            fprintf(stderr, "rc leak on trap: %zu live objects\n", fen_live_objects());
+            return 99;
+        }
+#endif
         return 1;
     }
     fen_print_result((uintptr_t)result.value);
     putchar('\n');
+#ifdef FEN_RC_CHECK
+    fen_drop_result((uintptr_t)result.value);
+    if (fen_live_objects() != 0) {
+        fprintf(stderr, "rc leak on return: %zu live objects\n", fen_live_objects());
+        return 99;
+    }
+#endif
     return 0;
 }

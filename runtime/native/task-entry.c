@@ -35,6 +35,9 @@ static void run_root(void *arg) {
     else {
         fen_scope_join(&scheduler, &scope);
         if (scope.failed) {
+#ifdef FEN_MEM_RC
+            if (fenrir_task_result_is_object()) fen_drop((fen_object *)call->result.value);
+#endif
             call->result = (fen_result){0, 5};
             fen_trap_location = fenrir_task_root_location();
         }
@@ -87,10 +90,26 @@ static void release_child(fen_fiber *fiber) {
     for (size_t i = 0; i < child_slots; ++i) {
         child_slot *slot = &children[i];
         if (&slot->fiber != fiber || !slot->handle) continue;
+#ifdef FEN_MEM_RC
+        fen_drop((fen_object *)slot->handle->fields[1]);
+        for (size_t h = 0; h < handler_slots; ++h) {
+            if (slot->handlers[h].slots[0]) {
+                fen_drop(slot->handlers[h].slots[0]);
+                slot->handlers[h].slots[0] = NULL;
+            }
+            if (slot->handlers[h].slots[1]) {
+                fen_drop(slot->handlers[h].slots[1]);
+                slot->handlers[h].slots[1] = NULL;
+            }
+        }
+#endif
         slot->handle->fields[0] = 0;
         slot->handle->fields[1] = 0;
         slot->handle->fields[3] = fiber->cancelled ? 8 : fiber->trap_code;
         fen_unpin_roots(&slot->pin);
+#ifdef FEN_MEM_RC
+        fen_drop(slot->handle);
+#endif
         slot->handle = NULL;
         return;
     }
@@ -103,6 +122,9 @@ static void run_closure(void *arg) {
     typedef fen_result (*closure_fn)(uintptr_t, fen_object *);
     fen_scope scope = {.id = slot->implicit_scope};
     slot->fiber.active_scope = &scope;
+#ifdef FEN_MEM_RC
+    fen_dup(closure);
+#endif
     fen_result result = ((closure_fn)closure->fields[0])(0, closure);
     for (fen_handler *h = fen_current_handler(); h; h = h->outer) {
         if (result.status == (uintptr_t)h) result.status = 0;
@@ -127,6 +149,10 @@ fen_result fen_spawn_closure(fen_object *closure, unsigned object_result) {
         if (!handle) return (fen_result){0, 3};
         handle->fields[0] = (uintptr_t)&slot->fiber;
         handle->fields[1] = (uintptr_t)closure;
+#ifdef FEN_MEM_RC
+        fen_dup(closure);
+        fen_dup(handle);
+#endif
         fen_roots parent;
         fen_enter(&parent, &handle, 1);
         slot->implicit_scope = next_scope++;
@@ -137,6 +163,10 @@ fen_result fen_spawn_closure(fen_object *closure, unsigned object_result) {
                                         slot->handlers, handler_slots, run_closure, slot);
         if (!started) {
             fen_unpin_roots(&slot->pin);
+#ifdef FEN_MEM_RC
+            fen_drop(handle); /* child_slot ref */
+            fen_drop(handle); /* caller ref (also drops closure via pointer_mask) */
+#endif
             slot->handle = NULL;
         }
         fen_leave();
@@ -149,6 +179,10 @@ fen_result fen_await_handle(fen_object *handle) {
     fen_fiber *child = (fen_fiber *)handle->fields[0];
     if (child) fen_fiber_await(&scheduler, child);
     else fen_fiber_yield(&scheduler);
+#ifdef FEN_MEM_RC
+    if (!handle->fields[3] && (handle->pointer_mask & 4u))
+        fen_dup((fen_object *)handle->fields[2]);
+#endif
     return (fen_result){handle->fields[2], handle->fields[3]};
 }
 
@@ -164,6 +198,19 @@ enum { channel_slots = 64, channel_tag = 0x40000000 };
 typedef struct { fen_object *weak; fen_channel channel; } channel_slot;
 static channel_slot channels[channel_slots];
 extern void fen_collect(void);
+
+#ifdef FEN_MEM_RC
+static void release_channel_object(fen_object *obj) {
+    if (obj->tag != channel_tag) return;
+    for (size_t i = 0; i < channel_slots; ++i) {
+        if (channels[i].weak == obj) {
+            channels[i].weak = NULL;
+            channels[i].channel = (fen_channel){0};
+            return;
+        }
+    }
+}
+#endif
 
 static channel_slot *free_channel(void) {
     for (size_t i = 0; i < channel_slots; ++i) {
@@ -311,6 +358,9 @@ fen_result fenrir_entry(int64_t input) {
     scheduler.clock_origin = fen_host_clock ? fen_host_clock() : 0;
     scheduler.now_ns = 0;
     scheduler.on_finish = release_child;
+#ifdef FEN_MEM_RC
+    fen_heap_set_on_free(release_channel_object);
+#endif
     invocation call = {.input = input};
     if (!fen_fiber_start(&scheduler, &root, stack, sizeof stack, NULL, 0, run_root, &call))
         __builtin_trap();

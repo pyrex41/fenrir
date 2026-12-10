@@ -8,6 +8,7 @@ case "$#" in
     1) [ "$1" = --profile-lock ] || exit 2; set -- -DFENRIR_HTTP_PROFILE_LOCK ;;
     *) exit 2 ;;
 esac
+if [ "${FENRIR_MEMORY:-rc}" = rc ]; then set -- "$@" -DFEN_MEM_RC; fi
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 source_manifest() {

@@ -8,7 +8,10 @@
  * references into this heap. A zero reference denotes no object. */
 typedef struct fen_object {
     uintptr_t fields[8];
-    struct fen_object *next;
+    union {
+        struct fen_object *next;
+        uint64_t rc; /* 0 = immortal static image literal (FEN_IMAGE_OBJECT), >= 1 = heap RC */
+    };
     uint32_t tag;
     uint8_t pointer_mask;
     uint8_t live;
@@ -48,10 +51,28 @@ typedef struct {
     fen_object *free_list;
     fen_roots *roots;
     fen_parked_roots *parked;
+#ifdef FEN_MEM_RC
+    size_t live_count;
+    void (*on_free)(fen_object *);
+#endif
 } fen_heap;
 
 void fen_heap_init(fen_heap *heap, fen_object *storage, size_t capacity);
 void fen_heap_collect(fen_heap *heap);
+#ifdef FEN_MEM_RC
+void fen_heap_drop_slow(fen_heap *heap, fen_object *root);
+fen_object *fen_heap_reuse_or_drop(fen_heap *heap, fen_object *obj, uint8_t keep_mask);
+fen_object *fen_heap_split_reuse(fen_heap *heap, fen_object *obj, uint8_t used_mask);
+void fen_heap_split_drop(fen_heap *heap, fen_object *obj, uint8_t used_mask);
+void fen_dup(fen_object *obj);
+void fen_drop(fen_object *obj);
+void fen_drop_slow(fen_object *obj);
+fen_object *fen_reuse_or_drop(fen_object *obj, unsigned keep_mask);
+fen_object *fen_split_reuse(fen_object *obj, unsigned used_mask);
+void fen_split_drop(fen_object *obj, unsigned used_mask);
+void fen_heap_set_on_free(void (*fn)(fen_object *));
+size_t fen_live_objects(void);
+#endif
 /* Payload is uninitialized. Before allocation or publication, initialize every
  * field that tracing or any consumer (including equality) can inspect. */
 fen_object *fen_heap_alloc_full(fen_heap *heap, uint32_t tag, uint8_t pointer_mask);

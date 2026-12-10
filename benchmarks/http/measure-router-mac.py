@@ -60,7 +60,8 @@ builds = {
             "-d:routerBenchmark", "-o:nim", "router_time.nim"],
 }
 for name, source in [("fenrir", "router.s"), ("c", str(here / "reference.c"))]:
-    builds[name] = ["clang", "-arch", "arm64", "-O2", "-I", str(native), "-I", str(out),
+    flags = ["-DFEN_MEM_RC"] if name == "fenrir" and os.environ.get("FENRIR_MEMORY", "rc") == "rc" else []
+    builds[name] = ["clang", "-arch", "arm64", "-O2", *flags, "-I", str(native), "-I", str(out),
                     source, str(here / "router-mac.c"), str(native / "heap.c"),
                     str(native / "managed.c"), "-o", name]
 koka = os.environ.get("KOKA", "koka")

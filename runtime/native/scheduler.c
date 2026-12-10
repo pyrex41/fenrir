@@ -49,6 +49,12 @@ static _Noreturn void finish(fen_fiber *fiber) {
     }
     fiber->owner_scope = NULL;
     if (scheduler->on_finish) scheduler->on_finish(fiber);
+#ifdef FEN_MEM_RC
+    if (fiber->cancelled || fiber->trap_code) {
+        extern void fen_drop_active_frames(void);
+        fen_drop_active_frames();
+    }
+#endif
     fen_task_exit();
     fen_task_resume(&scheduler->state);
     fen_context_switch(&fiber->context, &scheduler->context);
@@ -262,6 +268,9 @@ void fen_channel_release_objects(fen_channel *ch) {
 
 static void push(fen_channel *ch, uintptr_t value) {
     size_t index = (ch->head + ch->count) % ch->capacity;
+#ifdef FEN_MEM_RC
+    if (ch->objects.slots || ch->managed_buffer) fen_dup((fen_object *)value);
+#endif
     if (ch->objects.slots) ch->objects.slots[index] = (fen_object *)value;
     else ch->slots[index] = value;
     ++ch->count;
@@ -334,10 +343,22 @@ int fen_channel_receive(fen_scheduler *s, fen_channel *ch, uintptr_t *value) {
     } else if (!ch->closed) {
         wait_on(fiber, &ch->receivers, " receives on channel ", ch->id);
         suspend(s);
+#ifdef FEN_MEM_RC
+        if (fiber->cancel_requested && fiber->channel_ok && managed) {
+            fen_drop(fiber->channel_object);
+            fiber->channel_object = NULL;
+        }
+#endif
         check_cancel(fiber);
         ok = fiber->channel_ok;
         if (ok) *value = fiber->channel_value;
     }
+#ifdef FEN_MEM_RC
+    if (fiber->cancel_requested && ok && managed) {
+        fen_drop((fen_object *)*value);
+        fiber->channel_object = NULL;
+    }
+#endif
     fen_fiber_yield(s);
     if (managed) fen_leave();
     return ok;
