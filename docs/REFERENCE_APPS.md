@@ -145,7 +145,25 @@ Generate deterministic expression trees, run scope checking and multi-pass AST o
 
 ## App 4: Structured-Concurrency Hedged-Request Proxy
 
-**Status:** Planned
+**Status:** **Done** ([benchmarks/hedged-proxy/](../benchmarks/hedged-proxy/))
+
+### Scope of this benchmark (read before the numbers)
+This is the **scheduler/cancellation core** of a hedged proxy, run in **virtual time** (Fenrir virtual clock, Tokio `time::pause`, C event-ordered timers) with deterministic replica latencies and errors. There are **no sockets**, so it measures task spawn/cancel/join + bounded-channel cost and cancellation correctness, not network throughput. Each request spawns 3 replica tasks + 1 timeout watchdog over a capacity-4 channel inside a structured scope, takes the first valid reply, then cancels and joins every loser before returning.
+
+### Recorded macOS ARM64 Results (100,000 requests = 400,000 spawned tasks, 300,000+ cancellations, 7 paired trials)
+
+| Target | Med ms | µs/req | Req/s | Peak RSS | Binary |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Fenrir-RC** (C1 `scope`/`spawn`/`cancel`, bounded `channel`) | **170.0** | **1.70** | **588k** | **1.52 MB** | **88 KB** |
+| **Rust Tokio** (`current_thread`, `JoinSet` abort+join, `overflow-checks=true`) | 298.7 | 2.99 | 335k | 1.91 MB | 700 KB |
+| **C event-loop** (hand-rolled min-deadline scan over 4 tasks) | 2.15 | 0.02 | 46.5M | 1.33 MB | 33 KB |
+
+- **Fenrir-RC vs. Tokio:** **1.76× throughput**, **0.80× RSS**, **8× smaller binary**.
+- **The C row is a floor, not a competitor:** it is a 4-element array scan with no scheduler, channel, or task objects, so its cost is the hand-written special case, not a general structured-concurrency runtime. It shows what the workload costs when every task is hard-coded; it does not imply C could match Fenrir's semantics at that speed.
+- **Memory stability:** Fenrir-RC peak RSS stays at 1.52 MB at 100k requests (and `FENRIR_RC_CHECK=1` reports **0 leaked objects** across 5,000-request runs, i.e. 15,000+ cancelled tasks).
+- **Parity:** all three produce the identical `(ok, timeouts, errors, sum_latency_us, hash)` tuple at 6 request counts (18 checks).
+- **Caveat:** Tokio's timer wheel has 1 ms resolution, which collapsed sub-millisecond replica ordering and produced different winners. The Rust version therefore scales virtual time 1000× (µs → ms); ordering semantics are identical.
+- **Reproduce:** `python3 benchmarks/hedged-proxy/bench.py`
 
 ### Workload & Contract
 An ingress proxy that fans each incoming request out to `K` upstream backends (with simulated tail latency, stalls, and errors), returns the first valid reply, **cancels and joins all losing upstream tasks** before responding, and enforces strict bounded channel capacity and global timeouts.

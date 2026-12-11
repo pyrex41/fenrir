@@ -37,6 +37,8 @@ fn replica_err(s: i64) -> bool {
     mod_pos(next_rng(next_rng(s)), 100) < 10
 }
 
+// NOTE: virtual time is scaled 1000x (replica microseconds -> tokio milliseconds) because
+// Tokio's timer wheel has 1 ms resolution, which would otherwise collapse sub-ms ordering.
 async fn hedge_one(req_id: i64, seed: i64) -> (i64, i64, i64) {
     let s0 = next_rng(seed);
     let s1 = next_rng(s0);
@@ -53,7 +55,7 @@ async fn hedge_one(req_id: i64, seed: i64) -> (i64, i64, i64) {
     for (rid, lat, is_err) in specs {
         let tx = tx.clone();
         set.spawn(async move {
-            tokio::time::sleep(Duration::from_nanos((lat * 1000) as u64)).await;
+            tokio::time::sleep(Duration::from_millis(lat as u64)).await;
             let msg = if is_err {
                 Reply::Err
             } else {
@@ -65,7 +67,7 @@ async fn hedge_one(req_id: i64, seed: i64) -> (i64, i64, i64) {
     {
         let tx = tx.clone();
         set.spawn(async move {
-            tokio::time::sleep(Duration::from_nanos(3_000_000)).await;
+            tokio::time::sleep(Duration::from_millis(3000)).await;
             let _ = tx.send(Reply::Timeout).await;
         });
     }
