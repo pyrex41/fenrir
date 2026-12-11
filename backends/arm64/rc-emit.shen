@@ -1031,7 +1031,90 @@
           (rc.return-value S))))
 
 (define rc.return-value
-  S -> (do (rc.consume-slot "x0" S) (arm.line "mov x1, #0") (arm.line (cn "b " (value mg.*return*)))))
+  S -> (do (rc.consume-slot "x0" S)
+           (if (= (value rc.*trmc-acc*) none) skip
+               (do (rc.access "ldr" "x2" (value rc.*trmc-hole*))
+                   (arm.lines ["cbz x2, 1f" "str x0, [x2]"])
+                   (rc.consume-slot "x0" (value rc.*trmc-acc*))
+                   (arm.line "1:")))
+           (arm.line "mov x1, #0") (arm.line (cn "b " (value mg.*return*)))))
+
+\\ ---- TRMC (Tail Recursion Modulo Cons) ----
+
+(define rc.trmc-hole-idx
+  _ [] _ -> -1
+  Name [["call" _ Name Arg] | Rest] I ->
+    (if (and (mg.direct Name Arg) (= (hp.count-calls-list Name Rest) 0)) I -1)
+  Name [E | Rest] I ->
+    (if (> (hp.count-calls Name E) 0) -1 (rc.trmc-hole-idx Name Rest (+ I 1))))
+
+(define rc.has-trmc-arms?
+  _ [] -> false
+  Name [[_ _ Body _ _] | Arms] -> (or (rc.has-trmc? Name Body) (rc.has-trmc-arms? Name Arms)))
+
+(define rc.has-trmc?
+  Name ["construct" _ _ _ | Es] -> (>= (rc.trmc-hole-idx Name Es 0) 0)
+  Name ["construct-reuse" _ _ _ _ | Es] -> (>= (rc.trmc-hole-idx Name Es 0) 0)
+  Name ["if" _ _ Y N] -> (or (rc.has-trmc? Name Y) (rc.has-trmc? Name N))
+  Name ["let" _ _ _ Body] -> (rc.has-trmc? Name Body)
+  Name ["let-unbox2" _ _ _ _ _ Body] -> (rc.has-trmc? Name Body)
+  Name ["match-rc" _ _ _ | Arms] -> (rc.has-trmc-arms? Name Arms)
+  _ _ -> false)
+
+(define rc.trmc-eval-fields
+  [] _ _ _ _ -> []
+  [_ | Es] HoleIdx HoleIdx Env Live ->
+    [["Tuple" trmc-hole] | (rc.trmc-eval-fields Es HoleIdx (+ HoleIdx 1) Env Live)]
+  [E | Es] HoleIdx I Env Live ->
+    (let NextLive (pc.union (pc.free-list Es) Live)
+         S (rc.expr E Env NextLive)
+      [S | (rc.trmc-eval-fields Es HoleIdx (+ I 1) Env Live)]))
+
+(define rc.trmc-move-fields
+  [] _ -> done
+  [[_ trmc-hole] | Ss] I ->
+    (do (arm.line (make-string "str xzr, [x0, #~A]" (+ 16 (* 8 I))))
+        (rc.trmc-move-fields Ss (+ I 1)))
+  [S | Ss] I ->
+    (do (rc.consume-slot "x2" S)
+        (arm.line (make-string "str x2, [x0, #~A]" (+ 16 (* 8 I))))
+        (rc.trmc-move-fields Ss (+ I 1))))
+
+(define rc.trmc-step
+  Id TokOpt T CName Es HoleIdx Env Live ->
+    (let HoleCall (mg.nth HoleIdx Es)
+         HoleArg (mg.nth 3 HoleCall)
+         ArgLive (pc.union (pc.free HoleArg) Live)
+         Slots (rc.trmc-eval-fields Es HoleIdx 0 Env ArgLive)
+         Type (if (= T "TrapCode") T ["Data" T])
+         Tag (hd (mg.variant CName Type))
+         Mask (rc.mask Slots)
+         LReuse (rc.lbl "Lreuse" Id)
+         LFill (rc.lbl "Lfill" Id)
+      (do (if (= TokOpt none)
+              (rc.alloc-inline Id Mask Tag (length Slots))
+              (let TokSlot (arm.lookup TokOpt Env)
+                   KnownNonNull (element? TokOpt (value rc.*nonnull-toks*))
+                (do (rc.consume-slot "x4" TokSlot)
+                    (if KnownNonNull
+                        (arm.lines ["mov x0, x4"
+                                    (make-string "mov w1, #~A" Tag) "str w1, [x0, #8]"
+                                    (make-string "mov w2, #~A" Mask) "strb w2, [x0, #12]"])
+                        (do (arm.line (cn "cbnz x4, " LReuse))
+                            (rc.alloc-inline Id Mask Tag (length Slots))
+                            (arm.lines [(cn "b " LFill) (cn LReuse ":")
+                                        "mov x0, x4"
+                                        (make-string "mov w1, #~A" Tag) "str w1, [x0, #8]"
+                                        (make-string "mov w2, #~A" Mask) "strb w2, [x0, #12]"
+                                        (cn LFill ":")]))))))
+          (rc.zero-tail-fields (length Slots))
+          (rc.trmc-move-fields Slots 0)
+          (rc.access "ldr" "x2" (value rc.*trmc-hole*))
+          (arm.lines ["cbz x2, 1f" "str x0, [x2]" "b 2f" "1:"])
+          (rc.access "str" "x0" (value rc.*trmc-acc*))
+          (arm.lines ["2:" (make-string "add x2, x0, #~A" (+ 16 (* 8 HoleIdx)))])
+          (rc.access "str" "x2" (value rc.*trmc-hole*))
+          (rc.direct-call (value rc.*fn-name*) (tl (tl HoleArg)) Env Live true))))
 
 (define rc.clause-tail
   E Env Live -> (rc.return-value (rc.use E Env Live)) where (mg.use? E)
@@ -1048,12 +1131,26 @@
   E Env Live -> (if (= none (value mg.*key*)) (rc.tail-body E Env Live) (rc.clause-tail E Env Live)))
 
 (define rc.tail-body
-  ["call" _ Name Arg] Env Live -> (rc.direct-call Name (tl (tl Arg)) Env Live true) where (mg.direct Name Arg)
+  ["construct" Id T CName | Es] Env Live ->
+    (let H (rc.trmc-hole-idx (value rc.*fn-name*) Es 0)
+      (if (>= H 0)
+          (rc.trmc-step Id none T CName Es H Env Live)
+          (rc.return-value (rc.expr ["construct" Id T CName | Es] Env Live))))
+    where (not (= (value rc.*trmc-acc*) none))
+  ["construct-reuse" Id Tok T CName | Es] Env Live ->
+    (let H (rc.trmc-hole-idx (value rc.*fn-name*) Es 0)
+      (if (>= H 0)
+          (rc.trmc-step Id Tok T CName Es H Env Live)
+          (rc.return-value (rc.expr ["construct-reuse" Id Tok T CName | Es] Env Live))))
+    where (not (= (value rc.*trmc-acc*) none))
+  ["call" _ Name Arg] Env Live -> (rc.direct-call Name (tl (tl Arg)) Env Live true)
+    where (and (mg.direct Name Arg) (or (= (value rc.*trmc-acc*) none) (= Name (value rc.*fn-name*))))
   ["apply" _ E A] Env Live ->
     (let F (rc.expr E Env (pc.union (pc.free A) Live))
          Arg (rc.expr A Env Live)
       (do (rc.consume-slot "x0" Arg) (rc.consume-slot "x1" F)
           (rc.pop-frame) (arm.lines ["ldr x2, [x1]" "br x2"])))
+    where (= (value rc.*trmc-acc*) none)
   ["match-rc" Id Consumed ["var" _ V] | Arms] Env Live ->
     (let S (arm.lookup V Env)
          AllArmsLive (pc.union (pc.free-arms Arms) Live)
@@ -1070,6 +1167,7 @@
   ["call" _ Name E] Env Live ->
     (do (rc.consume-slot "x0" (rc.expr E Env Live)) (rc.pop-frame)
         (arm.line (cn "b Lfn" (arm.field "id" (arm.lookup Name (value mg.*functions*))))))
+    where (= (value rc.*trmc-acc*) none)
   ["if" Id C Yes No] Env Live ->
     (let LiveY (pc.union (pc.free Yes) Live)
          LiveN (pc.union (pc.free No) Live)
@@ -1244,7 +1342,12 @@
          SunkBody (if IsLambda (hp.sink (arm.field "body" F))
                       (mg.optional Name (value hp.*opt-bodies*) (hp.sink RawBody)))
          RcBody (pc.rewrite-borrowed SunkBody BorrowedVars)
-         Guarded (if (= Key none) (hp.unique-loop-param Name (if (= Shape none) none (hd Shape)) RcBody) none)
+         UseTrmc (and (not IsLambda) (and (not (= Shape none)) (and (not (value mg.*tasks*))
+                      (and (not (value rc.*unbox2*)) (and (= Key none) (rc.has-trmc? Name RcBody))))))
+         TrmcFn (set rc.*fn-name* Name)
+         TrmcAcc (set rc.*trmc-acc* (if UseTrmc (rc.slot ["Tuple"]) none))
+         TrmcHole (set rc.*trmc-hole* (if UseTrmc (rc.slot-scalar "I64") none))
+         Guarded (if (and (= Key none) (not UseTrmc)) (hp.unique-loop-param Name (if (= Shape none) none (hd Shape)) RcBody) none)
          \\ Emit standard Perceus body into buffer
          P1 (set rc.*prefix* "")
          U1 (set rc.*known-unique* [])
@@ -1297,6 +1400,7 @@
                   (arm.line (make-string "Ldirect~A:" Id))))
           (scan.fast (scan.match F Shape) Id)
           (rc.frame (value mg.*peak*) (value mg.*word-peak*) (value rc.*reg-peak*) IsLambda)
+          (if UseTrmc (rc.access "str" "xzr" (value rc.*trmc-hole*)) skip)
           (if (= Guarded none)
               (do (if (value mg.*loops*) (arm.line (make-string "Lbody~A:" Id)) skip)
                   (rc.emit-body Body))
