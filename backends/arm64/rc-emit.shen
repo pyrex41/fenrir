@@ -359,6 +359,17 @@
   [] _ -> 0
   [T | Ts] I -> (+ (if (mg.pointer? T) (pc.pow2 I) 0) (rc.all-ptr-mask Ts (+ I 1))))
 
+(define rc.load-arm-fields-borrow
+  [] _ _ _ _ Env -> Env
+  [V | Vs] [T | Ts] S I Body Env ->
+    (if (pc.live? V Body)
+        (do (rc.access "ldr" "x2" S)
+            (arm.line (make-string "ldr x0, [x2, #~A]" (+ 16 (* 8 I))))
+            (let Slot (rc.slot-scalar T)
+                 W (rc.access "str" "x0" Slot)
+              (rc.load-arm-fields-borrow Vs Ts S (+ I 1) Body [[V Slot] | Env])))
+        (rc.load-arm-fields-borrow Vs Ts S (+ I 1) Body Env)))
+
 (define rc.arm-consume
   reuse TokVar S Vs Ts Body Scope KnownUnique ->
     (let UsedMask (pc.used-field-mask Vs Ts Body 0)
@@ -410,6 +421,7 @@
                   (mg.runtime "split_drop")
                   (arm.line "9:")
                   Scope))))
+  borrow _ _ _ _ _ Scope _ -> Scope
   keep _ _ Vs Ts Body Scope _ ->
     (do (rc.dup-arm-fields Vs Ts Body Scope) Scope))
 
@@ -430,7 +442,9 @@
          Label (arm.line (make-string "~Ax~A:" (rc.lbl "Lmatch" Id) (hd C)))
          ArmFree (pc.union (pc.diff (pc.free Body) Vs) Live)
          SaveNonNull (value rc.*nonnull-toks*)
-         Scope0 (rc.load-arm-fields Vs Ts S 0 Body Env)
+         Scope0 (if (= Mode borrow)
+                    (rc.load-arm-fields-borrow Vs Ts S 0 Body Env)
+                    (rc.load-arm-fields Vs Ts S 0 Body Env))
          Scope1 (rc.arm-consume Mode TokVar S Vs Ts Body Scope0 KnownUnique)
          DeadDrop (rc.drop-branch-dead Env (pc.remove SubjectVar AllArmsLive) (pc.remove SubjectVar ArmFree) [])
          Value (rc.expr Body Scope1 Live)
@@ -452,7 +466,9 @@
          Label (arm.line (make-string "~Ax~A:" (rc.lbl "Lmatch" Id) (hd C)))
          ArmFree (pc.union (pc.diff (pc.free Body) Vs) Live)
          SaveNonNull (value rc.*nonnull-toks*)
-         Scope0 (rc.load-arm-fields Vs Ts S 0 Body Env)
+         Scope0 (if (= Mode borrow)
+                    (rc.load-arm-fields-borrow Vs Ts S 0 Body Env)
+                    (rc.load-arm-fields Vs Ts S 0 Body Env))
          Scope1 (rc.arm-consume Mode TokVar S Vs Ts Body Scope0 KnownUnique)
          DeadDrop (rc.drop-branch-dead Env (pc.remove SubjectVar AllArmsLive) (pc.remove SubjectVar ArmFree) [])
          Done (rc.tail Body Scope1 Live)

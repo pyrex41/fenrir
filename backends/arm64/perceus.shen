@@ -100,10 +100,18 @@
 \\ of the same size class in tail position (or inside let/if tail branches).
 \\ Returns [true Rewritten] or [false Body].
 (define pc.pair-reuse
+  Tok SC ["construct-reuse" Id Tok2 T Name | Es] ->
+    (let Paired (pc.pair-reuse-list Tok SC Es)
+      (if (hd Paired)
+          [true ["construct-reuse" Id Tok2 T Name | (hd (tl Paired))]]
+          [false ["construct-reuse" Id Tok2 T Name | Es]]))
   Tok SC ["construct" Id T Name | Es] ->
     (if (and (> (length Es) 0) (= (pc.size-class (length Es)) SC))
         [true ["construct-reuse" Id Tok T Name | Es]]
-        [false ["construct" Id T Name | Es]])
+        (let Paired (pc.pair-reuse-list Tok SC Es)
+          (if (hd Paired)
+              [true ["construct" Id T Name | (hd (tl Paired))]]
+              [false ["construct" Id T Name | Es]])))
   Tok SC ["let" Id V E Body] ->
     (let Paired (pc.pair-reuse Tok SC Body)
       (if (hd Paired)
@@ -117,10 +125,43 @@
   Tok SC ["if" Id C Y N] ->
     (let PY (pc.pair-reuse Tok SC Y)
          PN (pc.pair-reuse Tok SC N)
-      (if (and (hd PY) (hd PN))
+      (if (or (hd PY) (hd PN))
           [true ["if" Id C (hd (tl PY)) (hd (tl PN))]]
           [false ["if" Id C Y N]]))
+  Tok SC ["match" Id E Arms] ->
+    (let Paired (pc.pair-reuse-arms Tok SC Arms)
+      (if (hd Paired)
+          [true ["match" Id E (hd (tl Paired))]]
+          [false ["match" Id E Arms]]))
+  Tok SC ["match-rc" Id Consumed E | Arms] ->
+    (let Paired (pc.pair-reuse-arms-rc Tok SC Arms)
+      (if (hd Paired)
+          [true ["match-rc" Id Consumed E | (hd (tl Paired))]]
+          [false ["match-rc" Id Consumed E | Arms]]))
   _ _ Body -> [false Body])
+
+(define pc.pair-reuse-list
+  _ _ [] -> [false []]
+  Tok SC [E | Es] ->
+    (let P1 (pc.pair-reuse Tok SC E)
+      (if (hd P1)
+          [true [(hd (tl P1)) | Es]]
+          (let PR (pc.pair-reuse-list Tok SC Es)
+            [(hd PR) [E | (hd (tl PR))]]))))
+
+(define pc.pair-reuse-arms
+  _ _ [] -> [false []]
+  Tok SC [[Ctor Vs Body] | Rest] ->
+    (let P1 (pc.pair-reuse Tok SC Body)
+         PR (pc.pair-reuse-arms Tok SC Rest)
+      [(or (hd P1) (hd PR)) [[Ctor Vs (hd (tl P1))] | (hd (tl PR))]]))
+
+(define pc.pair-reuse-arms-rc
+  _ _ [] -> [false []]
+  Tok SC [[Ctor Vs Body Mode Tok2] | Rest] ->
+    (let P1 (pc.pair-reuse Tok SC Body)
+         PR (pc.pair-reuse-arms-rc Tok SC Rest)
+      [(or (hd P1) (hd PR)) [[Ctor Vs (hd (tl P1)) Mode Tok2] | (hd (tl PR))]]))
 
 (define pc.rewrite-list
   [] _ -> []
@@ -142,7 +183,11 @@
 (define pc.rewrite-arms
   _ _ [] _ _ -> []
   Id S [[Name Vs Body] | Arms] Consumed Live ->
-    (let Body1 (pc.rewrite-with Body Live)
+    (let PrevB (value pc.*borrowed*)
+         IsBorrowed (and (not Consumed) (element? S PrevB))
+         SetB (if IsBorrowed (set pc.*borrowed* (pc.union Vs PrevB)) skip)
+         Body1 (pc.rewrite-with Body (if IsBorrowed (pc.union Vs Live) Live))
+         RestB (set pc.*borrowed* PrevB)
          DeadInArm (and Consumed (or (= S "") (not (pc.live? S Body1))))
          Tok (make-string "__tok~A_~A" Id Name)
          Paired (if (and DeadInArm (> (length Vs) 0))
@@ -152,7 +197,9 @@
                  [Name Vs (hd (tl Paired)) reuse Tok]
                  (if DeadInArm
                      [Name Vs Body1 drop ""]
-                     [Name Vs Body1 keep ""]))
+                     (if IsBorrowed
+                         [Name Vs Body1 borrow ""]
+                         [Name Vs Body1 keep ""])))
       [Arm | (pc.rewrite-arms Id S Arms Consumed Live)]))
 
 (define pc.rewrite-with
@@ -327,34 +374,37 @@
       [[Name Flags] | (pc.init-borrows Fs)]))
 
 (define pc.tail-call-needs-own?
-  Name Idx ["if" _ _ Yes No] Params Flags ->
-    (or (pc.tail-call-needs-own? Name Idx Yes Params Flags)
-        (pc.tail-call-needs-own? Name Idx No Params Flags))
-  Name Idx ["let" _ _ _ Body] Params Flags ->
-    (pc.tail-call-needs-own? Name Idx Body Params Flags)
-  Name Idx ["match" _ _ | Arms] Params Flags ->
-    (pc.tail-arms-need-own? Name Idx Arms Params Flags)
-  Name Idx ["call" _ Name ["tuple" _ | Args]] Params Flags ->
+  Name Idx ["if" _ _ Yes No] Borrowed ->
+    (or (pc.tail-call-needs-own? Name Idx Yes Borrowed)
+        (pc.tail-call-needs-own? Name Idx No Borrowed))
+  Name Idx ["let" _ _ _ Body] Borrowed ->
+    (pc.tail-call-needs-own? Name Idx Body Borrowed)
+  Name Idx ["match" _ E | Arms] Borrowed ->
+    (let SubBorrowed (and (= (hd E) "var") (element? (mg.nth 2 E) Borrowed))
+      (pc.tail-arms-need-own? Name Idx Arms SubBorrowed Borrowed))
+  Name Idx ["call" _ Name ["tuple" _ | Args]] Borrowed ->
     (let Arg (mg.nth Idx Args)
       (if (= (hd Arg) "var")
-          (not (pc.is-borrowed-param? (mg.nth 2 Arg) Params Flags))
+          (not (element? (mg.nth 2 Arg) Borrowed))
           true))
-  Name 0 ["call" _ Name Arg] Params Flags ->
+  Name 0 ["call" _ Name Arg] Borrowed ->
     (if (= (hd Arg) "var")
-        (not (pc.is-borrowed-param? (mg.nth 2 Arg) Params Flags))
+        (not (element? (mg.nth 2 Arg) Borrowed))
         true)
-  _ _ _ _ _ -> false)
+  _ _ _ _ -> false)
 
 (define pc.tail-arms-need-own?
   _ _ [] _ _ -> false
-  Name Idx [Arm | Arms] Params Flags ->
-    (or (pc.tail-call-needs-own? Name Idx (mg.nth 2 Arm) Params Flags)
-        (pc.tail-arms-need-own? Name Idx Arms Params Flags)))
+  Name Idx [[_ Vs Body] | Arms] SubBorrowed Borrowed ->
+    (let ArmBorrowed (if SubBorrowed (pc.union Vs Borrowed) Borrowed)
+      (or (pc.tail-call-needs-own? Name Idx Body ArmBorrowed)
+          (pc.tail-arms-need-own? Name Idx Arms SubBorrowed Borrowed))))
 
-(define pc.is-borrowed-param?
-  _ [] _ -> false
-  _ _ [] -> false
-  V [[P _] | Ps] [F | Fs] -> (if (= V P) F (pc.is-borrowed-param? V Ps Fs)))
+(define pc.borrowed-param-names
+  [] _ -> []
+  _ [] -> []
+  [[P _] | Ps] [true | Fs] -> [P | (pc.borrowed-param-names Ps Fs)]
+  [_ | Ps] [false | Fs] -> (pc.borrowed-param-names Ps Fs))
 
 (define pc.any-tail-call-needs-own?
   [] _ _ _ -> false
@@ -365,8 +415,9 @@
           (pc.any-tail-call-needs-own? Fs TargetName Idx Table)
           (let FParams (hd Shape)
                FFlags (pc.borrow-entry FName Table)
+               FBorrowed (pc.borrowed-param-names FParams FFlags)
                FBody (mg.optional FName (value hp.*opt-bodies*) (hp.sink (mg.nth 1 Shape)))
-            (if (pc.tail-call-needs-own? TargetName Idx FBody FParams FFlags)
+            (if (pc.tail-call-needs-own? TargetName Idx FBody FBorrowed)
                 true
                 (pc.any-tail-call-needs-own? Fs TargetName Idx Table))))))
 
@@ -400,4 +451,8 @@
 
 \\ Rewrite entry that respects borrowed variables (never marks borrowed vars consumed).
 (define pc.rewrite-borrowed
-  E Borrowed -> (pc.rewrite-with E Borrowed))
+  E Borrowed ->
+    (let Set (set pc.*borrowed* Borrowed)
+         Res (pc.rewrite-with E Borrowed)
+         Clr (set pc.*borrowed* [])
+      Res))
