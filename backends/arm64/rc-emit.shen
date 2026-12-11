@@ -573,7 +573,7 @@
           (arm.lines [(cn "b " (cn Landing "finish")) (cn Landing ":")
                       "stp x0, x1, [sp, #-16]!"])
           (rc.drop-root-range RootsBefore RootsAfter)
-          (rc.drop-env-not-in Env Live [])
+          (rc.drop-branch-dead Env (pc.free Body) Live [])
           (arm.lines ["ldp x0, x1, [sp], #16"
                       (make-string "add x2, x20, #~A" Offset) "cmp x1, x2"
                       (cn "b.eq " (cn Landing "finish")) "stp x0, x1, [sp, #-16]!" "ldr x0, [x2]"])

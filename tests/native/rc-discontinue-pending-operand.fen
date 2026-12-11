@@ -1,0 +1,18 @@
+\\ > outcome: Ok 117
+(datatype List Nil (Cons I64 List))
+(effect Stop (stop I64 --> I64))
+
+(define build {I64 --> List}
+  n -> (if (= n 0) Nil (Cons n (build (- n 1)))))
+
+(define sum {(Tuple List I64) --> I64}
+  xs acc -> (match xs
+              (Nil -> acc)
+              ((Cons x rest) -> (sum rest (+ acc x)))))
+
+(define boom {I64 --> I64}
+  v -> (perform Stop stop v))
+
+(define main {I64 --> I64}
+  n -> (let c (build 5)
+         (sum c (handle Stop ((stop v k) -> (do (discontinue k) (+ v 100))) (boom 2)))))
