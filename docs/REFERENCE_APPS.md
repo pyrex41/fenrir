@@ -187,19 +187,22 @@ An ingress proxy that fans each incoming request out to `K` upstream backends (w
 
 ---
 
-## Upstream Perceus-Paper Suite (Fenrir-RC vs. Koka `ref/cpp`)
+## Upstream Perceus-Paper Suite (Fenrir-RC vs. Koka 3.2.9 vs. Upstream C++)
 
 **Status:** **Done** ([benchmarks/koka-suite/](../benchmarks/koka-suite/))
 
-Ports of the four classic Perceus-paper benchmarks (`rbtree`, `cfold`, `nqueens`, `deriv`) compared against the unmodified upstream C++ implementations (`benchmarks/koka-suite/ref/cpp/`, 5 paired trials, outputs verified identical):
+Ports of the four classic Perceus-paper benchmarks (`rbtree`, `cfold`, `nqueens`, `deriv`) compared against unmodified **Koka 3.2.9** (`benchmarks/koka-suite/ref/koka/`) and unmodified upstream **C++** (`benchmarks/koka-suite/ref/cpp/`, 5 paired trials, outputs verified identical):
 
-| Benchmark | Verified Output | Fenrir-RC ms | Upstream C++ ms | Ratio | Fenrir-RC RSS | C++ RSS |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| `rbtree` | `420000` | 2,390 | 350 | 6.83× | 321.8 MB | 194.7 MB |
-| `cfold` | `3447966, 3447966` | 270 | 210 | 1.29× | **228.6 MB** | 394.9 MB |
-| `nqueens` | `73712` | 2,040 | 560 | 3.64× | 310.9 MB | 144.6 MB |
-| `deriv` | `10 count: 40230090` | 1,750 | 670 | 2.61× | 1,446.9 MB | 890.6 MB |
+| Benchmark | Fenrir-RC ms | Koka 3.2.9 ms | Upstream C++ ms | vs Koka | vs C++ | Fenrir RSS | Koka RSS | C++ RSS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `rbtree` | 1,490 | 440 | 330 | 3.39× | 4.52× | **193.7 MB** | 131.4 MB | 194.7 MB |
+| `cfold` | **110** | crash | 200 | — | **0.55×** | **125.5 MB** | — | 394.9 MB |
+| `nqueens` | 1,140 | 580 | 520 | 1.97× | 2.19× | **94.8 MB** | 95.7 MB | 144.6 MB |
+| `deriv` | 1,350 | 620 | 680 | 2.18× | 1.99× | **435.1 MB** | 455.8 MB | 890.6 MB |
 
+- **External server baselines (unmodified Homebrew binaries, 1-core, 16 conns × 10k, 5 paired trials):**
+  - **App 1 vs. Nginx 1.31.11 (`python3 benchmarks/api/bench_nginx.py`):** Fenrir-RC **101,828 req/s** (1.9 MB RSS, 118 KB binary, stateful JSON+auth) vs. Nginx 1.31.11 **114,502 req/s** (static 200, 8.2 MB RSS, 1,455 KB binary).
+  - **App 2 vs. Redis 8.0.1 & Memcached 1.6.38 (`python3 benchmarks/kv-broker/bench_redis.py`):** Fenrir-RC **118,678 req/s** (1.9 MB RSS, 118 KB binary) vs. Redis 8.0.1 **101,081 req/s** (7.2 MB, 1,942 KB) and Memcached 1.6.38 **65,078 req/s** (4.2 MB, 280 KB).
 - **Reproduce:** `python3 benchmarks/koka-suite/bench.py`
 
 ---

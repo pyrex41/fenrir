@@ -6,6 +6,7 @@ __pycache__/
 .DS_Store
 
 .lia.cache
+.koka/
 
 # Local Nix output links and checkout-root artifacts from the native guide.
 /result

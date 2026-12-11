@@ -536,7 +536,7 @@
               (set mg.*lambdas* [[F Fields Label] | (value mg.*lambdas*)]))
           (arm.lines [(make-string "mov x0, #~A" (* 2 (rc.mask Slots))) "mov x1, #0"])
           (mg.runtime "allocate_full") (arm.line "cbnz x0, 3f") (arm.trap 3 Id)
-          (arm.lines ["3:" "mov x4, x0"]) (mg.address Label) (arm.lines ["str x0, [x4]" "mov x0, x4"])
+          (arm.lines ["3:" "mov x4, x0"]) (mg.address Label) (arm.lines ["str x0, [x4, #8]" "mov x0, x4"])
           (rc.zero-tail-fields (+ 1 (length Slots)))
           (rc.move-fields Slots 1) (rc.save ["Arrow" Arg Result Effects]))))
 
@@ -868,7 +868,7 @@
     (let F (rc.expr E Env (pc.union (pc.free A) Live))
          Arg (rc.expr A Env Live)
       (do (rc.consume-slot "x0" Arg) (rc.consume-slot "x1" F)
-          (arm.lines ["ldr x2, [x1]" "blr x2" (cn "cbnz x1, " (value mg.*unwind*))])
+          (arm.lines ["ldr x2, [x1, #8]" "blr x2" (cn "cbnz x1, " (value mg.*unwind*))])
           (rc.save (mg.nth 2 (hd F)))))
   ["emit" _ Name E] Env Live ->
     (let B (rc.eval-borrowed E Env Live) S (hd B) Drop (hd (tl B))
@@ -1186,7 +1186,7 @@
     (let F (rc.expr E Env (pc.union (pc.free A) Live))
          Arg (rc.expr A Env Live)
       (do (rc.consume-slot "x0" Arg) (rc.consume-slot "x1" F)
-          (rc.pop-frame) (arm.lines ["ldr x2, [x1]" "br x2"])))
+          (rc.pop-frame) (arm.lines ["ldr x2, [x1, #8]" "br x2"])))
     where (= (value rc.*trmc-acc*) none)
   ["match-rc" Id Consumed ["var" _ V] | Arms] Env Live ->
     (let S (arm.lookup V Env)

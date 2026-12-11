@@ -16,7 +16,7 @@
 
 (define mg.print-fields
   [] _ -> done
-  [T | Ts] I -> (do (mg.write " ") (arm.line (make-string "ldr x0, [x19, #~A]" (* 8 I)))
+  [T | Ts] I -> (do (mg.write " ") (arm.line (make-string "ldr x0, [x19, #~A]" (+ (if (rc.enabled?) 8 0) (* 8 I))))
                     (arm.line (cn "bl " (mg.printer T))) (mg.print-fields Ts (+ I 1))))
 
 (define mg.named
@@ -26,7 +26,8 @@
 (define mg.print-variants
   [] _ -> (arm.line "brk #0")
   [C | Cs] Tag ->
-    (do (arm.lines ["ldr w2, [x19, #72]" (make-string "mov w3, #~A" Tag) "cmp w2, w3" "b.ne 4f"])
+    (do (arm.lines [(if (rc.enabled?) "ldrh w2, [x19, #4]" "ldr w2, [x19, #72]")
+                    (make-string "mov w3, #~A" Tag) "cmp w2, w3" "b.ne 4f"])
         (mg.named (arm.field "name" C) (arm.field "fields" C))
         (arm.lines ["b 5f" "4:"]) (mg.print-variants Cs (+ Tag 1))))
 
