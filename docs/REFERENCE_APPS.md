@@ -42,14 +42,14 @@ Every reference application must satisfy:
 
 | Server | Req/s | p50 (µs) | p99 (µs) | p999 (µs) | RSS | Binary |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Fenrir-RC** (`kqueue` + Effects + Perceus store) | **104,558** | **141.2** | 301.8 | 345.6 | **1,904 KB** | **102 KB** |
-| **Fenrir-GC** (`kqueue` + Effects + Tracing GC) | 96,415 | 150.7 | 324.6 | 363.2 | 1,968 KB | 101 KB |
-| **Rust Axum 0.8 + Tokio** (`current_thread`, `overflow-checks=true`) | 99,163 | 160.8 | 244.3 | 285.0 | 3,680 KB | 1,771 KB |
-| **C (`kqueue`)** (hand-written zero-alloc) | 133,820 | 114.9 | 242.8 | 287.9 | 1,824 KB | 50 KB |
+| **Fenrir-RC** (`kqueue` + Effects + Perceus store) | **98,825** | **147.7** | 318.0 | 371.2 | **1,904 KB** | **102 KB** |
+| **Fenrir-GC** (`kqueue` + Effects + Tracing GC) | 90,492 | 159.1 | 342.7 | 386.5 | 1,968 KB | 101 KB |
+| **Rust Axum 0.8 + Tokio** (`current_thread`, `overflow-checks=true`) | 89,096 | 179.8 | 266.0 | 323.6 | 3,696 KB | 1,796 KB |
+| **C (`kqueue`)** (hand-written zero-alloc) | 126,480 | 121.7 | 252.9 | 317.5 | 1,840 KB | 50 KB |
 
-- **Fenrir-RC vs. Rust Axum (1-core):** **1.05× throughput** (beats Axum on req/s and p50, **0.52× RSS**, **17× smaller binary**).
-- **Fenrir-RC vs. C `kqueue`:** **0.78× throughput** (1.24× p99), with full algebraic-effect middleware and persistent radix-tree store.
-- **Fenrir-RC vs. Fenrir-GC:** **1.08× throughput**, **0.93× p99**, 0 GC collections, 0 leaks (`FENRIR_RC_CHECK=1`).
+- **Fenrir-RC vs. Rust Axum (1-core):** **1.11× throughput** (beats Axum on req/s and p50, **0.52× RSS**, **17.6× smaller binary**).
+- **Fenrir-RC vs. C `kqueue`:** **0.78× throughput** (1.26× p99), with full algebraic-effect middleware and persistent radix-tree store.
+- **Fenrir-RC vs. Fenrir-GC:** **1.09× throughput**, **0.93× p99**, 0 GC collections, 0 leaks (`FENRIR_RC_CHECK=1`).
 - **Reproduce:** `python3 benchmarks/api/bench.py 16 10000 5`
 
 ### Workload & Wire Contract
@@ -79,23 +79,23 @@ A stateful JSON/KV HTTP/1.1 API server supporting persistent keep-alive connecti
 
 | Server | Req/s | p50 (µs) | p99 (µs) | p999 (µs) | RSS | Binary |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Fenrir-RC** (`kqueue` + Perceus 4-way radix store) | **118,987** | **126.0** | 265.0 | 487.0 | **1.86 MB** | **86 KB** |
-| **Fenrir-GC** (`kqueue` + Tracing GC) | 119,850 | 127.0 | 252.0 | 301.0 | 2.16 MB | 85 KB |
-| **Rust `tokio` + `im-rc::OrdMap`** (`current_thread`, `overflow-checks=true`) | 107,522 | 145.0 | 248.0 | 302.0 | 2.16 MB | 829 KB |
-| **C (`kqueue` + manual-RC CoW radix tree)** | 122,997 | 123.0 | 245.0 | 293.0 | 1.80 MB | 50 KB |
+| **Fenrir-RC** (`kqueue` + Perceus 4-way radix store) | **119,608** | **127.0** | 261.0 | 336.0 | **1.88 MB** | **102 KB** |
+| **Fenrir-GC** (`kqueue` + Tracing GC) | 118,422 | 127.0 | 258.0 | 305.0 | 2.12 MB | 85 KB |
+| **Rust `tokio` + `im-rc::OrdMap`** (`current_thread`, `overflow-checks=true`) | 108,451 | 144.0 | 243.0 | 310.0 | 2.14 MB | 829 KB |
+| **C (`kqueue` + manual-RC CoW radix tree)** | 122,697 | 123.0 | 245.0 | 296.0 | 1.81 MB | 50 KB |
 
 **Regime B — Concurrent O(1) Snapshots + CoW Writes (`SNAPSHOT` → 5× `SET` → `SNAP_GET` → `SNAP_CLOSE`, 16 conns × 5k = 80k ops/trial):**
 
 | Server | Req/s | p50 (µs) | p99 (µs) | p999 (µs) | RSS | Binary |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Fenrir-RC** (`kqueue` + Perceus CoW) | **117,666** | **124.0** | 288.0 | **470.0** | **1.88 MB** | **86 KB** |
-| **Fenrir-GC** (`kqueue` + Tracing GC) | 118,365 | 126.0 | 260.0 | 332.0 | 2.16 MB | 85 KB |
-| **Rust `tokio` + `im-rc::OrdMap`** (`current_thread`, `overflow-checks=true`) | 114,301 | 137.0 | 258.0 | 438.0 | 2.25 MB | 829 KB |
-| **C (`kqueue` + manual-RC CoW radix tree)** | 119,172 | 125.0 | 278.0 | 688.0 | 1.91 MB | 50 KB |
+| **Fenrir-RC** (`kqueue` + Perceus CoW) | **123,169** | **124.0** | 250.0 | **290.0** | **1.88 MB** | **102 KB** |
+| **Fenrir-GC** (`kqueue` + Tracing GC) | 118,268 | 128.0 | 261.0 | 309.0 | 2.12 MB | 85 KB |
+| **Rust `tokio` + `im-rc::OrdMap`** (`current_thread`, `overflow-checks=true`) | 114,324 | 137.0 | 233.0 | 289.0 | 2.23 MB | 829 KB |
+| **C (`kqueue` + manual-RC CoW radix tree)** | 117,056 | 126.0 | 240.0 | 283.0 | 1.91 MB | 50 KB |
 
-- **Fenrir-RC vs. Rust `im-rc` (1-core):** **1.11× throughput** in Regime A (**1.03×** in Regime B), **0.84×–0.86× RSS**, **9.6× smaller binary**.
-- **Fenrir-RC vs. C manual-RC CoW:** **0.97× throughput** in Regime A and **0.99× throughput** in Regime B (with lower RSS `1.88 vs 1.91 MB` and lower p999 `470 vs 688 µs` in Regime B), without writing manual refcount/CoW plumbing.
-- **Fenrir-RC vs. Fenrir-GC:** **0.86× RSS** (`1.86 vs 2.16 MB`), 0 GC pauses, 0 leaks (`FENRIR_RC_CHECK=1`).
+- **Fenrir-RC vs. Rust `im-rc` (1-core):** **1.10× throughput** in Regime A (**1.08×** in Regime B), **0.84×–0.88× RSS**, **8.1× smaller binary**.
+- **Fenrir-RC vs. C manual-RC CoW:** **0.97× throughput** in Regime A and **1.05× throughput** in Regime B (with lower RSS `1.88 vs 1.91 MB` in Regime B), without writing manual refcount/CoW plumbing.
+- **Fenrir-RC vs. Fenrir-GC:** **0.89× RSS** (`1.88 vs 2.12 MB`), 0 GC pauses, 0 leaks (`FENRIR_RC_CHECK=1`).
 - **Reproduce:** `python3 benchmarks/kv-broker/e2e_suite.py` and `python3 benchmarks/kv-broker/bench.py`
 
 ### Workload & Wire Contract
@@ -120,16 +120,16 @@ A framed/RESP-style TCP server supporting:
 
 | Target | Med ms | M nodes/s | Allocs/tree | GCs | Peak RSS | Binary | LOC |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Fenrir-RC** (Perceus RC + borrow inference + Opts 1–3) | **85.04** | **7.88** | **663.5** | **0** | **1.50 MB** | **101 KB** | **382** |
-| **Fenrir-GC** (Tracing GC) | 127.15 | 5.27 | 1,677.7 | 51 | 6.39 MB | 84 KB | 382 |
-| **Rust `Box<Expr>`** (`opt-level=3`, `overflow-checks=true`) | 71.29 | 9.40 | 957.5 | 0 | 1.66 MB | 470 KB | 506 |
-| **Rust `bumpalo`** (`opt-level=3`, `overflow-checks=true`) | 36.20 | 18.52 | 843.2 | 0 | 1.66 MB | 455 KB | 492 |
-| **C `malloc`/`free`** (`clang -O2 -arch arm64`) | 56.42 | 11.88 | 466.7 | 0 | 1.50 MB | 34 KB | 497 |
-| **C bump-arena** (`clang -O2 -DUSE_ARENA`) | 34.64 | 19.35 | 466.7 | 0 | 1.42 MB | 34 KB | 497 |
+| **Fenrir-RC** (Perceus RC + borrow inference + Opts 1–3) | **87.86** | **7.63** | **663.5** | **0** | **1.48 MB** | **101 KB** | **382** |
+| **Fenrir-GC** (Tracing GC) | 129.73 | 5.17 | 1,677.7 | 51 | 6.39 MB | 84 KB | 382 |
+| **Rust `Box<Expr>`** (`opt-level=3`, `overflow-checks=true`) | 71.85 | 9.33 | 957.5 | 0 | 1.66 MB | 470 KB | 506 |
+| **Rust `bumpalo`** (`opt-level=3`, `overflow-checks=true`) | 36.62 | 18.31 | 843.2 | 0 | 1.66 MB | 455 KB | 492 |
+| **C `malloc`/`free`** (`clang -O2 -arch arm64`) | 57.10 | 11.74 | 466.7 | 0 | 1.52 MB | 34 KB | 497 |
+| **C bump-arena** (`clang -O2 -DUSE_ARENA`) | 35.06 | 19.12 | 466.7 | 0 | 1.44 MB | 34 KB | 497 |
 
-- **Fenrir-RC vs. Fenrir-GC:** **1.50× faster**, **60.5% fewer allocations** (`663.5 vs 1,677.7` allocs/tree), **4.26× lower peak RSS** (`1.50 vs 6.39 MB`), **0 GC pauses** (vs 51), and **0 RC leaks** (`FENRIR_RC_CHECK=1`).
-- **Fenrir-RC vs. Rust `Box<Expr>`:** **1.19× time** (`85.04 vs 71.29 ms`), **30.7% fewer allocations/tree**, **0.90× RSS**, **4.7× smaller binary**, **25% fewer LOC** (`382 vs 506`, purely functional with no `Box::new` or lifetime annotations).
-- **Fenrir-RC vs. C `malloc`/`free` & Bump Arenas:** **1.51×** of C `malloc`/`free` (matched `1.50 MB` RSS, 23% fewer LOC), **2.35×** of Rust `bumpalo` (**21.3% fewer allocations/tree**), and **2.45×** of C bump-arena.
+- **Fenrir-RC vs. Fenrir-GC:** **1.48× faster**, **60.5% fewer allocations** (`663.5 vs 1,677.7` allocs/tree), **4.32× lower peak RSS** (`1.48 vs 6.39 MB`), **0 GC pauses** (vs 51), and **0 RC leaks** (`FENRIR_RC_CHECK=1`).
+- **Fenrir-RC vs. Rust `Box<Expr>`:** **1.22× time** (`87.86 vs 71.85 ms`), **30.7% fewer allocations/tree**, **0.89× RSS**, **4.7× smaller binary**, **25% fewer LOC** (`382 vs 506`, purely functional with no `Box::new` or lifetime annotations).
+- **Fenrir-RC vs. C `malloc`/`free` & Bump Arenas:** **1.54×** of C `malloc`/`free` (`1.48 vs 1.52 MB` RSS, 23% fewer LOC), **2.40×** of Rust `bumpalo` (**21.3% fewer allocations/tree**), and **2.51×** of C bump-arena.
 - **Reproduce:** `python3 benchmarks/compiler-bench/e2e_suite.py` and `python3 benchmarks/compiler-bench/bench.py`
 
 ### Workload & Contract
@@ -155,10 +155,10 @@ This is the **scheduler/cancellation core** of a hedged proxy, run in **virtual 
 | Target | Med ms | µs/req | Req/s | Peak RSS | Binary |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | **Fenrir-RC** (C1 `scope`/`spawn`/`cancel`, bounded `channel`) | **170.0** | **1.70** | **588k** | **1.52 MB** | **88 KB** |
-| **Rust Tokio** (`current_thread`, `JoinSet` abort+join, `overflow-checks=true`) | 298.7 | 2.99 | 335k | 1.91 MB | 700 KB |
-| **C event-loop** (hand-rolled min-deadline scan over 4 tasks) | 2.15 | 0.02 | 46.5M | 1.33 MB | 33 KB |
+| **Rust Tokio** (`current_thread`, `JoinSet` abort+join, `overflow-checks=true`) | 281.3 | 2.81 | 356k | 1.92 MB | 700 KB |
+| **C event-loop** (hand-rolled min-deadline scan over 4 tasks) | 2.10 | 0.02 | 47.7M | 1.33 MB | 33 KB |
 
-- **Fenrir-RC vs. Tokio:** **1.76× throughput**, **0.80× RSS**, **8× smaller binary**.
+- **Fenrir-RC vs. Tokio:** **1.65× throughput**, **0.79× RSS**, **8× smaller binary**.
 - **The C row is a floor, not a competitor:** it is a 4-element array scan with no scheduler, channel, or task objects, so its cost is the hand-written special case, not a general structured-concurrency runtime. It shows what the workload costs when every task is hard-coded; it does not imply C could match Fenrir's semantics at that speed.
 - **Memory stability:** Fenrir-RC peak RSS stays at 1.52 MB at 100k requests (and `FENRIR_RC_CHECK=1` reports **0 leaked objects** across 5,000-request runs, i.e. 15,000+ cancelled tasks).
 - **Parity:** all three produce the identical `(ok, timeouts, errors, sum_latency_us, hash)` tuple at 6 request counts (18 checks).
