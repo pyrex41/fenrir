@@ -178,7 +178,7 @@ static void handle_line(conn_t *c, const char *line, size_t len) {
     if (try_pubsub(c, line, len)) return;
 
     static struct { fen_object hdr; unsigned char data[READ_BUF_CAP]; } req_obj = {
-        .hdr = {.tag = UINT32_MAX, .live = FEN_IMAGE_OBJECT}
+        .hdr = {.tag = FEN_BYTE_LEAF_TAG, .live = FEN_IMAGE_OBJECT}
     };
     req_obj.hdr.fields[0] = (uintptr_t)len;
     memcpy(req_obj.data, line, len);

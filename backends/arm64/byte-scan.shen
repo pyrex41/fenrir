@@ -71,8 +71,8 @@
     (let Label (cn "LscanTable" Id) Range (scan.range Table 0 0 [0 -1])
       (do (set mg.*scan-data* [[Label Table] | (value mg.*scan-data*)])
           (if (rc.enabled?)
-              (arm.lines ["ldr w3, [x8, #8]" "cmn w3, #1" "b.ne 9f" "ldr x4, [x8, #16]"
-                          "cmp x9, x4" "b.hi 9f" "add x2, x8, #80"])
+              (arm.lines ["ldrh w3, [x8, #4]" "mov w4, #0xffff" "cmp w3, w4" "b.ne 9f" "ldr x4, [x8, #8]"
+                          "cmp x9, x4" "b.hi 9f" "add x2, x8, #72"])
               (arm.lines ["ldr w3, [x8, #72]" "cmn w3, #1" "b.ne 9f" "ldr x4, [x8]"
                           "cmp x9, x4" "b.hi 9f" "add x2, x8, #80"]))
           (mg.address Label)

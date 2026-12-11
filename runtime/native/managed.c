@@ -4,16 +4,17 @@
 #ifndef FEN_HEAP_SLOTS
 #define FEN_HEAP_SLOTS 1024
 #endif
-static fen_object storage[FEN_HEAP_SLOTS];
 #ifdef FEN_MEM_RC
+static uint8_t storage[FEN_HEAP_SLOTS * 80] __attribute__((aligned(8)));
 fen_heap fen_managed_heap = {
-    .bump = (uint8_t *)storage,
-    .bump_end = (uint8_t *)(storage + FEN_HEAP_SLOTS),
-    .storage = storage,
+    .bump = storage,
+    .bump_end = storage + sizeof storage,
+    .storage = (fen_object *)storage,
     .capacity = FEN_HEAP_SLOTS,
 };
 #define heap fen_managed_heap
 #else
+static fen_object storage[FEN_HEAP_SLOTS];
 static fen_heap heap = {.storage = storage, .capacity = FEN_HEAP_SLOTS};
 #endif
 
@@ -131,9 +132,15 @@ unsigned fen_tag(const fen_object *object) { return object->tag; }
  * remaining payload words inline. Larger joins trace their two children.
  * Field zero holds length in all forms. Reserved tags distinguish Bytes
  * from declared constructors even inside a polymorphic equality traversal. */
+#ifdef FEN_MEM_RC
+#define BYTE_LEAF UINT16_MAX
+#define BYTE_JOIN (UINT16_MAX - 1)
+#define BYTE_INLINE (UINT16_MAX - 2)
+#else
 #define BYTE_LEAF UINT32_MAX
 #define BYTE_JOIN (UINT32_MAX - 1)
 #define BYTE_INLINE (UINT32_MAX - 2)
+#endif
 
 static const unsigned char *leaf_data(const fen_object *leaf) {
     return leaf->tag == BYTE_INLINE ? (const unsigned char *)leaf->fields + sizeof leaf->fields[0]
@@ -252,8 +259,8 @@ uintptr_t fen_equal(const fen_object *left, const fen_object *right) {
         return equal_bytes(left, right);
     if (left->tag != right->tag || left->pointer_mask != right->pointer_mask) return 0;
 #ifdef FEN_MEM_RC
-    if (left->size_class != right->size_class) return 0;
-    unsigned nfields = fen_size_class_fields(left->size_class);
+    if (fen_obj_sc(left) != fen_obj_sc(right)) return 0;
+    unsigned nfields = fen_size_class_fields(fen_obj_sc(left));
 #else
     unsigned nfields = 8;
 #endif

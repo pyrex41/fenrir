@@ -198,7 +198,7 @@ static void handle_read(conn_t *c) {
 
         /* Static-header BYTE_LEAF view over the request bytes (rc == 0, zero copy into heap) */
         static struct { fen_object hdr; unsigned char data[READ_BUF_CAP]; } req_obj = {
-            .hdr = {.tag = UINT32_MAX, .live = FEN_IMAGE_OBJECT}
+            .hdr = {.tag = FEN_BYTE_LEAF_TAG, .live = FEN_IMAGE_OBJECT}
         };
         req_obj.hdr.fields[0] = (uintptr_t)req_len;
         memcpy(req_obj.data, c->rbuf + consumed, (size_t)req_len);

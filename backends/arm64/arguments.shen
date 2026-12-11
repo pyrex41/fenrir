@@ -29,7 +29,7 @@
 
 (define mg.unbox
   [] _ -> done
-  [_ | Ts] I -> (do (arm.line (make-string "ldr x~A, [x0, #~A]" (+ 8 I) (+ (if (rc.enabled?) 16 0) (* 8 I)))) (mg.unbox Ts (+ I 1))))
+  [_ | Ts] I -> (do (arm.line (make-string "ldr x~A, [x0, #~A]" (+ 8 I) (+ (if (rc.enabled?) 8 0) (* 8 I)))) (mg.unbox Ts (+ I 1))))
 
 (define mg.direct-call
   Name Es Env Tail ->

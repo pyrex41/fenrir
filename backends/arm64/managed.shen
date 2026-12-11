@@ -66,8 +66,8 @@
 
 (define mg.nullary
   Tag -> (if (rc.enabled?)
-             (arm.lines [".p2align 3" (make-string "Lnullary~A:" Tag) ".quad 0"
-                         (make-string ".long ~A" Tag) ".byte 0,0,2,0" ".zero 16"])
+             (arm.lines [".p2align 3" (make-string "Lnullary~A:" Tag) ".long 0"
+                         (make-string ".short ~A" Tag) ".byte 0,8" ".zero 16"])
              (arm.lines [".p2align 3" (make-string "Lnullary~A:" Tag) ".zero 72"
                          (make-string ".long ~A" Tag) ".byte 0,2,0,0"])))
 
@@ -120,7 +120,7 @@
 (define mg.byte-object
   [Id Hex] -> (if (rc.enabled?)
                   (do (arm.lines [".p2align 3" (make-string "Lbytes~A:" Id)
-                                  ".quad 0" ".long 0xffffffff" ".byte 0,3,2,0"
+                                  ".long 0" ".short 0xffff" ".byte 0,11"
                                   (make-string ".quad ~A" (/ (buffer.length (buffer.from-string Hex)) 2))
                                   ".zero 56"])
                       (mg.byte-data Hex))

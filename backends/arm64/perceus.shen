@@ -94,7 +94,13 @@
   _ _ _ _ -> 0)
 
 (define pc.size-class
-  N -> (if (<= N 2) 0 (if (<= N 4) 1 (if (<= N 6) 2 3))))
+  N -> (if (<= N 2) 0 (if (<= N 4) 1 (if (= N 5) 2 3))))
+
+(define pc.size-class-bytes
+  0 -> 24 1 -> 40 2 -> 48 3 -> 72)
+
+(define pc.size-class-fields
+  0 -> 2 1 -> 4 2 -> 5 3 -> 8)
 
 \\ Pair a hollow reuse token Tok (of size class SC) with a non-nullary construct
 \\ of the same size class in tail position (or inside let/if tail branches).
