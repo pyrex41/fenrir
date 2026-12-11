@@ -148,24 +148,53 @@
                       (rc.drop-x0))
                   skip))
 
-\\ Drop every owned pointer variable in Env that is NOT in KeepVars.
-(define rc.drop-env-not-in
-  [] _ _ -> done
-  [[V S] | Rest] KeepVars Seen ->
-    (if (element? V Seen)
-        (rc.drop-env-not-in Rest KeepVars Seen)
-        (do (if (or (element? V KeepVars) (not (rc.slot-owned? S))) skip (rc.drop-slot S))
-            (rc.drop-env-not-in Rest KeepVars [V | Seen]))))
+(define rc.slot-id
+  [_ I] -> I where (number? I)
+  _ -> -1)
 
-\\ Drop owned pointer variables in Env that are in WasLive but NOT in NowLive.
-(define rc.drop-branch-dead
-  [] _ _ _ -> done
-  [[V S] | Rest] WasLive NowLive Seen ->
+(define rc.live-slot-ids
+  [] _ _ -> []
+  [[V S] | Rest] LiveVars Seen ->
     (if (element? V Seen)
-        (rc.drop-branch-dead Rest WasLive NowLive Seen)
-        (do (if (and (rc.slot-owned? S) (and (element? V WasLive) (not (element? V NowLive))))
-                (rc.drop-slot S) skip)
-            (rc.drop-branch-dead Rest WasLive NowLive [V | Seen]))))
+        (rc.live-slot-ids Rest LiveVars Seen)
+        (let Id (rc.slot-id S)
+          (if (and (element? V LiveVars) (>= Id 0))
+              [Id | (rc.live-slot-ids Rest LiveVars [V | Seen])]
+              (rc.live-slot-ids Rest LiveVars [V | Seen])))))
+
+\\ Drop every owned pointer variable in Env whose slot is NOT live in KeepVars.
+(define rc.drop-env-not-in
+  Env KeepVars Seen ->
+    (rc.drop-env-not-in-slots Env (rc.live-slot-ids Env KeepVars []) Seen []))
+
+(define rc.drop-env-not-in-slots
+  [] _ _ _ -> done
+  [[V S] | Rest] KeepIds Seen SeenIds ->
+    (if (element? V Seen)
+        (rc.drop-env-not-in-slots Rest KeepIds Seen SeenIds)
+        (let Id (rc.slot-id S)
+          (if (or (not (rc.slot-owned? S)) (or (element? Id KeepIds) (element? Id SeenIds)))
+              (rc.drop-env-not-in-slots Rest KeepIds [V | Seen] SeenIds)
+              (do (rc.drop-slot S)
+                  (rc.drop-env-not-in-slots Rest KeepIds [V | Seen] [Id | SeenIds]))))))
+
+\\ Drop owned pointer variables in Env that are in WasLive but whose slot is NOT live in NowLive.
+(define rc.drop-branch-dead
+  Env WasLive NowLive Seen ->
+    (rc.drop-branch-dead-slots Env WasLive (rc.live-slot-ids Env NowLive []) Seen []))
+
+(define rc.drop-branch-dead-slots
+  [] _ _ _ _ -> done
+  [[V S] | Rest] WasLive KeepIds Seen SeenIds ->
+    (if (element? V Seen)
+        (rc.drop-branch-dead-slots Rest WasLive KeepIds Seen SeenIds)
+        (let Id (rc.slot-id S)
+          (if (and (rc.slot-owned? S)
+                   (and (element? V WasLive)
+                        (and (not (element? Id KeepIds)) (not (element? Id SeenIds)))))
+              (do (rc.drop-slot S)
+                  (rc.drop-branch-dead-slots Rest WasLive KeepIds [V | Seen] [Id | SeenIds]))
+              (rc.drop-branch-dead-slots Rest WasLive KeepIds [V | Seen] SeenIds)))))
 
 \\ Transfer ownership of Slots into fields [I..] of object in x0, clearing each owned slot.
 (define rc.move-fields
