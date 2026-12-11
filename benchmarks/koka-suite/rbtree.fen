@@ -1,0 +1,86 @@
+\\ Port of koka-lang/koka test/bench/koka/rbtree.kk (adapted from Lean 4 rbmap.lean)
+\\ Purely functional red-black tree. Color is an I64 enum (0 = Red, 1 = Black), matching
+\\ Koka's unboxed enum representation. Nested patterns are expanded into nested matches.
+
+(datatype Tree
+  (Node I64 Tree I64 I64 Tree)
+  Leaf)
+
+(define is-red {Tree --> Bool}
+  t -> (match t
+         ((Node c _ _ _ _) -> (= c 0))
+         (Leaf -> false)))
+
+(define balance-left {(Tuple Tree I64 I64 Tree) --> Tree}
+  l k v r ->
+    (match l
+      ((Node _ a ky vy b) ->
+        (if (is-red a)
+            (match a
+              ((Node _ lx kx vx rx) -> (Node 0 (Node 1 lx kx vx rx) ky vy (Node 1 b k v r)))
+              (Leaf -> Leaf))
+            (if (is-red b)
+                (match b
+                  ((Node _ lx kx vx rx) -> (Node 0 (Node 1 a ky vy lx) kx vx (Node 1 rx k v r)))
+                  (Leaf -> Leaf))
+                (Node 1 (Node 0 a ky vy b) k v r))))
+      (Leaf -> Leaf)))
+
+(define balance-right {(Tuple Tree I64 I64 Tree) --> Tree}
+  l k v r ->
+    (match r
+      ((Node _ a ky vy b) ->
+        (if (is-red a)
+            (match a
+              ((Node _ lx kx vx rx) -> (Node 0 (Node 1 l k v lx) kx vx (Node 1 rx ky vy b)))
+              (Leaf -> Leaf))
+            (if (is-red b)
+                (match b
+                  ((Node _ ly ky2 vy2 ry2) -> (Node 0 (Node 1 l k v a) ky vy (Node 1 ly ky2 vy2 ry2)))
+                  (Leaf -> Leaf))
+                (Node 1 l k v (Node 0 a ky vy b)))))
+      (Leaf -> Leaf)))
+
+(define ins {(Tuple Tree I64 I64) --> Tree}
+  t k v ->
+    (match t
+      ((Node c l kx vx r) ->
+        (if (= c 0)
+            (if (< k kx) (Node 0 (ins l k v) kx vx r)
+              (if (> k kx) (Node 0 l kx vx (ins r k v))
+                (Node 0 l k v r)))
+            (if (< k kx)
+                (if (is-red l) (balance-left (ins l k v) kx vx r)
+                    (Node 1 (ins l k v) kx vx r))
+              (if (> k kx)
+                  (if (is-red r) (balance-right l kx vx (ins r k v))
+                      (Node 1 l kx vx (ins r k v)))
+                (Node 1 l k v r)))))
+      (Leaf -> (Node 0 Leaf k v Leaf))))
+
+(define set-black {Tree --> Tree}
+  t -> (match t
+         ((Node _ l k v r) -> (Node 1 l k v r))
+         (Leaf -> Leaf)))
+
+(define insert {(Tuple Tree I64 I64) --> Tree}
+  t k v -> (set-black (ins t k v)))
+
+\\ Specialisation of Koka's `fold` with f(k, v, r) = if v then r+1 else r
+(define count-true {(Tuple Tree I64) --> I64}
+  t acc ->
+    (match t
+      ((Node _ l _ v r) ->
+        (let a1 (count-true l acc)
+          (count-true r (if (= v 1) (+ a1 1) a1))))
+      (Leaf -> acc)))
+
+(define make-tree-aux {(Tuple I64 Tree) --> Tree}
+  n t ->
+    (if (<= n 0) t
+      (let n1 (- n 1)
+           m (- n1 (* (/ n1 10) 10))
+        (make-tree-aux n1 (insert t n1 (if (= m 0) 1 0))))))
+
+(define main {I64 --> I64}
+  n -> (count-true (make-tree-aux n Leaf) 0))

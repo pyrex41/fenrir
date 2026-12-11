@@ -1,0 +1,125 @@
+\\ Port of koka-lang/koka test/bench/koka/cfold.kk (adapted from Lean 4 const_fold.hs).
+\\ Koka `match` with nested patterns is expanded into helper predicates (is-val / val-of are
+\\ read-only, so Perceus borrows them) followed by a flat match, so the rebuilt node can reuse.
+
+(datatype Expr
+  (Var I64)
+  (Val I64)
+  (Add Expr Expr)
+  (Mul Expr Expr))
+
+(define mk-expr {(Tuple I64 I64) --> Expr}
+  n v ->
+    (if (= n 0)
+        (if (= v 0) (Var 1) (Val v))
+        (Add (mk-expr (- n 1) (+ v 1))
+             (mk-expr (- n 1) (if (= v 0) 0 (- v 1))))))
+
+(define append-add {(Tuple Expr Expr) --> Expr}
+  e0 e3 ->
+    (match e0
+      ((Add e1 e2) -> (Add e1 (append-add e2 e3)))
+      ((Var _) -> (Add e0 e3))
+      ((Val _) -> (Add e0 e3))
+      ((Mul _ _) -> (Add e0 e3))))
+
+(define append-mul {(Tuple Expr Expr) --> Expr}
+  e0 e3 ->
+    (match e0
+      ((Mul e1 e2) -> (Mul e1 (append-mul e2 e3)))
+      ((Var _) -> (Mul e0 e3))
+      ((Val _) -> (Mul e0 e3))
+      ((Add _ _) -> (Mul e0 e3))))
+
+(define reassoc {Expr --> Expr}
+  e ->
+    (match e
+      ((Add e1 e2) -> (append-add (reassoc e1) (reassoc e2)))
+      ((Mul e1 e2) -> (append-mul (reassoc e1) (reassoc e2)))
+      ((Var _) -> e)
+      ((Val _) -> e)))
+
+(define is-val {Expr --> Bool}
+  e -> (match e
+         ((Val _) -> true)
+         ((Var _) -> false)
+         ((Add _ _) -> false)
+         ((Mul _ _) -> false)))
+
+(define val-of {Expr --> I64}
+  e -> (match e
+         ((Val v) -> v)
+         ((Var _) -> 0)
+         ((Add _ _) -> 0)
+         ((Mul _ _) -> 0)))
+
+\\ Right operand shape when the left operand is a Val:
+\\ 1 = Val, 2 = Add(f, Val), 3 = Add(Val, f), 4 = Mul(f, Val), 5 = Mul(Val, f), 0 = other
+(define add-kind {Expr --> I64}
+  e -> (match e
+         ((Val _) -> 1)
+         ((Add f g) -> (if (is-val g) 2 (if (is-val f) 3 0)))
+         ((Var _) -> 0)
+         ((Mul _ _) -> 0)))
+
+(define mul-kind {Expr --> I64}
+  e -> (match e
+         ((Val _) -> 1)
+         ((Mul f g) -> (if (is-val g) 4 (if (is-val f) 5 0)))
+         ((Var _) -> 0)
+         ((Add _ _) -> 0)))
+
+(define add-fold {(Tuple Expr Expr) --> Expr}
+  e1 e2 ->
+    (if (is-val e1)
+        (let k (add-kind e2)
+          (if (= k 0) (Add e1 e2)
+            (if (= k 1) (Val (+ (val-of e1) (val-of e2)))
+              (match e2
+                ((Add f g) ->
+                  (if (= k 2)
+                      (Add (Val (+ (val-of e1) (val-of g))) f)
+                      (Add (Val (+ (val-of e1) (val-of f))) g)))
+                ((Var _) -> (Add e1 e2))
+                ((Val _) -> (Add e1 e2))
+                ((Mul _ _) -> (Add e1 e2))))))
+        (Add e1 e2)))
+
+(define mul-fold {(Tuple Expr Expr) --> Expr}
+  e1 e2 ->
+    (if (is-val e1)
+        (let k (mul-kind e2)
+          (if (= k 0) (Mul e1 e2)
+            (if (= k 1) (Val (* (val-of e1) (val-of e2)))
+              (match e2
+                ((Mul f g) ->
+                  (if (= k 4)
+                      (Mul (Val (* (val-of e1) (val-of g))) f)
+                      (Mul (Val (* (val-of e1) (val-of f))) g)))
+                ((Var _) -> (Mul e1 e2))
+                ((Val _) -> (Mul e1 e2))
+                ((Add _ _) -> (Mul e1 e2))))))
+        (Mul e1 e2)))
+
+(define cfold {Expr --> Expr}
+  e ->
+    (match e
+      ((Add e1 e2) -> (add-fold (cfold e1) (cfold e2)))
+      ((Mul e1 e2) -> (mul-fold (cfold e1) (cfold e2)))
+      ((Var _) -> e)
+      ((Val _) -> e)))
+
+(define eval {Expr --> I64}
+  e ->
+    (match e
+      ((Var _) -> 0)
+      ((Val v) -> v)
+      ((Add l r) -> (+ (eval l) (eval r)))
+      ((Mul l r) -> (* (eval l) (eval r)))))
+
+(define main {I64 --> (Tuple I64 I64)}
+  n ->
+    (let e (mk-expr n 1)
+         v1 (eval e)
+         v2 (eval (cfold (reassoc e)))
+      (tuple v1 v2)))

@@ -1,0 +1,180 @@
+\\ Port of koka-lang/koka test/bench/koka/deriv.kk (symbolic differentiation of x^x, 10 steps).
+
+(datatype Expr
+  (Val I64)
+  (Var I64)
+  (Add Expr Expr)
+  (Mul Expr Expr)
+  (Pow Expr Expr)
+  (Ln Expr))
+
+(datatype IntList
+  Nil
+  (Cons I64 IntList))
+
+(define pown {(Tuple I64 I64) --> I64}
+  x n ->
+    (if (= n 0) 1
+      (if (= n 1) x
+        (let half (/ n 2)
+          (let y (pown x half)
+            (* (* y y) (if (= (* half 2) n) 1 x)))))))
+
+(define is-val {Expr --> Bool}
+  e -> (match e
+         ((Val _) -> true)
+         ((Var _) -> false)
+         ((Add _ _) -> false)
+         ((Mul _ _) -> false)
+         ((Pow _ _) -> false)
+         ((Ln _) -> false)))
+
+(define val-of {Expr --> I64}
+  e -> (match e
+         ((Val v) -> v)
+         ((Var _) -> 0)
+         ((Add _ _) -> 0)
+         ((Mul _ _) -> 0)
+         ((Pow _ _) -> 0)
+         ((Ln _) -> 0)))
+
+(define is-add-val-left {Expr --> Bool}
+  e -> (match e
+         ((Add l _) -> (is-val l))
+         ((Val _) -> false)
+         ((Var _) -> false)
+         ((Mul _ _) -> false)
+         ((Pow _ _) -> false)
+         ((Ln _) -> false)))
+
+(define is-mul-val-left {Expr --> Bool}
+  e -> (match e
+         ((Mul l _) -> (is-val l))
+         ((Val _) -> false)
+         ((Var _) -> false)
+         ((Add _ _) -> false)
+         ((Pow _ _) -> false)
+         ((Ln _) -> false)))
+
+(define add {(Tuple Expr Expr) --> Expr}
+  x y ->
+    (if (is-val x)
+        (let a (val-of x)
+          (if (is-val y)
+              (Val (+ a (val-of y)))
+              (if (= a 0) y
+                (if (is-add-val-left y)
+                    (match y
+                      ((Add l r) -> (add (Val (+ a (val-of l))) r))
+                      ((Val _) -> (Add x y))
+                      ((Var _) -> (Add x y))
+                      ((Mul _ _) -> (Add x y))
+                      ((Pow _ _) -> (Add x y))
+                      ((Ln _) -> (Add x y)))
+                    (Add x y)))))
+        (if (is-val y)
+            (if (= (val-of y) 0) x (add y x))
+            (if (is-add-val-left y)
+                (match y
+                  ((Add l r) -> (add l (add x r)))
+                  ((Val _) -> (Add x y))
+                  ((Var _) -> (Add x y))
+                  ((Mul _ _) -> (Add x y))
+                  ((Pow _ _) -> (Add x y))
+                  ((Ln _) -> (Add x y)))
+                (match x
+                  ((Add l r) -> (add l (add r y)))
+                  ((Val _) -> (Add x y))
+                  ((Var _) -> (Add x y))
+                  ((Mul _ _) -> (Add x y))
+                  ((Pow _ _) -> (Add x y))
+                  ((Ln _) -> (Add x y)))))))
+
+(define mul {(Tuple Expr Expr) --> Expr}
+  x y ->
+    (if (is-val x)
+        (let a (val-of x)
+          (if (is-val y)
+              (Val (* a (val-of y)))
+              (if (= a 0) (Val 0)
+                (if (= a 1) y
+                  (if (is-mul-val-left y)
+                      (match y
+                        ((Mul l r) -> (mul (Val (* a (val-of l))) r))
+                        ((Val _) -> (Mul x y))
+                        ((Var _) -> (Mul x y))
+                        ((Add _ _) -> (Mul x y))
+                        ((Pow _ _) -> (Mul x y))
+                        ((Ln _) -> (Mul x y)))
+                      (Mul x y))))))
+        (if (is-val y)
+            (let b (val-of y)
+              (if (= b 0) (Val 0)
+                (if (= b 1) x (mul y x))))
+            (if (is-mul-val-left y)
+                (match y
+                  ((Mul l r) -> (mul l (mul x r)))
+                  ((Val _) -> (Mul x y))
+                  ((Var _) -> (Mul x y))
+                  ((Add _ _) -> (Mul x y))
+                  ((Pow _ _) -> (Mul x y))
+                  ((Ln _) -> (Mul x y)))
+                (match x
+                  ((Mul l r) -> (mul l (mul r y)))
+                  ((Val _) -> (Mul x y))
+                  ((Var _) -> (Mul x y))
+                  ((Add _ _) -> (Mul x y))
+                  ((Pow _ _) -> (Mul x y))
+                  ((Ln _) -> (Mul x y)))))))
+
+(define powr {(Tuple Expr Expr) --> Expr}
+  x y ->
+    (if (is-val y)
+        (let b (val-of y)
+          (if (is-val x)
+              (Val (pown (val-of x) b))
+              (if (= b 0) (Val 1)
+                (if (= b 1) x (Pow x y)))))
+        (if (is-val x)
+            (if (= (val-of x) 0) (Val 0) (Pow x y))
+            (Pow x y))))
+
+(define ln {Expr --> Expr}
+  n -> (if (is-val n)
+           (if (= (val-of n) 1) (Val 0) (Ln n))
+           (Ln n)))
+
+(define d {(Tuple I64 Expr) --> Expr}
+  x e ->
+    (match e
+      ((Val _) -> (Val 0))
+      ((Var v) -> (Val (if (= v x) 1 0)))
+      ((Add f g) -> (add (d x f) (d x g)))
+      ((Mul f g) -> (add (mul f (d x g)) (mul g (d x f))))
+      ((Pow f g) ->
+        (mul (powr f g)
+             (add (mul (mul g (d x f)) (powr f (Val -1)))
+                  (mul (ln f) (d x g)))))
+      ((Ln f) -> (mul (d x f) (powr f (Val -1))))))
+
+(define count {Expr --> I64}
+  e ->
+    (match e
+      ((Val _) -> 1)
+      ((Var _) -> 1)
+      ((Add f g) -> (+ (count f) (count g)))
+      ((Mul f g) -> (+ (count f) (count g)))
+      ((Pow f g) -> (+ (count f) (count g)))
+      ((Ln f) -> (count f))))
+
+(define nest {(Tuple I64 Expr) --> IntList}
+  n e ->
+    (if (<= n 0)
+        Nil
+        (let f (d 1 e)
+          (Cons (count f) (nest (- n 1) f)))))
+
+(define main {I64 --> IntList}
+  n ->
+    (let x (Var 1)
+      (nest n (powr x x))))

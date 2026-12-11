@@ -1,0 +1,41 @@
+\\ Port of koka-lang/koka test/bench/koka/nqueens.kk. `safe` borrows its list (Koka's ^xs).
+
+(datatype IList Nil (Cons I64 IList))
+(datatype Sols SNil (SCons IList Sols))
+
+(define safe {(Tuple I64 I64 IList) --> Bool}
+  queen diag xs ->
+    (match xs
+      ((Cons q qs) ->
+        (if (= queen q) false
+          (if (= queen (+ q diag)) false
+            (if (= queen (- q diag)) false
+              (safe queen (+ diag 1) qs)))))
+      (Nil -> true)))
+
+(define append-safe {(Tuple I64 IList Sols) --> Sols}
+  queen xs xss ->
+    (if (<= queen 0) xss
+      (if (safe queen 1 xs)
+          (append-safe (- queen 1) xs (SCons (Cons queen xs) xss))
+          (append-safe (- queen 1) xs xss))))
+
+(define extend {(Tuple I64 Sols Sols) --> Sols}
+  queen acc xss ->
+    (match xss
+      ((SCons xs rest) -> (extend queen (append-safe queen xs acc) rest))
+      (SNil -> acc)))
+
+(define find-solutions {(Tuple I64 I64) --> Sols}
+  n queen ->
+    (if (= queen 0)
+        (SCons Nil SNil)
+        (extend n SNil (find-solutions n (- queen 1)))))
+
+(define sols-length {(Tuple Sols I64) --> I64}
+  s acc -> (match s
+             ((SCons _ rest) -> (sols-length rest (+ acc 1)))
+             (SNil -> acc)))
+
+(define main {I64 --> I64}
+  n -> (sols-length (find-solutions n n) 0))

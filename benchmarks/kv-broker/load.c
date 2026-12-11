@@ -61,6 +61,45 @@ static int recv_line(int fd, char *buf, size_t cap) {
     return -1;
 }
 
+/* Protocol mode (argv[5]):
+ *   default    : Fenrir line protocol
+ *   "resp"     : Redis RESP protocol (steady regime only)
+ *   "memcached": Memcached ASCII protocol (steady regime only) */
+static int g_proto = 0; /* 0=line, 1=resp, 2=memcached */
+
+static int fmt_set(char *req, size_t cap, int key, int64_t val) {
+    char k[16], v[24];
+    int lk = snprintf(k, sizeof k, "%d", key);
+    int lv = snprintf(v, sizeof v, "%" PRId64, val);
+    if (g_proto == 1) return snprintf(req, cap, "*3\r\n$3\r\nSET\r\n$%d\r\n%s\r\n$%d\r\n%s\r\n", lk, k, lv, v);
+    if (g_proto == 2) return snprintf(req, cap, "set %s 0 0 %d\r\n%s\r\n", k, lv, v);
+    return snprintf(req, cap, "SET %d %" PRId64 "\r\n", key, val);
+}
+
+static int fmt_get(char *req, size_t cap, int key) {
+    char k[16];
+    int lk = snprintf(k, sizeof k, "%d", key);
+    if (g_proto == 1) return snprintf(req, cap, "*2\r\n$3\r\nGET\r\n$%d\r\n%s\r\n", lk, k);
+    if (g_proto == 2) return snprintf(req, cap, "get %s\r\n", k);
+    return snprintf(req, cap, "GET %d\r\n", key);
+}
+
+/* One reply: a status/int line, or in RESP mode a bulk string ($N then payload line),
+ * or in memcached mode VALUE <k> <flags> <bytes>\r\n<payload>\r\nEND\r\n. */
+static int recv_reply(int fd, char *buf, size_t cap) {
+    int n = recv_line(fd, buf, cap);
+    if (n <= 0) return n;
+    if (g_proto == 1 && buf[0] == '$' && buf[1] != '-') {
+        char tmp[128];
+        if (recv_line(fd, tmp, sizeof tmp) < 0) return -1;
+    } else if (g_proto == 2 && strncmp(buf, "VALUE ", 6) == 0) {
+        char tmp[128];
+        if (recv_line(fd, tmp, sizeof tmp) < 0) return -1; /* payload */
+        if (recv_line(fd, tmp, sizeof tmp) < 0) return -1; /* END */
+    }
+    return n;
+}
+
 typedef struct {
     int tid;
     int port;
@@ -88,8 +127,8 @@ static void *worker_fn(void *arg) {
 
         if (w->regime == 0) {
             /* Regime A: 50/50 SET/GET, 0 snapshots */
-            if (i & 1) rlen = snprintf(req, sizeof req, "GET %d\r\n", key);
-            else rlen = snprintf(req, sizeof req, "SET %d %" PRId64 "\r\n", key, val);
+            if (i & 1) rlen = fmt_get(req, sizeof req, key);
+            else rlen = fmt_set(req, sizeof req, key, val);
         } else {
             /* Regime B: interleaved SNAPSHOT -> 5x SET (CoW) -> SNAP_GET -> SNAP_CLOSE */
             int phase = i & 7;
@@ -100,7 +139,7 @@ static void *worker_fn(void *arg) {
         }
 
         uint64_t t0 = now_ns();
-        if (send_all(fd, req, (size_t)rlen) < 0 || recv_line(fd, resp, sizeof resp) < 0) {
+        if (send_all(fd, req, (size_t)rlen) < 0 || recv_reply(fd, resp, sizeof resp) < 0) {
             ++w->errors;
             break;
         }
@@ -123,6 +162,11 @@ int main(int argc, char **argv) {
     }
     int port = atoi(argv[1]);
     int regime = strcmp(argv[2], "snapshots") == 0 ? 1 : 0;
+    if (argc >= 6) {
+        if (strcmp(argv[5], "resp") == 0) g_proto = 1;
+        else if (strcmp(argv[5], "memcached") == 0) g_proto = 2;
+    }
+    if (g_proto && regime) { fprintf(stderr, "external protocol modes support only the steady regime\n"); return 2; }
     int nthreads = atoi(argv[3]);
     int ops = atoi(argv[4]);
 
@@ -131,7 +175,7 @@ int main(int argc, char **argv) {
     if (wfd < 0) { perror("warmup connect"); return 1; }
     char req[64], resp[128];
     for (int k = 0; k < 256; ++k) {
-        int n = snprintf(req, sizeof req, "SET %d %d\r\n", k, k * 10);
+        int n = fmt_set(req, sizeof req, k, k * 10);
         if (send_all(wfd, req, (size_t)n) < 0 || recv_line(wfd, resp, sizeof resp) < 0) {
             fprintf(stderr, "warmup failed\n");
             close(wfd);
