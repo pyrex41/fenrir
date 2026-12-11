@@ -65,8 +65,11 @@
                      (mg.init-fields Ss (+ I 1))))
 
 (define mg.nullary
-  Tag -> (arm.lines [".p2align 3" (make-string "Lnullary~A:" Tag) ".zero 72"
-                     (make-string ".long ~A" Tag) ".byte 0,2,0,0"]))
+  Tag -> (if (rc.enabled?)
+             (arm.lines [".p2align 3" (make-string "Lnullary~A:" Tag) ".quad 0"
+                         (make-string ".long ~A" Tag) ".byte 0,0,2,0" ".zero 16"])
+             (arm.lines [".p2align 3" (make-string "Lnullary~A:" Tag) ".zero 72"
+                         (make-string ".long ~A" Tag) ".byte 0,2,0,0"])))
 
 (define mg.aggregate
   _ Tag T [] -> (do (if (element? Tag (value mg.*constants*)) skip
@@ -115,10 +118,16 @@
   (@s A (@s B Hex)) -> (do (arm.line (make-string ".byte 0x~A~A" A B)) (mg.byte-data Hex)))
 
 (define mg.byte-object
-  [Id Hex] -> (do (arm.lines [".p2align 3" (make-string "Lbytes~A:" Id)
-                              (make-string ".quad ~A" (/ (buffer.length (buffer.from-string Hex)) 2))
-                              ".zero 64" ".long 0xffffffff" ".byte 0,2,0,0"])
-                  (mg.byte-data Hex)))
+  [Id Hex] -> (if (rc.enabled?)
+                  (do (arm.lines [".p2align 3" (make-string "Lbytes~A:" Id)
+                                  ".quad 0" ".long 0xffffffff" ".byte 0,3,2,0"
+                                  (make-string ".quad ~A" (/ (buffer.length (buffer.from-string Hex)) 2))
+                                  ".zero 56"])
+                      (mg.byte-data Hex))
+                  (do (arm.lines [".p2align 3" (make-string "Lbytes~A:" Id)
+                                  (make-string ".quad ~A" (/ (buffer.length (buffer.from-string Hex)) 2))
+                                  ".zero 64" ".long 0xffffffff" ".byte 0,2,0,0"])
+                      (mg.byte-data Hex))))
 
 (define mg.used?
   Id ["var" _ Id] -> true

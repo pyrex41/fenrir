@@ -7,8 +7,8 @@
 static fen_object storage[FEN_HEAP_SLOTS];
 #ifdef FEN_MEM_RC
 fen_heap fen_managed_heap = {
-    .bump = storage,
-    .bump_end = storage + FEN_HEAP_SLOTS,
+    .bump = (uint8_t *)storage,
+    .bump_end = (uint8_t *)(storage + FEN_HEAP_SLOTS),
     .storage = storage,
     .capacity = FEN_HEAP_SLOTS,
 };
@@ -251,7 +251,13 @@ uintptr_t fen_equal(const fen_object *left, const fen_object *right) {
     if (left->tag >= BYTE_INLINE && right->tag >= BYTE_INLINE)
         return equal_bytes(left, right);
     if (left->tag != right->tag || left->pointer_mask != right->pointer_mask) return 0;
-    for (unsigned i = 0; i < 8; ++i) {
+#ifdef FEN_MEM_RC
+    if (left->size_class != right->size_class) return 0;
+    unsigned nfields = fen_size_class_fields(left->size_class);
+#else
+    unsigned nfields = 8;
+#endif
+    for (unsigned i = 0; i < nfields; ++i) {
         if (left->pointer_mask & (1u << i)) {
             if (!fen_equal((const fen_object *)left->fields[i],
                            (const fen_object *)right->fields[i])) return 0;

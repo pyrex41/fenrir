@@ -37,9 +37,19 @@
     (do (if (= Mask 0) skip
           (arm.line (if (= (value arm.*entry*) "_fenrir_entry") ".section __DATA_CONST,__const" ".section .rodata")))
         (arm.lines [".p2align 3" (cn Label ":")])
-        (map (/. W (arm.line (cn ".quad " W))) Words)
-        (arm.lines [(make-string ".zero ~A" (* 8 (- 9 (length Words)))) (make-string ".long ~A" Tag)
-                    (make-string ".byte ~A,2,0,0" Mask) ".text"])))
+        (if (rc.enabled?)
+            (let SC (pc.size-class (length Words))
+                 Cap (+ 2 (* 2 SC))
+              (do (arm.lines [".quad 0" (make-string ".long ~A" Tag)
+                              (make-string ".byte ~A,~A,2,0" Mask SC)])
+                  (map (/. W (arm.line (cn ".quad " W))) Words)
+                  (if (> Cap (length Words))
+                      (arm.line (make-string ".zero ~A" (* 8 (- Cap (length Words)))))
+                      skip)
+                  (arm.line ".text")))
+            (do (map (/. W (arm.line (cn ".quad " W))) Words)
+                (arm.lines [(make-string ".zero ~A" (* 8 (- 9 (length Words)))) (make-string ".long ~A" Tag)
+                            (make-string ".byte ~A,2,0,0" Mask) ".text"])))))
 
 (define mg.make-aggregate
   E T Id Tag Es Env ->

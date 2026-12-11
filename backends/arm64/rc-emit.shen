@@ -119,6 +119,9 @@
                 (if (> S 0) (arm.line (make-string "asr x0, x0, #~A" S)) skip)
                 (arm.line "sub x0, x0, x1, asr #63"))))))
 
+(define rc.enabled?
+  -> (= (value arm.*memory*) "rc"))
+
 (define rc.heap-addr
   Reg -> (if (= (value arm.*entry*) "_fenrir_entry")
              (arm.lines [(make-string "adrp ~A, _fen_managed_heap@PAGE" Reg)
@@ -127,46 +130,54 @@
                          (make-string "add ~A, ~A, :lo12:fen_managed_heap" Reg Reg)])))
 
 (define rc.alloc-inline
-  Id Mask Tag ->
-    (do (rc.heap-addr "x3")
-        (arm.lines ["ldr x0, [x3, #0]"
-                    "cbz x0, 1f"
-                    "ldr x4, [x0, #64]"
-                    "str x4, [x3, #0]"
-                    "b 2f"
-                    "1:"
-                    "ldr x0, [x3, #8]"
-                    "ldr x4, [x3, #16]"
-                    "cmp x0, x4"
-                    "b.lo 4f"])
-        (arm.trap 3 Id)
-        (arm.lines ["4:"
-                    "add x4, x0, #80"
-                    "str x4, [x3, #8]"
-                    "2:"
-                    "ldr x4, [x3, #24]"
-                    "add x4, x4, #1"
-                    "str x4, [x3, #24]"
-                    "mov x4, #1"
-                    "str x4, [x0, #64]"
-                    (make-string "mov w4, #~A" Tag)
-                    "str w4, [x0, #72]"
-                    (make-string "mov w4, #~A" (+ Mask 256))
-                    "strh w4, [x0, #76]"])))
+  Id Mask Tag Arity ->
+    (let SC (pc.size-class Arity)
+         FlOff (* 8 SC)
+         Bytes (+ 32 (* 16 SC))
+         HdrHi (+ Mask (+ (* 256 SC) 65536))
+      (do (rc.heap-addr "x3")
+          (arm.lines [(make-string "ldr x0, [x3, #~A]" FlOff)
+                      "cbz x0, 1f"
+                      "ldr x4, [x0, #0]"
+                      (make-string "str x4, [x3, #~A]" FlOff)
+                      "b 2f"
+                      "1:"
+                      "ldr x0, [x3, #32]"
+                      "ldr x4, [x3, #40]"
+                      (make-string "add x5, x0, #~A" Bytes)
+                      "cmp x5, x4"
+                      "b.ls 4f"])
+          (arm.trap 3 Id)
+          (arm.lines ["4:"
+                      "str x5, [x3, #32]"
+                      "2:"
+                      "ldr x4, [x3, #48]"
+                      "add x4, x4, #1"
+                      "str x4, [x3, #48]"
+                      "mov x4, #1"
+                      "str x4, [x0, #0]"
+                      (make-string "mov w4, #~A" Tag)
+                      "str w4, [x0, #8]"
+                      (make-string "mov w4, #~A" (+ Mask (* 256 SC)))
+                      "strh w4, [x0, #12]"
+                      "mov w4, #1"
+                      "strh w4, [x0, #14]"]))))
 
 (define rc.dup-x0
-  -> (arm.lines ["cbz x0, 9f" "ldr x2, [x0, #64]" "cbz x2, 9f"
-                 "add x2, x2, #1" "str x2, [x0, #64]" "9:"]))
+  -> (arm.lines ["cbz x0, 9f" "ldr x2, [x0, #0]" "cbz x2, 9f"
+                 "add x2, x2, #1" "str x2, [x0, #0]" "9:"]))
 
 (define rc.drop-x0
-  -> (do (arm.lines ["cbz x0, 9f" "ldr x2, [x0, #64]" "cbz x2, 9f"
-                     "subs x2, x2, #1" "str x2, [x0, #64]" "b.ne 9f"
-                     "ldrb w2, [x0, #76]" "cbnz w2, 8f"])
+  -> (do (arm.lines ["cbz x0, 9f" "ldr x2, [x0, #0]" "cbz x2, 9f"
+                     "subs x2, x2, #1" "str x2, [x0, #0]" "b.ne 9f"
+                     "ldrb w2, [x0, #12]" "cbnz w2, 8f"])
          (rc.heap-addr "x3")
-         (arm.lines ["ldr x2, [x3, #32]" "cbnz x2, 8f"
-                     "strb wzr, [x0, #77]"
-                     "ldr x2, [x3, #24]" "sub x2, x2, #1" "str x2, [x3, #24]"
-                     "ldr x2, [x3, #0]" "str x2, [x0, #64]" "str x0, [x3, #0]"
+         (arm.lines ["ldr x2, [x3, #56]" "cbnz x2, 8f"
+                     "strb wzr, [x0, #14]"
+                     "ldr x2, [x3, #48]" "sub x2, x2, #1" "str x2, [x3, #48]"
+                     "ldrb w4, [x0, #13]"
+                     "add x3, x3, x4, lsl #3"
+                     "ldr x2, [x3, #0]" "str x2, [x0, #0]" "str x0, [x3, #0]"
                      "b 9f" "8:"])
          (mg.runtime "drop_slow")
          (arm.line "9:")))
@@ -242,14 +253,17 @@
 (define rc.move-fields
   [] _ -> done
   [S | Ss] I -> (do (rc.consume-slot "x2" S)
-                    (arm.line (make-string "str x2, [x0, #~A]" (* 8 I)))
+                    (arm.line (make-string "str x2, [x0, #~A]" (+ 16 (* 8 I))))
                     (rc.move-fields Ss (+ I 1))))
 
-\\ Zero unused fields [I..7] of an allocated/reused object in x0 so fen_equal stays exact.
+\\ Zero unused fields [I..Limit-1] of an allocated/reused object in x0 so fen_equal stays exact.
+(define rc.zero-tail-fields-to
+  I Limit -> done where (>= I Limit)
+  I Limit -> (do (arm.line (make-string "str xzr, [x0, #~A]" (+ 16 (* 8 I))))
+                 (rc.zero-tail-fields-to (+ I 1) Limit)))
+
 (define rc.zero-tail-fields
-  I -> done where (>= I 8)
-  I -> (do (arm.line (make-string "str xzr, [x0, #~A]" (* 8 I)))
-           (rc.zero-tail-fields (+ I 1))))
+  I -> (rc.zero-tail-fields-to I (+ 2 (* 2 (pc.size-class I)))))
 
 (define rc.mask
   [] -> 0
@@ -261,7 +275,7 @@
                     (mg.address (make-string "Lnullary~A" Tag)) (rc.save T))
   Id Tag T Slots ->
     (do (if (> (length Slots) 8) (error "native object exceeds eight fields") skip)
-        (rc.alloc-inline Id (rc.mask Slots) Tag)
+        (rc.alloc-inline Id (rc.mask Slots) Tag (length Slots))
         (rc.zero-tail-fields (length Slots)) (rc.move-fields Slots 0) (rc.save T)))
 
 (define rc.construct-reuse
@@ -276,18 +290,18 @@
           (if KnownNonNull
               (arm.lines ["mov x0, x4"
                           (make-string "mov w1, #~A" Tag)
-                          "str w1, [x0, #72]"
+                          "str w1, [x0, #8]"
                           (make-string "mov w2, #~A" Mask)
-                          "strb w2, [x0, #76]"])
+                          "strb w2, [x0, #12]"])
               (do (arm.line (cn "cbnz x4, " LReuse))
-                  (rc.alloc-inline Id Mask Tag)
+                  (rc.alloc-inline Id Mask Tag (length Slots))
                   (arm.lines [(cn "b " LFill)
                               (cn LReuse ":")
                               "mov x0, x4"
                               (make-string "mov w1, #~A" Tag)
-                              "str w1, [x0, #72]"
+                              "str w1, [x0, #8]"
                               (make-string "mov w2, #~A" Mask)
-                              "strb w2, [x0, #76]"])))
+                              "strb w2, [x0, #12]"])))
           (if KnownNonNull skip (arm.line (cn LFill ":")))
           (rc.zero-tail-fields (length Slots))
           (rc.move-fields Slots 0)
@@ -329,7 +343,7 @@
   [V | Vs] [T | Ts] S I Body Env ->
     (if (pc.live? V Body)
         (do (rc.access "ldr" "x2" S)
-            (arm.line (make-string "ldr x0, [x2, #~A]" (* 8 I)))
+            (arm.line (make-string "ldr x0, [x2, #~A]" (+ 16 (* 8 I))))
             (rc.load-arm-fields Vs Ts S (+ I 1) Body [[V (rc.save T)] | Env]))
         (rc.load-arm-fields Vs Ts S (+ I 1) Body Env)))
 
@@ -352,19 +366,19 @@
          UnusedMask (- AllPtrMask UsedMask)
       (if (and KnownUnique (= UnusedMask 0))
           (do (rc.consume-slot "x0" S)
-              (arm.line "strb wzr, [x0, #76]")
+              (arm.line "strb wzr, [x0, #12]")
               (set rc.*nonnull-toks* [TokVar | (value rc.*nonnull-toks*)])
               [[TokVar (rc.save ["Tuple"])] | Scope])
           (if (= UnusedMask 0)
               (do (rc.consume-slot "x0" S)
-                  (arm.lines ["ldr x2, [x0, #64]" "cmp x2, #1" "b.ne 8f"
-                              "strb wzr, [x0, #76]" "b 9f" "8:"
+                  (arm.lines ["ldr x2, [x0, #0]" "cmp x2, #1" "b.ne 8f"
+                              "strb wzr, [x0, #12]" "b 9f" "8:"
                               "cbz x2, 7f" (make-string "mov x1, #~A" UsedMask)])
                   (mg.runtime "split_reuse")
                   (arm.lines ["b 9f" "7:" "mov x0, #0" "9:"])
                   [[TokVar (rc.save ["Tuple"])] | Scope])
               (do (rc.consume-slot "x0" S)
-                  (arm.lines ["ldr x2, [x0, #64]" "cbz x2, 7f"
+                  (arm.lines ["ldr x2, [x0, #0]" "cbz x2, 7f"
                               (make-string "mov x1, #~A" UsedMask)])
                   (mg.runtime "split_reuse")
                   (arm.lines ["b 9f" "7:" "mov x0, #0" "9:"])
@@ -377,19 +391,21 @@
           (do (rc.consume-slot "x0" S) (rc.drop-x0) Scope)
           (if (= UnusedMask 0)
               (do (rc.consume-slot "x0" S)
-                  (arm.lines ["ldr x2, [x0, #64]" "cbz x2, 9f" "cmp x2, #1" "b.ne 8f"])
+                  (arm.lines ["ldr x2, [x0, #0]" "cbz x2, 9f" "cmp x2, #1" "b.ne 8f"])
                   (rc.heap-addr "x3")
-                  (arm.lines ["ldr x2, [x3, #32]" "cbnz x2, 8f"
-                              "strb wzr, [x0, #77]"
-                              "ldr x2, [x3, #24]" "sub x2, x2, #1" "str x2, [x3, #24]"
-                              "ldr x2, [x3, #0]" "str x2, [x0, #64]" "str x0, [x3, #0]"
+                  (arm.lines ["ldr x2, [x3, #56]" "cbnz x2, 8f"
+                              "strb wzr, [x0, #14]"
+                              "ldr x2, [x3, #48]" "sub x2, x2, #1" "str x2, [x3, #48]"
+                              "ldrb w4, [x0, #13]"
+                              "add x3, x3, x4, lsl #3"
+                              "ldr x2, [x3, #0]" "str x2, [x0, #0]" "str x0, [x3, #0]"
                               "b 9f" "8:"
                               (make-string "mov x1, #~A" UsedMask)])
                   (mg.runtime "split_drop")
                   (arm.line "9:")
                   Scope)
               (do (rc.consume-slot "x0" S)
-                  (arm.lines ["ldr x2, [x0, #64]" "cbz x2, 9f"
+                  (arm.lines ["ldr x2, [x0, #0]" "cbz x2, 9f"
                               (make-string "mov x1, #~A" UsedMask)])
                   (mg.runtime "split_drop")
                   (arm.line "9:")
@@ -812,7 +828,7 @@
     (do (mg.byte-literal Id Hex) (mg.address (cn "Lbytes" Id)) (rc.save "Bytes"))
   ["prim" _ "bytes_length" E] Env Live ->
     (let B (rc.eval-borrowed E Env Live) S (hd B) Drop (hd (tl B))
-      (do (rc.access "ldr" "x0" S) (arm.line "ldr x0, [x0]")
+      (do (rc.access "ldr" "x0" S) (arm.line "ldr x0, [x0, #16]")
           (if Drop (do (arm.line "str x0, [sp, #-16]!") (rc.drop-slot S) (arm.line "ldr x0, [sp], #16")) skip)
           (rc.save "I64")))
   ["prim" Id "bytes_index" A B] Env Live ->
@@ -871,7 +887,7 @@
   ["project" _ E Index] Env Live ->
     (let B (rc.eval-borrowed E Env Live) S (hd B) Drop (hd (tl B))
          I (mg.index Index 0) FT (mg.nth I (tl (hd S)))
-      (do (rc.access "ldr" "x0" S) (arm.line (make-string "ldr x0, [x0, #~A]" (* 8 I)))
+      (do (rc.access "ldr" "x0" S) (arm.line (make-string "ldr x0, [x0, #~A]" (+ 16 (* 8 I))))
           (if (not Drop)
               (do (if (mg.pointer? FT) (rc.dup-x0) skip) (rc.save FT))
               (if (mg.pointer? FT)
@@ -940,14 +956,14 @@
     (let S (arm.lookup V Env)
          AllArmsLive (pc.union (pc.free-arms Arms) Live)
          KnownUnique (and Consumed (element? V (value rc.*known-unique*)))
-      (do (rc.access "ldr" "x0" S) (arm.line "ldr w0, [x0, #72]")
+      (do (rc.access "ldr" "x0" S) (arm.line "ldr w0, [x0, #8]")
           (rc.dispatch Arms (hd S) Id)
           (let Out (rc.arms Arms S V KnownUnique Id Env AllArmsLive Live none)
                End (arm.line (cn (rc.lbl "Lmatched" Id) ":")) Out)))
   ["match-rc" Id _ E | Arms] Env Live ->
     (let AllArmsLive (pc.union (pc.free-arms Arms) Live)
          S (rc.expr E Env AllArmsLive)
-      (do (rc.access "ldr" "x0" S) (arm.line "ldr w0, [x0, #72]")
+      (do (rc.access "ldr" "x0" S) (arm.line "ldr w0, [x0, #8]")
           (rc.dispatch Arms (hd S) Id)
           (let Out (rc.arms Arms S "" false Id Env AllArmsLive Live none)
                End (arm.line (cn (rc.lbl "Lmatched" Id) ":")) Out)))
@@ -1026,13 +1042,13 @@
     (let S (arm.lookup V Env)
          AllArmsLive (pc.union (pc.free-arms Arms) Live)
          KnownUnique (and Consumed (element? V (value rc.*known-unique*)))
-      (do (rc.access "ldr" "x0" S) (arm.line "ldr w0, [x0, #72]")
+      (do (rc.access "ldr" "x0" S) (arm.line "ldr w0, [x0, #8]")
           (rc.dispatch Arms (hd S) Id)
           (rc.tail-arms Arms S V KnownUnique Id Env AllArmsLive Live)))
   ["match-rc" Id _ E | Arms] Env Live ->
     (let AllArmsLive (pc.union (pc.free-arms Arms) Live)
          S (rc.expr E Env AllArmsLive)
-      (do (rc.access "ldr" "x0" S) (arm.line "ldr w0, [x0, #72]")
+      (do (rc.access "ldr" "x0" S) (arm.line "ldr w0, [x0, #8]")
           (rc.dispatch Arms (hd S) Id)
           (rc.tail-arms Arms S "" false Id Env AllArmsLive Live)))
   ["call" _ Name E] Env Live ->
@@ -1075,7 +1091,7 @@
 
 (define rc.copy-captures
   [] _ -> done
-  [[_ S] | Cs] I -> (do (arm.line (make-string "ldr x3, [x1, #~A]" (* 8 I)))
+  [[_ S] | Cs] I -> (do (arm.line (make-string "ldr x3, [x1, #~A]" (+ 16 (* 8 I))))
                         (rc.access "str" "x3" S)
                         (rc.copy-captures Cs (+ I 1))))
 
@@ -1271,7 +1287,7 @@
               (let GSlot (arm.lookup (hd Guarded) InitEnv)
                 (do (arm.line (make-string "Lguard~A:" Id))
                     (rc.access "ldr" "x0" GSlot)
-                    (arm.lines [(cn "cbz x0, Lbody" Id) "ldr x2, [x0, #64]" "cmp x2, #1" (cn "b.ne Lbody" Id)])
+                    (arm.lines [(cn "cbz x0, Lbody" Id) "ldr x2, [x0, #0]" "cmp x2, #1" (cn "b.ne Lbody" Id)])
                     (arm.line (make-string "FLbody~A:" Id))
                     (rc.emit-body FastBody)
                     (arm.line (make-string "Lbody~A:" Id))

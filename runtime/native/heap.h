@@ -6,6 +6,33 @@
 
 /* Small fixed-layout objects. Only fields selected by pointer_mask are
  * references into this heap. A zero reference denotes no object. */
+#ifdef FEN_MEM_RC
+typedef struct fen_object {
+    union {
+        struct fen_object *next;
+        uint64_t rc; /* 0 = immortal static image literal (FEN_IMAGE_OBJECT), >= 1 = heap RC */
+    };
+    uint32_t tag;
+    uint8_t pointer_mask;
+    uint8_t size_class; /* 0=32B(2f), 1=48B(4f), 2=64B(6f), 3=80B(8f) */
+    uint8_t live;
+    uint8_t marked;
+    uintptr_t fields[8];
+} fen_object;
+
+enum { FEN_IMAGE_OBJECT = 2 };
+_Static_assert(sizeof(fen_object) == 80 &&
+               offsetof(fen_object, rc) == 0 &&
+               offsetof(fen_object, tag) == 8 &&
+               offsetof(fen_object, pointer_mask) == 12 &&
+               offsetof(fen_object, size_class) == 13 &&
+               offsetof(fen_object, live) == 14 &&
+               offsetof(fen_object, fields) == 16,
+               "ARM64 RC header-first object layout");
+
+static inline size_t fen_size_class_bytes(uint8_t sc) { return 32u + (size_t)sc * 16u; }
+static inline unsigned fen_size_class_fields(uint8_t sc) { return 2u + (unsigned)sc * 2u; }
+#else
 typedef struct fen_object {
     uintptr_t fields[8];
     union {
@@ -21,6 +48,7 @@ typedef struct fen_object {
 enum { FEN_IMAGE_OBJECT = 2 };
 _Static_assert(sizeof(fen_object) == 80 && offsetof(fen_object, tag) == 72 &&
                offsetof(fen_object, live) == 77, "ARM64 literal object layout");
+#endif
 
 /* Caller-owned root frames. Link frames before allocating; keep each frame
  * and its slots valid until unlinked. The scheduler must include suspended
@@ -46,9 +74,9 @@ void fen_resume_roots(fen_parked_roots *task);
 
 typedef struct {
 #ifdef FEN_MEM_RC
-    fen_object *free_list;
-    fen_object *bump;
-    fen_object *bump_end;
+    fen_object *free_lists[4];
+    uint8_t *bump;
+    uint8_t *bump_end;
     size_t live_count;
     void (*on_free)(fen_object *);
 #endif
@@ -63,11 +91,11 @@ typedef struct {
 } fen_heap;
 
 #ifdef FEN_MEM_RC
-_Static_assert(offsetof(fen_heap, free_list) == 0 &&
-               offsetof(fen_heap, bump) == 8 &&
-               offsetof(fen_heap, bump_end) == 16 &&
-               offsetof(fen_heap, live_count) == 24 &&
-               offsetof(fen_heap, on_free) == 32,
+_Static_assert(offsetof(fen_heap, free_lists) == 0 &&
+               offsetof(fen_heap, bump) == 32 &&
+               offsetof(fen_heap, bump_end) == 40 &&
+               offsetof(fen_heap, live_count) == 48 &&
+               offsetof(fen_heap, on_free) == 56,
                "ARM64 RC inline heap layout");
 extern fen_heap fen_managed_heap;
 #endif

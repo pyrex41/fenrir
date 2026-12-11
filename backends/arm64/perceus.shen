@@ -93,30 +93,34 @@
        (pc.used-field-mask Vs Ts Body (+ I 1)))
   _ _ _ _ -> 0)
 
-\\ Pair a hollow reuse token Tok with a non-nullary construct in tail position
-\\ (or inside let/if tail branches). Returns [true Rewritten] or [false Body].
+(define pc.size-class
+  N -> (if (<= N 2) 0 (if (<= N 4) 1 (if (<= N 6) 2 3))))
+
+\\ Pair a hollow reuse token Tok (of size class SC) with a non-nullary construct
+\\ of the same size class in tail position (or inside let/if tail branches).
+\\ Returns [true Rewritten] or [false Body].
 (define pc.pair-reuse
-  Tok ["construct" Id T Name | Es] ->
-    (if (> (length Es) 0)
+  Tok SC ["construct" Id T Name | Es] ->
+    (if (and (> (length Es) 0) (= (pc.size-class (length Es)) SC))
         [true ["construct-reuse" Id Tok T Name | Es]]
         [false ["construct" Id T Name | Es]])
-  Tok ["let" Id V E Body] ->
-    (let Paired (pc.pair-reuse Tok Body)
+  Tok SC ["let" Id V E Body] ->
+    (let Paired (pc.pair-reuse Tok SC Body)
       (if (hd Paired)
           [true ["let" Id V E (hd (tl Paired))]]
           [false ["let" Id V E Body]]))
-  Tok ["let-unbox2" Id V0 V1 Name Arg Body] ->
-    (let Paired (pc.pair-reuse Tok Body)
+  Tok SC ["let-unbox2" Id V0 V1 Name Arg Body] ->
+    (let Paired (pc.pair-reuse Tok SC Body)
       (if (hd Paired)
           [true ["let-unbox2" Id V0 V1 Name Arg (hd (tl Paired))]]
           [false ["let-unbox2" Id V0 V1 Name Arg Body]]))
-  Tok ["if" Id C Y N] ->
-    (let PY (pc.pair-reuse Tok Y)
-         PN (pc.pair-reuse Tok N)
+  Tok SC ["if" Id C Y N] ->
+    (let PY (pc.pair-reuse Tok SC Y)
+         PN (pc.pair-reuse Tok SC N)
       (if (and (hd PY) (hd PN))
           [true ["if" Id C (hd (tl PY)) (hd (tl PN))]]
           [false ["if" Id C Y N]]))
-  _ Body -> [false Body])
+  _ _ Body -> [false Body])
 
 (define pc.rewrite-list
   [] _ -> []
@@ -141,7 +145,9 @@
     (let Body1 (pc.rewrite-with Body Live)
          DeadInArm (and Consumed (or (= S "") (not (pc.live? S Body1))))
          Tok (make-string "__tok~A_~A" Id Name)
-         Paired (if DeadInArm (pc.pair-reuse Tok Body1) [false Body1])
+         Paired (if (and DeadInArm (> (length Vs) 0))
+                    (pc.pair-reuse Tok (pc.size-class (length Vs)) Body1)
+                    [false Body1])
          Arm (if (hd Paired)
                  [Name Vs (hd (tl Paired)) reuse Tok]
                  (if DeadInArm
