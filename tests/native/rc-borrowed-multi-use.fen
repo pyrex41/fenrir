@@ -1,0 +1,7 @@
+\\ > outcome: Ok 8
+(define use-both {(Tuple Bytes Bytes) --> I64}
+  a b -> (+ (bytes-length a) (bytes-length b)))
+
+(define main {I64 --> I64}
+  n -> (let s (bytes-concat "ab" "cd")
+         (use-both s s)))

@@ -1,0 +1,15 @@
+\\ > outcome: Ok 4
+(datatype Cell (Box I64))
+
+(define ping {(Tuple I64 Cell) --> I64}
+  n c -> (if (= n 0)
+           (match c ((Box x) -> x))
+           (match c ((Box x) -> (pong (- n 1) (Box x))))))
+
+(define pong {(Tuple I64 Cell) --> I64}
+  n c -> (if (= n 0)
+           (match c ((Box x) -> x))
+           (match c ((Box x) -> (ping (- n 1) (Box x))))))
+
+(define main {I64 --> I64}
+  n -> (ping (+ n 5000) (Box 4)))

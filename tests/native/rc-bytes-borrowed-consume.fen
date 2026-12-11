@@ -1,0 +1,4 @@
+\\ > outcome: Ok 100
+(define main {I64 --> I64}
+  n -> (let b (bytes-concat "ab" "cd")
+         (bytes-index b (- (bytes-length b) 1))))

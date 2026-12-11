@@ -1,0 +1,16 @@
+\\ > outcome: Ok 103
+(datatype List Nil (Cons I64 List))
+(effect Stop (stop I64 --> I64))
+
+(define build {I64 --> List}
+  n -> (if (= n 0) Nil (Cons n (build (- n 1)))))
+
+(define walk {List --> I64}
+  xs -> (match xs
+          (Nil -> 0)
+          ((Cons x rest) -> (if (= x 3) (perform Stop stop x) (+ x (walk rest))))))
+
+(define main {I64 --> I64}
+  n -> (let l (build 5) m (build 3)
+         (handle Stop ((stop x k) -> (do (discontinue k) (+ x 100)))
+           (+ (walk m) (walk l)))))

@@ -16,8 +16,8 @@ Before App #1, it helps to separate the two layers cleanly:
 | **API Framework** | **Axum** (Rust, on Hyper + Tower), **Plug** (Elixir, on Bandit) | Routing & path/query extraction, composable middleware (auth, rate-limiting, logging, timeouts), request/response body decoding, shared state, structured error & cancellation handling. |
 
 For Fenrir, the cleanest architecture mirrors **Woo + Axum**:
-- **Transport / Event Loop (thin C host adapter, `kqueue` on macOS / Solo5 net on SPT):** handles non-blocking sockets, chunked reads/writes, and multi-core `SO_REUSEPORT` worker processes (one single-threaded Fenrir image per core, zero locks).
-- **HTTP Parser + API Framework (compiled Fenrir, Perceus RC):** parses HTTP/1.1 heads & bodies, dispatches routes, composes middleware via **one-shot algebraic effects** (`Auth`, `RateLimit`, `Timeout`, `Store`), and mutates in-memory state in place when unique (`rc == 1`).
+- **Transport / Event Loop (thin C host adapter, `kqueue` on macOS / Solo5 net on SPT):** handles non-blocking sockets, HTTP/1.1 framing and `413` size limits, chunked reads/writes, and multi-core `SO_REUSEPORT` worker processes (one single-threaded Fenrir image per core, zero locks).
+- **HTTP Parser + API Framework (compiled Fenrir, Perceus RC):** parses HTTP/1.1 request lines, headers & bodies, dispatches routes, composes middleware via **one-shot algebraic effects** (`Auth`, `RateLimit`), and mutates in-memory state in place when unique (`rc == 1`).
 
 ---
 
@@ -26,7 +26,7 @@ For Fenrir, the cleanest architecture mirrors **Woo + Axum**:
 Every reference application must satisfy:
 1. **Identical externally visible contract:** One shared test harness verifies byte-exact (or canonical) responses, error codes, edge cases, and failure/cancellation behavior across Fenrir, Rust, and C.
 2. **Matched compiler flags:**
-   - **Fenrir:** default Perceus RC (`FENRIR_MEMORY=rc`), checked `I64` arithmetic, verified with `FENRIR_RC_CHECK=1` (0 leaks on normal return, error, trap, and cancellation).
+   - **Fenrir:** default Perceus RC (`FENRIR_MEMORY=rc`), checked `I64` arithmetic, verified with `FENRIR_RC_CHECK=1` (0 leaks on the benchmark workloads).
    - **Rust:** `rustc --edition=2021 -O -C overflow-checks=yes` (or `cargo build --release` with `overflow-checks = true` so arithmetic safety matches Fenrir).
    - **C:** `clang -O2 -arch arm64` with explicit bounds/overflow checks at wire boundaries.
 3. **Core parity:** Report **single-core matched** results first (1 Fenrir worker vs. 1-thread Tokio/Axum vs. 1-thread C `kqueue`), then **N-core scaling** (`N` Fenrir `SO_REUSEPORT` workers vs. multi-threaded Tokio vs. `N`-process/thread C).
@@ -58,12 +58,12 @@ A stateful JSON/KV HTTP/1.1 API server supporting persistent keep-alive connecti
 - `GET /orders/:id` — path parameter extraction, store lookup, returns `200 OK` or `404 Not Found`.
 - `DELETE /orders/:id` — removes order, returns `200 OK` or `404 Not Found`.
 - `GET /stats` — returns live counts/aggregates.
-- Middleware short-circuiting (`401 Unauthorized`, `429 Too Many Requests`, `408 Request Timeout`, `400 Bad Request`, `413 Payload Too Large`).
+- Middleware short-circuiting (`401 Unauthorized`, `429 Too Many Requests` via algebraic effects; `400 Bad Request` in Fenrir; `413 Payload Too Large` and request framing in the C host adapter).
 
 ### Implementations to Compare
 | Target | Stack | What It Contrasts |
 | --- | --- | --- |
-| **Fenrir** | Thin `kqueue` C event loop (Woo-style) + Fenrir HTTP/1.1 parser, router, effect-based middleware (`Auth`, `RateLimit`, `Store`, `Timeout`), Perceus-reused persistent store | Algebraic effect middleware (`discontinue k` short-circuiting) vs. Tower traits; zero-GC tail latency; no `Arc<RwLock>` locking per core. |
+| **Fenrir** | Thin `kqueue` C event loop (Woo-style, framing & `413`) + Fenrir HTTP/1.1 parser, router, effect-based middleware (`Auth`, `RateLimit`), Perceus-reused persistent store | Algebraic effect middleware (`discontinue k` short-circuiting) vs. Tower traits; zero-GC tail latency; no `Arc<RwLock>` locking per core. |
 | **Rust** | `axum` + `tokio` + `tower` + `serde_json` (`overflow-checks = true`) | Industry-standard async Rust web framework; `Service`/`Layer` composition; `Arc<RwLock<HashMap>>` vs. shard-per-core. |
 | **C** | Single-file `kqueue` non-blocking server + zero-alloc HTTP/1.1 parser + open-addressed hash table | Raw systems ceiling for latency, throughput, RSS, and binary size (and manual lifecycle/error-handling complexity). |
 
@@ -102,7 +102,7 @@ A stateful JSON/KV HTTP/1.1 API server supporting persistent keep-alive connecti
 A framed/RESP-style TCP server supporting:
 - `GET <key>`, `SET <key> <val>`, `DEL <key>`
 - `SNAPSHOT` / `SNAP_GET <id> <key>` / `SNAP_CLOSE <id>` — O(1) point-in-time consistent read snapshots while writes continue concurrently.
-- `SUBSCRIBE <topic>` / `PUBLISH <topic> <msg>` — bounded-channel fan-out with slow-subscriber backpressure.
+- `SUBSCRIBE <topic>` / `PUBLISH <topic> <msg>` — topic fan-out implemented in the `kqueue` C host adapter.
 
 ### Why It Highlights Perceus RC
 - **No active snapshot (`rc == 1`):** Perceus mutates the radix/HAMT store **in place** with zero heap allocations.
@@ -133,7 +133,7 @@ A framed/RESP-style TCP server supporting:
 - **Reproduce:** `python3 benchmarks/compiler-bench/e2e_suite.py` and `python3 benchmarks/compiler-bench/bench.py`
 
 ### Workload & Contract
-Parse, typecheck, and run multi-pass AST optimizations (constant folding, dead-code elimination, alpha-renaming, beta-reduction/inlining) over a fixed corpus of large expression trees, emitting canonical bytecode + SHA-256 digest.
+Generate deterministic expression trees, run scope checking and multi-pass AST optimizations (constant folding, dead-code elimination, alpha-renaming, beta-reduction/inlining) over a fixed corpus of large expression trees, emitting canonical bytecode + rolling hash digest.
 
 ### Why It Highlights Perceus & FP²
 - Purely functional recursive ADT traversals that Perceus compiles down to **in-place tree mutations** without manual lifetime annotations or arena plumbing.

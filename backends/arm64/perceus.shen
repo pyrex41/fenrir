@@ -333,6 +333,10 @@
       (if (= (hd Arg) "var")
           (not (pc.is-borrowed-param? (mg.nth 2 Arg) Params Flags))
           true))
+  Name 0 ["call" _ Name Arg] Params Flags ->
+    (if (= (hd Arg) "var")
+        (not (pc.is-borrowed-param? (mg.nth 2 Arg) Params Flags))
+        true)
   _ _ _ _ _ -> false)
 
 (define pc.tail-arms-need-own?
@@ -346,29 +350,43 @@
   _ _ [] -> false
   V [[P _] | Ps] [F | Fs] -> (if (= V P) F (pc.is-borrowed-param? V Ps Fs)))
 
+(define pc.any-tail-call-needs-own?
+  [] _ _ _ -> false
+  [F | Fs] TargetName Idx Table ->
+    (let FName (arm.field "name" F)
+         Shape (mg.optional FName (value mg.*shapes*) none)
+      (if (= Shape none)
+          (pc.any-tail-call-needs-own? Fs TargetName Idx Table)
+          (let FParams (hd Shape)
+               FFlags (pc.borrow-entry FName Table)
+               FBody (mg.optional FName (value hp.*opt-bodies*) (hp.sink (mg.nth 1 Shape)))
+            (if (pc.tail-call-needs-own? TargetName Idx FBody FParams FFlags)
+                true
+                (pc.any-tail-call-needs-own? Fs TargetName Idx Table))))))
+
 (define pc.refine-flags
-  [] [] _ _ _ _ _ _ -> []
-  [[V _] | Params] [true | Flags] Body Table Name Idx AllParams AllFlags ->
+  [] [] _ _ _ _ _ -> []
+  [[V _] | Params] [true | Flags] Body Table Name Idx AllFs ->
     [(and (not (pc.escapes? V Body Table true))
-          (not (pc.tail-call-needs-own? Name Idx Body AllParams AllFlags)))
-     | (pc.refine-flags Params Flags Body Table Name (+ Idx 1) AllParams AllFlags)]
-  [_ | Params] [false | Flags] Body Table Name Idx AllParams AllFlags ->
-    [false | (pc.refine-flags Params Flags Body Table Name (+ Idx 1) AllParams AllFlags)])
+          (not (pc.any-tail-call-needs-own? AllFs Name Idx Table)))
+     | (pc.refine-flags Params Flags Body Table Name (+ Idx 1) AllFs)]
+  [_ | Params] [false | Flags] Body Table Name Idx AllFs ->
+    [false | (pc.refine-flags Params Flags Body Table Name (+ Idx 1) AllFs)])
 
 (define pc.refine-borrows
-  [] _ -> []
-  [F | Fs] Table ->
+  [] _ _ -> []
+  [F | Fs] Table AllFs ->
     (let Name (arm.field "name" F)
          Shape (mg.optional Name (value mg.*shapes*) none)
          OldFlags (pc.borrow-entry Name Table)
          NewFlags (if (= Shape none) []
                       (let Params (hd Shape)
-                        (pc.refine-flags Params OldFlags (mg.optional Name (value hp.*opt-bodies*) (hp.sink (mg.nth 1 Shape))) Table Name 0 Params OldFlags)))
-      [[Name NewFlags] | (pc.refine-borrows Fs Table)]))
+                        (pc.refine-flags Params OldFlags (mg.optional Name (value hp.*opt-bodies*) (hp.sink (mg.nth 1 Shape))) Table Name 0 AllFs)))
+      [[Name NewFlags] | (pc.refine-borrows Fs Table AllFs)]))
 
 (define pc.fixpoint-borrows
   Fs Table ->
-    (let Next (pc.refine-borrows Fs Table)
+    (let Next (pc.refine-borrows Fs Table Fs)
       (if (= Next Table) Table (pc.fixpoint-borrows Fs Next))))
 
 (define pc.infer-borrows
