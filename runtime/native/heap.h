@@ -45,17 +45,32 @@ void fen_park_roots(fen_parked_roots *task);
 void fen_resume_roots(fen_parked_roots *task);
 
 typedef struct {
-    fen_object *storage;
-    size_t capacity;
-    size_t used; /* Slots below used are initialized and may contain holes. */
-    fen_object *free_list;
-    fen_roots *roots;
-    fen_parked_roots *parked;
 #ifdef FEN_MEM_RC
+    fen_object *free_list;
+    fen_object *bump;
+    fen_object *bump_end;
     size_t live_count;
     void (*on_free)(fen_object *);
 #endif
+    fen_object *storage;
+    size_t capacity;
+    size_t used; /* Slots below used are initialized and may contain holes. */
+#ifndef FEN_MEM_RC
+    fen_object *free_list;
+#endif
+    fen_roots *roots;
+    fen_parked_roots *parked;
 } fen_heap;
+
+#ifdef FEN_MEM_RC
+_Static_assert(offsetof(fen_heap, free_list) == 0 &&
+               offsetof(fen_heap, bump) == 8 &&
+               offsetof(fen_heap, bump_end) == 16 &&
+               offsetof(fen_heap, live_count) == 24 &&
+               offsetof(fen_heap, on_free) == 32,
+               "ARM64 RC inline heap layout");
+extern fen_heap fen_managed_heap;
+#endif
 
 void fen_heap_init(fen_heap *heap, fen_object *storage, size_t capacity);
 void fen_heap_collect(fen_heap *heap);

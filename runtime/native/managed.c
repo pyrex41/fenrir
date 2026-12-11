@@ -5,7 +5,17 @@
 #define FEN_HEAP_SLOTS 1024
 #endif
 static fen_object storage[FEN_HEAP_SLOTS];
+#ifdef FEN_MEM_RC
+fen_heap fen_managed_heap = {
+    .bump = storage,
+    .bump_end = storage + FEN_HEAP_SLOTS,
+    .storage = storage,
+    .capacity = FEN_HEAP_SLOTS,
+};
+#define heap fen_managed_heap
+#else
 static fen_heap heap = {.storage = storage, .capacity = FEN_HEAP_SLOTS};
+#endif
 
 void fen_collect(void) {
 #ifndef FEN_MEM_RC

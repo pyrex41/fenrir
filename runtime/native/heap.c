@@ -6,7 +6,14 @@ extern uint64_t fen_profile_clock_ns(void);
 #endif
 
 void fen_heap_init(fen_heap *heap, fen_object *storage, size_t capacity) {
-    *heap = (fen_heap){.storage = storage, .capacity = capacity};
+    *heap = (fen_heap){
+#ifdef FEN_MEM_RC
+        .bump = storage,
+        .bump_end = storage + capacity,
+#endif
+        .storage = storage,
+        .capacity = capacity,
+    };
 }
 
 static void mark(fen_object **pending, fen_object *obj) {
@@ -73,8 +80,13 @@ static inline fen_object *take_slot(fen_heap *heap) {
     if (heap->free_list) {
         slot = heap->free_list;
         heap->free_list = slot->next;
+#ifdef FEN_MEM_RC
+    } else if (heap->bump < heap->bump_end) {
+        slot = heap->bump++;
+#else
     } else if (heap->used < heap->capacity) {
         slot = &heap->storage[heap->used++];
+#endif
     } else {
         return NULL;
     }
