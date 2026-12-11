@@ -14,22 +14,41 @@
   4 -> "x25" 5 -> "x26" 6 -> "x27" 7 -> "x28")
 
 (define rc.slot-owned?
+  [_ oreg _] -> true
   [_ reg _] -> false
   [_ word _] -> false
   [Type _] -> (mg.pointer? Type))
 
 (define rc.slot-scalar
   T -> (let R (value rc.*regs*)
-         (if (< R 8)
+            OP (value rc.*oreg-peak*)
+         (if (< (+ R OP) 8)
              (do (set rc.*regs* (+ R 1))
                  (if (> (+ R 1) (value rc.*reg-peak*)) (set rc.*reg-peak* (+ R 1)) skip)
                  [T reg (rc.reg-name R)])
-             (let I (value mg.*words*) Reserve (mg.reserve-words 1) [T word I]))))
+             (let I (value mg.*words*)
+                  N (+ I 1)
+               (do (set mg.*words* N)
+                   (if (> N (value mg.*word-peak*)) (set mg.*word-peak* N) skip)
+                   [T word I])))))
 
 (define rc.slot
-  T -> (if (mg.pointer? T) (mg.slot T) (rc.slot-scalar T)))
+  T -> (if (mg.pointer? T)
+           (let O (value rc.*oregs*)
+                RP (value rc.*reg-peak*)
+             (if (and (not (value mg.*tasks*))
+                      (< (+ O RP) 8))
+                 (let Idx (- 7 O)
+                      Reg (rc.reg-name Idx)
+                   (do (set rc.*oregs* (+ O 1))
+                       (if (> (+ O 1) (value rc.*oreg-peak*)) (set rc.*oreg-peak* (+ O 1)) skip)
+                       [T oreg Reg]))
+                 (mg.slot T)))
+           (rc.slot-scalar T)))
 
 (define rc.access
+  "ldr" Reg [_ oreg R] -> (if (= Reg R) skip (arm.line (make-string "mov ~A, ~A" Reg R)))
+  "str" Reg [_ oreg R] -> (if (= Reg R) skip (arm.line (make-string "mov ~A, ~A" R Reg)))
   "ldr" Reg [_ reg R] -> (if (= Reg R) skip (arm.line (make-string "mov ~A, ~A" Reg R)))
   "str" Reg [_ reg R] -> (if (= Reg R) skip (arm.line (make-string "mov ~A, ~A" R Reg)))
   Op Reg [_ word I] -> (arm.line (make-string "~A ~A, [x20, #~A]" Op Reg (* 8 I)))
@@ -181,6 +200,7 @@
          (arm.line "9:")))
 
 (define rc.clear-slot
+  [_ oreg R] -> (arm.line (make-string "mov ~A, xzr" R))
   [_ reg _] -> skip
   [_ word _] -> skip
   [Type I] -> (if (mg.pointer? Type)
@@ -191,6 +211,8 @@
   Reg S -> (do (rc.access "ldr" Reg S) (rc.clear-slot S)))
 
 (define rc.drop-slot
+  [_ oreg R] -> (do (arm.lines [(make-string "mov x0, ~A" R) (make-string "mov ~A, xzr" R)])
+                    (rc.drop-x0))
   [_ reg _] -> skip
   [_ word _] -> skip
   [Type I] -> (if (mg.pointer? Type)
@@ -199,7 +221,12 @@
                       (rc.drop-x0))
                   skip))
 
+(define rc.reg-idx
+  "x21" -> 0 "x22" -> 1 "x23" -> 2 "x24" -> 3
+  "x25" -> 4 "x26" -> 5 "x27" -> 6 "x28" -> 7)
+
 (define rc.slot-id
+  [_ oreg R] -> (+ 1000 (rc.reg-idx R))
   [_ I] -> I where (number? I)
   _ -> -1)
 
@@ -315,9 +342,10 @@
 \\ Release temporary slots (x19, x20, x21..x28) allocated inside a subexpression,
 \\ moving only the escaped result into a fresh slot below the released range.
 (define rc.slot-escaped?
-  [_ reg R] _ _ Regs -> (>= (rc.reg-index R) Regs)
-  [_ word I] _ Words _ -> (>= I Words)
-  [Type I] Roots Words _ -> (>= I (if (mg.pointer? Type) Roots Words)))
+  [_ oreg R] _ _ _ ORegs -> (>= (- 7 (rc.reg-index R)) ORegs)
+  [_ reg R] _ _ Regs _ -> (>= (rc.reg-index R) Regs)
+  [_ word I] _ Words _ _ -> (>= I Words)
+  [Type I] Roots Words _ _ -> (>= I (if (mg.pointer? Type) Roots Words)))
 
 (define rc.reg-index
   "x21" -> 0 "x22" -> 1 "x23" -> 2 "x24" -> 3
@@ -325,10 +353,10 @@
 
 (define rc.expr
   E Env Live ->
-    (let Roots (value mg.*roots*) Words (value mg.*words*) Regs (value rc.*regs*)
+    (let Roots (value mg.*roots*) Words (value mg.*words*) Regs (value rc.*regs*) ORegs (value rc.*oregs*)
          S (rc.expression E Env Live)
-         R (set mg.*roots* Roots) W (set mg.*words* Words) G (set rc.*regs* Regs)
-      (if (rc.slot-escaped? S Roots Words Regs)
+         R (set mg.*roots* Roots) W (set mg.*words* Words) G (set rc.*regs* Regs) O (set rc.*oregs* ORegs)
+      (if (rc.slot-escaped? S Roots Words Regs ORegs)
           (let Out (rc.slot (hd S))
             (do (if (= S Out) skip
                     (do (rc.consume-slot "x0" S) (rc.access "str" "x0" Out)))
@@ -443,7 +471,7 @@
 (define rc.arms
   [] _ _ _ _ _ _ _ Result -> Result
   [[Name Vs Body Mode TokVar] | Arms] S SubjectVar KnownUnique Id Env AllArmsLive Live Result ->
-    (let SaveR (value mg.*roots*) SaveW (value mg.*words*) SaveG (value rc.*regs*)
+    (let SaveR (value mg.*roots*) SaveW (value mg.*words*) SaveG (value rc.*regs*) SaveO (value rc.*oregs*)
          C (mg.variant Name (hd S))
          Ts (hd (tl C))
          Label (arm.line (make-string "~Ax~A:" (rc.lbl "Lmatch" Id) (hd C)))
@@ -459,6 +487,7 @@
          ResetR (set mg.*roots* SaveR)
          ResetW (set mg.*words* SaveW)
          ResetG (set rc.*regs* SaveG)
+         ResetO (set rc.*oregs* SaveO)
          Out (if (= Result none) (rc.slot (hd Value)) Result)
       (do (rc.consume-slot "x0" Value) (rc.access "str" "x0" Out)
           (arm.line (cn "b " (rc.lbl "Lmatched" Id)))
@@ -467,7 +496,7 @@
 (define rc.tail-arms
   [] _ _ _ _ _ _ _ -> done
   [[Name Vs Body Mode TokVar] | Arms] S SubjectVar KnownUnique Id Env AllArmsLive Live ->
-    (let SaveR (value mg.*roots*) SaveW (value mg.*words*) SaveG (value rc.*regs*)
+    (let SaveR (value mg.*roots*) SaveW (value mg.*words*) SaveG (value rc.*regs*) SaveO (value rc.*oregs*)
          C (mg.variant Name (hd S))
          Ts (hd (tl C))
          Label (arm.line (make-string "~Ax~A:" (rc.lbl "Lmatch" Id) (hd C)))
@@ -483,6 +512,7 @@
          ResetR (set mg.*roots* SaveR)
          ResetW (set mg.*words* SaveW)
          ResetG (set rc.*regs* SaveG)
+         ResetO (set rc.*oregs* SaveO)
       (rc.tail-arms Arms S SubjectVar KnownUnique Id Env AllArmsLive Live)))
 
 (define rc.var
@@ -1240,8 +1270,20 @@
   4 -> (arm.lines ["ldp x27, x28, [sp], #16" "ldp x25, x26, [sp], #16"
                    "ldp x23, x24, [sp], #16" "ldp x21, x22, [sp], #16"]))
 
+(define rc.zero-oregs
+  0 -> done
+  N -> (do (arm.line (make-string "mov ~A, xzr" (rc.reg-name (- 8 N))))
+           (rc.zero-oregs (- N 1))))
+
+(define rc.drop-oregs
+  0 -> done
+  N -> (let R (rc.reg-name (- 8 N))
+         (do (arm.lines [(make-string "mov x0, ~A" R) (make-string "mov ~A, xzr" R)])
+             (rc.drop-x0)
+             (rc.drop-oregs (- N 1)))))
+
 (define rc.emit-pop-frame
-  -> (let Pairs (rc.reg-pairs (value rc.*reg-peak*))
+  -> (let Pairs (if (> (value rc.*oreg-peak*) 0) 4 (rc.reg-pairs (value rc.*reg-peak*)))
           Size (* 8 (+ (value mg.*peak*) (value mg.*word-peak*)))
           NeedFP (or (> Size 0) (value mg.*link*))
        (do (if (value mg.*link*) (mg.runtime "leave_result") skip)
@@ -1266,11 +1308,12 @@
 (define rc.frame
   Roots Words RegPeak IsLambda ->
     (let Size (* 8 (+ Roots Words))
-         Pairs (rc.reg-pairs RegPeak)
+         Pairs (if (> (value rc.*oreg-peak*) 0) 4 (rc.reg-pairs RegPeak))
          NeedFP (or (> Size 0) (value mg.*link*))
       (do (arm.lines ["stp x29, x30, [sp, #-16]!" "mov x29, sp"])
           (if NeedFP (arm.line "stp x19, x20, [sp, #-16]!") skip)
           (rc.push-regs Pairs)
+          (rc.zero-oregs (value rc.*oreg-peak*))
           (if (value mg.*link*) (arm.lines ["sub sp, sp, #32" "mov x5, sp"]) skip)
           (if (> Size 0)
               (arm.lines [(make-string "mov x3, #~A" (+ Size 15)) "and x3, x3, #-16"
@@ -1296,14 +1339,19 @@
 
 (define rc.emit-unwind
   Id Peak ->
-    (do (arm.line (make-string "Lunwind~A:" Id))
-        (if (> Peak 0)
-            (do (arm.lines ["stp x0, x1, [sp, #-16]!" "mov x0, x19" (make-string "mov x1, #~A" Peak)])
-                (mg.runtime "drop_frame")
-                (arm.line "ldp x0, x1, [sp], #16"))
-            skip)
-        (rc.emit-pop-frame)
-        (arm.line "ret")))
+    (let OP (value rc.*oreg-peak*)
+      (do (arm.line (make-string "Lunwind~A:" Id))
+          (if (or (> Peak 0) (> OP 0))
+              (do (arm.line "stp x0, x1, [sp, #-16]!")
+                  (if (> Peak 0)
+                      (do (arm.lines ["mov x0, x19" (make-string "mov x1, #~A" Peak)])
+                          (mg.runtime "drop_frame"))
+                      skip)
+                  (rc.drop-oregs OP)
+                  (arm.line "ldp x0, x1, [sp], #16"))
+              skip)
+          (rc.emit-pop-frame)
+          (arm.line "ret"))))
 
 (define rc.alloc-params
   [] _ -> []
@@ -1342,6 +1390,7 @@
          Unwind (set mg.*unwind* (cn "Lunwind" Id))
          WordPeak (set mg.*word-peak* 0) Peak (set mg.*peak* 0) Roots (set mg.*roots* 0) Words (set mg.*words* 0)
          RegPeak (set rc.*reg-peak* 0) Regs (set rc.*regs* 0)
+         ORegPeak (set rc.*oreg-peak* 0) ORegs (set rc.*oregs* 0)
          Shape (mg.optional Name (value mg.*shapes*) none)
          BorrowFlags (if (or (= Shape none) IsLambda) [] (pc.borrow-entry Name (value pc.*borrows*)))
          BorrowedVars (if (= Shape none) [] (rc.borrowed-names (hd Shape) BorrowFlags))
@@ -1351,6 +1400,7 @@
          BaseRoots (value mg.*roots*)
          BaseWords (value mg.*words*)
          BaseRegs (value rc.*regs*)
+         BaseORegs (value rc.*oregs*)
          InitEnv (if (= Shape none) [[(arm.field "parameter_id" F) Arg] | Scope] Fields)
          RawBody (if (= Shape none) (arm.field "body" F) (mg.nth 1 Shape))
          SunkBody (if IsLambda (hp.sink (arm.field "body" F))
@@ -1378,6 +1428,7 @@
                            R2 (set mg.*roots* BaseRoots)
                            W2 (set mg.*words* BaseWords)
                            G2 (set rc.*regs* BaseRegs)
+                           O2 (set rc.*oregs* BaseORegs)
                            B2 (set arm.*buffer* [])
                            DU2 (rc.drop-env-not-in InitEnv (pc.free RcBody) [])
                            T2 (rc.tail RcBody InitEnv BorrowedVars)
