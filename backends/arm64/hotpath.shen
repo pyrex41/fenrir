@@ -319,8 +319,8 @@
          Eligible (and (= [] (arm.field "effects" F))
                        (and (= SelfCalls 0)
                             (and (hp.inlinable-ast? Body)
-                                 (or (and (<= Size 24) (not (hp.has-match? Body)))
-                                     (and (= TotalCalls 1) (<= Size 65))))))
+                                 (or (<= Size 24)
+                                     (and (= TotalCalls 1) (<= Size 140))))))
       (if Eligible
           [[Name (= Shape none) Params Body] | (hp.build-inlines Fs AllFs)]
           (hp.build-inlines Fs AllFs))))
