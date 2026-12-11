@@ -338,14 +338,19 @@
           S)))
 
 \\ Bind only used fields of scrutinee S (in x2) into arm slots, without duping yet.
+(define rc.load-arm-fields-loop
+  [] [] _ _ Env -> Env
+  [V | Vs] [T | Ts] I Body Env ->
+    (if (pc.live? V Body)
+        (do (arm.line (make-string "ldr x0, [x2, #~A]" (+ 16 (* 8 I))))
+            (rc.load-arm-fields-loop Vs Ts (+ I 1) Body [[V (rc.save T)] | Env]))
+        (rc.load-arm-fields-loop Vs Ts (+ I 1) Body Env)))
+
 (define rc.load-arm-fields
   [] [] _ _ _ Env -> Env
-  [V | Vs] [T | Ts] S I Body Env ->
-    (if (pc.live? V Body)
-        (do (rc.access "ldr" "x2" S)
-            (arm.line (make-string "ldr x0, [x2, #~A]" (+ 16 (* 8 I))))
-            (rc.load-arm-fields Vs Ts S (+ I 1) Body [[V (rc.save T)] | Env]))
-        (rc.load-arm-fields Vs Ts S (+ I 1) Body Env)))
+  Vs Ts S I Body Env ->
+    (do (rc.access "ldr" "x2" S)
+        (rc.load-arm-fields-loop Vs Ts I Body Env)))
 
 (define rc.dup-arm-fields
   [] [] _ _ -> done
@@ -359,16 +364,21 @@
   [] _ -> 0
   [T | Ts] I -> (+ (if (mg.pointer? T) (pc.pow2 I) 0) (rc.all-ptr-mask Ts (+ I 1))))
 
-(define rc.load-arm-fields-borrow
-  [] _ _ _ _ Env -> Env
-  [V | Vs] [T | Ts] S I Body Env ->
+(define rc.load-arm-fields-borrow-loop
+  [] _ _ _ Env -> Env
+  [V | Vs] [T | Ts] I Body Env ->
     (if (pc.live? V Body)
-        (do (rc.access "ldr" "x2" S)
-            (arm.line (make-string "ldr x0, [x2, #~A]" (+ 16 (* 8 I))))
+        (do (arm.line (make-string "ldr x0, [x2, #~A]" (+ 16 (* 8 I))))
             (let Slot (rc.slot-scalar T)
                  W (rc.access "str" "x0" Slot)
-              (rc.load-arm-fields-borrow Vs Ts S (+ I 1) Body [[V Slot] | Env])))
-        (rc.load-arm-fields-borrow Vs Ts S (+ I 1) Body Env)))
+              (rc.load-arm-fields-borrow-loop Vs Ts (+ I 1) Body [[V Slot] | Env])))
+        (rc.load-arm-fields-borrow-loop Vs Ts (+ I 1) Body Env)))
+
+(define rc.load-arm-fields-borrow
+  [] _ _ _ _ Env -> Env
+  Vs Ts S I Body Env ->
+    (do (rc.access "ldr" "x2" S)
+        (rc.load-arm-fields-borrow-loop Vs Ts I Body Env)))
 
 (define rc.arm-consume
   reuse TokVar S Vs Ts Body Scope KnownUnique ->
@@ -1235,10 +1245,15 @@
 
 (define rc.emit-pop-frame
   -> (let Pairs (rc.reg-pairs (value rc.*reg-peak*))
+          Size (* 8 (+ (value mg.*peak*) (value mg.*word-peak*)))
+          NeedFP (or (> Size 0) (value mg.*link*))
        (do (if (value mg.*link*) (mg.runtime "leave_result") skip)
-           (arm.line (make-string "sub sp, x29, #~A" (+ 16 (* 16 Pairs))))
+           (if NeedFP
+               (arm.line (make-string "sub sp, x29, #~A" (+ 16 (* 16 Pairs))))
+               (if (> Pairs 0) (arm.line (make-string "sub sp, x29, #~A" (* 16 Pairs))) skip))
            (rc.pop-regs Pairs)
-           (arm.lines ["ldp x19, x20, [sp], #16" "ldp x29, x30, [sp], #16"]))))
+           (if NeedFP (arm.line "ldp x19, x20, [sp], #16") skip)
+           (arm.line "ldp x29, x30, [sp], #16"))))
 
 (define rc.pop-frame
   -> (if (= (value arm.*buffer*) none)
@@ -1255,7 +1270,9 @@
   Roots Words RegPeak IsLambda ->
     (let Size (* 8 (+ Roots Words))
          Pairs (rc.reg-pairs RegPeak)
-      (do (arm.lines ["stp x29, x30, [sp, #-16]!" "mov x29, sp" "stp x19, x20, [sp, #-16]!"])
+         NeedFP (or (> Size 0) (value mg.*link*))
+      (do (arm.lines ["stp x29, x30, [sp, #-16]!" "mov x29, sp"])
+          (if NeedFP (arm.line "stp x19, x20, [sp, #-16]!") skip)
           (rc.push-regs Pairs)
           (if (value mg.*link*) (arm.lines ["sub sp, sp, #32" "mov x5, sp"]) skip)
           (if (> Size 0)
