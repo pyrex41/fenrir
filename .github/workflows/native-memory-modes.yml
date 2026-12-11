@@ -1,0 +1,63 @@
+# Runs the native test programs on ARM64 macOS with reference counting (the default,
+# with the leak check on) and with tracing GC, and requires both modes to agree on
+# every program. Development evidence only; no qualification verdict.
+name: Native memory modes
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/native-memory-modes.yml'
+      - 'backends/arm64/**'
+      - 'runtime/native/**'
+      - 'tools/aarch64/**'
+      - 'tools/tc0/**'
+      - 'frontend/**'
+      - 'harness/**'
+      - 'models/**'
+      - 'typing/**'
+      - 'bin/**'
+      - 'tests/native/**'
+      - 'examples/**'
+      - 'package.json'
+      - 'flake.nix'
+      - 'flake.lock'
+  pull_request:
+    paths:
+      - '.github/workflows/native-memory-modes.yml'
+      - 'backends/arm64/**'
+      - 'runtime/native/**'
+      - 'tools/aarch64/**'
+      - 'tools/tc0/**'
+      - 'frontend/**'
+      - 'harness/**'
+      - 'models/**'
+      - 'typing/**'
+      - 'bin/**'
+      - 'tests/native/**'
+      - 'examples/**'
+      - 'package.json'
+      - 'flake.nix'
+      - 'flake.lock'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-memory-modes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos-arm64:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - name: Check the runner and realize the locked Shen/JIT
+        run: |
+          test "$(uname -sm)" = 'Darwin arm64'
+          nix build --no-update-lock-file --no-link --print-out-paths -L .#shen-jit
+      - name: Annotated programs in both modes, then reference counting against tracing GC
+        run: nix develop --no-update-lock-file -c sh tools/aarch64/check-memory-modes.sh macos-arm64
