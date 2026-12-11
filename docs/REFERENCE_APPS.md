@@ -98,6 +98,17 @@ A stateful JSON/KV HTTP/1.1 API server supporting persistent keep-alive connecti
 - **Fenrir-RC vs. Fenrir-GC:** **0.89× RSS** (`1.88 vs 2.12 MB`), 0 GC pauses, 0 leaks (`FENRIR_RC_CHECK=1`).
 - **Reproduce:** `python3 benchmarks/kv-broker/e2e_suite.py` and `python3 benchmarks/kv-broker/bench.py`
 
+**Third-Party Comparison — vs. Unmodified Homebrew Redis 8.0.1 & Memcached 1.6.38 (1 core, 50/50 `SET`/`GET`, 16 conns × 10k, 5 paired trials, persistence off):**
+
+| Server | Req/s | p50 (µs) | p99 (µs) | p999 (µs) | RSS | Binary |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Fenrir-RC** (`kqueue` + Perceus 4-way radix store) | **117,819** | **129.0** | **252.0** | **306.0** | **1.9 MB** | **102 KB** |
+| **Fenrir-GC** (`kqueue` + Tracing GC) | 117,800 | 129.0 | 259.0 | 312.0 | 2.2 MB | 85 KB |
+| **Redis 8.0.1** (unmodified, `--save "" --appendonly no`) | 101,922 | 149.0 | 296.0 | 379.0 | 7.2 MB | 1,942 KB |
+| **Memcached 1.6.38** (unmodified, `-t 1`) | 64,779 | 228.0 | 608.0 | 1,454.0 | 4.2 MB | 280 KB |
+
+- **Reproduce:** `python3 benchmarks/kv-broker/bench_redis.py` (drives Fenrir line protocol, Redis RESP, and Memcached ASCII via `load.c`).
+
 ### Workload & Wire Contract
 A framed/RESP-style TCP server supporting:
 - `GET <key>`, `SET <key> <val>`, `DEL <key>`
@@ -173,6 +184,23 @@ An ingress proxy that fans each incoming request out to `K` upstream backends (w
 - **Rust reference:** `tokio` + `hyper` with `tokio::select!` / `JoinSet` cancellation.
 - **C reference:** `kqueue` event-driven state machine with manual timer/socket teardown.
 - **Metrics:** Tail latency reduction (p99/p999 under injected upstream stalls), memory stability under 100k+ cancelled requests, and cancellation-leak audit.
+
+---
+
+## Upstream Perceus-Paper Suite (Fenrir-RC vs. Koka `ref/cpp`)
+
+**Status:** **Done** ([benchmarks/koka-suite/](../benchmarks/koka-suite/))
+
+Ports of the four classic Perceus-paper benchmarks (`rbtree`, `cfold`, `nqueens`, `deriv`) compared against the unmodified upstream C++ implementations (`benchmarks/koka-suite/ref/cpp/`, 5 paired trials, outputs verified identical):
+
+| Benchmark | Verified Output | Fenrir-RC ms | Upstream C++ ms | Ratio | Fenrir-RC RSS | C++ RSS |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| `rbtree` | `420000` | 2,390 | 350 | 6.83× | 321.8 MB | 194.7 MB |
+| `cfold` | `3447966, 3447966` | 270 | 210 | 1.29× | **228.6 MB** | 394.9 MB |
+| `nqueens` | `73712` | 2,040 | 560 | 3.64× | 310.9 MB | 144.6 MB |
+| `deriv` | `10 count: 40230090` | 1,750 | 670 | 2.61× | 1,446.9 MB | 890.6 MB |
+
+- **Reproduce:** `python3 benchmarks/koka-suite/bench.py`
 
 ---
 
