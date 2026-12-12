@@ -82,7 +82,13 @@ static int new_command(void) {
 
 outcome service_commit(fen_object *transaction) {
     const outcome abort = {0, 7};
-    if (++commits != 1 || !send_value(transaction) || read_packet() != 1) return abort;
+    int sent = ++commits == 1 && send_value(transaction);
+#ifdef FEN_MEM_RC
+    /* rc.perform transfers its slot to the host operation. The encoded
+     * transaction no longer borrows any fields once send_value returns. */
+    fen_drop(transaction);
+#endif
+    if (!sent || read_packet() != 1) return abort;
     /* SQLite may abort without a Reply. A new command abandons this native
      * activation. It must unwind fully before the next request runs. */
     if (new_command()) { queued = 1; return abort; }
@@ -106,10 +112,16 @@ outcome service_commit(fen_object *transaction) {
 }
 
 int service_run(void) {
+#ifdef FEN_MEM_RC
+    fen_object *images[] = {&command, &cap, &receipt, &reply, &payload.leaf};
+    for (size_t i = 0; i < sizeof images / sizeof images[0]; ++i)
+        fen_obj_set_flags(images[i], 3, FEN_IMAGE_OBJECT);
+#else
     command.live = cap.live = receipt.live = reply.live = payload.leaf.live = FEN_IMAGE_OBJECT;
+#endif
     cap.tag = TAG_Cap_Tenant;
     receipt.tag = TAG_Receipt_Receipt;
-    payload.leaf.tag = UINT32_MAX;
+    payload.leaf.tag = FEN_BYTE_LEAF_TAG;
     payload.leaf.fields[0] = 1;
     for (;;) {
         if (!queued) {
@@ -130,7 +142,13 @@ int service_run(void) {
         command.fields[2] = payload.data[0] = request[request_size - 1];
         command.fields[3] = (uintptr_t)&payload.leaf;
         outcome result = fenrir_entry(&command);
-        if (queued && result.status == 7) continue;
-        if (result.status || commits != 1 || !send_value(result.value)) return 2;
+        int abandoned = queued && result.status == 7;
+        int sent = !result.status && commits == 1 && send_value(result.value);
+#ifdef FEN_MEM_RC
+        if (!result.status) fen_drop(result.value);
+        /* Only static input and reply objects can outlive a request. */
+        if (fen_live_objects() != 0) return 3;
+#endif
+        if (!abandoned && !sent) return 2;
     }
 }
