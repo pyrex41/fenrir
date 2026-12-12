@@ -28,20 +28,32 @@ function enumerate(dir,bundle,bounds){
     paths=complete?[{...t,choices:[],events:t.steps.flatMap(s=>s.events)}]:[];
     report={complete,forks:'0',cutoffs:complete?'0':'1',transitions:String(t.steps.length)};
   }
-  const unique=new Map();
+  const unique=new Map(),coverage={};
+  const cover=(key,path)=>{
+    coverage[key]??={paths:'0',choices:path.choices};
+    coverage[key].paths=String(Number(coverage[key].paths)+1);
+  };
   for(const path of paths){
     const observation=visible(path,taskSchema(artifact)),key=JSON.stringify(observation);
+    const es=path.events;
+    if(new Set(es.filter(e=>e.kind==='Channel').map(e=>e.channel)).size>=2&&es.some(e=>e.kind==='Received'))
+      cover('two_channel_receive',path);
+    if(es.some((e,i)=>e.kind==='ReceiveRemoved'&&
+      es.slice(0,i).some(w=>w.kind==='ReceiveWait'&&w.task===e.task&&w.channel===e.channel)&&
+      es.slice(i+1).some(x=>x.kind==='ScopeExit'&&x.outcome[0]==='Abandoned')))
+      cover('receive_removed_before_abandon',path);
     if(!unique.has(key))unique.set(key,{observation,choices:path.choices,events:path.events});
   }
   return {format:'fenrir-exploration/1',artifact_sha256:bundle.claim.artifact_sha256,input,profile,bounds,
     model_sha256:identity(['models/tc0/i64.shen','models/tc0/pure-call-machine.shen','models/tc1/handler-machine.shen',
       'models/tc1/task-machine.shen','harness/common.shen','harness/tc1-task-common.shen','frontend/explore.shen','frontend/trace.shen','frontend/observations.mjs']),
-    policy:taskSchema(artifact)?'production':'deterministic',...report,completed_paths:String(paths.length),
+    coverage,policy:taskSchema(artifact)?'production':'deterministic',...report,completed_paths:String(paths.length),
     witnesses:[...unique.values()]};
 }
 function report(exploration){
   console.log(exploration.complete?'COMPLETE':'UNKNOWN',exploration.policy,'bounds',JSON.stringify(exploration.bounds),
     'transitions',exploration.transitions,'forks',exploration.forks,'completed',exploration.completed_paths,'cutoffs',exploration.cutoffs);
+  console.log('coverage',JSON.stringify(exploration.coverage));
   for(const {choices,observation} of exploration.witnesses)console.log(JSON.stringify({observation,choices}));
 }
 function finish(verdict){
