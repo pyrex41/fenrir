@@ -108,6 +108,7 @@ The core is monomorphic and shares declarations through textual includes. The st
 | Why would the second send block? | [`protocol`](examples/protocols/README.md) | A library's rules for a private channel, checked against primitive transitions and source locations. |
 | Can I change the queue without changing either client? | [`elaborate`](examples/modules/README.md) | Two opaque representations, the same prover and dispatcher, and the effects of each traversal. |
 | Did this rewrite preserve the required checks? | [`verify-scan` and `verify-reuse`](examples/optimization/README.md) | Independent reconstruction of restricted byte scans and RC constructor reuse. |
+| Can pairing two Solo5 loads change the result? | [Shen sequents, THORN and Rocq](verification/theorems/README.md) | Ten linked search and checker rewrites preserve the modeled register result or fault. Safety requires two readable cells. |
 | Does signed addition terminate and trap exactly on overflow? | [`prove-add`](verification/decimal/README.md) and [`prove-sides`](verification/preservation/README.md) | A theorem about the captured KLambda program in Búri and local results on carry lowering, branch counts, storage and register arithmetic. |
 
 [Replay the evidence](verification/extensions/README.md#combined-replay) from the checkout. The [cancellation campaign](verification/extensions/README.md#durable-cancellation) also checks what happens when a caller stops waiting after a durable commit. It leaves the accepted job intact.

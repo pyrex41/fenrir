@@ -32,6 +32,8 @@ Both targets passed the six identity and work checks. The runs were serial on a 
 
 ### Installed replay and controls
 
+The [load-pair proof](../theorems/README.md) covers all ten pair rewrites in the two measured Solo5 prover regions. The full replay relinks both variants and checks their hashes before reconstructing the THORN derivation in Rocq. Reachable heap validity and whole-guest equivalence remain open.
+
 All eight [required-pass builds](installed-compact/report.json) matched the local campaign. The [retained bundles](installed-compact/code.tar.gz) include both SPT compaction decisions. The two SPT prover assemblies and proposals match the earlier paired trial exactly. Seven identities also appear in the raw benchmark reports. Mac stream executable identity was checked locally because its report omits that digest. Both RC and GC installations passed the HTTP wire and concurrent-client checks on both targets. The Mac suite, 13 optimization tests, eight evidence tests, model differentials and earlier scorecard replay passed locally. No hosted CI result is claimed.
 
 Use the checkout for replay. To repeat the original execution, build revision `369c9f7` as described below. Use a fresh output path per command. The last two commands need the local campaign and installed package from that build.
