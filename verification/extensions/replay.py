@@ -4,7 +4,9 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import runpy
 import subprocess
+from tempfile import TemporaryDirectory
 import sys
 
 HERE = Path(__file__).resolve().parent
@@ -41,6 +43,38 @@ def preflight():
         item = (jit/name).resolve()
         if not item.is_relative_to(jit) or hashlib.sha256(item.read_bytes()).hexdigest() != expected:
             raise ValueError(f"changed JIT input in {item}")
+
+
+def recovery():
+    """Revalidate both retained service histories at their new locations."""
+    api = runpy.run_path(str(ROOT/"benchmarks/durable/compare-recovery.py"))
+    installed = HERE/"refresh/installed"
+    summary = json.loads((installed/"summary.json").read_bytes())
+    observed = []
+    for target in ("mac", "spt"):
+        entry = summary["recovery"][target]
+        history = installed/(target+"-history.json")
+        timings = installed/(target+"-timings.json")
+        for path, key in [(history, "history_sha256"), (timings, "timings_sha256")]:
+            if hashlib.sha256(path.read_bytes()).hexdigest() != entry[key]:
+                raise ValueError(f"changed service evidence in {path}")
+        sample = json.loads(timings.read_bytes())
+        if sample != entry["timings"]:
+            raise ValueError("inconsistent timing report")
+        api["check_recovery_timings"](sample, json.loads(history.read_bytes()))
+        case = api["history_summary"](history)
+        if case["worker_implementation"] != "fenrir-native-"+target:
+            raise ValueError("unexpected worker implementation")
+        with TemporaryDirectory() as work:
+            subprocess.run(["sh", "harness/run-service-history.sh", history, work],
+                           check=True, timeout=120, cwd=ROOT, stdout=subprocess.DEVNULL)
+            verdict = json.loads((Path(work)/"verdicts.jsonl").read_bytes())
+            api["require_accepted_history"](verdict, history, case)
+            if verdict != dict(entry["verdict"], history=str(history)):
+                raise ValueError("changed recovery verdict")
+        observed.append(case["events_sha256"])
+    if observed[0] != observed[1]:
+        raise ValueError("service event streams differ")
 
 
 def main():
@@ -83,7 +117,8 @@ def main():
         for case in ("updated", "bump"):
             run(cli, "verify-reuse", HERE/"reuse"/target/case)
     run(sys.executable, "verification/maude/check-wait.py", expected=HERE/"refresh/wait.json")
-    print("PASS development checks including bounded retry graphs. No native images executed.")
+    recovery()
+    print("PASS development checks including recovery histories and bounded retry graphs. No native images executed.")
     if not args.proofs:
         print("Rocq rebuild omitted by --checks-only")
         return

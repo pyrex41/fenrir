@@ -1,0 +1,118 @@
+{
+  "package": "/nix/store/g8nqbxzn8kbwf1m10dcf7fn2z1a5d7d4-fenrir-0.1-dev",
+  "comparison_emitters_absent": true,
+  "files": {
+    "src/benchmarks/http/router.fen": "c41aa05ce313bc499e01b051224bb556165166477a434457b74bc716f83b76c8",
+    "http-edited-mac": "d02926ce8222b103dad5343f41acba2019f9d34626f69701af6e3e7315e1898e",
+    "http-edited-spt/http.spt": "487ee6e3ebaddd9f985303ad8065624a1855253055e4bc5dce9a1d25ee322d7c",
+    "http-edited-spt/ingress": "4474b4c968c86a25691c46a2a333cfb286ed4f918b4b249bd4063a6673d962b5",
+    "http-edited-mac.build.json": "472fb39ebf1ef620a5c50aeadb9dc4078386d095ab33e529caaa0514dd536d44",
+    "http-mac.build.json": "02ac0e5e2a8c1d9d6ba883d2a6e4457681696e5685c9fc232980637a8ae26aa7",
+    "service-counterexamples.log": "744ae0e6ec60cb38d7c2466057b7586eb58c3d14552a4f89623050099681a20d",
+    "stream-mac": "79869eea7d71e0523d941dd0bc0b8d8c24cef643d91c5a3cec757e74edb91a8f",
+    "stream-spt": "a3180b79ef9e25f4e99a82779cb6dc464067b3ba8dc99db327788f3bb1b900fa",
+    "http-mac": "6a4c90ce5a8adfb9e32ef028fa5ae27252f8995f597e47b9052204a278d99424",
+    "http-spt/ingress": "4474b4c968c86a25691c46a2a333cfb286ed4f918b4b249bd4063a6673d962b5",
+    "http-spt/http.spt": "f0a4b4568739a0185a026e2c9264b973f57261bf8f0db6c36f366af56da09340",
+    "persistent-counts-macos-arm64.log": "d98fdc8ff85ccfde6a211fa785b07039cd67b134f5d7dfedf2a38927d5c49259",
+    "persistent-counts-solo5-arm64-spt.log": "d98fdc8ff85ccfde6a211fa785b07039cd67b134f5d7dfedf2a38927d5c49259",
+    "persistent-decoder-macos-arm64.log": "d98fdc8ff85ccfde6a211fa785b07039cd67b134f5d7dfedf2a38927d5c49259",
+    "persistent-decoder-solo5-arm64-spt.log": "d98fdc8ff85ccfde6a211fa785b07039cd67b134f5d7dfedf2a38927d5c49259",
+    "chunk-snapshots-macos-arm64.log": "d98fdc8ff85ccfde6a211fa785b07039cd67b134f5d7dfedf2a38927d5c49259",
+    "chunk-snapshots-solo5-arm64-spt.log": "d98fdc8ff85ccfde6a211fa785b07039cd67b134f5d7dfedf2a38927d5c49259",
+    "shared-counts-child-macos-arm64.log": "d98fdc8ff85ccfde6a211fa785b07039cd67b134f5d7dfedf2a38927d5c49259",
+    "shared-counts-child-solo5-arm64-spt.log": "d98fdc8ff85ccfde6a211fa785b07039cd67b134f5d7dfedf2a38927d5c49259",
+    "search-macos-arm64.log": "f22995d66531175a51f47259f92cd78a8a36154e173b36bf90863ebbbeea245a",
+    "search-solo5-arm64-spt.log": "f22995d66531175a51f47259f92cd78a8a36154e173b36bf90863ebbbeea245a",
+    "check-macos-arm64.log": "d33344ade50380bbf4000948a0d4c5bf1993a59b7b176dc5feb01035eea85f09",
+    "check-solo5-arm64-spt.log": "d33344ade50380bbf4000948a0d4c5bf1993a59b7b176dc5feb01035eea85f09",
+    "prefix-macos-arm64.log": "0ad03c674023729f432ce6df4b8a07e19ec45c8941620f9ff5c62e28c6aca5af",
+    "prefix-solo5-arm64-spt.log": "227e2586a91e30b62ec52a4a2f7b24827161c5d58d12a537a6f7f21914de5542"
+  },
+  "recovery": {
+    "mac": {
+      "history_sha256": "cdf36b1c1ca55319f6815ec1cc98cbbc474c102f7a7cdbc57f076433e2820f2d",
+      "verdict": {
+        "history": "/private/tmp/fenrir-extensions.Clvifw/app-verified/src/build/host/service/native-mac-71vCVTNm/history.json",
+        "scenario": "supervised-store-and-worker-recovery",
+        "verdict": "accepted",
+        "expect": "accepted",
+        "events": 18,
+        "model_steps": 10,
+        "predicate_evaluations": 10,
+        "max_candidates": 2
+      },
+      "timings_sha256": "8cc1de4010b9187727cb267b665759e2a87e8560577321a4cc15001fee5c751a",
+      "timings": {
+        "sqlite_connection_before_and_after_restart": {
+          "journal_mode": "wal",
+          "synchronous": 2,
+          "foreign_keys": 1,
+          "busy_timeout_ms": 50,
+          "sqlite_version": "3.53.3"
+        },
+        "fresh_submit_vfs": {
+          "writes": 14,
+          "syncs": 1
+        },
+        "duplicate_submit_vfs": {
+          "writes": 0,
+          "syncs": 0
+        },
+        "duplicate_submit_to_accepted_us": 380,
+        "fresh_submit_to_accepted_us": 515,
+        "fresh_submit_to_respond_us": 516,
+        "killed_worker": "w1",
+        "retry_worker": "w1",
+        "worker_kill_to_successful_retry_us": 5134,
+        "worker_kill_to_replacement_observed_us": 1081,
+        "replacement_observed_to_successful_retry_us": 4053,
+        "runner_start_to_verified_empty_us": 557,
+        "pending_jobs_at_start": 1,
+        "delivery_attempts": 2
+      }
+    },
+    "spt": {
+      "history_sha256": "3b4e9dee24e37dab52ffc63d6a2bec69ba7e57ee4a1a9f4d1b161a17e20829d4",
+      "verdict": {
+        "history": "/private/tmp/fenrir-extensions.Clvifw/app-verified/src/build/host/service/supervised-FvogksmV/history.json",
+        "scenario": "supervised-store-and-worker-recovery",
+        "verdict": "accepted",
+        "expect": "accepted",
+        "events": 18,
+        "model_steps": 10,
+        "predicate_evaluations": 10,
+        "max_candidates": 2
+      },
+      "timings_sha256": "3a44c0b1023e81afe5a44a4196aaf524d39b57f6799a698f52c9243e5ebb818d",
+      "timings": {
+        "sqlite_connection_before_and_after_restart": {
+          "journal_mode": "wal",
+          "synchronous": 2,
+          "foreign_keys": 1,
+          "busy_timeout_ms": 50,
+          "sqlite_version": "3.54.1"
+        },
+        "fresh_submit_vfs": {
+          "writes": 14,
+          "syncs": 1
+        },
+        "duplicate_submit_vfs": {
+          "writes": 0,
+          "syncs": 0
+        },
+        "duplicate_submit_to_accepted_us": 537,
+        "fresh_submit_to_accepted_us": 1788,
+        "fresh_submit_to_respond_us": 1790,
+        "killed_worker": "w1",
+        "retry_worker": "w1",
+        "worker_kill_to_successful_retry_us": 1686,
+        "worker_kill_to_replacement_observed_us": 356,
+        "replacement_observed_to_successful_retry_us": 1330,
+        "runner_start_to_verified_empty_us": 2566,
+        "pending_jobs_at_start": 1,
+        "delivery_attempts": 2
+      }
+    }
+  }
+}

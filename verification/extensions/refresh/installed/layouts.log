@@ -1,0 +1,24 @@
+BUILD spt rc
+artifact: 20 functions, 711 nodes, artifact sha256 d14e17bc22f7d2d26a590f479c52449af891d48a6749fb6811f1f967c043aedf
+checked byte scans path-end, value-end
+artifact: 21 functions, 1120 nodes, artifact sha256 d9bd8d5c82970aa9048c8dc8a7da6291e1fef16caea46edddced302f9ad9fb05
+BUILD mac rc
+artifact: 20 functions, 711 nodes, artifact sha256 d14e17bc22f7d2d26a590f479c52449af891d48a6749fb6811f1f967c043aedf
+checked byte scans path-end, value-end
+artifact: 21 functions, 1120 nodes, artifact sha256 d9bd8d5c82970aa9048c8dc8a7da6291e1fef16caea46edddced302f9ad9fb05
+PASS $ROOT/build/app-layouts/http-mac-rc
+PASS $ROOT/build/app-layouts/http-spt-rc
+large summary SHA-256 f7777f4c6cc75d5d623aea157d54aea3aa6b4a403dc22ccfb94351ca0a44ebc5
+Solo5 block stream passed 24 cases
+BUILD spt gc
+artifact: 20 functions, 711 nodes, artifact sha256 d14e17bc22f7d2d26a590f479c52449af891d48a6749fb6811f1f967c043aedf
+checked byte scans path-end, value-end
+artifact: 21 functions, 1120 nodes, artifact sha256 d9bd8d5c82970aa9048c8dc8a7da6291e1fef16caea46edddced302f9ad9fb05
+BUILD mac gc
+artifact: 20 functions, 711 nodes, artifact sha256 d14e17bc22f7d2d26a590f479c52449af891d48a6749fb6811f1f967c043aedf
+checked byte scans path-end, value-end
+artifact: 21 functions, 1120 nodes, artifact sha256 d9bd8d5c82970aa9048c8dc8a7da6291e1fef16caea46edddced302f9ad9fb05
+PASS $ROOT/build/app-layouts/http-mac-gc
+PASS $ROOT/build/app-layouts/http-spt-gc
+large summary SHA-256 f7777f4c6cc75d5d623aea157d54aea3aa6b4a403dc22ccfb94351ca0a44ebc5
+Solo5 block stream passed 24 cases

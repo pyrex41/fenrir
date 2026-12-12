@@ -42,3 +42,29 @@ The [Mac](identify-mac/report.json) and [SPT](identify-spt/report.json) campaign
 The new [wait graph](wait.json) agrees with the [previous run](../wait.json) except for the executable hash. The duplicate-job query on the correct model remains UNKNOWN. The [four service runs](cancellation.json) passed all ten ordinary orderings per configuration, killed three mutants and verified SQLite state across abrupt BEAM termination and retry. JIT, recovery image and Mac adapter and worker hashes changed. Case observations, durable state and control outcomes matched the earlier report.
 
 The [30 extension controls](locked.tap) at `fcc0b1f` passed without skips, including cached refinement with a checked trap and multiple bindings. The new temperature search regenerated the [original record](../synthesis/temperature/synthesis.json) byte for byte.
+
+## Installed CLI and applications
+
+The local install test used a new directory outside the checkout. This is a developer rehearsal. The independent clean-machine installation gate remains open. Use an absolute package path and fresh output directories on Apple Silicon with Docker and the Solo5 image.
+
+```sh
+set -e
+package=$(nix build --no-link --print-out-paths .#fenrir)
+src="$package/libexec/fenrir"
+work=$(mktemp -d)
+cd "$work"
+"$package/bin/fenrir-toolchain" sh "$src/tests/native/check-package.sh" "$package/bin/fenrir" "$work/cli"
+FENRIR_TEST_WITHOUT_JS_EMITTER=1 "$package/bin/fenrir-toolchain" \
+  sh "$src/tests/native/check-package-apps.sh" "$package" "$work/apps"
+"$package/bin/fenrir-toolchain" sh "$src/tests/native/check-application-layouts.sh" "$work/layouts"
+```
+
+| Result | Source and evidence |
+|---|---|
+| Installed CLI | `fa550e6`, package `x92hi5zavraia8i346f7l8w7zpxykz39-fenrir-0.1-dev`. Profile admission, diagnostics, receipt replay, rebuilds, handler round trips and task quotas passed on both targets. [Log](installed/cli.log) |
+| First application failures | At `fa550e6`, Clang rejected the narrowing conversion of the framed input leaf tag from 32 bits to 16. At `f39fb0b`, the guest linker exposed missing RC runtime symbols including `fen_drop`. Both attempts stopped before passing the rehearsal. |
+| Both heap layouts | `399a0ad` uses the heap tag constant, passes matched runtime flags to each application, drops owned HTTP decisions before the next call and checks zero outstanding objects in the RC test. Both wire suites and stream fixtures passed in both modes. [Log](installed/layouts.log) |
+| Installed applications | `399a0ad`, package `g8nqbxzn8kbwf1m10dcf7fn2z1a5d7d4-fenrir-0.1-dev`. The editable installed source had both JS emitters removed. Four persistence fixtures, prover searches and certificates, framed input, HTTP wire and concurrency tests, edited route rebuild and supervised worker and store recovery passed. [Log](installed/apps.log) and [summary with 26 file hashes](installed/summary.json) |
+| Recovery | [Mac](installed/mac-history.json) and [SPT](installed/spt-history.json) matched all 18 events. The summary preserves original temporary paths. [Combined replay](../README.md#combined-replay) checks the archived histories at their current paths, validates the associated timing digests and compares accepted event streams. |
+
+The logs omit ephemeral artifact paths. The summary and both history and timing pairs are unchanged. These runs check selected histories and workloads. They do not establish capacity, service p99 or unbounded delivery.

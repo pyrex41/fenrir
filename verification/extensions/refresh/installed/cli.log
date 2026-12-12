@@ -1,0 +1,61 @@
+standalone profile, adapter diagnostics and capture boundaries passed on both targets
+ok: program.fen: 3 functions, 11 nodes, artifact sha256 0a8480f07df70b51e06fb07c153044d081af72d6dca9c20d8cafdf19c6e2350a
+artifact: 3 functions, 31 nodes, artifact sha256 c382dcfbca1d035455d7b054f228754ab7063aa4b25ac012af3b0f170e2850ca
+PASS concurrent.fen
+macos-arm64: 1 passed, 0 failed
+artifact: 3 functions, 31 nodes, artifact sha256 c382dcfbca1d035455d7b054f228754ab7063aa4b25ac012af3b0f170e2850ca
+recorded macos-arm64-concurrent.json
+exact native observations
+artifact: 3 functions, 11 nodes, artifact sha256 0a8480f07df70b51e06fb07c153044d081af72d6dca9c20d8cafdf19c6e2350a
+recorded macos-arm64-normal.json
+recorded macos-arm64-trap.json
+recorded macos-arm64-outer-trap.json
+exact native observations
+exact native observations
+artifact: 3 functions, 14 nodes, artifact sha256 59580de0543a6a648dc361ff4393cabd01557899c57b599aea9e52ec1dbd4cc5
+recorded macos-arm64-task-trap.json
+exact native observations
+artifact: 3 functions, 31 nodes, artifact sha256 c382dcfbca1d035455d7b054f228754ab7063aa4b25ac012af3b0f170e2850ca
+PASS concurrent.fen
+solo5-arm64-spt: 1 passed, 0 failed
+artifact: 3 functions, 31 nodes, artifact sha256 c382dcfbca1d035455d7b054f228754ab7063aa4b25ac012af3b0f170e2850ca
+recorded solo5-arm64-spt-concurrent.json
+exact native observations
+artifact: 3 functions, 11 nodes, artifact sha256 0a8480f07df70b51e06fb07c153044d081af72d6dca9c20d8cafdf19c6e2350a
+recorded solo5-arm64-spt-normal.json
+recorded solo5-arm64-spt-trap.json
+recorded solo5-arm64-spt-outer-trap.json
+exact native observations
+exact native observations
+artifact: 3 functions, 14 nodes, artifact sha256 59580de0543a6a648dc361ff4393cabd01557899c57b599aea9e52ec1dbd4cc5
+recorded solo5-arm64-spt-task-trap.json
+exact native observations
+exact native observations
+exact native observations
+artifact: 3 functions, 31 nodes, artifact sha256 8238e64d2265340beeb94ad2e71e6f4f0c59bd15b219c43123295565c834c9b4
+exact native observations
+artifact: 3 functions, 31 nodes, artifact sha256 8238e64d2265340beeb94ad2e71e6f4f0c59bd15b219c43123295565c834c9b4
+exact native observations
+macos-arm64 cancel-during-trap.fen pass
+solo5-arm64-spt cancel-during-trap.fen pass
+macos-arm64 discontinue-joins-child.fen pass
+solo5-arm64-spt discontinue-joins-child.fen pass
+macos-arm64 discontinue-pending-resume.fen pass
+solo5-arm64-spt discontinue-pending-resume.fen pass
+macos-arm64 resume-under-perform.fen pass
+solo5-arm64-spt resume-under-perform.fen pass
+macos-arm64 resume-before-perform.fen pass
+solo5-arm64-spt resume-before-perform.fen pass
+macos-arm64 resume-conditional-operand.fen pass
+solo5-arm64-spt resume-conditional-operand.fen pass
+macos-arm64 resume-nested-conditional.fen pass
+solo5-arm64-spt resume-nested-conditional.fen pass
+macos-arm64 resume-conditional-earlier.fen pass
+solo5-arm64-spt resume-conditional-earlier.fen pass
+macos-arm64 resume-conditional-trap.fen pass
+solo5-arm64-spt resume-conditional-trap.fen pass
+quota-children-16 passed portable and native-profile Shen and both ARM64 targets
+quota-children-17 passed portable and native-profile Shen and both ARM64 targets
+quota-handlers-32 passed portable and native-profile Shen and both ARM64 targets
+quota-handlers-33 passed portable and native-profile Shen and both ARM64 targets
+retained-task-handle passed portable and native-profile Shen and both ARM64 targets
