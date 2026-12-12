@@ -52,7 +52,16 @@ def main(out):
     rng=random.Random(SEED)
     xs=list(range(-5,28))+[-(1<<63),-(1<<63)+1,(1<<63)-2,(1<<63)-1]
     xs.extend(rng.randrange(-(1<<63),1<<63) for _ in range(32))
-    (out/"probe.fen").write_text(program(rng))
+    check(out,xs,program(rng),{"Overflow","DivZero","Bounds"},prepare,SEED)
+
+
+def prepare(d,entry,target):
+    emit(d,entry)
+    return ("ordinary","region","fallback","gc")
+
+
+def check(out,xs,source,traps,generate,seed):
+    (out/"probe.fen").write_text(source)
     (out/"inputs.json").write_text(json.dumps(list(map(str,xs))))
     header="static const int64_t inputs[] = {"+",".join(f"(int64_t)0x{x&MASK:016x}ULL" for x in xs)+"};"
     probe=(HERE/"probe.c").read_text().replace('#include "inputs.h"',header).replace('../../runtime/native/heap.h','heap.h')
@@ -63,11 +72,11 @@ def main(out):
     rows=json.loads((out/"model").read_bytes())
     want=[(0,int(v[1])&MASK) if t=="Ok" and v[0]=="int" else
           ({"Overflow":1,"DivZero":2,"Bounds":4}[v],0) for t,v in rows]
-    if len(want)!=len(xs) or set(r[0] for r in want)!={0,1,2,4}:
+    if len(want)!=len(xs) or set(v for t,v in rows if t!="Ok")!=traps or not any(t=="Ok" for t,v in rows):
         raise ValueError("incomplete model coverage")
     print("model",len(xs),"cases",flush=True)
     image=command("docker","image","inspect","--format","{{.Id}}",os.environ["FENRIR_SOLO5_IMAGE"]).strip()
-    report=dict(image=image,seed=SEED,jit=sha(JIT),cpu=SHARED["benchmark_cpu"](),cases=len(xs),builds={},
+    report=dict(image=image,seed=seed,jit=sha(JIT),cpu=SHARED["benchmark_cpu"](),cases=len(xs),builds={},
                 inputs={n:sha(out/n) for n in ("artifact","probe.c","inputs.json","model","probe.fen")})
     baseline=None
     for key,entry in TARGETS.items():
@@ -79,8 +88,7 @@ def main(out):
         for variant,layout in [("ordinary","rc"),("gc","gc")]:
             command("sh",ROOT/"harness/emit-arm64.sh",target,d/"artifact",d/(variant+".s"),
                     "--application",env=dict(env,FENRIR_MEMORY=layout))
-        emit(d,entry)
-        for variant in ("ordinary","region","fallback","gc"):
+        for variant in generate(d,entry,target):
             if key=="mac":
                 runtime=ROOT/"runtime/native"
                 flags=[] if variant=="gc" else ["-DFEN_MEM_RC"]
