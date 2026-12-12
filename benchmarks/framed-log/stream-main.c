@@ -29,7 +29,7 @@ static int write_bytes(int diagnostic, const fen_object *bytes) {
 int stream_process(size_t capacity) {
     // The compiled decoder retains only scalars and aggregate nodes across feeds.
     static struct { fen_object header; unsigned char bytes[65536]; } input = {
-        .header = {.tag = UINT32_MAX, .live = FEN_IMAGE_OBJECT}
+        .header = {.tag = FEN_BYTE_LEAF_TAG, .live = FEN_IMAGE_OBJECT}
     };
     fen_object *state = NULL;
     fen_roots frame;

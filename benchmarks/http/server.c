@@ -100,7 +100,7 @@ static int respond(int fd, request *head, int complete) {
 static void *serve(void *arg) {
     int fd = (int)(intptr_t)arg;
     struct timeval timeout = {.tv_sec = 5};
-    request head = {.leaf = {.tag = UINT32_MAX, .live = FEN_IMAGE_OBJECT}};
+    request head = {.leaf = {.tag = FEN_BYTE_LEAF_TAG, .live = FEN_IMAGE_OBJECT}};
     char buf[8192];
     if (setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof timeout) ||
         setsockopt(fd, SOL_SOCKET, SO_SNDTIMEO, &timeout, sizeof timeout)) goto done;

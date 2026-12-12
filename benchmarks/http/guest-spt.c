@@ -31,7 +31,7 @@ int solo5_app_main(const struct solo5_start_info *info) {
     struct solo5_net_info net;
     if (solo5_net_acquire("input", &input, &net) != SOLO5_R_OK ||
         solo5_net_acquire("output", &output, &net) != SOLO5_R_OK) return 2;
-    head.leaf.tag = UINT32_MAX;
+    head.leaf.tag = FEN_BYTE_LEAF_TAG;
     head.leaf.live = FEN_IMAGE_OBJECT;
     uint32_t frame[2];
     while (read_exact((uint8_t *)frame, sizeof frame)) {
