@@ -1,0 +1,85 @@
+{
+  "builds": {
+    "mac/check": {
+      "decision": {
+        "bit_checker": "4e382b95c5d0b6340d21c909cc1c8bedfe7d2bc91d73af5a02dd8f8056f4bfce",
+        "bits": "7df56d12d1e6f8c67d801a742a2dd4def3dfd1298871521e0b3824c3508e141c",
+        "checker": "c568166e415bef5d0fd28674eed0d080815ef9f06c665498a5122968e3a983d9",
+        "format": "fenrir-region/1",
+        "input": "5e2afb65e43a89a17b3e3ecb29f81be3fa4fe0d5c5f3e1d0763b35381df1d8c9",
+        "memory": "rc",
+        "mode": "required",
+        "ordinary": "5fff392f65be0c7d6c773436b3293055f90d0576a7e551fd58876fbb4ad18cda",
+        "producer": "e845871705dbc923d99de2a09e9890bce89b9861919ae0cc1c25a63e934ee2ab",
+        "profile": "45801a5a720975fc14075ca3bf76f66ffa43855c7613b3e361cd185bc23dc815",
+        "proposal": "d2022ac75eb15ded34255a6cc8a071d9df4883de15809930ce36fa2dd8edac48",
+        "selected": "3ee0161ae242d59cc940a32e7769724f9cad6f912ecc035b2a83c270737457e8",
+        "target": "macos-arm64",
+        "verdict": "checked"
+      },
+      "result": 6,
+      "stamp": "8cda7b9c28b9252a277f9314432e13c4a7e232bfc7fbc9bbb82f42b848bf3ed3"
+    },
+    "mac/search": {
+      "decision": {
+        "bit_checker": "4e382b95c5d0b6340d21c909cc1c8bedfe7d2bc91d73af5a02dd8f8056f4bfce",
+        "bits": "7df56d12d1e6f8c67d801a742a2dd4def3dfd1298871521e0b3824c3508e141c",
+        "checker": "c568166e415bef5d0fd28674eed0d080815ef9f06c665498a5122968e3a983d9",
+        "format": "fenrir-region/1",
+        "input": "367f07d927179b49a0b6fbde235ad20579d2d0926e3fc57a1930e0b6bf1d1ebd",
+        "memory": "rc",
+        "mode": "required",
+        "ordinary": "9dfd42f2a8b870d7c46d4618865fd12c794b2535e32e94670953ad7651f9bd8b",
+        "producer": "e845871705dbc923d99de2a09e9890bce89b9861919ae0cc1c25a63e934ee2ab",
+        "profile": "45801a5a720975fc14075ca3bf76f66ffa43855c7613b3e361cd185bc23dc815",
+        "proposal": "e04339c879f5daf83048c481dc9df1841da9fb4a6e806ef3016628ab77107976",
+        "selected": "4443f89d5ef6a1b42bc159a44ccb14a935ac80ca64fd9fef1211edf69dcb251c",
+        "target": "macos-arm64",
+        "verdict": "checked"
+      },
+      "result": 10,
+      "stamp": "8cda7b9c28b9252a277f9314432e13c4a7e232bfc7fbc9bbb82f42b848bf3ed3"
+    },
+    "spt/check": {
+      "decision": {
+        "bit_checker": "4e382b95c5d0b6340d21c909cc1c8bedfe7d2bc91d73af5a02dd8f8056f4bfce",
+        "bits": "7df56d12d1e6f8c67d801a742a2dd4def3dfd1298871521e0b3824c3508e141c",
+        "checker": "c568166e415bef5d0fd28674eed0d080815ef9f06c665498a5122968e3a983d9",
+        "format": "fenrir-region/1",
+        "input": "5e2afb65e43a89a17b3e3ecb29f81be3fa4fe0d5c5f3e1d0763b35381df1d8c9",
+        "memory": "rc",
+        "mode": "required",
+        "ordinary": "c1e9f7b4513ec1277ae95cabe658a0209257d4f30a93f9b921f2beb75dfeb148",
+        "producer": "e845871705dbc923d99de2a09e9890bce89b9861919ae0cc1c25a63e934ee2ab",
+        "profile": "45801a5a720975fc14075ca3bf76f66ffa43855c7613b3e361cd185bc23dc815",
+        "proposal": "2faec21aaa77f2d10adb409ea5d6225ce0c4e384896a2ffcd6c57753d3890375",
+        "selected": "16529e8368be742f5f14c7d60974c2fcafe97e4912870a475dc2e34e348ad43f",
+        "target": "solo5-arm64-spt",
+        "verdict": "checked"
+      },
+      "result": 6,
+      "stamp": "e353eb42c0548ae0977306ec5ec9c103665df7c6ee53282f421861c4ee23e205"
+    },
+    "spt/search": {
+      "decision": {
+        "bit_checker": "4e382b95c5d0b6340d21c909cc1c8bedfe7d2bc91d73af5a02dd8f8056f4bfce",
+        "bits": "7df56d12d1e6f8c67d801a742a2dd4def3dfd1298871521e0b3824c3508e141c",
+        "checker": "c568166e415bef5d0fd28674eed0d080815ef9f06c665498a5122968e3a983d9",
+        "format": "fenrir-region/1",
+        "input": "367f07d927179b49a0b6fbde235ad20579d2d0926e3fc57a1930e0b6bf1d1ebd",
+        "memory": "rc",
+        "mode": "required",
+        "ordinary": "f2c8c13f5bd0f250f7d5e51c93b1adb5df405e5eae2b291dd6f5f7bcdc734290",
+        "producer": "e845871705dbc923d99de2a09e9890bce89b9861919ae0cc1c25a63e934ee2ab",
+        "profile": "45801a5a720975fc14075ca3bf76f66ffa43855c7613b3e361cd185bc23dc815",
+        "proposal": "87a08b51b07119608c0beb549b5b9a4a73139455e6e9e7a98ef0ff73724b0911",
+        "selected": "b3aafc84e83ea8726e2d06b457202adf587c73c48a271d6aea4420f8c23438a7",
+        "target": "solo5-arm64-spt",
+        "verdict": "checked"
+      },
+      "result": 10,
+      "stamp": "e353eb42c0548ae0977306ec5ec9c103665df7c6ee53282f421861c4ee23e205"
+    }
+  },
+  "package": "/nix/store/an49sw4gbgkdsrcfzg30c3jspw8bdm5n-fenrir-0.1-dev"
+}

@@ -141,3 +141,16 @@ The [measurements](fields/report.json) use one warmup and 24 alternating mixed-s
 | macOS ARM64 | 0.914 | 0.761–0.957 |
 
 **Decision.** The SPT gain is UNKNOWN. Keep this rewrite out of the installed compiler. Next measure a guarded fast path spanning the parent and child, and remove repeated byte helper calls on flat spans. Maintain separate controls for each change. Mac timing here includes process startup.
+
+## Installed opt-in path
+
+On 12 December 2026 [the rebuilt package](region2/installed.json) ran one round of both generated prover sources with `FENRIR_REGION=required` and replayed all four decisions. SPT and macOS each returned 10 for search and 6 for checking. The installation was built from the staged changes in `a6f5809`. Nix flagged the uncommitted tree. The driver compared the installed CLI, region scripts, producer and checker against the working files. The follow-up check matched all four source hashes, typed artifacts, proposals and both assembly prefixes against the earlier timed builds. Each CLI image appended a standalone profile section. The appended bytes were identical before and after selection on that target.
+
+```sh
+set -e
+d=$(nix build --no-link --print-out-paths .#fenrir)
+sh tests/optimization/installed-region.sh "$d" build/prover-profile build/installed-run
+"$d/bin/fenrir-toolchain" python3 tests/optimization/check-installed-region.py "$d" build/installed-run
+```
+
+The opt-in CLI is a validation step. Default standalone and application drivers still use their original lowering. Release elapsed, memory, router and service gates remain open. Use the unmodified installed scorecard after default selection. The direct comparison to compact C above cannot count as the Mac release comparison against Rust.
