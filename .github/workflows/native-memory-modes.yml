@@ -26,6 +26,7 @@ on:
       - 'benchmarks/**'
       - 'verification/extensions/**'
       - 'verification/solo5-speed/**'
+      - 'verification/theorems/**'
       - 'verification/contracts/**'
       - 'verification/decimal/**'
       - 'verification/preservation/**'
@@ -59,6 +60,7 @@ on:
       - 'benchmarks/**'
       - 'verification/extensions/**'
       - 'verification/solo5-speed/**'
+      - 'verification/theorems/**'
       - 'verification/contracts/**'
       - 'verification/decimal/**'
       - 'verification/preservation/**'
@@ -106,6 +108,13 @@ jobs:
           done
           nix develop --no-update-lock-file -c python3 verification/solo5-speed/kernels.py
           nix develop --no-update-lock-file -c python3 tests/optimization/replay-installed-kernels.py 369c9f7
+      - name: Reproduce Shen sequents and THORN proof search on retained Solo5 words
+        run: |
+          kernel=$(nix store prefetch-file --json \
+            --expected-hash 55911dd95b719aa0eaeff8fbd926fcbbb9cfafab04dc01f6e283750b9461e487 \
+            https://github.com/Shen-Language/shen-sources/releases/download/shen-43.7/ShenOSKernel-43.7.tar.gz \
+            | python3 -c 'import json,sys; print(json.load(sys.stdin)["storePath"])')
+          nix develop --no-update-lock-file -c python3 tests/optimization/replay-pairs.py "$kernel"
       - name: Check retained proof inputs and replay recorded scorecards
         run: |
           nix develop --no-update-lock-file -c python3 -m unittest discover -s tests/evidence
