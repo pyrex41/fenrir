@@ -98,3 +98,21 @@ The [second trial](region2/times-20000.json) at `2c018eb` inlined guarded bit pr
 [Replay](../../tests/optimization/replay-region.py) binds the [retained proposals](region2/code.tar.gz) to the original artifact and ordinary assembly in the cross-platform report. Independent checking **followed** timing for this run. Reconstructed assemblies matched the timed inputs byte for byte. New runs check before linking. All 44 [mutations](../../tests/optimization/region-controls.mjs) were rejected. Controls include changed register cycles, stack and arena guards, byte bounds, parity, static and dynamic headers, dependencies and arithmetic overflow. Required refusal, stale selection and exact optional fallback also passed.
 
 **Decision.** Advance the RC experiment to native differential testing. Restrict it to a pure scalar boundary. The stock guest timings clear both individual limits here. Installed qualification, aggregate and memory results remain open.
+
+## Mixed stream attribution
+
+[Linux counters](stream.json), 12 December 2026, measured the 1 MiB mixed workload after verifying each output against the algebraic oracle. The driver compiled the same C reference with the image's ARM64 Linux compiler at `-O2`. It instrumented each emitted basic block in separate untimed builds. The common I/O driver and code inside runtime helpers are excluded. This gives dynamic work estimates. The Solo5 linker and compiler, timings and the installed scorecard remain separate.
+
+| Per eight-byte frame | RC instructions | GC instructions |
+|---|---:|---:|
+| Sum five payload bytes | 246 | 269 |
+| Decode and advance | 161 | 307 |
+| Update group | 159 | 260 |
+| Update pair | 120 | 185 |
+| Whole program including summary | 688 | 1,023 |
+
+C used 71 instructions per frame, including summary. Both Fenrir layouts called the index helper 1,048,576 times. GC also called the root entry helper 394,840 times and the allocator 262,529 times. RC already has an ownership fast path. Prioritize eliminating per-byte calls on checked flat spans and simplifying the unique update path. Reproduce with the locked environment used for prover profiling.
+
+```sh
+"$d/bin/fenrir-toolchain" python3 benchmarks/region/stream.py build/stream-counts
+```
