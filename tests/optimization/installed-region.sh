@@ -7,7 +7,7 @@ mkdir "$work"
 for name in bin/fenrir harness/region.sh tools/aarch64/check-region.mjs backends/arm64/region.shen tools/aarch64/region-image.sh; do
     cmp "$name" "$package/libexec/fenrir/$name"
 done
-export FENRIR_MEMORY=rc FENRIR_NATIVE_BACKEND=shen FENRIR_REGION=required
+export FENRIR_MEMORY=rc FENRIR_NATIVE_BACKEND=shen FENRIR_REGION=required FENRIR_COMPACT=ordinary
 for target in solo5-arm64-spt macos-arm64; do
     for lane in search check; do
         dir=$work/$target-$lane

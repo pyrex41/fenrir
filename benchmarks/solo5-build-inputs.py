@@ -30,7 +30,8 @@ SHEN_PATHS = [p for p in SHARED_PATHS if p not in {
       "backends/arm64/rc-emit.shen", "backends/arm64/region.shen", "backends/arm64/bitset.shen",
       "tools/aarch64/region-image.sh", "tools/aarch64/check-region.mjs", "tools/aarch64/check-bitset.mjs",
       "backends/arm64/byte-prefix.shen", "tools/aarch64/check-prefix.mjs",
-      "harness/region.sh", "harness/span-loop.sh", "harness/prefix.sh"] + [
+      "benchmarks/optimization/compact/propose.shen", "benchmarks/optimization/compact/check.mjs",
+      "benchmarks/optimization/compact/image.mjs", "harness/region.sh", "harness/span-loop.sh", "harness/prefix.sh"] + [
           f"benchmarks/optimization/{phase}/{name}"
           for phase in ("fields","path","sum","span-loop") for name in ("propose.shen","check.mjs")
       ]

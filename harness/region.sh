@@ -34,10 +34,31 @@ if ! node "$root/tools/aarch64/check-region.mjs" select "$stage" "$target" "$mod
     tail -12 "$stage/check.log" >&2
     exit 1
 fi
+compact=${FENRIR_COMPACT:-checked}
+case "$compact" in checked|required|ordinary) ;; *) echo 'invalid FENRIR_COMPACT' >&2; exit 2 ;; esac
+if [ "$target" != solo5-arm64-spt ] || ! grep -q '^checked ' "$stage/check.log"; then
+    if [ "$compact" = required ]; then echo 'compaction needs a checked SPT region' >&2; exit 2; fi
+    compact=ordinary
+fi
+extra=
+if [ "$compact" != ordinary ] && { [ "$compact" = required ] ||
+        grep -Eq '^adrp .*Lbytes|^ldr x.*, \[x.*#|^b LregionJoin' "$stage/part.s"; }; then
+    pass=$root/benchmarks/optimization/compact
+    node "$pass/check.mjs" tokens "$stage"
+    if ! "$jit/bin/shen-jit" script "$pass/propose.shen" "$jit/lib" "$stage/tokens.json" "$stage/compact.json" \
+        </dev/null >"$stage/compact.log" 2>&1; then
+        if [ "$compact" = required ]; then tail -12 "$stage/compact.log" >&2; exit 1; fi
+        printf '[]\n' >"$stage/compact.json"
+    fi
+    node "$pass/image.mjs" select "$stage" "$compact" >"$stage/compact-result.log"
+    mv "$stage/final.json" "$stage/decision.json"
+    mv "$stage/final.s" "$stage/selected.s"
+    extra=compact.json
+fi
 if [ -n "${FENRIR_REGION_EVIDENCE:-}" ]; then
     dest=$FENRIR_REGION_EVIDENCE
     mkdir "$dest"
-    for name in artifact ordinary.s part.s bits.json selected.s decision.json; do
+    for name in artifact ordinary.s part.s bits.json selected.s decision.json $extra; do
         cp "$stage/$name" "$dest/$name"
     done
 fi

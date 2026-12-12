@@ -54,6 +54,9 @@ case ${1:-} in
         exec node "$root/benchmarks/optimization/span-loop/check.mjs" replay "$2" ;;
     verify-region)
         [ "$#" -eq 2 ] || invalid_usage
+        if [ -f "$2/compact.json" ]; then
+            exec node "$root/benchmarks/optimization/compact/image.mjs" replay "$2"
+        fi
         exec node "$root/tools/aarch64/check-region.mjs" replay "$2" ;;
     verify-reuse)
         [ "$#" -eq 2 ] || invalid_usage

@@ -7,6 +7,10 @@ root=$(cd "$(dirname "$0")/../.." && pwd)
 if [ "${FENRIR_REGION:-checked}" != ordinary ]; then
     exec sh "$root/tools/aarch64/region-image.sh" "$@"
 fi
+if [ "${FENRIR_COMPACT:-checked}" = required ]; then
+    echo 'required compaction needs an enabled SPT region' >&2
+    exit 2
+fi
 case ${FENRIR_NATIVE_BACKEND:-shen} in
     shen) exec sh "$root/harness/emit-arm64.sh" "$1" "$2" "$3" "${4:---application}" ;;
     javascript)
