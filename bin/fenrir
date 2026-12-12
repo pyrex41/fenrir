@@ -6,6 +6,7 @@ usage() {
     cat <<'HELP'
 fenrir profile
 fenrir verify-scan DIR
+fenrir prove-carry --kernel ARCHIVE [--buri REPO] [--debs CACHE | --fetch] -o DIR [--replay DIR]
 fenrir elaborate INTERFACE IMPLEMENTATION CLIENT (-o DIR | --replay DIR)
 fenrir protocol LIBRARY SOURCE [-o CERTIFICATE | --replay CERTIFICATE] [--inferences N]
 fenrir synthesize SKETCH -o DIR [--mode inverse|supply|enumerate] [--proposals N] [--fuel N] [--paths N] [--budget N]
@@ -30,6 +31,12 @@ HELP
 invalid_usage() { usage >&2; exit 2; }
 case ${1:-} in
     --help|-h) usage; exit 0 ;;
+    prove-carry)
+        . "$root/harness/jit.sh"
+        FENRIR_SHEN_JIT=$(cd "$jit" && pwd)
+        export FENRIR_SHEN_JIT
+        shift
+        exec python3 "$root/verification/contracts/check.py" "$@" ;;
     verify-scan)
         [ "$#" -eq 2 ] || invalid_usage
         exec node "$root/tools/aarch64/check-scan.mjs" replay "$2" ;;
