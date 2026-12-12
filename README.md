@@ -27,6 +27,15 @@ bin/fenrir compare --target macos-arm64 "$src" --schedule examples/raccoons/band
 
 What would Shen have to change to **feed both raccoons under every schedule**? Adding a second send can deadlock. [Starting Bandit earlier](examples/raccoons/seconds.fen) feeds both in all 110 explored schedules with the same one-slot bag. [Run the four-case experiment and see the proposed language design](docs/design/SHEN_EXTENSIONS.md). It connects library-defined constraints, program synthesis, opaque modules, checked optimizations and proofs about the executable rules.
 
+[Ask Shen to find the program](examples/synthesis/README.md) by choosing the capacity, send count and spawn order. The result includes a reason for every rejected cheaper choice.
+
+```sh
+mkdir -p build
+bin/fenrir synthesize examples/synthesis/breakfast.json -o build/breakfast
+cat build/breakfast/solution.fen
+bin/fenrir synthesize examples/synthesis/breakfast.json --replay build/breakfast
+```
+
 ## How Fenrir is built and checked
 
 The directories are stages of one pipeline. [Walk the repository](docs/WALKTHROUGH.md) is a reading order and a map of those stages. Open [the drawn map](docs/walkthrough.html) in a browser if you want the same path as a picture.
