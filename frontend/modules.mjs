@@ -146,7 +146,8 @@ function library(api,body) {
   }
   for (const [fs,env] of [[spec,exported],[defs,local]]) {
     for (const f of fs) {
-      bindings(f,true);\n      for (const s of f.flat(Infinity)) {
+      bindings(f,true);
+      for (const s of f.flat(Infinity)) {
         if (literals(s)) continue;
         if (s.includes('.')) assert(s.startsWith('Self.') && env.has(s.slice(5)),at(f)+' private or unknown '+s);
         if (s.startsWith('$')) assert(s==='$A'||s==='$e',at(f)+' unbound '+s);
@@ -228,7 +229,8 @@ function imports(lib,client) {
     } else {
       assert(['define','datatype','effect'].includes(f[0]) && typeof f[1]==='string' && !f[1].includes('.'),
         at(f)+' expected an unqualified client declaration');
-      bindings(f);\n      forms.push(f);
+      bindings(f);
+      forms.push(f);
     }
   }
   return {instances,forms};
@@ -304,7 +306,8 @@ function walk(x,fn) {
 
 function infer(dir,lib,client) {
   const sites = [], {result,active} = clientForms(lib,client,sites,true);
-  assert(active.length,'client does not use a module');\n  assert(active.length<=8 && sites.length<=16,'UNKNOWN expected 1..8 used instances and at most 16 traversals');
+  assert(active.length,'client does not use a module');
+  assert(active.length<=8 && sites.length<=16,'UNKNOWN expected 1..8 used instances and at most 16 traversals');
   const probe = [...abstractForms(dir,lib,active),
     ...sites.map(({marker,inst})=>['define',marker,['{','Unit','-->',inst.type],'x','->',[marker,'x']]),...result];
   const file = join(dir,'probe.fen');
@@ -335,7 +338,7 @@ function elaborate(dir,paths) {
   const result = checked(dir,[...defs,...forms]);
   // Positions in the flat program are deterministic, one definition per line.
   const origins = [...meta.map(m=>m.source),...client.forms.filter(f=>f[0]!=='use').map(at)];
-  assert.equal(origins.length,result.source.trimEnd().split('\\n').length);
+  assert.equal(origins.length,result.source.trimEnd().split('\n').length);
   confirm(result.artifact,meta);
   const methods = result.artifact.functions.map(f=>[f.name,f.effects]);
   const rules = new Map();
