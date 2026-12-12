@@ -1,6 +1,6 @@
-# Experimental scalar return regions
+# Checked scalar return regions
 
-This is an opt-in compiler experiment. The default pipeline remains unchanged. Translation validation covers the proposed fragment. Ordinary lowering, the runtime, assembler and linker remain trusted.
+The standalone Shen RC driver now proposes a region by default. Translation validation covers the proposed fragment. Ordinary lowering, the runtime, assembler and linker remain trusted.
 
 For an effect-free fragment with I64 entry and result, lower the original validated expression tree directly in Shen. Nothing allocated by a call returning a scalar can escape through that scalar. Pass fields in registers, preserve the live caller values around non-tail calls and rewind the bump pointer on a scalar return. A tail transfer first resolves parallel copies, including cycles. A constructor holds the runtime's tag, pointer mask and size class. No mutable values, escaped closures, effectful calls or external arguments are supported.
 
@@ -21,7 +21,7 @@ The timing driver links the checked variant, a control that traps if the guard f
 
 ## Compiler controls
 
-The standalone CLI accepts `FENRIR_REGION=ordinary|checked|required`. Omit the setting to run the established driver. With `checked`, unsupported source or rejected proposals retain the original assembly. With `required`, refusal fails the build. Runtime guards always keep the ordinary path available. The optional evidence directory must be new. Replay consumes the saved inputs and compares the reconstructed output and decision hashes. It trusts the supplied ordinary assembly. To check provenance, regenerate it with the pinned compiler or compare against an independently retained ordinary build.
+The standalone CLI accepts `FENRIR_REGION=ordinary|checked|required`. The default is checked. Use ordinary for comparison. With `checked`, unsupported source or rejected proposals retain the original assembly. With `required`, refusal fails the build. Runtime guards always keep the ordinary path available. The optional evidence directory must be new. Replay consumes the saved inputs and compares the reconstructed output and decision hashes. It trusts the supplied ordinary assembly. To check provenance, regenerate it with the pinned compiler or compare against an independently retained ordinary build.
 
 ```sh
 set -e

@@ -39,6 +39,41 @@ def replay(work):
     if [decision[k] for k in ("target","memory","mode","verdict")]!=["solo5-arm64-spt","rc","required","checked"]:
         raise ValueError("unexpected decision")
     subprocess.run(["node",ROOT/"benchmarks/optimization/sum/check.mjs","replay",d],timeout=90,check=True)
+    intervals(report)
+    spans(work/"span",report)
+
+
+def spans(work,previous):
+    here=HERE.parent/"span"
+    tools=ROOT/"benchmarks/optimization/span-loop"
+    timing=json.loads((here/"spt.json").read_bytes())
+    cases=json.loads((here/"cases.json").read_bytes())
+    if (timing["base"]!=sha(HERE/"combined.json") or timing["image"]!=cases["image"]
+            or timing["image"]!=previous["image"] or timing["driver"]!=sha(tools/"run.py")
+            or cases["seed"]!=4835 or cases["cases"]!=12):
+        raise ValueError("different short-loop campaign")
+    for n in ("ordinary.s","mixed.input","mixed.expected","reference"):
+        if timing["files"][n]!=previous["files"][n]:
+            raise ValueError("different comparator input "+n)
+    names=("artifact","ordinary.s","leaves.json","path.json","sum.json","proposal.json","selected.s","decision.json")
+    targets={"solo5-arm64-spt":"span1","macos-arm64":"macos-arm64"}
+    api["unpack"](here/"code.tar.gz",work,[t+"/"+n for t in targets for n in names])
+    for t,label in targets.items():
+        d=work/t
+        for name in names:
+            if t=="solo5-arm64-spt" and timing["files"][name]!=sha(d/name):
+                raise ValueError("changed SPT input "+name)
+            if name in ("artifact","ordinary.s","selected.s","decision.json") and cases["files"][label+"/"+name]!=sha(d/name):
+                raise ValueError("different checked build "+name)
+        decision=json.loads((d/"decision.json").read_bytes())
+        if [decision[k] for k in ("target","memory","mode","verdict")]!=[t,"rc","required","checked"]:
+            raise ValueError("different short-loop decision")
+        subprocess.run(["node",tools/"check.mjs","replay",d],timeout=90,check=True)
+        subprocess.run(["node",tools/"controls.mjs",d],timeout=270,check=True)
+    intervals(timing)
+
+
+def intervals(report):
     modes=["ordinary-stream-main","selected-stream-main","reference"]
     orders=list(itertools.permutations(modes))*4
     random.Random(1147).shuffle(orders)
