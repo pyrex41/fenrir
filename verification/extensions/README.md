@@ -9,7 +9,7 @@ Each row stays open until its exit tests have recorded evidence. A search engine
 | Work | Next implementation and required controls | Status |
 |---|---|---|
 | Synthesis | Start with typed finite grammar holes, inverse constraints, cost order, learned failing inputs and schedules. Audit the four fixed-order breakfast cases and discover a one-slot concurrent solution. Check each cheaper candidate. Replay without synthesis search. | Bounded cases below |
-| Wider synthesis | Generalize to cancellation with a real removed waiter, compare against task-aware generation under equal budgets, solve another application, then search retry histories. | Cancellation and temperature cases below. Retry model below. Generator comparison open |
+| Wider synthesis | Generalize to cancellation with a real removed waiter, compare against task-aware generation under equal budgets, solve another application, then search retry histories. | Bounded cancellation, temperature, retry and C1 comparison below. Forward search UNKNOWN |
 | Library rules | Check private builder operations against fixed primitive transitions. Use sequents for library constraints, affine use, fresh identities and source spans. Reject blanket rules, missing premises, lying wrappers, capture and stale evidence. | Private channel protocol below. Broader use open |
 | Durable cancellation P4 | [Versioned wait contract](../../spec/service/CANCELLATION.md) written. Compare Shen and Maude histories. Inject death, loss, retries, cancellation, digest and tenant changes in OTP and SQLite with both native workers. Inspect restart state and kill three mutants. | Bounded model and host campaign below |
 | Libraries P5 | Qualify names, check interfaces, seal private representations and instantiate reachable generics under profile budgets. Swap two persistent FIFOs beneath unchanged prover and dispatcher clients. Infer traversal effects and test handlers, escape and purity failures. | Bounded results below |
@@ -27,6 +27,7 @@ Record source and tool identities, bounds, exact command, expected and observed 
 | `bbe7001` | [Breakfast](synthesis/breakfast/synthesis.json) | Cost (1 slot, 2 sends, 44 nodes), spawn before filling. Both eat in 110/110 completed paths. | [Program](synthesis/breakfast/solution.fen) |
 | `bbe7001` | [Cancellation](synthesis/cancel/synthesis.json) | Minimum 22 nodes. No explicit yield. Waiter removal in 5/15 paths, only after then 42 in 15/15. | [Program](synthesis/cancel/solution.fen) |
 | `bbe7001` | [Temperature](synthesis/temperature/synthesis.json) | Minimum 7 nodes. 0, 100, −40, 20 map to 32, 212, −40, 68. Two failed candidates constrain five further rejections. | [Program](synthesis/temperature/solution.fen) |
+| `bb74648` | [C1 search comparison](synthesis/tasks/report.json) | Eight proposals per lane, 80 nodes, 300 seconds. Inverse finds two deadlocks in the mutant. Forward completes 2,048 paths and exhausts the path limit on all eight programs. | [22-node case](synthesis/tasks/inverse-5.json) and [24-node case](synthesis/tasks/inverse-7.json) |
 | `1194015` | [Synthesis controls](../../tests/synthesis/synthesis.test.mjs) | 6/6 groups passed on the serial rerun. The initial attempt timed out in two groups. | [TAP](synthesis/tests.tap) |
 | `f3e547f` | [Private builder](../../examples/protocols/README.md) | Four transitions, occupancy 0 → 1 → 2, then publish. Model input 0 returned two doughnuts in 112 transitions. All six protocol groups passed. | [Certificate](protocol/bakery.json) and [TAP](protocol/tests.tap) |
 | `f3e547f` | Private builder native runs | macOS and Solo5, RC and GC. All four images returned two doughnuts. | [Receipts](protocol) |
@@ -164,6 +165,25 @@ The [paired router measurements](scans/report.json) use the original 27 HTTP hea
 
 This measures two verified scan insertions relative to the same compiler with the pass disabled. It leaves instruction semantics, other lowering and the full application scorecard open.
 
+## Task-aware generator comparison
+
+On 12 December 2026 the [comparison runner](../../tests/synthesis/task-comparison.mjs) used the original [C1 generator](../../tools/tc1/task-generate.mjs) with seeds 1 through 8 and the complete eight-element [scope sketch](../../examples/synthesis/cancel.json). Both lanes get five minutes, eight attempts, at most 80 nodes per artifact and the same 1,000-step, 256-path, 50,000-transition bounds per exploration. They pass through the byte validator, Shen structural checks, derivation search and fixed typing checker. Inverse search also pays for source elaboration. The instrumented production explorer records consecutive transition rule pairs. It retains the original scheduler and transition functions.
+
+The target requires the same child's blocked receive and removal on the same channel, followed by abandonment of its owning scope without further emissions by that child. For candidates reaching the target the runner drops child cancellation on scope abandonment in an isolated Shen model. A mutant observation counts as a failure only if the baseline exploration completes and excludes that observation.
+
+| Generator | Attempts | Fully explored programs | Completed paths | Rules / adjacent pairs | First failure | Smallest failure |
+|---|---:|---:|---:|---:|---:|---:|
+| Inverse | 8, including 6 checked prunes | 2 | 45 | 14 / 36 | 3.361 s | 22 nodes within this sketch |
+| Forward | 8 | 0 | 2,048 | 17 / 78 | UNKNOWN | UNKNOWN |
+
+Removing a yield takes the 24-node failing instance to 22 nodes. The model always emits `after` and returns 42. The mutant can deadlock. The forward generator covers more transitions. Its explicit discontinue template spawns a child returning a constant, so this experiment strongly favors the inverse grammar for this particular goal. All eight forward candidates reached the path limit. Neither the timings nor an exhausted budget establish a general efficiency ranking.
+
+The second run reproduced all non-timing results and both witness files byte for byte. Use a new output directory to rerun the two generators, both validators and the mutant.
+
+```sh
+node tests/synthesis/task-comparison.mjs build/task-replay verification/extensions/synthesis/tasks
+```
+
 ## Next steps
 
-Continue the task-aware forward-generator comparison, ownership rewrite and proof through Búri. Rerun affected milestones after compiler changes.
+Extend the cancellation grammar, ownership rewrite and proof through Búri. Rerun affected milestones after compiler changes.

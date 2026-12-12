@@ -1,0 +1,664 @@
+{
+  "limits": {
+    "ms": 300000,
+    "attempts": 8,
+    "nodes": 80,
+    "seed": 1
+  },
+  "bounds": {
+    "fuel": "1000",
+    "paths": "256",
+    "budget": "50000",
+    "integer": "0"
+  },
+  "identity": "0de9bdad333b81721181c9efcaf8b16c4d9dbcde0352fa8c127f03a22e1e4dff",
+  "jit": "b3ba966c117636709fe5ed96a8f20cb8db3fa700f80264c803387969e149d96b",
+  "mutation": "(define tm.scope-abort-rec\n  M [task I | _] N [scope S Ow P R Ch Fd Fs W] Reason ->\n    (let Requests (tm.request-all (tm.put-scope [scope S Ow joining Reason Ch Fd Fs W] M) I (if (= Reason abandon) [] Ch) [])\n      (tm.result (tm.continue (hd Requests) I [join] runnable) (tm.scope-site N scope-abort) (hd (tl Requests)) true)))\n\n",
+  "lanes": [
+    {
+      "lane": "inverse",
+      "rows": [
+        {
+          "i": 0,
+          "verdict": "PRUNED",
+          "env": [
+            [
+              "work",
+              "yield"
+            ],
+            [
+              "pause",
+              "none"
+            ],
+            [
+              "end",
+              "resume"
+            ]
+          ],
+          "prune": [
+            "no-waiter-removal",
+            "yield",
+            "resume"
+          ]
+        },
+        {
+          "i": 1,
+          "verdict": "PRUNED",
+          "env": [
+            [
+              "work",
+              "yield"
+            ],
+            [
+              "pause",
+              "none"
+            ],
+            [
+              "end",
+              "discontinue"
+            ]
+          ],
+          "prune": [
+            "no-waiter-removal",
+            "yield",
+            "discontinue"
+          ]
+        },
+        {
+          "i": 2,
+          "verdict": "PRUNED",
+          "env": [
+            [
+              "work",
+              "yield"
+            ],
+            [
+              "pause",
+              "yield"
+            ],
+            [
+              "end",
+              "resume"
+            ]
+          ],
+          "prune": [
+            "no-waiter-removal",
+            "yield",
+            "resume"
+          ]
+        },
+        {
+          "i": 3,
+          "verdict": "PRUNED",
+          "env": [
+            [
+              "work",
+              "yield"
+            ],
+            [
+              "pause",
+              "yield"
+            ],
+            [
+              "end",
+              "discontinue"
+            ]
+          ],
+          "prune": [
+            "no-waiter-removal",
+            "yield",
+            "discontinue"
+          ]
+        },
+        {
+          "i": 4,
+          "verdict": "PRUNED",
+          "env": [
+            [
+              "work",
+              "receive"
+            ],
+            [
+              "pause",
+              "none"
+            ],
+            [
+              "end",
+              "resume"
+            ]
+          ],
+          "prune": [
+            "no-waiter-removal",
+            "receive",
+            "resume"
+          ]
+        },
+        {
+          "i": 5,
+          "verdict": "MUTANT_KILLED",
+          "env": [
+            [
+              "work",
+              "receive"
+            ],
+            [
+              "pause",
+              "none"
+            ],
+            [
+              "end",
+              "discontinue"
+            ]
+          ],
+          "prune": [],
+          "nodes": 22,
+          "artifact": "d6aa7b9cc5de1dc72aff4eeb95e8b97b999eecf8283c4774019e4bc80f4c893b",
+          "complete": true,
+          "paths": 15,
+          "transitions": "346",
+          "waiter": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "mutant_paths": 6,
+          "mutant_complete": true,
+          "elapsed_ms": 3361
+        },
+        {
+          "i": 6,
+          "verdict": "PRUNED",
+          "env": [
+            [
+              "work",
+              "receive"
+            ],
+            [
+              "pause",
+              "yield"
+            ],
+            [
+              "end",
+              "resume"
+            ]
+          ],
+          "prune": [
+            "no-waiter-removal",
+            "receive",
+            "resume"
+          ]
+        },
+        {
+          "i": 7,
+          "verdict": "MUTANT_KILLED",
+          "env": [
+            [
+              "work",
+              "receive"
+            ],
+            [
+              "pause",
+              "yield"
+            ],
+            [
+              "end",
+              "discontinue"
+            ]
+          ],
+          "prune": [],
+          "nodes": 24,
+          "artifact": "4c2506b0198209511276a2e1029f47ee7ab8c147daf8de9bc583693f7603bd1d",
+          "complete": true,
+          "paths": 30,
+          "transitions": "701",
+          "waiter": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "mutant_paths": 10,
+          "mutant_complete": true,
+          "elapsed_ms": 5967
+        }
+      ],
+      "deadline": false,
+      "first_failure_ms": 3361,
+      "smallest_observed_nodes": 22,
+      "minimum_in_sketch": {
+        "nodes": 22,
+        "env": [
+          [
+            "work",
+            "receive"
+          ],
+          [
+            "pause",
+            "none"
+          ],
+          [
+            "end",
+            "discontinue"
+          ]
+        ],
+        "i": 5,
+        "reduced_from": [
+          7
+        ]
+      },
+      "elapsed_ms": 5967,
+      "attempts": 8,
+      "complete": 2,
+      "completed_paths": 45,
+      "rules": [
+        "AbandonFrame",
+        "ClauseExitReturn",
+        "CollectReturn",
+        "DiscontinueReturn",
+        "Dispatch",
+        "Join",
+        "LetReturn",
+        "Ready",
+        "ScopeAbort",
+        "ScopeClose",
+        "TaskStart",
+        "Terminate",
+        "UnwindFrame",
+        "Wake"
+      ],
+      "rule_pairs": [
+        "AbandonFrame -> DiscontinueReturn",
+        "ClauseExitReturn -> ScopeClose",
+        "CollectReturn -> Ready",
+        "DiscontinueReturn -> LetReturn",
+        "Dispatch -> ClauseExitReturn",
+        "Dispatch -> CollectReturn",
+        "Dispatch -> Dispatch",
+        "Dispatch -> Ready",
+        "Join -> AbandonFrame",
+        "Join -> Dispatch",
+        "Join -> Join",
+        "Join -> TaskStart",
+        "Join -> Terminate",
+        "Join -> UnwindFrame",
+        "Join -> Wake",
+        "LetReturn -> Dispatch",
+        "Ready -> Dispatch",
+        "Ready -> Join",
+        "Ready -> LetReturn",
+        "Ready -> ScopeAbort",
+        "Ready -> TaskStart",
+        "Ready -> UnwindFrame",
+        "ScopeAbort -> Dispatch",
+        "ScopeAbort -> Join",
+        "ScopeAbort -> TaskStart",
+        "ScopeAbort -> Wake",
+        "ScopeClose -> Join",
+        "TaskStart -> Dispatch",
+        "TaskStart -> Join",
+        "TaskStart -> LetReturn",
+        "TaskStart -> UnwindFrame",
+        "Terminate -> Join",
+        "UnwindFrame -> ScopeAbort",
+        "UnwindFrame -> UnwindFrame",
+        "Wake -> Join",
+        "Wake -> UnwindFrame"
+      ],
+      "verdict": "MUTANT_KILLED"
+    },
+    {
+      "lane": "forward",
+      "rows": [
+        {
+          "i": 0,
+          "verdict": "UNKNOWN",
+          "seed": 1,
+          "shape": [
+            "1:trap",
+            "1:send",
+            "1:emit",
+            "2:newchan",
+            "2:handler",
+            "2:handler",
+            "3:await",
+            "3:receive",
+            "3:trap"
+          ],
+          "nodes": 61,
+          "artifact": "163881bf57d149c9c8d5ebb13c112c6c582c2ac64da685b692aa3cc8152c3e4a",
+          "complete": false,
+          "paths": 256,
+          "transitions": "2218"
+        },
+        {
+          "i": 1,
+          "verdict": "UNKNOWN",
+          "seed": 2,
+          "shape": [
+            "1:close",
+            "1:trap",
+            "2:close",
+            "2:send",
+            "0:emit"
+          ],
+          "nodes": 30,
+          "artifact": "bee57b94df7262a91caa87cff4856e5401e614b08b34ae78e6d733b0b7aa61d9",
+          "complete": false,
+          "paths": 256,
+          "transitions": "2949"
+        },
+        {
+          "i": 2,
+          "verdict": "UNKNOWN",
+          "seed": 3,
+          "shape": [
+            "1:handler",
+            "1:close",
+            "2:emit",
+            "3:abandon",
+            "3:abandon",
+            "3:await",
+            "0:receive",
+            "0:await"
+          ],
+          "nodes": 78,
+          "artifact": "390e64a67521e5a99b839f3854a275bf2d3387ba8142bbda8196022038002b12",
+          "complete": false,
+          "paths": 256,
+          "transitions": "8744"
+        },
+        {
+          "i": 3,
+          "verdict": "UNKNOWN",
+          "seed": 4,
+          "shape": [
+            "1:yield",
+            "1:emit",
+            "2:emit",
+            "2:send",
+            "2:emit"
+          ],
+          "nodes": 28,
+          "artifact": "64eff086c1ac0880162b8211c075676a15984ad49f76affbd48064c34223f9ca",
+          "complete": false,
+          "paths": 256,
+          "transitions": "4419"
+        },
+        {
+          "i": 4,
+          "verdict": "UNKNOWN",
+          "seed": 5,
+          "shape": [
+            "1:abandon",
+            "1:receive",
+            "2:handler",
+            "0:emit",
+            "0:await"
+          ],
+          "nodes": 50,
+          "artifact": "c955f68160757c6e3c6f28772e4fd77604e1825dbda5e08660039aeaf918451f",
+          "complete": false,
+          "paths": 256,
+          "transitions": "5089"
+        },
+        {
+          "i": 5,
+          "verdict": "UNKNOWN",
+          "seed": 6,
+          "shape": [
+            "1:send",
+            "1:send",
+            "1:newchan",
+            "2:scope",
+            "21:send",
+            "2:await",
+            "2:send",
+            "2:cancel",
+            "3:handler",
+            "0:await"
+          ],
+          "nodes": 67,
+          "artifact": "db5959995016bdb477b356a87c92d21631ae1892c49a09b96eed2d39e57a941d",
+          "complete": false,
+          "paths": 256,
+          "transitions": "4649"
+        },
+        {
+          "i": 6,
+          "verdict": "UNKNOWN",
+          "seed": 7,
+          "shape": [
+            "1:scope",
+            "11:yield",
+            "1:receive",
+            "1:send",
+            "2:handler",
+            "2:scope",
+            "21:send",
+            "2:await",
+            "0:emit"
+          ],
+          "nodes": 60,
+          "artifact": "6f1ccb035468f3d48644dcaa4e469fcf476938924c1d6c9c3610c2af351b7219",
+          "complete": false,
+          "paths": 256,
+          "transitions": "3591"
+        },
+        {
+          "i": 7,
+          "verdict": "UNKNOWN",
+          "seed": 8,
+          "shape": [
+            "1:send",
+            "2:close"
+          ],
+          "nodes": 21,
+          "artifact": "962f7f8e3a5a2885f842890cfbb662f32fd0a65c4fcb9d2d13bfca00ce32550a",
+          "complete": false,
+          "paths": 256,
+          "transitions": "3200"
+        }
+      ],
+      "deadline": false,
+      "first_failure_ms": null,
+      "smallest_observed_nodes": null,
+      "elapsed_ms": 7994,
+      "attempts": 8,
+      "complete": 0,
+      "completed_paths": 2048,
+      "rules": [
+        "AbandonFrame",
+        "ClauseExitReturn",
+        "ClauseReturn",
+        "CollectReturn",
+        "DiscontinueReturn",
+        "Dispatch",
+        "HandleReturn",
+        "Join",
+        "LetReturn",
+        "MatchReturn",
+        "Ready",
+        "ScopeAbort",
+        "ScopeClose",
+        "TaskStart",
+        "Terminate",
+        "UnwindFrame",
+        "Wake"
+      ],
+      "rule_pairs": [
+        "AbandonFrame -> DiscontinueReturn",
+        "AbandonFrame -> ScopeAbort",
+        "ClauseExitReturn -> LetReturn",
+        "ClauseReturn -> CollectReturn",
+        "CollectReturn -> Dispatch",
+        "CollectReturn -> Ready",
+        "DiscontinueReturn -> LetReturn",
+        "Dispatch -> ClauseExitReturn",
+        "Dispatch -> CollectReturn",
+        "Dispatch -> Dispatch",
+        "Dispatch -> HandleReturn",
+        "Dispatch -> LetReturn",
+        "Dispatch -> Ready",
+        "Dispatch -> ScopeClose",
+        "Dispatch -> TaskStart",
+        "Dispatch -> Terminate",
+        "HandleReturn -> LetReturn",
+        "HandleReturn -> ScopeClose",
+        "Join -> AbandonFrame",
+        "Join -> Dispatch",
+        "Join -> Join",
+        "Join -> LetReturn",
+        "Join -> MatchReturn",
+        "Join -> ScopeAbort",
+        "Join -> ScopeClose",
+        "Join -> TaskStart",
+        "Join -> Terminate",
+        "Join -> UnwindFrame",
+        "Join -> Wake",
+        "LetReturn -> Dispatch",
+        "MatchReturn -> Dispatch",
+        "Ready -> AbandonFrame",
+        "Ready -> ClauseReturn",
+        "Ready -> Dispatch",
+        "Ready -> HandleReturn",
+        "Ready -> Join",
+        "Ready -> LetReturn",
+        "Ready -> MatchReturn",
+        "Ready -> ScopeAbort",
+        "Ready -> TaskStart",
+        "Ready -> Terminate",
+        "Ready -> UnwindFrame",
+        "Ready -> Wake",
+        "ScopeAbort -> Dispatch",
+        "ScopeAbort -> Join",
+        "ScopeAbort -> LetReturn",
+        "ScopeAbort -> ScopeAbort",
+        "ScopeAbort -> TaskStart",
+        "ScopeAbort -> Terminate",
+        "ScopeAbort -> UnwindFrame",
+        "ScopeClose -> Join",
+        "TaskStart -> AbandonFrame",
+        "TaskStart -> Dispatch",
+        "TaskStart -> Join",
+        "TaskStart -> LetReturn",
+        "TaskStart -> MatchReturn",
+        "TaskStart -> ScopeAbort",
+        "TaskStart -> TaskStart",
+        "TaskStart -> Terminate",
+        "TaskStart -> UnwindFrame",
+        "Terminate -> AbandonFrame",
+        "Terminate -> Dispatch",
+        "Terminate -> Join",
+        "Terminate -> LetReturn",
+        "Terminate -> MatchReturn",
+        "Terminate -> ScopeAbort",
+        "Terminate -> TaskStart",
+        "Terminate -> Terminate",
+        "Terminate -> UnwindFrame",
+        "Terminate -> Wake",
+        "UnwindFrame -> ScopeAbort",
+        "UnwindFrame -> UnwindFrame",
+        "Wake -> Join",
+        "Wake -> LetReturn",
+        "Wake -> MatchReturn",
+        "Wake -> TaskStart",
+        "Wake -> Terminate",
+        "Wake -> UnwindFrame"
+      ],
+      "verdict": "UNKNOWN"
+    }
+  ]
+}

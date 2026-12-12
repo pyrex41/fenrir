@@ -1,0 +1,667 @@
+{
+  "program": {
+    "contract_version": "tc1-draft-1",
+    "datatypes": [],
+    "effects": [
+      {
+        "name": "Stop",
+        "operations": [
+          {
+            "argument_type": "I64",
+            "name": "stop",
+            "result_type": "I64"
+          }
+        ]
+      }
+    ],
+    "entry": "main",
+    "functions": [
+      {
+        "argument_type": "I64",
+        "body": [
+          "let",
+          "2",
+          "3",
+          [
+            "channel",
+            "4",
+            "I64",
+            "1"
+          ],
+          [
+            "handle",
+            "5",
+            "Stop",
+            [
+              [
+                "stop",
+                "26",
+                "27",
+                [
+                  "let",
+                  "28",
+                  "29",
+                  [
+                    "discontinue",
+                    "30",
+                    "27"
+                  ],
+                  [
+                    "let",
+                    "31",
+                    "32",
+                    [
+                      "emit",
+                      "33",
+                      "after",
+                      [
+                        "var",
+                        "34",
+                        "26"
+                      ]
+                    ],
+                    [
+                      "int",
+                      "35",
+                      "42"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "scope",
+              "6",
+              [
+                "let",
+                "7",
+                "8",
+                [
+                  "spawn",
+                  "9",
+                  [
+                    "lambda",
+                    "10",
+                    "11",
+                    "Unit",
+                    "I64",
+                    [
+                      "Channel",
+                      "Emit"
+                    ],
+                    [],
+                    [
+                      "let",
+                      "12",
+                      "13",
+                      [
+                        "receive",
+                        "14",
+                        [
+                          "var",
+                          "15",
+                          "3"
+                        ]
+                      ],
+                      [
+                        "let",
+                        "16",
+                        "17",
+                        [
+                          "emit",
+                          "18",
+                          "child",
+                          [
+                            "int",
+                            "19",
+                            "7"
+                          ]
+                        ],
+                        [
+                          "int",
+                          "20",
+                          "9"
+                        ]
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "let",
+                  "21",
+                  "22",
+                  [
+                    "yield",
+                    "23"
+                  ],
+                  [
+                    "perform",
+                    "24",
+                    "Stop",
+                    "stop",
+                    [
+                      "var",
+                      "25",
+                      "1"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "effects": [
+          "Channel",
+          "Emit",
+          "Task"
+        ],
+        "id": "0",
+        "name": "main",
+        "parameter_id": "1",
+        "result_type": "I64"
+      }
+    ],
+    "input_schema": {
+      "type": "I64"
+    },
+    "module": "solution",
+    "schema_version": "tc1-task-demo/1",
+    "slice": "TC1-C1",
+    "source_map": [
+      {
+        "column": "1",
+        "file": "solution.fen",
+        "id": "0",
+        "line": "2"
+      },
+      {
+        "column": "8",
+        "file": "solution.fen",
+        "id": "2",
+        "line": "3"
+      },
+      {
+        "column": "15",
+        "file": "solution.fen",
+        "id": "4",
+        "line": "3"
+      },
+      {
+        "column": "10",
+        "file": "solution.fen",
+        "id": "5",
+        "line": "4"
+      },
+      {
+        "column": "12",
+        "file": "solution.fen",
+        "id": "6",
+        "line": "6"
+      },
+      {
+        "column": "19",
+        "file": "solution.fen",
+        "id": "7",
+        "line": "6"
+      },
+      {
+        "column": "31",
+        "file": "solution.fen",
+        "id": "9",
+        "line": "6"
+      },
+      {
+        "column": "38",
+        "file": "solution.fen",
+        "id": "10",
+        "line": "6"
+      },
+      {
+        "column": "61",
+        "file": "solution.fen",
+        "id": "12",
+        "line": "6"
+      },
+      {
+        "column": "61",
+        "file": "solution.fen",
+        "id": "14",
+        "line": "6"
+      },
+      {
+        "column": "70",
+        "file": "solution.fen",
+        "id": "15",
+        "line": "6"
+      },
+      {
+        "column": "73",
+        "file": "solution.fen",
+        "id": "16",
+        "line": "6"
+      },
+      {
+        "column": "73",
+        "file": "solution.fen",
+        "id": "18",
+        "line": "6"
+      },
+      {
+        "column": "87",
+        "file": "solution.fen",
+        "id": "19",
+        "line": "6"
+      },
+      {
+        "column": "90",
+        "file": "solution.fen",
+        "id": "20",
+        "line": "6"
+      },
+      {
+        "column": "25",
+        "file": "solution.fen",
+        "id": "21",
+        "line": "7"
+      },
+      {
+        "column": "25",
+        "file": "solution.fen",
+        "id": "23",
+        "line": "7"
+      },
+      {
+        "column": "31",
+        "file": "solution.fen",
+        "id": "24",
+        "line": "7"
+      },
+      {
+        "column": "50",
+        "file": "solution.fen",
+        "id": "25",
+        "line": "7"
+      },
+      {
+        "column": "31",
+        "file": "solution.fen",
+        "id": "28",
+        "line": "5"
+      },
+      {
+        "column": "31",
+        "file": "solution.fen",
+        "id": "30",
+        "line": "5"
+      },
+      {
+        "column": "47",
+        "file": "solution.fen",
+        "id": "31",
+        "line": "5"
+      },
+      {
+        "column": "47",
+        "file": "solution.fen",
+        "id": "33",
+        "line": "5"
+      },
+      {
+        "column": "61",
+        "file": "solution.fen",
+        "id": "34",
+        "line": "5"
+      },
+      {
+        "column": "64",
+        "file": "solution.fen",
+        "id": "35",
+        "line": "5"
+      }
+    ]
+  },
+  "witness": {
+    "choices": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "execution": "Completed",
+    "detail": [
+      "Ok",
+      [
+        "int",
+        "42"
+      ]
+    ],
+    "events": [
+      {
+        "kind": "Channel",
+        "task": "0",
+        "channel": "0",
+        "capacity": "1"
+      },
+      {
+        "kind": "ScopeEnter",
+        "task": "0",
+        "scope": "1"
+      },
+      {
+        "kind": "Spawn",
+        "task": "0",
+        "child": "1",
+        "scope": "1",
+        "child_scope": "2"
+      },
+      {
+        "kind": "Yield",
+        "task": "0"
+      },
+      {
+        "kind": "Receive",
+        "task": "1",
+        "channel": "0"
+      },
+      {
+        "kind": "ReceiveWait",
+        "task": "1",
+        "channel": "0"
+      },
+      {
+        "kind": "CancelRequest",
+        "task": "0",
+        "target": "1",
+        "new_request": true
+      },
+      {
+        "kind": "ReceiveRemoved",
+        "task": "1",
+        "channel": "0"
+      },
+      {
+        "kind": "CancelEffective",
+        "task": "1"
+      },
+      {
+        "kind": "ScopeExit",
+        "task": "1",
+        "scope": "2",
+        "outcome": [
+          "Cancelled"
+        ]
+      },
+      {
+        "kind": "Termination",
+        "task": "1",
+        "outcome": [
+          "Cancelled"
+        ]
+      },
+      {
+        "kind": "ScopeExit",
+        "task": "0",
+        "scope": "1",
+        "outcome": [
+          "Abandoned"
+        ]
+      },
+      {
+        "kind": "Emit",
+        "task": "0",
+        "label": "after",
+        "value": [
+          "int",
+          "0"
+        ]
+      },
+      {
+        "kind": "ScopeExit",
+        "task": "0",
+        "scope": "0",
+        "outcome": [
+          "Ok",
+          [
+            "int",
+            "42"
+          ]
+        ]
+      },
+      {
+        "kind": "Termination",
+        "task": "0",
+        "outcome": [
+          "Ok",
+          [
+            "int",
+            "42"
+          ]
+        ]
+      }
+    ],
+    "rules": [
+      "Dispatch",
+      "Dispatch",
+      "Ready",
+      "LetReturn",
+      "Dispatch",
+      "Dispatch",
+      "Dispatch",
+      "Dispatch",
+      "Dispatch",
+      "CollectReturn",
+      "Ready",
+      "LetReturn",
+      "Dispatch",
+      "Dispatch",
+      "Ready",
+      "TaskStart",
+      "Dispatch",
+      "Dispatch",
+      "Dispatch",
+      "CollectReturn",
+      "Ready",
+      "LetReturn",
+      "Dispatch",
+      "Dispatch",
+      "CollectReturn",
+      "Ready",
+      "Dispatch",
+      "Dispatch",
+      "Ready",
+      "ScopeAbort",
+      "Join",
+      "Wake",
+      "UnwindFrame",
+      "UnwindFrame",
+      "ScopeAbort",
+      "Join",
+      "Terminate",
+      "Join",
+      "AbandonFrame",
+      "DiscontinueReturn",
+      "LetReturn",
+      "Dispatch",
+      "Dispatch",
+      "Dispatch",
+      "CollectReturn",
+      "Ready",
+      "LetReturn",
+      "Dispatch",
+      "ClauseExitReturn",
+      "ScopeClose",
+      "Join",
+      "Terminate"
+    ]
+  },
+  "failure": {
+    "choices": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1"
+    ],
+    "execution": "Deadlock",
+    "detail": [
+      {
+        "task": "0",
+        "join": "1"
+      },
+      {
+        "task": "1",
+        "receive": "0"
+      }
+    ],
+    "events": [
+      {
+        "kind": "Channel",
+        "task": "0",
+        "channel": "0",
+        "capacity": "1"
+      },
+      {
+        "kind": "ScopeEnter",
+        "task": "0",
+        "scope": "1"
+      },
+      {
+        "kind": "Spawn",
+        "task": "0",
+        "child": "1",
+        "scope": "1",
+        "child_scope": "2"
+      },
+      {
+        "kind": "Yield",
+        "task": "0"
+      },
+      {
+        "kind": "Receive",
+        "task": "1",
+        "channel": "0"
+      },
+      {
+        "kind": "ReceiveWait",
+        "task": "1",
+        "channel": "0"
+      }
+    ],
+    "rules": [
+      "Dispatch",
+      "Dispatch",
+      "Ready",
+      "LetReturn",
+      "Dispatch",
+      "Dispatch",
+      "Dispatch",
+      "Dispatch",
+      "Dispatch",
+      "CollectReturn",
+      "Ready",
+      "LetReturn",
+      "Dispatch",
+      "Dispatch",
+      "Ready",
+      "LetReturn",
+      "Dispatch",
+      "Dispatch",
+      "CollectReturn",
+      "Ready",
+      "Dispatch",
+      "Dispatch",
+      "Ready",
+      "ScopeAbort",
+      "Join",
+      "TaskStart",
+      "Dispatch",
+      "Dispatch",
+      "Dispatch",
+      "CollectReturn",
+      "Ready"
+    ]
+  },
+  "allowed": [
+    {
+      "exit": "0",
+      "lines": [
+        "emit \"after\": 0 (task 0)",
+        "42"
+      ]
+    }
+  ]
+}
