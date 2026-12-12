@@ -1012,7 +1012,7 @@
   "image": "ubuntu@sha256:78d4744ead1f5b19b04d0df558ab182a5300903900755e515b2ca4d10eb2044d",
   "jit": {
     "VERSION": "29d707027ad99264288617ab4835a3704d6c95f9398523c5494206c942be6f11",
-    "bin/shen-jit": "b3ba966c117636709fe5ed96a8f20cb8db3fa700f80264c803387969e149d96b",
+    "bin/shen-jit": "7cefe322dd52be290864e0b24bee8ff867b68a847878e160d44f8ac2d67f4508",
     "lib/json.shen": "27cca11d2783148df7d956374ce7ecb17796275ae307bf78c02e86a29aa3f152",
     "lib/json.shenmod": "dde2d9dddc5273e6615aab317e25ea814b209639615799a73370f1d67b2e934e"
   },
@@ -1037,7 +1037,7 @@
   "rawShape": "rejected body-shape",
   "sources": {
     "flake.lock": "e08fc17c063fe6af2d9612db9a2a4278c1a5858740060d28616b37c731e3a97b",
-    "flake.nix": "8b461fafda03fc9de488d0dfb053ffdc5df0ec85c03a5500538edc5904deb0af",
+    "flake.nix": "d50b1403985ceeea99052f5f474df9ffd9d20f5f8bdbac54b9d424cea85926c8",
     "models/tc0/i64.shen": "e8d2bda7edaeb29c20b1f9d01ef54d39bbaa5a36cab6bf9605e7de9f5d933641",
     "models/tc0/pure-call-machine.shen": "c9a400a03e4f7f24ccd01dba4ab52919be461b11724a0b18e604ebc516be45dc",
     "verification/contracts/Carry.v": "3ea5feb89cb3e0e10ac01a7ac7f28b2e51a1d36ce6ed51cd51bf4598458d0bc7",

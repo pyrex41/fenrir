@@ -1,0 +1,46 @@
+{
+  "base": "da55f9143b25a29a422fdccfb2dcc24ccfa1021c16cf8c9d713413ac42b2dc58",
+  "carryLowering": "proper digits, carry 0 or 1, unbounded stack and heap",
+  "closed": 8,
+  "coqchk": [
+    "Branches",
+    "Storage",
+    "AddFlag",
+    "Fragment",
+    "Transport"
+  ],
+  "format": "fenrir-side-lemmas-v1",
+  "obligations": {
+    "arm64Preservation": "OPEN",
+    "dynamicUse": "OPEN",
+    "ownership": "OPEN"
+  },
+  "outputs": {
+    "Assembly.v": "fe65a1e73f5f8df78c2e57d09e5b669e1564810638722585dae50b9a494d5b7f",
+    "SideTerms.v": "f7e67d461b5df1c623ecbed5b567a67957150f2c9271ab09b7b3037f49cb2d2e",
+    "expression.s": "79714cac7bd11867dd4f065b82743373166fcdc7eec4d7acfdb02c57acef179f",
+    "invert/Assembly.v": "e33ed16a3b3e6a34d854f90d26aee4706729646a82590fb51a5ed9b90efa7ab0",
+    "invert/failure.log": "112b20e082bb8e0e801d4e64cf40dffd653ad030d5e4bcc1568a9d1ab8d2895d",
+    "managed.s": "50701858bd36bfdf5656c316f3469055f83d8b8542f0d454f1aa37014343695b",
+    "side.json": "21f37a9c12768350f150dd53429e4fd3c36eca76b00e5a2848a103d155729d20",
+    "standalone.s": "06f06ab8498ed091f9a83d4556ca2376c01e5d6013842126c0ee13ec81354b09"
+  },
+  "sources": {
+    "backends/arm64/handlers.shen": "088772fcab2ca15a60a21088cf75691e2b2ba3ef83fbedaca8bea706a3c3764b",
+    "backends/arm64/perceus.shen": "49386f7bb48369e8c792944f1d9ac38281e50060deb386f459cf6be9eb9b0156",
+    "backends/arm64/rc-emit.shen": "ebd4e7c5c637b2cab87f61b440e6763844e08cf4aad7f3a6753d9a998de11efd",
+    "backends/arm64/scalar.shen": "682164ab2f596a1a5046f640eebc408bb1a4d9f865ba3f47e1c785731ac1ddfe",
+    "runtime/native/heap.h": "bc9a48ac69a811592299388e0864cd63cb40b39f417888a6275bbe7ea0f9f676",
+    "typing/checker.shen": "0aa876f72e1f08ed91ca5120af44edb40c61a6423d94f5cb8b4556225fb0333f",
+    "verification/preservation/AddFlag.v": "923d17d81285c11d56472946e3159f05b0aa4bdd462837075e5a48c744431088",
+    "verification/preservation/Branches.v": "e024ac97985914e13cee7584a65e3392854495264babeb614e10acb87c9b8ba0",
+    "verification/preservation/Derive.v": "80d6eb2f4d515f43ed57f360a3d0e458b984b9e82eebda31e76352935cad099b",
+    "verification/preservation/Fragment.v": "c4498a5dd1b34e31e25c274d4c4fbaf0c298adf1775932fd903ae790bfffb8f6",
+    "verification/preservation/Storage.v": "4c03d6f26a3090a26dbb7d02d6d66bf6b843f3f8937dcff4e27e54fba5ec37e4",
+    "verification/preservation/Transport.v": "80a7987d676105f4274aae105bfa8976ffd8d3849b90ca45696490468174a869",
+    "verification/preservation/capture.shen": "da7db079b318b6c0774c53aea45c33da4910c01bae552e8477a8b3572f031140",
+    "verification/preservation/emit.shen": "82bb8ab8edb0ecafdbc15726c11862c9b22b2f2aef153c95fe94d42f7e2904c4",
+    "verification/preservation/side.py": "7a40c630f0e29c1ca86e0b92c8af97249fe56314bb89ca4eb9675e2c1edcbcb0",
+    "verification/preservation/verify.py": "c2ba3e4342ac7dd8974efa0d9bb651f8733172b9ecdbd2d651d01a32dd7de945"
+  }
+}
