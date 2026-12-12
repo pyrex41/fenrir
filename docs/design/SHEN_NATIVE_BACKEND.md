@@ -37,6 +37,31 @@ stamp. Application builders use Node to validate artifacts and describe host
 exports and the durable worker's Store ABI. The JavaScript image emitter loads
 only when selected for comparison.
 
+## Checked fast paths
+
+Ordinary lowering runs first. Three RC transformations are enabled by default
+on eligible programs. Each has a Shen proposer and an independent validator
+that reconstructs the transformation before the compiler publishes assembly.
+
+| Where | Transformation | Validation and recovery |
+|---|---|---|
+| Standalone, pure I64 to I64 | [Register passing and temporary storage](../../benchmarks/region/README.md) | Reconstruct types, liveness, parallel copies, stack guards, object layout and the entire fragment. On a failed dynamic guard, restore the original scalar argument and restart ordinary execution. Purity is essential. |
+| Application, short keyed byte folds | [Length, sum and owned tree update](../../benchmarks/optimization/span-loop/README.md) | Check the fold, reducer and parent and child ownership premises. On refusal, resume at the current record before mutation. |
+| Application, byte prefix and guarded scalar helpers | [Byte comparison](../../benchmarks/region/README.md#byte-prefix-comparisons) | Check helper bodies, arguments and all selected instructions. Unsupported layouts and invalid indices return to the original entry with unchanged arguments. |
+
+The RC transformations leave GC, explicit proof profiles and checked RC
+debug builds on their existing paths. A rejected optional proposal retains
+the input assembly. Required mode demands a validated transformation while
+preserving dynamic guards. The [native guide](../NATIVE_GUIDE.md#inspect-a-checked-optimization)
+lists the controls.
+
+The [installed measurements](../../verification/solo5-speed/README.md)
+compare the same compiler across both targets. The linked guests, measured
+work and selected reference implementations matter. A process-level Mac
+ratio alone says little about time inside the SPT guest. Retained decisions
+validate specific transformations assuming their ordinary input, the target
+ABI and runtime. They leave general compiler preservation open.
+
 ## Verification
 
 Run the following commands from the checkout. Each evidence directory must

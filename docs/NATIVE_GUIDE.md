@@ -159,6 +159,35 @@ four application builds with the JavaScript emitters removed. The release
 record identifies the tested package and the commands to repeat these checks.
 [Proof scope](design/SHEN_NATIVE_BACKEND.md#verification) · [Installed checks and measurements](../verification/backend-migration/README.md)
 
+### Inspect a checked optimization
+
+Use a fresh evidence directory for each build. This example compiles and
+runs a scalar function, then replays the selection without running the
+binary again.
+
+```sh
+set -e
+work=$(mktemp -d)
+printf '(define main {I64 --> I64} x -> (+ x 7))\n' >"$work/add.fen"
+FENRIR_REGION=required FENRIR_REGION_EVIDENCE="$work/evidence" \
+  fenrir run --target macos-arm64 "$work/add.fen" 35
+fenrir verify-region "$work/evidence"
+```
+
+| Driver | Selection variable | Evidence directory | Replay |
+|---|---|---|---|
+| Standalone | `FENRIR_REGION` | `FENRIR_REGION_EVIDENCE` | `fenrir verify-region DIR` |
+| Keyed stream loop | `FENRIR_SPAN_LOOP` | `FENRIR_SPAN_EVIDENCE` | `fenrir verify-span DIR` |
+| Prefix comparison | `FENRIR_PREFIX` | `FENRIR_PREFIX_EVIDENCE` | `fenrir verify-prefix DIR` |
+
+Each variable accepts `checked` (default), `ordinary` or `required`.
+Ordinary disables that pass. Required refuses builds without an accepted
+proposal. Inspect `decision.json` and the saved ordinary and selected
+assembly. A checked decision permits the guarded code to run. It cannot
+tell you how often the executable took a fast path. Rebuild the ordinary
+input with the locked tools to check provenance.
+[Pass boundaries and recovery](design/SHEN_NATIVE_BACKEND.md#checked-fast-paths)
+
 ### Choose an execution profile
 
 The public CLI builds standalone programs with the `fenrir-native-standalone/1`
