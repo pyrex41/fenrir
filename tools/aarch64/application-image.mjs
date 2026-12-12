@@ -16,26 +16,39 @@ export async function buildApplication(input, output, target, exports) {
       throw Error('invalid native export ' + name);
   }
   switch (process.env.FENRIR_NATIVE_BACKEND ?? 'shen') {
-    case 'shen':
+    case 'shen': {
       // The cheap shape test only avoids starting the proposers for
       // unrelated programs. Every selected loop is independently checked.
+      const passes=[];
       if (process.env.FENRIR_SPAN_EVIDENCE || process.env.FENRIR_SPAN_LOOP ||
           artifact.functions.some(({argument_type:t})=>Array.isArray(t) &&
-            t[0]==='Tuple' && t[1]==='I64' && t[2]==='Bytes' && t[3]==='I64' && t[4]?.[0]==='Data')) {
+            t[0]==='Tuple' && t[1]==='I64' && t[2]==='Bytes' && t[3]==='I64' && t[4]?.[0]==='Data'))
+        passes.push('span-loop');
+      if (process.env.FENRIR_PREFIX_EVIDENCE || process.env.FENRIR_PREFIX ||
+          artifact.functions.some(({argument_type:t})=>Array.isArray(t) &&
+            t.length===6 && t[0]==='Tuple' && t[1]==='Bytes' && t[2]==='I64' &&
+            t[3]==='Bytes' && t[4]==='I64' && t[5]==='Bool'))
+        passes.push('prefix');
+      if (passes.length) {
         const stage=mkdtempSync(output+'.loop.');
         try {
           const privateInput=stage+'/artifact', temporary=stage+'/program.s';
           writeFileSync(privateInput,raw);
           shenApplication(privateInput,temporary,target,exports);
-          execFileSync('sh',[fileURLToPath(new URL('../../harness/span-loop.sh',import.meta.url)),
-            target,privateInput,temporary],{stdio:'inherit'});
+          for (const pass of passes) {
+            execFileSync('sh',[fileURLToPath(new URL('../../harness/'+pass+'.sh',import.meta.url)),
+              target,privateInput,temporary],{stdio:'inherit'});
+          }
           renameSync(temporary,output);
         } finally {
           rmSync(stage,{recursive:true,force:true});
         }
       } else shenApplication(input,output,target,exports);
       break;
+    }
     case 'javascript': {
+      if (process.env.FENRIR_PREFIX==='required' || process.env.FENRIR_PREFIX_EVIDENCE)
+        throw Error('prefix validation requires the Shen backend');
       if (process.env.FENRIR_SPAN_LOOP==='required' || process.env.FENRIR_SPAN_EVIDENCE)
         throw Error('span validation requires the Shen backend');
       const {managedImage} = await import('./managed-image.mjs');
