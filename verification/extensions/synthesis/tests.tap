@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: typed domains, occurrences, ground constraints and intermediate overflow
+ok 1 - typed domains, occurrences, ground constraints and intermediate overflow
+  ---
+  duration_ms: 553.656083
+  type: 'test'
+  ...
+# Subtest: closed bag four-case audit and missing capacity inequality control
+ok 2 - closed bag four-case audit and missing capacity inequality control
+  ---
+  duration_ms: 46719.555333
+  type: 'test'
+  ...
+# Subtest: cheapest open-bag solution replays and cannot omit a cheaper row or falsify a proof
+ok 3 - cheapest open-bag solution replays and cannot omit a cheaper row or falsify a proof
+  ---
+  duration_ms: 17242.75
+  type: 'test'
+  ...
+# Subtest: a working solution does not prove minimality under a cutoff
+ok 4 - a working solution does not prove minimality under a cutoff
+  ---
+  duration_ms: 11123.96325
+  type: 'test'
+  ...
+# Subtest: a removed waiter is existential and the visible result universal over these paths
+ok 5 - a removed waiter is existential and the visible result universal over these paths
+  ---
+  duration_ms: 4509.476416
+  type: 'test'
+  ...
+# Subtest: counterexamples prune expression holes, including repeated occurrences
+ok 6 - counterexamples prune expression holes, including repeated occurrences
+  ---
+  duration_ms: 71611.993542
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 152813.196458

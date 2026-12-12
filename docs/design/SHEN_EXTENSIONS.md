@@ -2,6 +2,8 @@
 
 **Design proposal · 11 December 2026.** The breakfast experiment runs on the [existing tools](../../verification/shen-roadmap/README.md). The syntax, judgments and compiler changes below are proposals. The [roadmap](SHEN_ROADMAP.md) retains the delivery order and [owner decisions](04_DIRECTION_AMENDMENT.md).
 
+**Implementation checkpoint.** The [synthesis CLI](../../examples/synthesis/README.md) now discovers the one-slot solution and checks cancellation and temperature sketches. The [protocol checker](../../examples/protocols/README.md) derives and checks private occupancy rules. The experiments below describe the original design. See the [evidence matrix](../../verification/extensions/README.md) for scopes, open gates and replay.
+
 Give a library author two ways to help the compiler. They can teach Shen how to **find** a solution, and they can describe what evidence a caller must provide. The compiler should be able to discard the entire search procedure and still check the answer.
 
 Start with a question that forces us to be precise about the answer.

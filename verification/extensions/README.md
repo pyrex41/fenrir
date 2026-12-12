@@ -8,10 +8,10 @@ Each row stays open until its exit tests have recorded evidence. A search engine
 
 | Work | Next implementation and required controls | Status |
 |---|---|---|
-| Synthesis | Start with typed finite grammar holes, inverse constraints, cost order, learned failing inputs and schedules. Audit the four fixed-order breakfast cases and discover a one-slot concurrent solution. Check each cheaper candidate. Replay without search. | OPEN |
-| Wider synthesis | Generalize to cancellation with a real removed waiter, compare against task-aware generation under equal budgets, solve another application, then search retry histories. | OPEN |
-| Library rules | Check private builder operations against fixed primitive transitions. Use sequents for library constraints, affine use, fresh identities and source spans. Reject blanket rules, missing premises, lying wrappers, capture and stale evidence. | OPEN |
-| Durable cancellation P4 | Specify versioned wait versus commit first. Compare Shen and Maude histories. Inject death, loss, retries, cancellation, digest and tenant changes in OTP and SQLite with both native workers. Inspect restart state and kill three mutants. | OPEN |
+| Synthesis | Start with typed finite grammar holes, inverse constraints, cost order, learned failing inputs and schedules. Audit the four fixed-order breakfast cases and discover a one-slot concurrent solution. Check each cheaper candidate. Replay without synthesis search. | Bounded cases below |
+| Wider synthesis | Generalize to cancellation with a real removed waiter, compare against task-aware generation under equal budgets, solve another application, then search retry histories. | Cancellation and temperature cases below. Generator comparison and retry open |
+| Library rules | Check private builder operations against fixed primitive transitions. Use sequents for library constraints, affine use, fresh identities and source spans. Reject blanket rules, missing premises, lying wrappers, capture and stale evidence. | Private channel protocol below. Broader use open |
+| Durable cancellation P4 | [Versioned wait contract](../../spec/service/CANCELLATION.md) written. Compare Shen and Maude histories. Inject death, loss, retries, cancellation, digest and tenant changes in OTP and SQLite with both native workers. Inspect restart state and kill three mutants. | OPEN |
 | Libraries P5 | Qualify names, check interfaces, seal private representations and instantiate reachable generics under profile budgets. Swap two persistent FIFOs beneath unchanged prover and dispatcher clients. Infer traversal effects and test handlers, escape and purity failures. | OPEN |
 | Checked optimization | Independently validate scanner control flow, byte actions and layouts. Corrupt the table, range and guard. Check reuse ledgers including aliases and trap exits. Observe fallback separately. Pair ordinary and specialized runs on both targets. | OPEN |
 | Formal reasoning | Capture actual KLambda under the pin. Replay Búri's map example, prove measured decimal carry and then signed parsing, subtraction, normalization and checked addition including termination. Check changed terms, threshold and decrease. Track every semantic obligation separately from certificate acceptance. Then extend toward one-shot, ownership and compiler preservation. | OPEN |
@@ -24,3 +24,40 @@ Record source and tool identities, bounds, exact command, expected and observed 
 | Revision | Check | Scope | Evidence |
 |---|---|---|---|
 | Through `3b9501e` | Original milestones | Historical P0–P3 only | [Report](../shen-roadmap/README.md) |
+| `bbe7001` | [Breakfast](synthesis/breakfast/synthesis.json) | Cost (1 slot, 2 sends, 44 nodes), spawn before filling. Both eat in 110/110 completed paths. | [Program](synthesis/breakfast/solution.fen) |
+| `bbe7001` | [Cancellation](synthesis/cancel/synthesis.json) | Minimum 22 nodes. No explicit yield. Waiter removal in 5/15 paths, only after then 42 in 15/15. | [Program](synthesis/cancel/solution.fen) |
+| `bbe7001` | [Temperature](synthesis/temperature/synthesis.json) | Minimum 7 nodes. 0, 100, −40, 20 map to 32, 212, −40, 68. Two failed candidates constrain five further rejections. | [Program](synthesis/temperature/solution.fen) |
+| `1194015` | [Synthesis controls](../../tests/synthesis/synthesis.test.mjs) | 6/6 groups passed on the serial rerun. The initial attempt timed out in two groups. | [TAP](synthesis/tests.tap) |
+| `f3e547f` | [Private builder](../../examples/protocols/README.md) | Four transitions, occupancy 0 → 1 → 2, then publish. Model input 0 returned two doughnuts in 112 transitions. All six protocol groups passed. | [Certificate](protocol/bakery.json) and [TAP](protocol/tests.tap) |
+
+## Recheck the development cases
+
+From the root, with the local toolchain above and Node 22.23.3, run the commands below. Search records include every assignment, the exact domain order, checked pruning premises, model bounds and witnesses. Limits are per candidate and input, with at most 64 validations. All recorded cases used the native standalone profile, up to 256 paths, 1,000 steps per path and 50,000 model transitions. Replay runs core typing again and skips the synthesis or protocol proof generator. An exhausted solver is UNKNOWN. The command requires the matching sketch or library, source and checker.
+
+```sh
+for q in breakfast cancel temperature; do
+  bin/fenrir synthesize examples/synthesis/$q.json --replay verification/extensions/synthesis/$q || exit
+done
+bin/fenrir protocol examples/protocols/fill.json examples/protocols/bakery.fen --replay verification/extensions/protocol/bakery.json
+node --test tests/synthesis/synthesis.test.mjs
+node --test tests/typing/protocol.test.mjs
+```
+
+The [synthesis tests](../../tests/synthesis/synthesis.test.mjs) audit every closed-bag substitution. Without the ordering inequality the model rejects a second private send by deadlock. With a path bound of 15 a two-slot program works, but the one-slot candidate is unresolved, so the result is UNKNOWN. A different input sketch, false inequality or omitted cheaper assignment fails replay. [Protocol tests](../../tests/typing/protocol.test.mjs) cover a second state machine, two private buffers, an attempted blanket rule, malformed and missing proofs, double send, stale binder, escape, failed free-slot check and a one-inference cutoff. These are development runs with the locked local binary. No general type-soundness or termination theorem follows.
+
+## Native synthesis checks
+
+On 11 December 2026 all 24 observed runs matched the model and replayed on the same images. Each generated source was rechecked against its original sketch before building. The native build had to report the same canonical artifact hash as the winning row. Each receipt was checked for image hash, target, input, exit code and exact output. The tested compiler and model files are those of `bbe7001`. The command dispatcher also acquired the separate protocol subcommand during the campaign. The macOS run and the final Solo5 run completed separately. Earlier attempts hit host and Docker timeouts and one Solo5 run had a missing image. The runner now requires a nonempty image immediately after build. No result from an interrupted attempt counts toward the 24.
+
+| Source | macOS ARM64 | Solo5 ARM64 SPT | Inputs per memory mode |
+|---|---|---|---|
+| Breakfast | [RC and GC](synthesis/breakfast/macos-arm64) | [RC and GC](synthesis/breakfast/solo5-arm64-spt) | 0 |
+| Cancellation | [RC and GC](synthesis/cancel/macos-arm64) | [RC and GC](synthesis/cancel/solo5-arm64-spt) | 0 |
+| Temperature | [RC and GC](synthesis/temperature/macos-arm64) | [RC and GC](synthesis/temperature/solo5-arm64-spt) | 0, 100, −40, 20 |
+
+The [runner](../../tests/synthesis/native.py) selects the Shen backend with RC leak checks or GC. It saves images and receipts to a fresh directory. The repository retains receipts only. A rebuild can produce a different image identity. Replay of a retained native receipt requires its exact image and environment. Use fresh outputs for new builds.
+
+```sh
+python3 tests/synthesis/native.py macos-arm64 verification/extensions/synthesis build/check-mac
+python3 tests/synthesis/native.py solo5-arm64-spt verification/extensions/synthesis build/check-spt
+```

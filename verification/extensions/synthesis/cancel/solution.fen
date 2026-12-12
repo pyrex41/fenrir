@@ -1,0 +1,7 @@
+(effect Stop (stop I64 --> I64))
+(define main {I64 --> I64}
+  n -> (let q (channel I64 1)
+         (handle Stop
+           ((stop x k) -> (do (discontinue k) (emit "after" x) 42))
+           (scope (let worker (spawn (lambda (_ : Unit) (do (receive q) (emit "child" 7) 9)))
+                    (perform Stop stop n))))))

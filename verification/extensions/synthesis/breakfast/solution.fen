@@ -1,0 +1,14 @@
+(datatype Breakfast Doughnut Crumbs)
+
+(define take {(Channel Breakfast) --> Breakfast}
+  q -> (match (receive q) ((Item x) -> x) (End -> Crumbs)))
+
+(define main {I64 --> (Tuple Breakfast Breakfast)}
+  n -> (let q (channel Breakfast 1)
+         (let a (spawn (lambda (_ : Unit) (take q)))
+           (do (send q Doughnut) (send q Doughnut) (close q)
+             (let b (take q)
+               (match (await a)
+                 ((Ok x) -> (do (emit "Bandit" x) (emit "Waffles" b) (tuple x b)))
+                 (Cancelled -> (tuple Crumbs b))
+                 ((Failed err) -> (tuple Crumbs b))))))))
