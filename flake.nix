@@ -75,6 +75,7 @@
           installPhase = ''
             mkdir -p $out/bin $out/lib $out/share/licenses/shen-jit
             cp LICENSE LICENSE-shen-kernel.txt $out/share/licenses/shen-jit/
+            cp VERSION $out/
             cp build/shen-jit $out/bin/
             cp -R lib/. $out/lib/
             cp build/shen-process.so $out/lib/
@@ -335,6 +336,7 @@
             ./bin ./frontend ./harness ./models ./typing ./tools ./runtime ./package.json
             ./benchmarks ./examples ./host/service ./spec ./fixtures ./backends/arm64 ./backends/solo5
             ./README.md ./docs/design/SHEN_NATIVE_BACKEND.md ./docs/NATIVE_GUIDE.md ./docs/history/DEVELOPMENT_HISTORY.md ./docs/PREVIEW.md ./docs/WORK_FILE.md ./tests/native ./tests/frontend/roundtrip ./tests/host/histories ./verification/aarch64 ./verification/developer-preview-review.md
+            ./flake.nix ./flake.lock ./verification/contracts ./verification/decimal ./verification/preservation
             ./tests/solo5/durable-hand-cases.mjs
           ];
         };
@@ -346,7 +348,8 @@
           mkdir -p $out/libexec/fenrir $out/bin
           cp -R README.md docs bin frontend harness models typing tools runtime package.json benchmarks examples fixtures $out/libexec/fenrir/
           mkdir -p $out/libexec/fenrir/verification $out/libexec/fenrir/host $out/libexec/fenrir/backends
-          cp -R spec $out/libexec/fenrir/
+          cp -R flake.nix flake.lock spec $out/libexec/fenrir/
+          cp -R verification/{contracts,decimal,preservation} $out/libexec/fenrir/verification/
           cp -R verification/aarch64 verification/developer-preview-review.md $out/libexec/fenrir/verification/
           cp -R backends/arm64 backends/solo5 $out/libexec/fenrir/backends/
           mkdir -p $out/libexec/fenrir/tests/{solo5,host,frontend}
