@@ -34,3 +34,18 @@ python3 tools/aarch64/compare-memory-modes.py "$target" tests/native/channel-iso
 The original comparator classified equal build timeouts and equal execution timeouts as PASS. The new negative controls require both to fail and exercise failed builds, missing tools, crashes and mismatched observations. Only the two quota libraries are excluded from the explicit suite. The annotated expectations run separately.
 
 The receiver regression also exposed an ARM64 code generation defect. The RC branch intended to skip a failed-result constructor landed on the allocator's local label. The same ambiguity existed on the closed receive path. With only the frame address correction both targets still exited 139. With unique labels both returned 73.
+
+At the same P0 revision, `sh tools/aarch64/check-memory-modes.sh macos-arm64` passed the 75 annotated expectations in each mode and all 84 required comparisons. This includes InvalidDuration and Overflow for the clock regressions.
+
+## P1 typing
+
+The [development matrix](p1-matrix.json) was recorded on 11 December 2026 at `d8776b7`, before enabling dual validation by default. All nine roadmap programs and two generated prover entry points passed with identical bytes. The native profile selects the structural limit for this test. There is no native code generation, target admission, execution or memory mode in these measurements. A typed D1 probe and the P1 no-input marker are recorded in full.
+
+Each row includes one fresh process per emit mode, in alternating order, a separate JavaScript validation process, and a separate Shen pass timed inside the process. The phase measurements in milliseconds exclude process startup for Shen. They include the JIT work incurred at first use. Loading the checker and search took 203–269 ms, structure 2–18 ms, search 24–175 ms and fixed checking 10–15 ms. These are diagnostics on a shared machine, insufficient for a speed claim.
+
+```sh
+node tests/typing/matrix.mjs > build/typing-matrix.json
+node --test tests/typing/typing.test.mjs
+```
+
+All ten test groups passed with no skips. They include 3,600 C1 grammar programs, 18 C1 hand cases, 106 historical boundary probes, malformed transport, proof attacks and one-inference UNKNOWN controls. The large balanced expression first exhausted Shen's variable table at 1,999 nodes. A bounded workspace increase now passes the 1,999 and 2,000 cases and keeps 2,001 at LIMIT. The portable tests keep the boundary at 200. The generator and mutation machinery at `a924c5c` used earlier D1 input selection and schema coverage. The new runner uses current typed probes, the complete C1 enumerator, and the old boundary probes with the H1 field rule from TYPING §4. It makes no claim about the old campaign counts or a general soundness proof.

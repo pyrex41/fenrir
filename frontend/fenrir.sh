@@ -16,7 +16,7 @@
 # it needs a peer, which only a system of images has. A durable program with a
 # typed host request is also refused by run; with I64 input, run uses the durable
 # model harness when installed and stops at the first host request, if any.
-# FENRIR_REQUIRE_SHEN_TYPING=1 additionally requires the fixed Shen checker.
+# Dual validation is the default. Explicit 0 selects JS alone for differential tests.
 # An unsupported schema or unknown search in that mode exits with status 2.
 # SCHEDULE applies only to C1: fifo (default), lowest, highest, random:N,
 # prandom:N, or a JSON file of task IDs.
@@ -40,7 +40,7 @@ case $command in
     case $# in 2) set -- run-artifact "$file" "$fuel" ;; 3) set -- run-artifact "$file" "$fuel" "$3" ;; 4) set -- run-artifact "$file" "$fuel" "$3" "$4" ;; *) usage ;; esac ;;
   *) usage ;;
 esac
-case ${FENRIR_REQUIRE_SHEN_TYPING:-0} in
+case ${FENRIR_REQUIRE_SHEN_TYPING:-1} in
   0) ;;
   1)
     profile=portable

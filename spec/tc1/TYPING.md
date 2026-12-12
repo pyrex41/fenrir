@@ -1,10 +1,10 @@
 # TC1 typing rules
 
-Draft 1 • 15 November 2026 • For owner review
+Draft 2 • 11 December 2026 • For owner review
 
 **Status.** The typing and effect rules of `tc1-handler-demo/2`, its subsets
 (`tc1-handler-demo/1`, `tc0-a-pure-call-demo/1` and `/2`) and
-`tc1-durable-demo/1` ([DURABLE.md](DURABLE.md) §1–§3) and
+`tc1-durable-demo/1` ([DURABLE.md](DURABLE.md) §1–§3) and the time, remote caller and serving extensions of §6.3–6.4, and
 `tc1-task-demo/1` ([CONCURRENCY.md](CONCURRENCY.md) §2–§3),
 written as named inference rules, together with the structural checks that are
 not typing. Nothing here is qualified. The rules restate what
@@ -42,20 +42,17 @@ FENRIR_REQUIRE_SHEN_TYPING=1 sh frontend/fenrir.sh check FILE.fen
 FENRIR_SHEN_JIT=/path/to/install node --test tests/typing/typing.test.mjs
 ```
 
-The opt-in mode covers `check`, `emit`, `run` and `run-artifact`. A command
+The default mode covers `check`, `emit`, `run` and `run-artifact`. A command
 can succeed only when the independent JavaScript validator and the Shen side
 both accept the same artifact and input. The frontend uses the input already
 checked by JavaScript: I64 zero for older schemas and a bounded typed probe for
-D1. That probe is never a substitute for the host's actual request at run time.
+D1, and null for a serving artifact. That probe is never a substitute for the host's actual request at run time.
 If the schema is unsupported or proof search returns UNKNOWN, strict mode
 exits 2 without executing or emitting an artifact. A JavaScript accept paired
 with a Shen rejection or structural cap is a disagreement, not an accept.
 
-The checker does not cover PR10 remote `tc1-handler-demo/3`, PR10 serving
-`tc1-handler-demo/4`, or the keen branch's task/channel schema. It does not
-translate any of these into H2. The default frontend stays on the existing
-JavaScript validation path, including the original remote and serving rules;
-its successful verdicts make no claim about Shen derivability.
+The explicit differential control `FENRIR_REQUIRE_SHEN_TYPING=0` runs the raw
+validator alone. No failure triggers this option automatically.
 
 ## 2 Structural checks (not typing)
 
@@ -68,12 +65,12 @@ acceptance").
 | --- | --- |
 | S-Transport | UTF-8 JSON with no BOM, no numeric token, no duplicate decoded key, object keys `[A-Za-z_][A-Za-z0-9_]*`, valid escapes and no unpaired surrogate (02 §2). Noncanonical spelling and whitespace are accepted and decoded, as the JavaScript decoder does |
 | S-Shape | Every object closed with exactly its fields (artifact, datatype, constructor, effect, operation, function, input schema, source-map row); each field of the right kind (string, array); identifiers `[A-Za-z_][A-Za-z0-9_]*` of at most 64 characters for datatype, constructor, effect and operation names; every expression an array `[tag, id, ...]` with a tag of the schema and its arity: `unit` 0, `bool` `int` `bytes` `var` 1, `let` `if` 3, `prim` an operator of the schema with its operand count (data operators and `eq` only with data), `tuple` 1–8 operands, `project` 2 with an unsigned index, `construct` at least 2, `match` a scrutinee and at least one arm `[C, [x...], e]`, `emit` 2 with a string label, `lambda` 6 with an empty capture list, `apply` 2, `call` 2 with a string name, `perform` 3, `handle` 3 with an array of clauses `[op, x, e]` (or `[op, x, k, e]` under `/2`), `resume` 2 and `discontinue` 1 with an unsigned binder ID; every effect set an array of strings; every ID an unsigned decimal string |
-| S-Identity | contract, schema and slice are one of `0.2 / tc0-a-pure-call-demo/1 / TC0-A`, `0.2 / tc0-a-pure-call-demo/2 / TC0-A`, `tc1-draft-1 / tc1-handler-demo/1 / TC1-H1`, `tc1-draft-1 / tc1-handler-demo/2 / TC1-H2`, `tc1-draft-1 / tc1-durable-demo/1 / TC1-D1`, `tc1-draft-1 / tc1-task-demo/1 / TC1-C1`. Other schema strings return `unsupported`, not a typing judgment |
+| S-Identity | contract, schema and slice are one of `0.2 / tc0-a-pure-call-demo/1 / TC0-A`, `0.2 / tc0-a-pure-call-demo/2 / TC0-A`, `tc1-draft-1 / tc1-handler-demo/1 / TC1-H1`, `tc1-draft-1 / tc1-handler-demo/2 / TC1-H2`, `tc1-draft-1 / tc1-durable-demo/1 / TC1-D1`, `tc1-draft-1 / tc1-task-demo/1 / TC1-C1`, `tc1-draft-1 / tc1-time-demo/1 / TC1-T1`, `tc1-draft-1 / tc1-handler-demo/3 / TC1-R1`, `tc1-draft-1 / tc1-handler-demo/4 / TC1-P1`. Other schema strings return `unsupported`, not a typing judgment |
 | S-Features | datatype declarations only with data (`/2` and TC1); effect declarations only in TC1 |
 | S-Declarations | at most 16 datatypes, names not `Unit Bool I64 Bytes TrapCode` and unique; 1–16 constructors each, unique within their datatype; at most 8 fields; at most 8 effects, names not `Emit Task Channel Time Resource` and unique; only D1 has a `class` field, exactly `ordinary` or `durable`; 1–8 operations each, unique within their effect; 1–32 functions with unique names (any string) |
 | S-Unique-IDs | function IDs, parameter IDs, expression node IDs and every binder (let, match, lambda, clause, resumption) one set, no ID twice |
 | S-Source-Map | one row `{id, file, line, column}` for every function and expression node and no other, with unsigned id, line and column |
-| L-Nodes | at most 200 expression nodes in all, and nesting depth at most 64 below a function body (one validator message, "AST cap", for both) |
+| L-Nodes | at most 200 expression nodes in portable mode or 2,000 under [fenrir-native-standalone/1](../native/standalone-v1.json), and nesting depth at most 64 below a function body (one validator message, "AST cap", for both) |
 | L-Type-Depth | type nesting (Arrow, and Tuple with data) at most 16 in any declared or annotated type |
 | L-Bytes | a well-formed bytes literal or value of at most 256 octets |
 | L-Values | at most 1000 value nodes in literals and the input; input value depth at most 64 |
@@ -140,15 +137,14 @@ Function  ───────────────────────�
 Program are the operation-plain, function and entry-plain judgments, in that
 order (§8). The other conditions are checked directly. The entry row is `Emit`
 plus the names of declared durable effects in D1, plus `Task` and `Channel` in
-C1, and only `Emit` otherwise.
+C1, those two plus `Time` in T1, or remote names in R1. Earlier schemas allow only `Emit`.
 Both entry types must be serializable. In D1 the entry input can be any value
 of the declared serializable argument type.
 
-A D1 datatype field may be a function type naming any declared effect, even
+A D1, C1 or T1 datatype field may be a function type naming any declared effect, even
 one declared later. For the older schemas the checker deliberately preserves
-PR10's validator rule: arrows in datatype fields may name only `Emit`. The
-keen branch broadened the early effect-name lookup; that broader change was
-not taken in this integration.
+PR10's validator rule: arrows in datatype fields may name only `Emit`. P1 also admits
+the two implicit store effects in field arrows.
 
 ## 5 Serializable and equality-compatible types
 
@@ -285,11 +281,11 @@ Notes on the rules, each a reading of the contract:
   parameter ("Named function captures"). That follows from the rules: the
   body's context is the parameter alone, and every variable must be bound.
 
-### 6.2 Tasks and channels (C1 only)
+### 6.2 Tasks and channels (C1 and T1)
 
-The structure pass admits C1 forms and type constructors only under
-`tc1-task-demo/1`, walks nested task result and handle types within the same
-type-depth cap, and reserves their built-in type names in C1 only. C1 keeps
+The structure pass admits C1 forms and type constructors under
+`tc1-task-demo/1` and `tc1-time-demo/1`, walks nested task result and handle types within the same
+type-depth cap, and reserves their built-in type names in both. C1 keeps
 H2's ordinary effect declarations (no `class` field), not D1's durable classes
 or R1/P1's remote or store rules.
 
@@ -303,6 +299,35 @@ operand order. `SendResult` is plain; `P-Result` requires a plain type argument
 for `Outcome(T)` and `ReceiveResult(T)`. The handle types themselves are never
 plain. `T-Match` uses the runtime constructor tables for exhaustiveness;
 `T-Construct` cannot build a runtime result.
+
+### 6.3 Virtual time
+
+T1 extends C1. T-Now gives `now` type I64, effect Time and no uses.
+T-Sleep requires an I64 operand, preserves its uses, adds Time to its
+effects and returns Unit. A negative duration traps InvalidDuration at
+execution. A deadline beyond I64 traps Overflow. Both programs typecheck.
+
+### 6.4 Remote callers and peers
+
+R1 and P1 extend H2 with explicit ordinary and remote classes. Only remote
+operations carry a boolean `read_only`. RemoteResult is reserved.
+For a remote operation A → B, the request type is A for a read and
+Tuple(I64, A) for a write. Both A and B have ordinary plain premises.
+T-Perform in R1 adds the declared effect and produces the internal
+Remote(B). Only the scrutinee premise of T-Match may have that type.
+The three arms are reply(B), not_delivered and timed_out. No annotation
+can contain Remote(B), and T-Handle cannot discharge a remote operation.
+
+P1 has a nonempty serves table in place of entry and input_schema.
+Program-Serve concludes well-typed(A, null) with the operation and function
+premises of Program. Each served remote effect is distinct. Its operations
+bind in declaration order, once each, to distinct functions of the request
+and result types. Their residual effects can include Emit and StoreRead,
+and for writes only, StoreWrite. Function and T-Call enforce that bound
+through helper calls. The implicit operations are get from I64 to I64 and
+put from Tuple(I64, I64) to Unit. Neither can be handled. P1 forbids remote
+performs. Assembly retains responsibility for matching peer declarations
+and store availability across images.
 
 ## 7 One-shot resumption as a usage-counting judgment
 
@@ -424,11 +449,11 @@ derivations again after a JSON round trip, tests corrupt and transplanted
 derivations, an unsound search result, a one-inference budget, invalid D1
 effect classes/rows and runtime forms, and the distinction between unsupported
 schemas and invalid artifacts. Its frontend tests verify that strict mode
-re-emits the accepted-job pin byte-for-byte and cannot emit or run remote and
-serving artifacts, while their default path still emits them.
+re-emits the accepted-job pin and both remote systems byte-for-byte and
+refuses standalone execution of callers needing peers or of serving images.
 
-For C1 the bounded differential checks all 18 hand artifacts and a
-deterministic stride-100 sample of grammar G (36 of 3,600 programs). It also
+For C1 the bounded differential checks all 18 hand artifacts and all
+3,600 programs of grammar G. It also
 checks a runtime result input, rejects malformed or cross-schema artifacts,
 requires UNKNOWN at one inference, and shows that the fixed checker rejects
 a derivation from an unsound scope rule with no serializability premise.
@@ -442,6 +467,5 @@ raw-byte checks.
 
 Not proved: checker correctness or completeness, type soundness (including
 progress, preservation and runtime one-shot behavior), or elaborator
-correctness. No remote outcome/must-use, peer serving/read-only, or combined
-C1/host typing derivations are provided. This is development evidence, not
+correctness. Combined C1/host typing remains outside these rules. This is development evidence, not
 qualification.

@@ -39,10 +39,10 @@ sh frontend/fenrir.sh emit FILE.fen OUT.json   # check, then write the artifact
 sh frontend/test.sh                            # the frontend's tests, about a minute
 ```
 
-Set `FENRIR_REQUIRE_SHEN_TYPING=1` to additionally require a derivation
-accepted by the [fixed Shen checker](TYPING.md). The default validator is
-unchanged. Strict mode also supports D1 and C1 but not remote or serving
-artifacts; it refuses to emit or run those two schemas.
+The frontend requires both raw-byte validation and a derivation accepted by
+the [fixed Shen checker](TYPING.md). This covers time, remote callers and
+serving artifacts. A system still needs assembly before a peer can run.
+Explicit `FENRIR_REQUIRE_SHEN_TYPING=0` selects JavaScript alone for comparisons.
 
 ### Tasks and channels (C1)
 

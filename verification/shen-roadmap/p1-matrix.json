@@ -1,0 +1,258 @@
+{
+  "revision": "d8776b720af3a148a53ae3eb7ad57f98fa105d21",
+  "system": "Darwin arm64",
+  "node": "v22.23.3",
+  "jit": "0.16",
+  "jit_sha256": "b3ba966c117636709fe5ed96a8f20cb8db3fa700f80264c803387969e149d96b",
+  "profile": "fenrir-native-standalone/1",
+  "profile_sha256": "45801a5a720975fc14075ca3bf76f66ffa43855c7613b3e361cd185bc23dc815",
+  "inferences_per_search": 2000000,
+  "rows": [
+    {
+      "source": "examples/recursive-sum.fen",
+      "source_sha256": "3f346c62b92b7fa16ae3365da88da0b7974b758112fba76044733a035051e12a",
+      "schema": "tc1-handler-demo/2",
+      "nodes": 20,
+      "input": [
+        "int",
+        "0"
+      ],
+      "artifact_sha256": "3e01d97cd8b26e339f18d0259fd78178c1d5736150bbd84aac0eb23222746bc0",
+      "ms": {
+        "js_emit": 525,
+        "dual_emit": 764,
+        "js_process": 57,
+        "shen_load": 216,
+        "shen_structure": 2,
+        "shen_search": 25,
+        "shen_checker": 14
+      },
+      "verdict": "PASS"
+    },
+    {
+      "source": "tests/native/discontinue-joins-child.fen",
+      "source_sha256": "936e5a1f3e9d48800df8564686adcf8f8e0a93f4af1792a6ce7f7d49ede5ec42",
+      "schema": "tc1-task-demo/1",
+      "nodes": 29,
+      "input": [
+        "int",
+        "0"
+      ],
+      "artifact_sha256": "09540f46b40af5e8bc334db0b47169383c61c924f2102b0bb24557cda9b5dd0d",
+      "ms": {
+        "dual_emit": 702,
+        "js_emit": 389,
+        "js_process": 82,
+        "shen_load": 253,
+        "shen_structure": 2,
+        "shen_search": 34,
+        "shen_checker": 15
+      },
+      "verdict": "PASS"
+    },
+    {
+      "source": "examples/service/accepted-job.fen",
+      "source_sha256": "6f564a9375096d0449366be8ec469cbb7f5f52996d6b1be385d3591469cd5956",
+      "schema": "tc1-durable-demo/1",
+      "nodes": 121,
+      "input": [
+        "data",
+        "Command",
+        "Complete",
+        [
+          "data",
+          "Cap",
+          "Tenant",
+          [
+            "int",
+            "0"
+          ]
+        ],
+        [
+          "int",
+          "0"
+        ],
+        [
+          "bool",
+          false
+        ]
+      ],
+      "artifact_sha256": "a1b54d060a2f579b2321cd269cbc95790a390752e059382436d7f277f7b9cfc1",
+      "ms": {
+        "js_emit": 434,
+        "dual_emit": 950,
+        "js_process": 102,
+        "shen_load": 269,
+        "shen_structure": 4,
+        "shen_search": 39,
+        "shen_checker": 15
+      },
+      "verdict": "PASS"
+    },
+    {
+      "source": "tests/native/virtual-clock.fen",
+      "source_sha256": "489b6c2703785a43e9c335181d04713a18a8cbfbbdea69babdac65c2a1c23aae",
+      "schema": "tc1-time-demo/1",
+      "nodes": 10,
+      "input": [
+        "int",
+        "0"
+      ],
+      "artifact_sha256": "b3792d48e6ea87ec741572532763616f9a3021e9542df1146b8597bfa1d5ece3",
+      "ms": {
+        "dual_emit": 870,
+        "js_emit": 455,
+        "js_process": 93,
+        "shen_load": 263,
+        "shen_structure": 2,
+        "shen_search": 26,
+        "shen_checker": 12
+      },
+      "verdict": "PASS"
+    },
+    {
+      "source": "examples/remote/ledger-caller.fen",
+      "source_sha256": "e12d6be41e6060579abe74d1677edab522233b1c64a9e4f90b30780320c87eff",
+      "schema": "tc1-handler-demo/3",
+      "nodes": 109,
+      "input": [
+        "int",
+        "0"
+      ],
+      "artifact_sha256": "28e97289cad10cb1483d2bf8053d79ce35281083119979f03fe709dc5cc7bf35",
+      "ms": {
+        "js_emit": 509,
+        "dual_emit": 697,
+        "js_process": 94,
+        "shen_load": 238,
+        "shen_structure": 3,
+        "shen_search": 26,
+        "shen_checker": 12
+      },
+      "verdict": "PASS"
+    },
+    {
+      "source": "examples/remote/ledger-peer.fen",
+      "source_sha256": "562fb8bdd3b4c1525f506f602807c9383461a89da1669d31b728ec2308e0b9eb",
+      "schema": "tc1-handler-demo/4",
+      "nodes": 40,
+      "input": null,
+      "artifact_sha256": "7583e1a15b45707042dd1081f4a2fa6048354c6c034d1d90053b7a18c04fd060",
+      "ms": {
+        "dual_emit": 704,
+        "js_emit": 454,
+        "js_process": 57,
+        "shen_load": 230,
+        "shen_structure": 2,
+        "shen_search": 26,
+        "shen_checker": 13
+      },
+      "verdict": "PASS"
+    },
+    {
+      "source": "benchmarks/http/service.fen",
+      "source_sha256": "8e5135c4db2d8735ee350130875be13a4b427fbaf03aadf033b3c45f67f34234",
+      "schema": "tc1-handler-demo/2",
+      "nodes": 711,
+      "input": [
+        "int",
+        "0"
+      ],
+      "artifact_sha256": "1c3260e487af6b7be2231bec6eb6d162957a8b647c6d8372c74a6a7957d0b7bd",
+      "ms": {
+        "js_emit": 493,
+        "dual_emit": 822,
+        "js_process": 86,
+        "shen_load": 233,
+        "shen_structure": 9,
+        "shen_search": 72,
+        "shen_checker": 11
+      },
+      "verdict": "PASS"
+    },
+    {
+      "source": "benchmarks/framed-log/stream.fen",
+      "source_sha256": "b24e9e605bb78fee1f13256f2a4a7145624e13b4481c43f687f24240cb47cbe7",
+      "schema": "tc1-handler-demo/2",
+      "nodes": 1120,
+      "input": [
+        "int",
+        "0"
+      ],
+      "artifact_sha256": "9e61e1bc86288cf183ff87445294ea154dc1c2c01fa4c6f25f2bc6f435f7193c",
+      "ms": {
+        "dual_emit": 934,
+        "js_emit": 376,
+        "js_process": 82,
+        "shen_load": 224,
+        "shen_structure": 18,
+        "shen_search": 169,
+        "shen_checker": 13
+      },
+      "verdict": "PASS"
+    },
+    {
+      "source": "benchmarks/framed-log/persistent-decoder.fen",
+      "source_sha256": "c50fe97afe525e424145396bfb104c7ae1bae140601d1e381e22e29555823e24",
+      "schema": "tc1-handler-demo/2",
+      "nodes": 1147,
+      "input": [
+        "int",
+        "0"
+      ],
+      "artifact_sha256": "cec3f9d5603701ac975f5c8caeb947624a5df6e8a01abda510743395d46d9d66",
+      "ms": {
+        "js_emit": 549,
+        "dual_emit": 891,
+        "js_process": 100,
+        "shen_load": 210,
+        "shen_structure": 18,
+        "shen_search": 175,
+        "shen_checker": 13
+      },
+      "verdict": "PASS"
+    },
+    {
+      "source": "generated/search.fen",
+      "source_sha256": "0850844b6a491a39733e16296fcd5a8b47724c2d8f9cef81999323e30271e974",
+      "schema": "tc1-handler-demo/2",
+      "nodes": 497,
+      "input": [
+        "int",
+        "0"
+      ],
+      "artifact_sha256": "884a77974fb302b2828aad1828102f819ec90193db911a41eca5c1df0defc8de",
+      "ms": {
+        "dual_emit": 835,
+        "js_emit": 503,
+        "js_process": 116,
+        "shen_load": 242,
+        "shen_structure": 6,
+        "shen_search": 104,
+        "shen_checker": 12
+      },
+      "verdict": "PASS"
+    },
+    {
+      "source": "generated/certificate.fen",
+      "source_sha256": "c72805739d62d49a7d122467d92fb66f410e836f67a6d634a15ec6cff2ee7510",
+      "schema": "tc1-handler-demo/2",
+      "nodes": 347,
+      "input": [
+        "int",
+        "0"
+      ],
+      "artifact_sha256": "8ad4339b423b35ae63c269f323825fb132b1c9079c93ebb19b6451db3c02aae3",
+      "ms": {
+        "js_emit": 644,
+        "dual_emit": 749,
+        "js_process": 83,
+        "shen_load": 243,
+        "shen_structure": 5,
+        "shen_search": 99,
+        "shen_checker": 12
+      },
+      "verdict": "PASS"
+    }
+  ]
+}
