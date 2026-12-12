@@ -1,0 +1,56 @@
+{
+  "builds": {
+    "mac/fallback": {
+      "binary": "9370e8983b03ae630f7e6515ded410437eab12c13fb880cffd6ed3d4b26765dd",
+      "code": "feebe512995fd3533eb4ca082ed844c202089a54b1ece1e361c916797657247a",
+      "output": "df78cdf7a2bbf945cbfbe47e3a3e2e14fa71e3a9c12c76a2f975f0177abac18b"
+    },
+    "mac/gc": {
+      "binary": "5b9a07907a5dda3528c79b6eb9e85133fb8c204d1ef8ff4963b614e867eb165d",
+      "code": "d10beb9857012f831ddb7da7cf4e5fa302b71e22d4f7aca4730837945376e0ba",
+      "output": "df78cdf7a2bbf945cbfbe47e3a3e2e14fa71e3a9c12c76a2f975f0177abac18b"
+    },
+    "mac/ordinary": {
+      "binary": "2a6e370030755fe6031373888e86e5bda888fa5f5ffdd30cf68399549751d092",
+      "code": "e5f587d764a3f4ae728bddc48af14274556fb5c9adf99d35666af937d1e6eb8d",
+      "output": "df78cdf7a2bbf945cbfbe47e3a3e2e14fa71e3a9c12c76a2f975f0177abac18b"
+    },
+    "mac/region": {
+      "binary": "d9cbc4eb01f166c68234145ea91da75aa83a92cadb711a969954d8b79bfa51cf",
+      "code": "b4d1c6a046bb4a540f30065aabbca7f43f7c1395882304c3e5a503bca730ed6b",
+      "output": "df78cdf7a2bbf945cbfbe47e3a3e2e14fa71e3a9c12c76a2f975f0177abac18b"
+    },
+    "spt/fallback": {
+      "binary": "4097c01660a4efc5e3146afe951a84bb7abeba4a9dda3f0165d07a172f074673",
+      "code": "352069dc6078c6953b5b654c1377c4476f767db3b01c3624711776910658b089",
+      "output": "df78cdf7a2bbf945cbfbe47e3a3e2e14fa71e3a9c12c76a2f975f0177abac18b"
+    },
+    "spt/gc": {
+      "binary": "ecb2b2c5f4880cbf6209360a6b3afcc1c0d4f35ff1c71108e19dfd1e67560243",
+      "code": "11f4a66f9f4ca86c4d1c43e57f6bac2fbd1cfbc22aa6c3d624a68aaaab7f4c6a",
+      "output": "df78cdf7a2bbf945cbfbe47e3a3e2e14fa71e3a9c12c76a2f975f0177abac18b"
+    },
+    "spt/ordinary": {
+      "binary": "3ae7bbae59f7ca088245af35d4bc5b024209204c9f84f32ab6acfc8964bec650",
+      "code": "5bc7920beb0fff1e8aebcf806c3ca9b5ee437ec63fef18f43127995327a6d62a",
+      "output": "df78cdf7a2bbf945cbfbe47e3a3e2e14fa71e3a9c12c76a2f975f0177abac18b"
+    },
+    "spt/region": {
+      "binary": "8c484c750cbbc2058bfd56044c304caf96eb89ae1bf1f027edb76550b2f90c29",
+      "code": "3bd7c588f0f750122e449fda9cae76f4c72dbad0c69c5ddec2374182b0b01cff",
+      "output": "df78cdf7a2bbf945cbfbe47e3a3e2e14fa71e3a9c12c76a2f975f0177abac18b"
+    }
+  },
+  "cases": 69,
+  "cpu": "0",
+  "image": "sha256:2973c75c0af0a7a3d9d960cd66031bbb994089a46b3741b9ce6ca08427902409",
+  "inputs": {
+    "artifact": "5ee1d83ba427ef58db8ab2cd3bcb0a1c45a5d66685a1db4e56ffa8017106e26e",
+    "inputs.json": "0744a62fe696977fc2b27442a6d17cdd78a78de6742b49856c16c242b84b60ab",
+    "model": "c0dc4a3f0c157a345b549a159e2b09baa7d699a3248dac20cd7fcd8b83827938",
+    "probe.c": "bcfcccbef2ee203dc37af15f1b6f7af34c458528e9ed257bc70ef71eca63655c",
+    "probe.fen": "34ba3348bafd98aeeb0d362f0ad6c39a4cb4c0f0520e576d645791afbca912ce"
+  },
+  "jit": "7cefe322dd52be290864e0b24bee8ff867b68a847878e160d44f8ac2d67f4508",
+  "seed": 1763
+}

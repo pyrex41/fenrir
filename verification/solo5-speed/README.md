@@ -116,3 +116,15 @@ C used 71 instructions per frame, including summary. Both Fenrir layouts called 
 ```sh
 "$d/bin/fenrir-toolchain" python3 benchmarks/region/stream.py build/stream-counts
 ```
+
+### Generated pure program
+
+The [generator](../../benchmarks/region/differential.py) at seed 1763 constructs a program containing 16 random arithmetic chains, register cycles, stack and arena exhaustion cases, short and oversized concatenations, signed extrema and ordered pairs of failing operations. [The model adapter](../../benchmarks/region/model.shen) runs the actual Shen machine with a 100,000-step limit per input. Budget exhaustion aborts the test as UNKNOWN.
+
+On 12 December 2026 [the 69 inputs](region2/differential.json) agreed with the model on values and trap kinds across eight builds, including ordinary RC, region RC, zero-space RC and ordinary GC on both targets. Every native result and source location agreed byte for byte. Seven inputs trapped. The RC probe checked for live objects after each call. This run covers one generated program. The model comparison covers outcomes and the native comparison covers trap location strings. GC still uses ordinary code.
+
+The first generator used a negative literal outside the emitter's direct range. It now constructs negative two by subtraction. The original native parser treated a trap site's trailing newline as an extra row. The fixed parser requires both the location and the record terminator.
+
+\`\`\`sh
+"$d/bin/fenrir-toolchain" python3 benchmarks/region/differential.py build/region-differential
+\`\`\`
