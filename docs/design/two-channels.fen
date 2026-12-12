@@ -1,0 +1,7 @@
+(define main {I64 --> I64}
+  n -> (let a (channel I64 2)
+            b (channel I64 2)
+         (do (send a 11) (send b 22)
+             (match (receive b)
+               ((Item x) -> (do (close a) (close b) x))
+               (End -> 0)))))
