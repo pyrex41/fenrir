@@ -20,6 +20,14 @@ on:
       - 'tests/native/**'
       - 'tests/typing/**'
       - 'tests/synthesis/**'
+      - 'tests/modules/**'
+      - 'tests/optimization/**'
+      - 'tests/evidence/**'
+      - 'benchmarks/**'
+      - 'verification/extensions/**'
+      - 'verification/contracts/**'
+      - 'verification/decimal/**'
+      - 'verification/preservation/**'
       - 'tests/frontend/**'
       - 'tools/tc1/**'
       - 'spec/**'
@@ -44,6 +52,14 @@ on:
       - 'tests/native/**'
       - 'tests/typing/**'
       - 'tests/synthesis/**'
+      - 'tests/modules/**'
+      - 'tests/optimization/**'
+      - 'tests/evidence/**'
+      - 'benchmarks/**'
+      - 'verification/extensions/**'
+      - 'verification/contracts/**'
+      - 'verification/decimal/**'
+      - 'verification/preservation/**'
       - 'tests/frontend/**'
       - 'tools/tc1/**'
       - 'spec/**'
@@ -77,8 +93,12 @@ jobs:
         run: nix develop --no-update-lock-file -c node --test tests/typing/typing.test.mjs tests/typing/explain.test.mjs tests/typing/protocol.test.mjs tests/native/test-observations.mjs
       - name: Audit bounded synthesis and replay
         run: nix develop --no-update-lock-file -c node --test tests/synthesis/synthesis.test.mjs
-      - name: Validate scanner proposals, corruption controls and ordinary fallback
-        run: nix develop --no-update-lock-file -c node --test tests/optimization/scan.test.mjs
+      - name: Validate scan, reuse and byte sum proposals, corruption controls and fallback
+        run: nix develop --no-update-lock-file -c node --test --test-concurrency=1 tests/optimization/scan.test.mjs tests/optimization/reuse.test.mjs tests/optimization/sum.test.mjs
+      - name: Check retained proof inputs and replay recorded scorecards
+        run: |
+          nix develop --no-update-lock-file -c python3 -m unittest discover -s tests/evidence
+          nix develop --no-update-lock-file -c python3 verification/extensions/replay-benchmarks.py
       - name: Check sealed interfaces, FIFO laws and effect substitution
         run: nix develop --no-update-lock-file -c node --test tests/modules/modules.test.mjs
       - name: Annotated programs in both modes, then reference counting against tracing GC
