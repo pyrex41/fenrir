@@ -1,0 +1,34 @@
+TAP version 13
+# Subtest: both layouts and relocation forms check independently for the two HTTP loops and fields
+ok 1 - both layouts and relocation forms check independently for the two HTTP loops and fields
+  ---
+  duration_ms: 14037.43275
+  type: 'test'
+  ...
+# Subtest: tampered proposals fall back to byte-identical ordinary lowering, required mode fails
+ok 2 - tampered proposals fall back to byte-identical ordinary lowering, required mode fails
+  ---
+  duration_ms: 3890.040916
+  type: 'test'
+  ...
+# Subtest: changing a helper after recognition, a receipt or final assembly fails replay
+ok 3 - changing a helper after recognition, a receipt or final assembly fails replay
+  ---
+  duration_ms: 2157.593875
+  type: 'test'
+  ...
+# Subtest: effectful predicate and overflow in recursive increment stay ordinary
+ok 4 - effectful predicate and overflow in recursive increment stay ordinary
+  ---
+  duration_ms: 5173.020208
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 25369.210583

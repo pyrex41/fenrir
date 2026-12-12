@@ -1,0 +1,223 @@
+{
+  "claim": {
+    "format": "fenrir-derivation/1",
+    "rules": "TC1-TYPING/2",
+    "profile": "fenrir-native-standalone/1",
+    "profile_sha256": "45801a5a720975fc14075ca3bf76f66ffa43855c7613b3e361cd185bc23dc815",
+    "checker_sha256": "9ce4f6e879278dbfe1fba61e68e059e5840608be71a901e974ef763f88678a99",
+    "artifact_sha256": "d770e23801cdd8c265b1363198c70b35dc46855c160a002172fc0169ca5cae52",
+    "input": [
+      "int",
+      "0"
+    ],
+    "claim_sha256": "ad5a37c210fdba7f6a973e694ecbee76e322df0d55bf5556e34eae4bae2b0052"
+  },
+  "checks": [
+    {
+      "n": 0,
+      "steps": "44",
+      "model": "8b854c18c46565fa6f3a29206574533f7af1bc24dcbb96848838b6a94b39f50b",
+      "actual": {
+        "exit": "0",
+        "lines": [
+          "-1"
+        ]
+      }
+    },
+    {
+      "n": 1,
+      "steps": "68",
+      "model": "8b854c18c46565fa6f3a29206574533f7af1bc24dcbb96848838b6a94b39f50b",
+      "actual": {
+        "exit": "0",
+        "lines": [
+          "0"
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "steps": "1462",
+      "model": "8b854c18c46565fa6f3a29206574533f7af1bc24dcbb96848838b6a94b39f50b",
+      "actual": {
+        "exit": "0",
+        "lines": [
+          "14"
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "steps": "1569",
+      "model": "8b854c18c46565fa6f3a29206574533f7af1bc24dcbb96848838b6a94b39f50b",
+      "actual": {
+        "exit": "0",
+        "lines": [
+          "15"
+        ]
+      }
+    },
+    {
+      "n": 4,
+      "steps": "1676",
+      "model": "8b854c18c46565fa6f3a29206574533f7af1bc24dcbb96848838b6a94b39f50b",
+      "actual": {
+        "exit": "0",
+        "lines": [
+          "16"
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "steps": "1668",
+      "model": "8b854c18c46565fa6f3a29206574533f7af1bc24dcbb96848838b6a94b39f50b",
+      "actual": {
+        "exit": "0",
+        "lines": [
+          "-1"
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "steps": "1775",
+      "model": "8b854c18c46565fa6f3a29206574533f7af1bc24dcbb96848838b6a94b39f50b",
+      "actual": {
+        "exit": "0",
+        "lines": [
+          "-1"
+        ]
+      }
+    },
+    {
+      "n": 7,
+      "steps": "100",
+      "model": "8b854c18c46565fa6f3a29206574533f7af1bc24dcbb96848838b6a94b39f50b",
+      "actual": {
+        "exit": "0",
+        "lines": [
+          "-1"
+        ]
+      }
+    },
+    {
+      "n": 8,
+      "steps": "115",
+      "model": "8b854c18c46565fa6f3a29206574533f7af1bc24dcbb96848838b6a94b39f50b",
+      "actual": {
+        "exit": "1",
+        "lines": [
+          "trap: Bounds"
+        ]
+      }
+    },
+    {
+      "n": 9,
+      "steps": "123",
+      "model": "8b854c18c46565fa6f3a29206574533f7af1bc24dcbb96848838b6a94b39f50b",
+      "actual": {
+        "exit": "1",
+        "lines": [
+          "trap: Bounds"
+        ]
+      }
+    },
+    {
+      "n": 10,
+      "steps": "978",
+      "model": "8b854c18c46565fa6f3a29206574533f7af1bc24dcbb96848838b6a94b39f50b",
+      "actual": {
+        "exit": "0",
+        "lines": [
+          "-1"
+        ]
+      }
+    },
+    {
+      "n": 11,
+      "steps": "1732",
+      "model": "8b854c18c46565fa6f3a29206574533f7af1bc24dcbb96848838b6a94b39f50b",
+      "actual": {
+        "exit": "0",
+        "lines": [
+          "17"
+        ]
+      }
+    },
+    {
+      "n": 12,
+      "steps": "1745",
+      "model": "8b854c18c46565fa6f3a29206574533f7af1bc24dcbb96848838b6a94b39f50b",
+      "actual": {
+        "exit": "0",
+        "lines": [
+          "16"
+        ]
+      }
+    },
+    {
+      "n": 13,
+      "steps": "288",
+      "model": "8b854c18c46565fa6f3a29206574533f7af1bc24dcbb96848838b6a94b39f50b",
+      "actual": {
+        "exit": "0",
+        "lines": [
+          "emit \"read\": 49",
+          "emit \"read\": 50",
+          "emit \"read\": 44",
+          "2"
+        ]
+      }
+    },
+    {
+      "n": 14,
+      "steps": "183",
+      "model": "8b854c18c46565fa6f3a29206574533f7af1bc24dcbb96848838b6a94b39f50b",
+      "actual": {
+        "exit": "1",
+        "lines": [
+          "trap: Overflow"
+        ]
+      }
+    },
+    {
+      "n": 15,
+      "steps": "291",
+      "model": "8b854c18c46565fa6f3a29206574533f7af1bc24dcbb96848838b6a94b39f50b",
+      "actual": {
+        "exit": "0",
+        "lines": [
+          "emit \"buffer\": 15",
+          "emit \"start\": 15",
+          "1"
+        ]
+      }
+    },
+    {
+      "n": 16,
+      "steps": "179",
+      "model": "8b854c18c46565fa6f3a29206574533f7af1bc24dcbb96848838b6a94b39f50b",
+      "actual": {
+        "exit": "1",
+        "lines": [
+          "trap: Bounds"
+        ]
+      }
+    },
+    {
+      "n": 17,
+      "steps": "179",
+      "model": "8b854c18c46565fa6f3a29206574533f7af1bc24dcbb96848838b6a94b39f50b",
+      "actual": {
+        "exit": "1",
+        "lines": [
+          "trap: Bounds"
+        ]
+      }
+    }
+  ],
+  "source_sha256": "26cb1bd32e3d0a34eab7b0574e05022d30fc71b7be3e32d3fa4dc2d3121a98d6",
+  "jit": "b3ba966c117636709fe5ed96a8f20cb8db3fa700f80264c803387969e149d96b",
+  "runner": "0a0c2fd854933b70e80b4cc06555010e88310fdd8219ff187262cef6dd77c9b0"
+}
