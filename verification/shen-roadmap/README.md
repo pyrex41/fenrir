@@ -49,3 +49,14 @@ node --test tests/typing/typing.test.mjs
 ```
 
 All ten test groups passed with no skips. They include 3,600 C1 grammar programs, 18 C1 hand cases, 106 historical boundary probes, malformed transport, proof attacks and one-inference UNKNOWN controls. The large balanced expression first exhausted Shen's variable table at 1,999 nodes. A bounded workspace increase now passes the 1,999 and 2,000 cases and keeps 2,001 at LIMIT. The portable tests keep the boundary at 200. The generator and mutation machinery at `a924c5c` used earlier D1 input selection and schema coverage. The new runner uses current typed probes, the complete C1 enumerator, and the old boundary probes with the H1 field rule from TYPING §4. It makes no claim about the old campaign counts or a general soundness proof.
+
+## P2 explanation
+
+The [cancellation bundle](cancellation.json) at `950635b` binds the native profile, artifact, checker, rules and input zero. On Darwin ARM64 under the local JIT identified in the P1 matrix, a fresh fixed checker accepted the tree without loading search. FIFO terminated at step 61 (zero-based), within 1,000 steps. The model observed removal of the waiting receiver at step 29, child termination at 36, abandoned scope exit at 37, the only emission `after` at 55 and result 42. This is a model run. It has no native memory mode.
+
+```sh
+bin/fenrir explain --replay verification/shen-roadmap/cancellation.json
+node --test tests/typing/explain.test.mjs
+```
+
+The three groups passed after a disk-full interruption. They reject changes to the claim, proof and recorded execution, verify a source diagnostic without creating a proof, and replay typed D1 and P1 artifacts without an invented execution. See [the walkthrough](../../docs/WALKTHROUGH.md#inspect-a-checked-derivation) to regenerate. Next compare native observations against the set of production histories, retaining the schedules separately.
