@@ -15,6 +15,7 @@
 (set st.*ids* [])
 (set st.*locations* [])
 (set st.*nodes* 0)
+(set st.*max-nodes* 200)
 (set st.*values* 0)
 (set st.*schema* "")
 
@@ -25,7 +26,20 @@
   Check Message -> (simple-error (cn "st:limit " (cn Check (cn " " Message)))))
 
 (define st.check
-  Text -> (trap-error (st.schema-check (st.transport Text)) (/. E (st.verdict (error-to-string E)))))
+  Text -> (st.check-profile Text "portable"))
+
+(define st.max-nodes
+  "portable" -> 200
+  Profile -> (let File (cn (value fh.*root*) "spec/native/standalone-v1.json")
+                  Spec (json.parse (read-file-as-string File) [[byte-limit 65536]])
+                  Max (json.integer (fh.field "max_nodes" (fh.field "limits" Spec)))
+               (if (and (= Profile (fh.field "id" Spec)) (> Max 0))
+                   Max (st.fail "S-Profile" "Invalid profile or node limit"))))
+
+(define st.check-profile
+  Text Profile -> (trap-error (do (set st.*max-nodes* (st.max-nodes Profile))
+                                  (st.schema-check (st.transport Text)))
+                              (/. E (st.verdict (error-to-string E)))))
 
 (define st.verdict
   (@s "st:invalid " Rest) -> [invalid (st.word Rest) (st.after-word Rest)]
@@ -130,7 +144,8 @@
 (define st.data? -> (or (st.handlers?) (= (value st.*schema*) "tc0-a-pure-call-demo/2")))
 (define st.handlers? -> (or (st.resumptions?) (= (value st.*schema*) "tc1-handler-demo/1")))
 (define st.resumptions? -> (or (st.tasks?) (st.durable?) (= (value st.*schema*) "tc1-handler-demo/2")))
-(define st.tasks? -> (= (value st.*schema*) "tc1-task-demo/1"))
+(define st.time? -> (= (value st.*schema*) "tc1-time-demo/1"))
+(define st.tasks? -> (or (st.time?) (= (value st.*schema*) "tc1-task-demo/1")))
 (define st.durable? -> (= (value st.*schema*) "tc1-durable-demo/1"))
 
 \\ Do not try an H2 structure or typing rule on a remote, serving or
@@ -267,7 +282,7 @@
 (define st.expr
   E Depth ->
     (do (set st.*nodes* (+ (value st.*nodes*) 1))
-        (if (or (> (value st.*nodes*) 200) (> Depth 64)) (st.cap "L-Nodes" "AST cap") true)
+        (if (or (> (value st.*nodes*) (value st.*max-nodes*)) (> Depth 64)) (st.cap "L-Nodes" "AST cap") true)
         (if (and (cons? E) (cons? (tl E))) true (st.fail "S-Shape" "Expression"))
         (st.fresh (hd (tl E)) true)
         (st.form (hd E) (tl (tl E)) (+ Depth 1))))
@@ -298,6 +313,8 @@
   "resume" [K E] D -> (do (st.unsigned K) (st.expr E D)) where (st.resumptions?)
   "discontinue" [K] _ -> (st.unsigned K) where (st.resumptions?)
   Tag [E] D -> (st.expr E D) where (and (st.tasks?) (element? Tag ["scope" "spawn" "await" "cancel" "receive" "close"]))
+  "now" [] _ -> true where (st.time?)
+  "sleep" [E] D -> (st.expr E D) where (st.time?)
   "yield" [] _ -> true where (st.tasks?)
   "channel" [T C] _ -> (do (st.type-depth T 0) (st.unsigned C)) where (st.tasks?)
   "send" [E1 E2] D -> (st.exprs [E1 E2] D) where (st.tasks?)
@@ -310,6 +327,7 @@
              (if (st.data?) ["bytes" "tuple" "project" "construct" "match"] [])
              (if (st.handlers?) ["perform" "handle"] [])
              (if (st.resumptions?) ["resume" "discontinue"] [])
+             (if (st.time?) ["now" "sleep"] [])
              (if (st.tasks?) ["scope" "spawn" "await" "cancel" "yield" "channel" "send" "receive" "close"] [])))
 
 (define st.primitive

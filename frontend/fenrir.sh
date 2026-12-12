@@ -42,7 +42,10 @@ case $command in
 esac
 case ${FENRIR_REQUIRE_SHEN_TYPING:-0} in
   0) ;;
-  1) set -- require-shen-typing "$@" ;;
+  1)
+    profile=portable
+    if [ "${FENRIR_NATIVE_BUILD:-0}" = 1 ]; then profile=fenrir-native-standalone/1; fi
+    set -- require-shen-typing "$profile" "$@" ;;
   *) echo "FENRIR_REQUIRE_SHEN_TYPING must be 0 or 1" >&2; exit 2 ;;
 esac
 . "$(dirname "$0")/../harness/jit.sh"

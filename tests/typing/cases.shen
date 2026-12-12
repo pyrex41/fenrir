@@ -32,24 +32,27 @@
             Got (cond ((= Unsound true) (tt.unsound (st.check Text) Input Limit fenrir-unsound-anything))
                       ((= Unsound "scope") (tt.unsound (st.check Text) Input Limit fenrir-unsound-scope))
                       ((= (fh.member "direct" L) true) (tt.verdict (tc.check (st.transport Text) Input D)))
-                      ((= D []) (tt.validated Text Input Limit))
+                      ((= D []) (tt.validated Text Input Limit (fh.member "profile" L)))
                       (true (tt.check-structure (st.with-input (st.check Text) Input) Input D)))
-         (= Got Expect)))
+         (if (= Got Expect) true
+             (do (output "~A expected ~A received ~A~%" (fh.field "name" L) Expect Got) false))))
 
 (define tt.check-structure
   [ok A] V D -> (tt.verdict (tc.check A V D))
   _ _ _ -> "reject")
 
 (define tt.validated
-  Text Input Limit -> (tt.round-trip (tv.validate Text Input Limit) Text Input))
+  Text Input Limit [] -> (tt.round-trip (tv.validate Text Input Limit) Text Input)
+  Text Input Limit Profile -> (tt.round-trip (tv.validate-profile Text Input Limit Profile) Text Input))
 
 \\ A found derivation, written out as JSON and read back, is still accepted.
 (define tt.round-trip
   [valid D] Text Input ->
-    (tt.verdict (tc.check (st.transport Text) Input (json.parse (json.stringify D [[byte-limit 67108864]]) [[byte-limit 67108864]])))
+    (tt.verdict (tc.check (st.transport Text) Input (json.parse (json.stringify D [[byte-limit 67108864] [depth-limit 256]]) [[byte-limit 67108864] [depth-limit 256]])))
   [unsupported _] _ _ -> "unsupported"
-  [unknown _] _ _ -> "unknown"
-  [limit _ _] _ _ -> "limit"
+  [unknown Why] _ _ -> (do (output "unknown ~A~%" Why) "unknown")
+  [limit Check Why] _ _ -> (do (output "limit ~A ~A~%" Check Why) "limit")
+  [invalid Check Why] _ _ -> (do (output "invalid ~A ~A~%" Check Why) "reject")
   _ _ _ -> "reject")
 
 (define tt.unsound

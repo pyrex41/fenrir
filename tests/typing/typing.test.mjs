@@ -15,7 +15,7 @@ import {enumerateTasks} from '../../tools/tc1/task-enumerate.mjs';
 const root=resolve(import.meta.dirname,'../..');
 const jit=process.env.FENRIR_SHEN_JIT??spawnSync('sh',['-c','. ./harness/jit.sh; printf %s "$jit"','harness/x'],{cwd:root,encoding:'utf8'}).stdout;
 const bin=join(jit,'bin/shen-jit');
-const options={skip:!existsSync(bin)&&'Set FENRIR_SHEN_JIT to a Shen/JIT install prefix'};
+assert.ok(existsSync(bin) && existsSync(join(jit,'lib/shen-process.so')), 'typing tests require Shen/JIT with the process adapter');
 const zero=['int','0'];
 const text=p=>encode(p).toString();
 const canonical=p=>JSON.parse(text(p));
@@ -27,6 +27,7 @@ function runCases(t,cases) {
   const file=join(dir,'cases.jsonl');
   writeFileSync(file,cases.map(c=>JSON.stringify(c)).join('\n')+'\n');
   const r=spawnSync(bin,['script',join(root,'tests/typing/cases.shen'),join(jit,'lib'),root,file],{cwd:root,encoding:'utf8',input:'',timeout:60_000});
+  rmSync(file);
   assert.equal(r.status,0,r.error??r.stderr+r.stdout.slice(-2000));
   assert.deepEqual(JSON.parse(r.stdout.trim().split('\n').at(-1)),{cases:String(cases.length),failures:[]});
 }
@@ -55,7 +56,7 @@ const c1=(body,effects,result='I64',nodes=['2','3','4','5'])=>({...program,
   input_schema:{...program.input_schema},
   source_map:['0',...nodes].map(id=>({id,file:'hand',line:'0',column:'0'}))});
 
-test('bounded agreement and derivation round trips: all old hand fixtures and accepted-job',options,t=>{
+test('bounded agreement and derivation round trips: all old hand fixtures and accepted-job',t=>{
   const cases=[...calls,...data,...handlers,...resumptionCases].map(({name,program})=>caseOf(name,program,'accept'));
   const bytes=readFileSync(join(root,acceptedJob));
   const {artifact,input}=validateFrontendArtifact(bytes);
@@ -72,7 +73,7 @@ test('bounded agreement and derivation round trips: all old hand fixtures and ac
   runCases(t,cases);
 });
 
-test('fixed checker rejects forged derivations and an unsound search result',options,t=>{
+test('fixed checker rejects forged derivations and an unsound search result',t=>{
   const dropped=structuredClone(sound);dropped[2].pop();
   const swapped=structuredClone(sound);swapped[2].reverse();
   const cases=[
@@ -94,9 +95,9 @@ test('fixed checker rejects forged derivations and an unsound search result',opt
   runCases(t,cases);
 });
 
-test('bounded C1 validation: 18 hand fixtures, 36 grammar samples, and schema/typing negatives',options,t=>{
-  const grammar=enumerateTasks().cases.filter((_,i)=>i%100===0);
-  assert.equal(grammar.length,36);
+test('bounded C1 validation: 18 hand fixtures, all 3600 grammar cases, and schema/typing negatives',t=>{
+  const grammar=enumerateTasks().cases;
+  assert.equal(grammar.length,3600);
   assert.equal(tasks.length,18);
   const positives=[...tasks,...grammar].map(({name,program})=>caseOf(name,program,'accept'));
   const escaped=c1(['let','2','7',['scope','3',['channel','4','I64','1']],['int','5','0']],['Channel','Task']);
@@ -121,7 +122,8 @@ test('bounded C1 validation: 18 hand fixtures, 36 grammar samples, and schema/ty
   ];
   for(const c of positives)validatePureCallArtifact(Buffer.from(c.text),c.input??zero);
   for(const c of negatives)assert.throws(()=>validatePureCallArtifact(Buffer.from(c.text),c.input??zero),undefined,c.name);
-  runCases(t,[...positives,...negatives,
+  for(let i=0;i<positives.length;i+=240)runCases(t,positives.slice(i,i+240));
+  runCases(t,[...negatives,
     caseOf('unsound scope search still rejected by fixed checker',escaped,'forgery-rejected',{unsound:'scope'}),
     caseOf('C1 proof search out of budget',spent,'unknown',{low_budget:true}),
   ]);
@@ -133,7 +135,7 @@ function fenrir(strict,...args){
 }
 function status(r,n){assert.equal(r.status,n,r.error??r.stdout+r.stderr);}
 
-test('strict frontend preserves the D1 artifact and refuses unsupported R1/P1 without output',options,t=>{
+test('strict frontend preserves the D1 artifact and refuses unsupported R1/P1 without output',t=>{
   const dir=mkdtempSync(join(tmpdir(),'fenrir-typing-'));
   t.after(()=>rmSync(dir,{recursive:true,force:true}));
   const out=join(dir,'out.json');
@@ -167,7 +169,7 @@ test('strict frontend preserves the D1 artifact and refuses unsupported R1/P1 wi
   runCases(t,cases);
 });
 
-test('C1 frontend: opt-in checks exact bytes; explicit schedules fail closed',options,t=>{
+test('C1 frontend: opt-in checks exact bytes; explicit schedules fail closed',t=>{
   const dir=mkdtempSync(join(tmpdir(),'fenrir-c1-'));
   t.after(()=>rmSync(dir,{recursive:true,force:true}));
   const source='tests/frontend/programs/task-handler-inside-task.fen',artifact=join(dir,'task.json');
@@ -210,4 +212,62 @@ test('C1 frontend: opt-in checks exact bytes; explicit schedules fail closed',op
   assert.match(notTask.stderr,/only to TC1-C1/);
   status(fenrir(true,'emit','tests/frontend/programs/task-words-in-h2.fen',artifact),0);
   assert.equal(JSON.parse(readFileSync(artifact)).schema_version,'tc1-handler-demo/2');
+});
+
+test('T1 checks time operations, operand effects and schema isolation', t=>{
+  const timed=(body,type,nodes,effects=['Time'])=>({
+    ...c1(body,effects,type,nodes),schema_version:'tc1-time-demo/1',slice:'TC1-T1'
+  });
+  const now=timed(['now','2'],'I64',['2']);
+  const sleep=timed(['sleep','2',['int','3','-1']],'Unit',['2','3']);
+  const nested=timed(['sleep','2',['let','3','7',['yield','4'],['now','5']]],'Unit',
+                     ['2','3','4','5'],['Task','Time']);
+  const cases=[
+    caseOf('now',now,'accept'),
+    caseOf('negative duration typechecks and traps at runtime',sleep,'accept'),
+    caseOf('sleep includes operand effects',nested,'accept'),
+    caseOf('clock in C1',c1(['now','2'],['Time'],'I64',['2']),'reject'),
+    caseOf('wrong sleep type',timed(['sleep','2',['bool','3',true]],'Unit',['2','3']),'reject'),
+    caseOf('missing Time',timed(['now','2'],'I64',['2'],[]),'reject'),
+    caseOf('wrong clock result',timed(['now','2'],'Bool',['2']),'reject'),
+    caseOf('wrong slice',{...now,slice:'TC1-C1'},'reject'),
+    caseOf('dropped sleep operand effect',timed(nested.functions[0].body,'Unit',['2','3','4','5']),'reject')
+  ];
+  for (const c of cases) {
+    const validate=()=>validatePureCallArtifact(Buffer.from(c.text),zero);
+    if(c.expect==='accept') validate();
+    else assert.throws(validate,undefined,c.name);
+  }
+  runCases(t,cases);
+});
+
+test('node budget follows the selected profile, independent of depth and byte caps',t=>{
+  const cases=[];
+  function sized(n,chain=false){
+    let next=2;
+    function tree(size){
+      const id=String(next++);
+      if(size===1)return ['var',id,'1'];
+      if(chain||size%2===0)return ['prim',id,'neg',tree(size-1)];
+      return ['prim',id,'add',tree((size-1)/2),tree((size-1)/2)];
+    }
+    return c1(tree(n),[],'I64',Array.from({length:n},(_,i)=>String(i+2)));
+  }
+  for(const [profile,maxNodes] of [['portable',200],['fenrir-native-standalone/1',2000]]){
+    for(const n of [maxNodes-1,maxNodes,maxNodes+1])
+      cases.push(caseOf(profile+' nodes '+n,sized(n),n>maxNodes?'limit':'accept',{profile}));
+  }
+  cases.push(caseOf('portable after native',sized(201),'limit'));
+  for(const depth of [64,65])
+    cases.push(caseOf('depth '+depth,sized(depth+1,true),depth>64?'limit':'accept'));
+  for(const size of [256,257])
+    cases.push(caseOf('bytes '+size,c1(['bytes','2','ff'.repeat(size)],[],'Bytes',['2']),size>256?'limit':'accept'));
+  for(const c of cases){
+    const maxNodes=c.profile==='fenrir-native-standalone/1'?2000:200;
+    const validate=()=>validatePureCallArtifact(Buffer.from(c.text),zero,{maxNodes});
+    if(c.expect==='limit')assert.throws(validate,/cap/i,c.name);
+    else validate();
+  }
+  cases.push({name:'unknown profile',text:text(program),profile:'unregistered',expect:'reject'});
+  for(const c of cases)runCases(t,[c]);
 });

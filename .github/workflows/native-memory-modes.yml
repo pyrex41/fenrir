@@ -18,6 +18,12 @@ on:
       - 'typing/**'
       - 'bin/**'
       - 'tests/native/**'
+      - 'tests/typing/**'
+      - 'tests/frontend/**'
+      - 'tools/tc1/**'
+      - 'spec/**'
+      - 'fixtures/**'
+      - 'host/service/artifacts/**'
       - 'examples/**'
       - 'package.json'
       - 'flake.nix'
@@ -35,6 +41,12 @@ on:
       - 'typing/**'
       - 'bin/**'
       - 'tests/native/**'
+      - 'tests/typing/**'
+      - 'tests/frontend/**'
+      - 'tools/tc1/**'
+      - 'spec/**'
+      - 'fixtures/**'
+      - 'host/service/artifacts/**'
       - 'examples/**'
       - 'package.json'
       - 'flake.nix'
@@ -59,5 +71,7 @@ jobs:
         run: |
           test "$(uname -sm)" = 'Darwin arm64'
           nix build --no-update-lock-file --no-link --print-out-paths -L .#shen-jit
+      - name: Check Shen derivations and the complete typing differential
+        run: nix develop --no-update-lock-file -c node --test tests/typing/typing.test.mjs
       - name: Annotated programs in both modes, then reference counting against tracing GC
         run: nix develop --no-update-lock-file -c sh tools/aarch64/check-memory-modes.sh macos-arm64

@@ -27,7 +27,8 @@
 (set fe.*work* (cn (hd (tl (tl (tl (value *argv*))))) "/"))
 (set fe.*command* (tl (tl (tl (tl (value *argv*))))))
 (set fe.*require-shen-typing* (and (cons? (value fe.*command*)) (= (hd (value fe.*command*)) "require-shen-typing")))
-(if (value fe.*require-shen-typing*) (set fe.*command* (tl (value fe.*command*))) skip)
+(set fe.*typing-profile* (if (value fe.*require-shen-typing*) (hd (tl (value fe.*command*))) "portable"))
+(if (value fe.*require-shen-typing*) (set fe.*command* (tl (tl (value fe.*command*)))) skip)
 (load (cn (value fh.*root*) "harness/common.shen"))
 (load (cn (value fh.*root*) "frontend/reader.shen"))
 (load (cn (value fh.*root*) "frontend/elaborate.shen"))
@@ -87,7 +88,7 @@
   Source Text Report ->
     (let Loaded (load (cn (value fh.*root*) "typing/validate.shen"))
          Input (fh.field "input" Report)
-      (fe.typing-verdict Source (tv.validate Text Input 2000000))))
+      (fe.typing-verdict Source (tv.validate-profile Text Input 2000000 (value fe.*typing-profile*)))))
 
 (define fe.typing-verdict
   _ [valid _] -> true

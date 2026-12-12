@@ -16,7 +16,10 @@
 (map (/. F (load (cn (value fh.*root*) F))) ["typing/checker.shen" "typing/structure.shen" "typing/search.shen"])
 
 (define tv.validate
-  Text V Budget -> (tv.typed (st.with-input (st.check Text) V) V Budget))
+  Text V Budget -> (tv.validate-profile Text V Budget "portable"))
+
+(define tv.validate-profile
+  Text V Budget Profile -> (tv.typed (st.with-input (st.check-profile Text Profile) V) V Budget))
 
 (define tv.typed
   [ok A] V Budget -> (tv.checked A V (ts.derive A V Budget))

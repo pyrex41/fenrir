@@ -139,6 +139,9 @@
     (and (tc.tasks? A) (= F (tc.union F1 ["Task"])))
   A "T-Cancel" ["expr" G ["cancel" _ E] "Unit" F K] [["expr" G E ["Task" _] F1 K]] ->
     (and (tc.tasks? A) (= F (tc.union F1 ["Task"])))
+  A "T-Now" ["expr" _ ["now" _] "I64" ["Time"] []] [] -> (tc.time? A)
+  A "T-Sleep" ["expr" G ["sleep" _ E] "Unit" F K] [["expr" G E "I64" F1 K]] ->
+    (and (tc.time? A) (= F (tc.union F1 ["Time"])))
   A "T-Yield" ["expr" _ ["yield" _] "Unit" ["Task"] []] [] -> (tc.tasks? A)
   A "T-Channel" ["expr" _ ["channel" _ T C] ["Channel" T] ["Channel"] []] [["plain" [] T]] ->
     (and (tc.tasks? A) (tc.type? A T) (element? C ["1" "2" "3" "4" "5" "6" "7" "8"]))
@@ -271,6 +274,7 @@
   "tc1-handler-demo/1" -> ["tc1-draft-1" "TC1-H1"]
   "tc1-handler-demo/2" -> ["tc1-draft-1" "TC1-H2"]
   "tc1-durable-demo/1" -> ["tc1-draft-1" "TC1-D1"]
+  "tc1-time-demo/1" -> ["tc1-draft-1" "TC1-T1"]
   "tc1-task-demo/1" -> ["tc1-draft-1" "TC1-C1"]
   _ -> none)
 
@@ -287,7 +291,10 @@
   A -> (or (tc.tasks? A) (tc.durable? A) (= (tc.schema A) "tc1-handler-demo/2")))
 
 (define tc.tasks?
-  A -> (= (tc.schema A) "tc1-task-demo/1"))
+  A -> (or (tc.time? A) (= (tc.schema A) "tc1-task-demo/1")))
+
+(define tc.time?
+  A -> (= (tc.schema A) "tc1-time-demo/1"))
 
 (define tc.durable?
   A -> (= (tc.schema A) "tc1-durable-demo/1"))
@@ -418,6 +425,7 @@
 
 \\ The runtime effects an effect set may name besides Emit: Task and Channel in C1.
 (define tc.runtime-effects
+  A -> ["Task" "Channel" "Time"] where (tc.time? A)
   A -> (if (tc.tasks? A) ["Task" "Channel"] []))
 
 (define tc.names?

@@ -401,6 +401,17 @@
   _______________________________________________________
   ["cancel" N E] : (ts.j G "Unit" F K D);
 
+  if (tc.time? (value ts.*artifact*))
+  ["ts.close" "T-Now" G ["now" N] "I64" [["Time"]] [] []] : (ts.out F K D);
+  _______________________________________________________
+  ["now" N] : (ts.j G "I64" F K D);
+
+  if (tc.time? (value ts.*artifact*))
+  E : (ts.j G "I64" F1 K1 D1);
+  ["ts.close" "T-Sleep" G ["sleep" N E] "Unit" [F1 ["Time"]] [K1] [D1]] : (ts.out F K D);
+  _______________________________________________________
+  ["sleep" N E] : (ts.j G "Unit" F K D);
+
   if (ts.tasks?)
   ["ts.close" "T-Yield" G ["yield" N] "Unit" [["Task"]] [] []] : (ts.out F K D);
   _______________________________________________________
@@ -612,8 +623,18 @@
   X -> X)
 
 (define ts.derive
-  A V Budget -> (do (set ts.*budget* Budget) (ts.load A)
-                    (trap-error (ts.assemble A V) (/. E (ts.failure (error-to-string E))))))
+  A V Budget ->
+    \\ A single large function can exhaust the kernel's 10,000 bindings
+    \\ before reaching the inference limit. Bound the extra workspace to
+    \\ the native profile and restore the caller's setting on every verdict.
+    (let Loaded (ts.load A)
+         Old (prolog-memory -1)
+         SetBudget (set ts.*budget* Budget)
+         Space (if (and (> (length (ts.f "source_map" A)) 200) (< Old 65536))
+                   (prolog-memory 65536) Old)
+         Result (trap-error (ts.assemble A V) (/. E (ts.failure (error-to-string E))))
+         Restored (prolog-memory Old)
+      Result))
 
 (define ts.failure
   (@s "ts:budget " Where) -> [unknown (cn "inference budget exhausted at " Where)]
