@@ -10,7 +10,7 @@ Each row stays open until its exit tests have recorded evidence. A search engine
 |---|---|---|
 | Synthesis | Start with typed finite grammar holes, inverse constraints, cost order, learned failing inputs and schedules. Audit the four fixed-order breakfast cases and discover a one-slot concurrent solution. Check each cheaper candidate. Replay without synthesis search. | Bounded cases below |
 | Wider synthesis | Generalize to cancellation with a real removed waiter, compare against task-aware generation under equal budgets, solve another application, then search retry histories. | Bounded cancellation, temperature, retry and C1 comparison below. Forward search UNKNOWN |
-| Library rules | Check private builder operations against fixed primitive transitions. Use sequents for library constraints, affine use, fresh identities and source spans. Reject blanket rules, missing premises, lying wrappers, capture and stale evidence. | Private channel protocol below. Broader use open |
+| Library rules | Check private builder operations against fixed primitive transitions. Use sequents for library constraints, affine use, fresh identities and source spans. Reject blanket rules, missing premises, lying wrappers, capture and stale evidence. | Private channel protocol, scoped natural witnesses and alternatives. General control flow open |
 | Durable cancellation P4 | [Versioned wait contract](../../spec/service/CANCELLATION.md) written. Compare Shen and Maude histories. Inject death, loss, retries, cancellation, digest and tenant changes in OTP and SQLite with both native workers. Inspect restart state and kill three mutants. | Bounded model and host campaign below |
 | Libraries P5 | Qualify names, check interfaces, seal private representations and instantiate reachable generics under profile budgets. Swap two persistent FIFOs beneath unchanged prover and dispatcher clients. Infer traversal effects and test handlers, escape and purity failures. | Bounded results below |
 | Checked optimization | Independently validate scanner control flow, byte actions and layouts. Corrupt the table, range and guard. Check reuse ledgers including aliases and trap exits. Observe fallback separately. Pair ordinary and specialized runs on both targets. | Scanner and restricted RC reconstruction below |
@@ -38,6 +38,28 @@ Record source and tool identities, bounds, exact command, expected and observed 
 | `aab0177`, `7bf9f34`, `20146f0` | [RC reuse](../../examples/optimization/README.md#checked-constructor-reuse) | Four ownership control groups, 36 native observations and replays, 12 timed pairs per target. | [Decisions and receipts](reuse) |
 | `19955b6` and `9e784bf` | [Installed carry](../contracts/README.md) | Búri Total application contract and executable run theorem, 59 upstream assumption checks, independent kernel recheck, four negative controls. Signed addition needs the second stage. | [Proof inputs and verdicts](carry/report.json) |
 | `b423f06` through `19a90f8` | [Checked I64 addition](../decimal/README.md) | Sixteen closed assumption audits and independent kernel check of `CheckedAdd`. Captured entry point, linked store, no stack bound. | [Theorem report](checked-add/checked-add.json) |
+| `b423f06` | [P0–P4 refresh](refresh/README.md) | Both targets passed 75 annotated cases per layout, 84 RC/GC comparisons and 31 discovery trials. All four durable cancellation configurations passed. | [Reports](refresh) |
+| `ef4e276` | [Library witnesses](../../examples/protocols/slack.json) | Shen chose 1 and 0 remaining slots and the second publication alternative. All seven protocol groups passed. | [Checked proof](protocol/slack.json) and [controls](refresh/guard.tap) |
+| `fa550e6` through `399a0ad` | [Local proofs](../preservation/README.md) | Total derivation and raw carry agreement, static branch counts, storage capacity and register-add paths. Eight closed assumption checks and independent kernel recheck. | [Report](preservation/sides.json) |
+
+## Combined replay
+
+From the repository root, provide the locked JIT and Maude 3.5.1. This checks the cancellation explanation, three synthesis records and their finite minimality arguments, both protocol proofs, six module combinations, all eight scanner proposals, four reuse ledgers and the three bounded wait graphs. It does not start native guests, run the performance campaigns or recheck formal theorems.
+
+```sh
+export FENRIR_SHEN_JIT="$(nix build --no-link --print-out-paths .#shen-jit)"
+python3 verification/extensions/replay.py --checks-only
+```
+
+Use the [carry prerequisites](../contracts/README.md#replay) to obtain the kernel and Búri sources. The following command runs the same checks, verifies retained digests, rebuilds the arithmetic and local proofs and independently checks the objects. Replace `--fetch` with `--debs CACHE` for a local package cache. The proof directory must be new. Exact replay requires matching JIT and tool identities, including the executable digest. For another build, generate a fresh report with [prove-add](../decimal/README.md) followed by [prove-sides](../preservation/README.md) and compare its identities explicitly.
+
+```sh
+python3 verification/extensions/replay.py --proofs build/extension-proofs \
+  --kernel "$kernel" --buri ../buri --fetch
+```
+
+The [replay driver](replay.py) can exercise an installed CLI via `--fenrir /absolute/path/to/fenrir`. The scanner regeneration and Maude driver use the checkout. A nonzero exit stops the run. The [local integrity controls](../../tests/evidence/test_extension_reports.py) reject stale captures and mismatched report chains. Only the proof commands build and kernel-check derivations.
+
 ## Recheck the development cases
 
 From the root, with the local toolchain above and Node 22.23.3, run the commands below. Search records include every assignment, the exact domain order, checked pruning premises, model bounds and witnesses. Limits are per candidate and input, with at most 64 validations. All recorded cases used the native standalone profile, up to 256 paths, 1,000 steps per path and 50,000 model transitions. Replay runs core typing again and skips the synthesis or protocol proof generator. An exhausted solver is UNKNOWN. The command requires the matching sketch or library, source and checker.
@@ -218,7 +240,7 @@ The measurement applies to this counter and the checked subset. Default legacy P
 
 On 12 December 2026 the [capture](carry/real.json) read 37 definitions from the locked JIT. Búri's adapted Shen checker passed 19 upstream checks. Both checkers rejected the raw shape and accepted the lowered proposal with five decrease obligations, an unreachable branch and a host hypothesis. The [concrete program and verdicts](carry/CarryTerm.v) remain separate from the direct proof. [Carry.v](../contracts/Carry.v) proves correctness and termination on the unlowered term with unbounded continuation stack. It uses the actual machine and evaluator. Replacing 9 by 10 produces [an invalid digit](carry/mutant/real.json) despite structural acceptance. The [threshold](carry/mutant/threshold.log) and [rank](carry/rank/decrease.log) controls both prevented proof completion.
 
-The first combined kernel audit lost the Docker daemon. After restarting OrbStack, both separate kernel audits succeeded against the freshly compiled proof objects. The [runner and prerequisites](../contracts/README.md) give the exact replay procedure. This is conditional on the capture and translation boundary. This stage stops at the arithmetic lemmas. The structural derivation, JIT correspondence and native preservation remain open.
+The first combined kernel audit lost the Docker daemon. After restarting OrbStack, both separate kernel audits succeeded against the freshly compiled proof objects. The [runner and prerequisites](../contracts/README.md) give the exact replay procedure. This is conditional on the capture and translation boundary. This stage stops at the arithmetic lemmas. The [later derivation](../preservation/README.md) handles the exact lowered carry body. JIT correspondence and native preservation remain open.
 
 ## Checked signed addition
 
@@ -228,6 +250,12 @@ The [conclusion](../decimal/CheckedAdd.v) gives a Total application contract and
 
 The result is conditional on capture and translation. It includes neither JIT execution fidelity nor native code generation. A skeleton checked by Búri does not settle these questions. The raw structural certificate still fails at the unsupported forms. The semantic argument uses Búri's machine directly. See [replay instructions](../decimal/README.md#replay-from-the-checkout-root).
 
+## Local preservation and requalification
+
+The original signed proof replay matched before packaging. The installed command then rebuilt the proof at `663b878`. The carry report changed only in the Nix executable and flake hashes. All captured terms and negative controls were byte-identical. Signed evidence changed only in the base digest. The [new side report](preservation/sides.json) binds that signed report to the helper captures and literal register fragments. Its [derivation and scope](../preservation/README.md) distinguish a specific Búri Total derivation from structural acceptance and whole-program claims.
+
+At `fa550e6`, `python3 tests/modules/native.py build/queue` regenerated all six module records and 104 native receipts byte for byte against the [retained cases](modules). Only the JIT field differed in the six model records. The [refresh](refresh/README.md) identifies both JIT builds.
+
 ## Next steps
 
-Extend cancellation search coverage. Prove a side condition of the one-shot rule on captured code, then follow ownership and compiler preservation. Rerun affected milestones after compiler changes.
+Finish the installed four-application rehearsal and matched scorecards. Extend the local branch invariant to dynamic continuations. Prove the ownership transfer behind a validated split and relate the register-add fragments to assembled instructions. Keep the full release and service gates open pending their own evidence.
