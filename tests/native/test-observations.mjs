@@ -24,3 +24,14 @@ test('task identity is visible only on task emissions, trap and graph are outcom
     {lines:['deadlock: task 1 receives on channel 2'],exit:'1'});
   assert.throws(()=>observed({observations:'',exit_status:0}));
 });
+
+test('two raccoons, two possible winners, exactly one doughnut',async()=>{
+  const {execFileSync}=await import('node:child_process');
+  const run=(...args)=>execFileSync('bin/fenrir',['explore','examples/raccoons/last-doughnut.fen',...args],
+    {timeout:60000,encoding:'utf8',input:''});
+  const result=run();
+  assert.match(result,/^COMPLETE production/);
+  const endings=result.trim().split('\n').filter(line=>line.startsWith('{')).map(line=>JSON.parse(line).observation.lines.at(-1));
+  assert.deepEqual(endings.sort(),['(tuple Crumbs Doughnut)','(tuple Doughnut Crumbs)']);
+  assert.throws(()=>run('--paths','1'),e=>e.status===4&&e.stdout.startsWith('UNKNOWN'));
+});

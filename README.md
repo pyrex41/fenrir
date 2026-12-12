@@ -60,7 +60,7 @@ An Erlang/OTP supervisor restarts the worker. In the recovery exercise, the Mac 
 
 ## What runs today
 
-The developer preview has immutable algebraic data types, exhaustive pattern matching, closures, checked integer arithmetic, and inferred effect sets. An effect handler can resume a suspended computation once or discard it. Tasks have scopes, and channels have bounded capacity. [Language reference](spec/tc1/SURFACE.md) · [Example programs](examples)
+The developer preview has immutable algebraic data types, exhaustive pattern matching, closures, checked integer arithmetic, and inferred effect sets. An effect handler can resume a suspended computation once or discard it. Tasks have scopes, and channels have bounded capacity. [Language reference](spec/tc1/SURFACE.md) · [Example programs](examples) · [Two raccoons race for the last doughnut](examples/raccoons)
 
 | Application | What it exercises |
 |---|---|
