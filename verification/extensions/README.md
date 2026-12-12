@@ -15,7 +15,7 @@ Each row stays open until its exit tests have recorded evidence. A search engine
 | Libraries P5 | Qualify names, check interfaces, seal private representations and instantiate reachable generics under profile budgets. Swap two persistent FIFOs beneath unchanged prover and dispatcher clients. Infer traversal effects and test handlers, escape and purity failures. | Bounded results below |
 | Checked optimization | Independently validate scanner control flow, byte actions and layouts. Corrupt the table, range and guard. Check reuse ledgers including aliases and trap exits. Observe fallback separately. Pair ordinary and specialized runs on both targets. | Scanner and restricted RC reconstruction below |
 | Formal reasoning | Capture actual KLambda under the pin. Replay Búri's map example, prove measured decimal carry and then signed parsing, subtraction, normalization and checked addition including termination. Check changed terms, threshold and decrease. Track every semantic obligation separately from certificate acceptance. Then extend toward one-shot, ownership and compiler preservation. | Checked addition on captured KLambda below. Expansion, native preservation and broader theorems open |
-| Integration | Exercise CLI and examples across macOS ARM64 and Solo5 SPT, RC and GC where applicable. Refresh affected P0–P5 checks on final source. Publish matched benchmarks and separate proof, functional and performance assessments. | OPEN |
+| Integration | Exercise CLI and examples across macOS ARM64 and Solo5 SPT, RC and GC where applicable. Refresh affected P0–P5 checks, replay installed proofs and score the kernels. | Local rehearsal passed. Independent installation open. macOS kernel pass, Solo5 performance failure. |
 
 ## Evidence matrix
 
@@ -41,6 +41,10 @@ Record source and tool identities, bounds, exact command, expected and observed 
 | `b423f06` | [P0–P4 refresh](refresh/README.md) | Both targets passed 75 annotated cases per layout, 84 RC/GC comparisons and 31 discovery trials. All four durable cancellation configurations passed. | [Reports](refresh) |
 | `ef4e276` | [Library witnesses](../../examples/protocols/slack.json) | Shen chose 1 and 0 remaining slots and the second publication alternative. All seven protocol groups passed. | [Checked proof](protocol/slack.json) and [controls](refresh/guard.tap) |
 | `fa550e6` through `399a0ad` | [Local proofs](../preservation/README.md) | Total derivation and raw carry agreement, static branch counts, storage capacity and register-add paths. Eight closed assumption checks and independent kernel recheck. | [Report](preservation/sides.json) |
+| `fa550e6`, `399a0ad` | [P5 and installed apps](refresh/README.md#installed-cli-and-applications) | Repeated 104 P5 native receipts. Four apps ran on both targets without JS emitters. Both 18-event histories matched. | [Applications](refresh/installed/summary.json) |
+| `399a0ad` with `4877228` | [Installed proof replay](refresh/README.md#installed-proof-replay) | Development checks, rebuilt signed and local results, independent object checks and matching reports. | [Verdicts](refresh/installed/proof-replay.log) |
+| `399a0ad` | [Kernel rebaseline](kernels/README.md) | macOS 1.136× elapsed, Solo5 4.032×. Reference identities and completed work matched. | [Mac](kernels/macos-arm64/score.json) and [SPT](kernels/solo5-arm64-spt/score.json) |
+| `d6eb096` | [Experimental byte sum](../../benchmarks/optimization/sum/README.md) | 1,757 boundary calls per build, four configurations, two workloads, 24 measured pairs each. Kept out of default builds after Mac wide regressions. | [Controls](sum/control.tap) and [times](sum/times.json) |
 
 ## Combined replay
 
@@ -59,6 +63,14 @@ python3 verification/extensions/replay.py --proofs build/extension-proofs \
 ```
 
 The [replay driver](replay.py) can exercise an installed CLI via `--fenrir /absolute/path/to/fenrir`. The scanner regeneration and Maude driver use the checkout. A nonzero exit stops the run. The [local integrity controls](../../tests/evidence/test_extension_reports.py) reject stale captures and mismatched report chains. Only the proof commands build and kernel-check derivations.
+
+To recompute both performance verdicts, regenerate ordinary stream lowering, check the experimental byte sums and test evidence integrity, use the locked JIT and Node 22. These commands do not collect fresh timings.
+
+```sh
+python3 verification/extensions/replay-benchmarks.py --sums
+python3 -m unittest discover -s tests/evidence
+node --test tests/optimization/sum.test.mjs
+```
 
 ## Recheck the development cases
 
@@ -258,4 +270,7 @@ At `fa550e6`, `python3 tests/modules/native.py build/queue` regenerated all six 
 
 ## Next steps
 
-Finish the installed four-application rehearsal and matched scorecards. Extend the local branch invariant to dynamic continuations. Prove the ownership transfer behind a validated split and relate the register-add fragments to assembled instructions. Keep the full release and service gates open pending their own evidence.
+1. **Functional alpha remains open.** The [local application rehearsal](refresh/README.md) passed after the heap fixes. A second engineer must independently install the candidate and exercise edit, build, trap diagnosis and replay. P4 covers cancellable waits under the versioned contract. Mixed durable task bodies and unbounded exactly-once delivery remain outside the result.
+2. **Performance alpha fails.** Keep the Solo5 search, checker and stream misses visible. Compare root registration and call overhead in the prover on identical inputs. Separate Mac process and I/O costs from the reduction loop. Service throughput and p99 still require their own campaigns.
+3. **Proof coverage is local.** Extend static branch counts to dynamic continuation use, prove ownership transfer through a validated split and relate register fragments to machine instructions. The KLambda theorem remains conditional on capture and translation. JIT correspondence and whole-program preservation remain open.
+4. **Search and rules are bounded.** Add a protocol for a concurrently draining queue before extending private occupancy rules to running consumers. Keep exhausted forward searches and the duplicate-job query on the correct contract UNKNOWN.

@@ -6,7 +6,7 @@ The [execution goal](../../GOAL.md) gives the launch command, milestone dependen
 
 ## Implementation checkpoint
 
-P0–P3 now have [development results and replay instructions](../../verification/shen-roadmap/README.md). The channel example returns 22 in both native memory modes. Both validators run by default. The CLI supports `explain`, `explore` and `compare`. [P4](../../verification/extensions/README.md#durable-cancellation) has bounded development results for cancellable host waits. [P5](../../verification/extensions/README.md#module-campaign) has development evidence for two representations, generic traversal and both clients. The two research tracks remain open. [Programming with Shen](SHEN_EXTENSIONS.md) develops the next experiments and their failure tests.
+The [development refresh](../../verification/extensions/refresh/README.md) covers P0–P4, including both native memory modes, differential typing, explanation replay, minimized counterexamples and durable cancellation. [P5](../../verification/extensions/README.md#module-campaign) exercises two representations, generic traversal and both clients. The [extension matrix](../../verification/extensions/README.md) records checked scanning and constructor reuse, the signed addition theorem on captured KLambda and all five [Shen experiments](SHEN_EXTENSIONS.md). The [release assessment](../WORK_FILE.md) tracks the remaining installation and performance gaps.
 
 ## Original assessment at `656c5c6`
 

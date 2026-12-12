@@ -68,3 +68,16 @@ FENRIR_TEST_WITHOUT_JS_EMITTER=1 "$package/bin/fenrir-toolchain" \
 | Recovery | [Mac](installed/mac-history.json) and [SPT](installed/spt-history.json) matched all 18 events. The summary preserves original temporary paths. [Combined replay](../README.md#combined-replay) checks the archived histories at their current paths, validates the associated timing digests and compares accepted event streams. |
 
 The logs omit ephemeral artifact paths. The summary and both history and timing pairs are unchanged. These runs check selected histories and workloads. They do not establish capacity, service p99 or unbounded delivery.
+
+## Installed proof replay
+
+On 12 December 2026 the [full replay](../README.md#combined-replay) used the installed CLI from `399a0ad` with the checkout driver from `4877228`, Maude 3.5.1, the cached pinned proof packages and the kernel 43.7 archive. It returned 0. The [verdict lines](installed/proof-replay.log) preserve the sequence. The carry-only stage leaves signed addition open. The signed and local stages subsequently compiled the additional theorems, ran the independent kernel checks and reproduced the retained reports. The driver checked source and JIT identities before and after rebuilding. Complete local output including temporary paths had SHA-256 `bb857439aee2b6542ee63e4f414c27402c24f174c6c33bf4d19c287a3c96cd82`.
+
+Set `kernel` to the pinned archive and `cache` to the absolute package cache from the [arithmetic prerequisites](../../contracts/README.md#replay). Run from the checkout with Maude available and Búri in the sibling directory.
+
+```sh
+package=$(nix build --no-link --print-out-paths .#fenrir)
+"$package/bin/fenrir-toolchain" python3 verification/extensions/replay.py \
+  --fenrir "$package/bin/fenrir" --proofs build/installed-proof-replay \
+  --buri ../buri --kernel "$kernel" --debs "$cache"
+```

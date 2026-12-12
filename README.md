@@ -100,9 +100,23 @@ The developer preview has immutable algebraic data types, exhaustive pattern mat
 
 The core is monomorphic and shares declarations through textual includes. The standalone runtime supports 16 live child tasks. `fenrir profile` prints its limits, and `fenrir check --target TARGET SOURCE` checks whether a program can compile for that target. Durable services and remote peers use their own host runners.
 
-The [Shen roadmap evidence](verification/shen-roadmap/README.md) records the channel fix, typing differential, proof replay and counterexample campaigns at their tested revisions. [Extension experiments](verification/extensions/README.md) show how to synthesize a one-slot breakfast, check private builder rules and recover a lost receipt after a durable commit. [Swap the queue implementation](examples/modules/README.md) under the prover and job dispatcher with `fenrir elaborate`. The [byte scanner and constructor checker](examples/optimization/README.md) validate restricted native rewrites and support ordinary fallback. The [checked addition proof](verification/decimal/README.md) establishes termination, the unique signed I64 result and exact overflow on captured KLambda in Búri. [Local Rocq results](verification/preservation/README.md) cover carry lowering, branch counts, reuse capacity and register-add control flow. JIT correspondence and whole-program native preservation remain open. [Replay the extension checks](verification/extensions/README.md#combined-replay) from the checkout.
+## What Shen can check
 
-In the earlier backend migration, the installed Shen compiler built and ran all four applications on both targets with the older JavaScript emitters removed. All 46 programs in the source-model comparison suite agreed on both targets. Speed is still an open problem. On Solo5, the same certificate checker took 3.60× as long when compiled by Shen as when compiled by the previous backend. Independent clean-machine installation and whole-image correctness also remain open. [Backend measurements and checks](verification/backend-migration/README.md) · [Alpha plan and measurements](docs/WORK_FILE.md) · [Proof scope](verification/aarch64/README.md)
+| Question | Try it | What the result covers |
+|---|---|---|
+| Can both raccoons eat? | [`synthesize`](examples/synthesis/README.md) | A smallest solution within the supplied grammar and bounds, with cheaper candidates accounted for. |
+| Why would the second send block? | [`protocol`](examples/protocols/README.md) | A library's rules for a private channel, checked against primitive transitions and source locations. |
+| Can I change the queue without changing either client? | [`elaborate`](examples/modules/README.md) | Two opaque representations, the same prover and dispatcher, and the effects of each traversal. |
+| Did this rewrite preserve the required checks? | [`verify-scan` and `verify-reuse`](examples/optimization/README.md) | Independent reconstruction of restricted byte scans and RC constructor reuse. |
+| Does signed addition terminate and trap exactly on overflow? | [`prove-add`](verification/decimal/README.md) and [`prove-sides`](verification/preservation/README.md) | A theorem about the captured KLambda program in Búri and local results on carry lowering, branch counts, storage and register arithmetic. |
+
+[Replay the evidence](verification/extensions/README.md#combined-replay) from the checkout. The [cancellation campaign](verification/extensions/README.md#durable-cancellation) also checks what happens when a caller stops waiting after a durable commit. It leaves the accepted job intact.
+
+## Release status
+
+The [installed rehearsal](verification/extensions/refresh/README.md#installed-cli-and-applications) ran all four applications on both targets with the JavaScript emitters removed. On 12 December 2026 the [four-kernel scorecard](verification/extensions/kernels/README.md) met the macOS thresholds at 1.136× reference time. Solo5 missed at 4.032×. Search, certificate checking and streaming exceeded their individual time limits.
+
+Independent clean-machine installation, service capacity and p99 remain open. The arithmetic proof assumes faithful capture and translation. JIT correspondence and whole-program native preservation remain open. [Alpha plan](docs/WORK_FILE.md) · [Original roadmap evidence](verification/shen-roadmap/README.md) · [Backend migration](verification/backend-migration/README.md)
 
 ## Build a native ARM64 program
 

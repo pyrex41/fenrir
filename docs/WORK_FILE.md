@@ -1,5 +1,9 @@
 # Fenrir alpha and performance plan for Apple Silicon and Solo5 ARM64
 
+## Installed Shen checkpoint, 2026-12-12
+
+The [installed applications](../verification/extensions/refresh/README.md#installed-cli-and-applications) passed the local rehearsal on both targets after fixes to the RC layout and HTTP ownership. A second-engineer clean installation remains open. The [kernel scorecards](../verification/extensions/kernels/README.md) for `399a0ad` give 1.136× elapsed on macOS and 4.032× on Solo5. The macOS kernels passed. Solo5 search, certificate checking and streaming exceeded the individual elapsed gates. The new comparisons use Rust on macOS and C on Solo5. The [experimental byte reduction](../benchmarks/optimization/sum/README.md) is outside these scores. Service capacity and p99 remain unqualified.
+
 ## Shen backend checkpoint, 2026-11-23
 
 The installed Shen compiler passed the four-application checks on macOS ARM64 and Solo5 ARM64 SPT with both JavaScript emitters removed. Rebuilding the archived sources outside the checkout on the development Mac reproduced the tested Nix package. A second-engineer installation on a clean machine remains open. [Package identity and installed checks](../verification/backend-migration/release.json)

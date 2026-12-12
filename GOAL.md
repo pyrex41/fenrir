@@ -4,7 +4,7 @@ Make Fenrir able to explain why a program typechecks, explore its permitted beha
 
 ## Checkpoint
 
-P0–P3 have [revision-specific development evidence](verification/shen-roadmap/README.md). Checkmarks below track those demonstrations. The final-tree rerun and release assessment are still due. P4 has [bounded host and native evidence](verification/extensions/README.md#durable-cancellation) under fenrir-wait/1. Keep mixed task and durable bodies outside that contract. [P5](verification/extensions/README.md#module-campaign) exercises two sealed queue implementations. The [extension matrix](verification/extensions/README.md) tracks the five research areas. The [checked-add theorem](verification/decimal/README.md) covers the captured KLambda program. Its capture boundary and native preservation remain open. [Checked optimizations](examples/optimization/README.md) cover byte scans and a restricted RC reuse fragment.
+All six milestones have [revision-specific development evidence](verification/extensions/README.md). The [native refresh](verification/extensions/refresh/README.md) covers P0–P4 and the installed applications. [P5](verification/extensions/README.md#module-campaign) covers two sealed queues with unchanged clients. The [installed replay](verification/extensions/refresh/README.md#installed-proof-replay) rebuilt the checked-add and local results. [Checked optimizations](examples/optimization/README.md) cover byte scans and restricted RC reuse. The [kernel rebaseline](verification/extensions/kernels/README.md) passed on macOS and failed on Solo5. Functional alpha still requires an independent installation. Performance alpha fails. The capture boundary, dynamic one-shot use, ownership transfer and whole-program preservation remain open.
 
 ## Launch
 

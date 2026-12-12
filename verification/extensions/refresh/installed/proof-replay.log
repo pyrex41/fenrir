@@ -1,0 +1,36 @@
+Independent fixed checker replay passed
+REPLAY BOUNDED_MINIMUM [["1","2","44"],[["slots","1"],["copies","2"],["launch","open"]]]
+REPLAY BOUNDED_MINIMUM [["22"],[["work","receive"],["pause","none"],["end","discontinue"]]]
+REPLAY BOUNDED_MINIMUM [["7"],[["factor","9"],["divisor","5"],["offset","32"]]]
+CHECKED BreakfastService under fenrir-protocol/1 3520cdbff952081fd763b5e6f001a09af58037929782a5e6875d3a0b91d64171
+CHECKED ReservedSlots under fenrir-protocol/1 3520cdbff952081fd763b5e6f001a09af58037929782a5e6875d3a0b91d64171
+CHECKED 122 nodes c72ffa42b84e26585bc31ac4e0c0a6a29d6cf8bbf3e4103b2477120e7edc3d7d
+CHECKED 144 nodes 36f6bd1ae83317d42fc8e428690e3568fe76c5b442f71b858d20e45a5ddd38be
+CHECKED 837 nodes 94526bac0090990c72e1df753174bf28c52e2b1b9f817cf28272184a05f586d1
+CHECKED 149 nodes 0ac954693a37f1f9e5777d4640d31af80359f3670893074b24c25ddaadc67be6
+CHECKED 171 nodes 2ff7d88b7353c6bc8c01d47745f2e081ca94248307a6c4db700b5d63b7b7ce7b
+CHECKED 864 nodes 10143687659434a8b7a6017945472f92c2c42dd4da977ac8963087f0c2fa98c4
+CHECKED path-end, value-end 75ea7a409b9190f75f03d88145b68418d6dece395bac22a5367bb200f889203c
+CHECKED path-end, value-end 75ea7a409b9190f75f03d88145b68418d6dece395bac22a5367bb200f889203c
+CHECKED field-end 21180d131d898fc1b0ac31be72c0b427989853a6045aa4fdfeb0637f053b591d
+CHECKED field-end 21180d131d898fc1b0ac31be72c0b427989853a6045aa4fdfeb0637f053b591d
+CHECKED path-end, value-end 35db9232a7a964bb6cf6abb8e0ac9951db6559fb611d6defad70befa1686295f
+CHECKED field-end 7f80a711482d3d5f6238a6ec4483436dcbb5bd35b9a131e4523445551346bf64
+CHECKED path-end, value-end f0869993a765da03274c897418232094b4c9b95aa4e2b73f91dbb89831d6be6a
+CHECKED field-end 88085ebf7fec2080e6c4c177c0fdf778a3a6895aa0e1f17b9fa87b8bdfa2b83d
+CHECKED path-end, value-end fc9fb1c1e3016dce1398b448ed8cfa0bd5a6e69e2d6c01d9c6bebfdb0c5fb144
+CHECKED field-end 655b04669690f1b63d3cce9e66763a79decb4dfc5a5bb9328f91aecb44877ed2
+Verified updated
+Verified bump
+Verified updated
+Verified bump
+PASS development checks including recovery histories and bounded retry graphs. No native images executed.
+Preparing pinned Búri, Shen capture and controls
+Compiling Búri contract audit and arithmetic proofs
+Checking the compiled Búri and Fenrir proof objects
+PASS carry_total and carry_run. Checked signed addition remains OPEN.
+Checking signed arithmetic on captured terms and kernel 43.7
+Independently checking CheckedAdd and its dependencies
+PASS checked_add_total and checked_add_run on captured KLambda
+PASS carry lowering, branch counts, storage capacity and register-add paths
+PASS captured checked addition, carry lowering and local preservation results
