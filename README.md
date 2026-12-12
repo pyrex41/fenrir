@@ -114,7 +114,9 @@ The core is monomorphic and shares declarations through textual includes. The st
 
 ## Release status
 
-The [installed rehearsal](verification/extensions/refresh/README.md#installed-cli-and-applications) ran all four applications on both targets with the JavaScript emitters removed. On 12 December 2026 the [four-kernel scorecard](verification/extensions/kernels/README.md) met the macOS thresholds at 1.136× reference time. Solo5 missed at 4.032×. Search, certificate checking and streaming exceeded their individual time limits.
+The [installed rehearsal](verification/extensions/refresh/README.md#installed-cli-and-applications) ran all four applications on both targets with the JavaScript emitters removed.
+
+On 12 December 2026, **both installed kernel scorecards passed** at `369c9f7`. The [Solo5 ARM64 SPT build](verification/solo5-speed/kernels/369c9f7/solo5-arm64-spt/score.json) took 1.154× optimized C time across the four kernels, down from [4.032×](verification/extensions/kernels/README.md). [macOS ARM64](verification/solo5-speed/kernels/369c9f7/macos-arm64/score.json) took 0.825× the selected reference times. Search was the narrowest Solo5 pass, with a 95% upper bound of 1.976× against a 2.0× limit. [Measurements and earlier trials](verification/solo5-speed/README.md) · [Inspect compiler decisions](docs/NATIVE_GUIDE.md#inspect-a-checked-optimization)
 
 Independent clean-machine installation, service capacity and p99 remain open. The arithmetic proof assumes faithful capture and translation. JIT correspondence and whole-program native preservation remain open. [Alpha plan](docs/WORK_FILE.md) · [Original roadmap evidence](verification/shen-roadmap/README.md) · [Backend migration](verification/backend-migration/README.md)
 

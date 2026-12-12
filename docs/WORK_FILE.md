@@ -1,5 +1,11 @@
 # Fenrir alpha and performance plan for Apple Silicon and Solo5 ARM64
 
+## Installed kernel gates, 2026-12-12
+
+At `369c9f7` [both installed targets passed](../verification/solo5-speed/README.md#installed-scorecard-at-369c9f7) the unchanged four-kernel elapsed and memory gates. Solo5 used stock ARM64 SPT and optimized C, with a geometric mean of 1.154× and a 95% upper endpoint of 1.283×. macOS measured 0.825× with a 0.952× upper endpoint against its selected references. The [compiler changes](design/SHEN_NATIVE_BACKEND.md#checked-fast-paths) use independent validation and preserve ordinary fallback. The SPT search upper endpoint of 1.976× and the [C/C dispersion](../verification/solo5-speed/README.md#placement-control) warrant continued monitoring, especially before extrapolating to other machines.
+
+The four-kernel gate is complete for this installation. Continue to qualify independent installation, service capacity and p99 separately. Preserve the failed and inconclusive campaigns for comparison.
+
 ## Installed Shen checkpoint, 2026-12-12
 
 The [installed applications](../verification/extensions/refresh/README.md#installed-cli-and-applications) passed the local rehearsal on both targets after fixes to the RC layout and HTTP ownership. A second-engineer clean installation remains open. The [kernel scorecards](../verification/extensions/kernels/README.md) for `399a0ad` give 1.136× elapsed on macOS and 4.032× on Solo5. The macOS kernels passed. Solo5 search, certificate checking and streaming exceeded the individual elapsed gates. The new comparisons use Rust on macOS and C on Solo5. The [experimental byte reduction](../benchmarks/optimization/sum/README.md) is outside these scores. Service capacity and p99 remain unqualified.

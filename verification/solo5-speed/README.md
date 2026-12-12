@@ -2,6 +2,50 @@
 
 The starting tree is `7d59cea`, clean on Apple Silicon on 12 December 2026. The [installed scorecards](../extensions/kernels/README.md) place search, checking and streaming over the Solo5 gate. Keep the [thresholds](../../docs/WORK_FILE.md#4-performance-gates-and-measurement) and [semantic contract](../../docs/design/04_DIRECTION_AMENDMENT.md#6-what-the-compiler-must-preserve) fixed. The [extension results](../extensions/README.md) and [migration counters](../backend-migration/README.md) apply at their own revisions.
 
+## Installed scorecard at 369c9f7
+
+On 12 December 2026 the [clean installed package](kernels/369c9f7/build.json) ran both unmodified kernel drivers serially on Mac17,2. The [Solo5 ARM64 SPT scorecard](kernels/369c9f7/solo5-arm64-spt/score.json) passed with **1.154×** elapsed geometric mean (0.996–1.283). All individual elapsed and memory intervals passed. The closest result was search at an unrounded upper endpoint of 1.975766. This is a narrow margin under load.
+
+| Kernel | Original Solo5 / C | Final Solo5 / C | Paired 95% | Peak RSS / C |
+|---|---:|---:|---:|---:|
+| Search | 5.045 | 1.515 | 1.355–1.976 | 1.000 |
+| Certificate checking | 4.932 | 1.424 | 0.906–1.778 | 1.000 |
+| HTTP routing | 1.807 | 0.949 | 0.905–0.980 | 1.000 |
+| Framed log | 5.882 | 0.866 | 0.605–1.090 | 1.000 |
+
+The [original Solo5 campaign](../extensions/kernels/solo5-arm64-spt/score.json) measured 4.032× overall on guest CPU 0. The final campaign used CPU 1, chosen by the [C-only placement experiment](#placement-control). Every C guest and the container image matched the original hashes. The [replay](../../tests/optimization/replay-placement.py) also compares both prover guest hashes to the paired compaction trial and confirms unchanged router and stream guests since the preceding CPU 1 campaign. A between-campaign change includes host variation. Use the isolated paired trials below for causal estimates.
+
+The separate mixed stream profiler timed a median of 5.575 ms outside reads and writes originally and 0.415 ms in this package. Median reads were 0.509 and 0.453 ms. Both RC heap profiles recorded 1,270 allocations. The evidence supports changing how the compiler processes and updates records. It supplies no reason to replace the allocator, modify the tender or change the I/O protocol. The score uses the regular guest samples. Profiler medians are per field and need not add to the median elapsed time.
+
+The same installation passed the [macOS ARM64 scorecard](kernels/369c9f7/macos-arm64/score.json) at **0.825×** (0.732–0.952). The scorecard selects its comparator separately per kernel. This result does not compare all four Mac rows with C.
+
+| Mac kernel | Selected reference | Elapsed | Paired 95% | Peak RSS ratio |
+|---|---|---:|---:|---:|
+| Search | Koka | 0.933 | 0.656–1.185 | 0.637 |
+| Certificate checking | Shen | 0.922 | 0.706–1.406 | 0.042 |
+| HTTP routing | Rust | 0.505 | 0.446–0.565 | 0.900 |
+| Framed log | Rust | 1.066 | 0.963–1.179 | 0.941 |
+
+Both targets passed the six identity and work checks. The runs were serial on a shared development Mac with one-minute load averages of 39.40 and 39.98 at the start of the Solo5 and Mac measurements. Koka emitted deployment-target linker warnings about macOS 15 objects when linking for 14. The binary ran on the measurement host. Compatibility with older macOS releases is untested.
+
+[Rebuild instructions](#rebuild-and-measure) use the locked Shen/JIT, RC, stock Solo5 SPT image and guest CPU 1. Run `python3 verification/solo5-speed/kernels.py` from the checkout to replay every retained verdict. The earlier uncertain results below remain part of the evidence. The performance claim is limited to the four installed kernel gates. Independent installation, service capacity, p99 and general compiler correctness remain open.
+
+### Installed replay and controls
+
+All eight [required-pass builds](installed-compact/report.json) matched the local campaign. The [retained bundles](installed-compact/code.tar.gz) include both SPT compaction decisions. The two SPT prover assemblies and proposals match the earlier paired trial exactly. Seven identities also appear in the raw benchmark reports. Mac stream executable identity was checked locally because its report omits that digest. Both RC and GC installations passed the HTTP wire and concurrent-client checks on both targets. The Mac suite, 13 optimization tests, eight evidence tests, model differentials and earlier scorecard replay passed locally. No hosted CI result is claimed.
+
+Use the checkout for replay. To repeat the original execution, build revision `369c9f7` as described below. Use a fresh output path per command. The last two commands need the local campaign and installed package from that build.
+
+```sh
+set -e
+python3 verification/solo5-speed/kernels.py
+python3 tests/optimization/replay-placement.py
+python3 tests/optimization/replay-compact.py
+python3 tests/optimization/replay-installed-kernels.py 369c9f7
+python3 tests/optimization/installed-kernels.py "$work" build/required-compact --compact
+sh tests/optimization/installed-http.sh "$package" build/final-http
+```
+
 ## Plan
 
 1. Match workloads and clocks before changing code. Cross the same Fenrir and compact C prover with macOS, ARM64 Linux and stock Solo5 SPT. Check mutations, result counts, emitted and linked code, dynamic work and input identities. Compare memory layouts. Keep profiling separate from timing.
@@ -46,7 +90,7 @@ The [block counter](../../benchmarks/attribution/blocks.py) inserts flag-preserv
 
 RC calls no `fen_enter`. GC calls it 100 times in search and 52 in checking. Root registration cannot explain the RC miss. Search and checking spend 2,740 and 2,462 generated instructions respectively just in arithmetic set operations. Their main recursive functions account for 15,163 and 10,736 instructions. Test guarded scalar simplification first and then attack the much larger cost of moving and owning recursive state.
 
-Run on Apple Silicon with Rust and the stock ARM64 Solo5 image. Use a new output path. The first development attempt stopped on a zero-duration empty Mac search and inspection exposed undotted GCC conditional branches. The recorded rerun uses a nonempty search preflight, a raw monotonic Mac timer and counts both branch spellings.
+Run on Apple Silicon with Rust and the stock ARM64 Solo5 image. For exact historical driver identity use revision `8af510b`. The current driver explicitly selects `FENRIR_REGION=ordinary` because the default changed after that measurement. Use a new output path. The first development attempt stopped on a zero-duration empty Mac search and inspection exposed undotted GCC conditional branches. The recorded rerun uses a nonempty search preflight, a raw monotonic Mac timer and counts both branch spellings.
 
 ```sh
 set -e
@@ -206,7 +250,7 @@ Use a clean checkout of the recorded revision on Apple Silicon. Install Rust and
 ```sh
 set -eu
 export FENRIR_SOLO5_IMAGE=sha256:2973c75c0af0a7a3d9d960cd66031bbb994089a46b3741b9ce6ca08427902409
-export FENRIR_MEMORY=rc FENRIR_NATIVE_BACKEND=shen
+export FENRIR_MEMORY=rc FENRIR_NATIVE_BACKEND=shen FENRIR_BENCH_CPU=1
 work=$(mktemp -d)
 package=$(nix build --no-link --print-out-paths .#fenrir)
 printf '%s\n' "$package" >"$work/package"
@@ -270,3 +314,16 @@ With `FENRIR_BENCH_CPU=1`, the [installed Solo5 campaign](kernels/929a883-3/solo
 python3 benchmarks/attribution/placement.py "$work/solo5-arm64-spt/prover" build/placement.json
 python3 tests/optimization/replay-placement.py
 ```
+
+## Region instruction selection
+
+The [checked pass](../../benchmarks/optimization/compact/README.md) pairs adjacent field loads, shortens intra-section literal references, replaces simple branch diamonds with conditional moves and removes jumps to the next instruction. The first Mac assembly attempt also shortened addresses of constructor data, which the assembler rejected across sections. The final rule permits only byte literals in the current text section. An early proposal mistook literal moves for register moves. The checker rejected it. Boolean moves now use their own rule.
+
+The [trial](compact/times.json) on CPU 1 on 12 December 2026 linked the same selected region with and without the new rules. Timings use one warmup and 24 alternating pairs of 100,000 rounds. The separate instrumented Linux binaries trap if execution leaves the region. They counted 6,494 generated instructions for search and 4,870 for checking, down from 6,767 and 5,059. Guest mutations and completed-work checks passed. These observations cover the four rules together.
+
+| Target | Search / prior region (95%) | Check / prior region (95%) |
+|---|---:|---:|
+| Solo5 SPT | 0.934 (0.884–0.985) | 0.807 (0.740–0.957) |
+| macOS ARM64 | 0.965 (0.906–1.043) | 0.953 (0.841–1.074) |
+
+Both SPT intervals favored compaction. Mac improvement remains UNKNOWN. At `369c9f7` only the SPT standalone RC driver gained default compaction. The [seven native builds](compact/cases.json) matched the executable model's 69 outcomes and one another's trap locations. [Replay](../../tests/optimization/replay-compact.py) checks the baseline decisions and original instruction windows, reconstructs the four assemblies, recomputes paired intervals, and rejects 12 corruptions per SPT lane. It includes exact fallback, stale output and required-mode checks.

@@ -49,6 +49,11 @@ that reconstructs the transformation before the compiler publishes assembly.
 | Application, short keyed byte folds | [Length, sum and owned tree update](../../benchmarks/optimization/span-loop/README.md) | Check the fold, reducer and parent and child ownership premises. On refusal, resume at the current record before mutation. |
 | Application, byte prefix and guarded scalar helpers | [Byte comparison](../../benchmarks/region/README.md#byte-prefix-comparisons) | Check helper bodies, arguments and all selected instructions. Unsupported layouts and invalid indices return to the original entry with unchanged arguments. |
 
+On SPT, [region compaction](../../benchmarks/optimization/compact/README.md)
+uses the already checked region for local instruction selection. Its
+validator reconstructs the base region before consuming a single rewrite.
+A rejected optional rewrite leaves the uncompacted region in place.
+
 The RC transformations leave GC, explicit proof profiles and checked RC
 debug builds on their existing paths. A rejected optional proposal retains
 the input assembly. Required mode demands a validated transformation while

@@ -180,6 +180,13 @@ fenrir verify-region "$work/evidence"
 | Keyed stream loop | `FENRIR_SPAN_LOOP` | `FENRIR_SPAN_EVIDENCE` | `fenrir verify-span DIR` |
 | Prefix comparison | `FENRIR_PREFIX` | `FENRIR_PREFIX_EVIDENCE` | `fenrir verify-prefix DIR` |
 
+On Solo5 a validated scalar region can also receive local instruction
+rewrites. Set `FENRIR_COMPACT=ordinary` to keep the uncompacted region or
+`FENRIR_COMPACT=required` to require a successful second check. The same
+`verify-region` command checks both stages. In a combined decision the
+outer `verdict` identifies the region result and `outcome` identifies
+compaction. Mac builds keep their original region instructions.
+
 Each variable accepts `checked` (default), `ordinary` or `required`.
 Ordinary disables that pass. Required refuses builds without an accepted
 proposal. Inspect `decision.json` and the saved ordinary and selected
