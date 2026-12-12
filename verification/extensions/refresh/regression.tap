@@ -1,0 +1,184 @@
+TAP version 13
+# Subtest: standalone runtime configuration uses validated numeric profile fields
+ok 1 - standalone runtime configuration uses validated numeric profile fields
+  ---
+  duration_ms: 0.667167
+  type: 'test'
+  ...
+# Subtest: fixed encodings and byte-bound proof instance
+ok 2 - fixed encodings and byte-bound proof instance
+  ---
+  duration_ms: 4.209792
+  type: 'test'
+  ...
+# Subtest: unsupported well-typed syntax is rejected
+ok 3 - unsupported well-typed syntax is rejected
+  ---
+  duration_ms: 2.612334
+  type: 'test'
+  ...
+# Subtest: malformed input still goes through full closed TC0 validator
+ok 4 - malformed input still goes through full closed TC0 validator
+  ---
+  duration_ms: 0.651834
+  type: 'test'
+  ...
+# Subtest: source overflow is observable even when later subtraction could cancel it
+ok 5 - source overflow is observable even when later subtraction could cancel it
+  ---
+  duration_ms: 0.643917
+  type: 'test'
+  ...
+# Subtest: two representations preserve old snapshots and FIFO across rear reversal
+ok 6 - two representations preserve old snapshots and FIFO across rear reversal
+  ---
+  duration_ms: 27133.625708
+  type: 'test'
+  ...
+# Subtest: signature-compatible stack is caught by a distinguishable order check
+ok 7 - signature-compatible stack is caught by a distinguishable order check
+  ---
+  duration_ms: 8006.24725
+  type: 'test'
+  ...
+# Subtest: private representation, opaque observation and qualified captures fail
+ok 8 - private representation, opaque observation and qualified captures fail
+  ---
+  duration_ms: 9129.468042
+  type: 'test'
+  ...
+# Subtest: separate interface check precedes the client and rejects hidden effects
+ok 9 - separate interface check precedes the client and rejects hidden effects
+  ---
+  duration_ms: 2215.9285
+  type: 'test'
+  ...
+# Subtest: mixed elements, nominally distinct equal representations and growing instantiations fail
+ok 10 - mixed elements, nominally distinct equal representations and growing instantiations fail
+  ---
+  duration_ms: 6391.050667
+  type: 'test'
+  ...
+# Subtest: handler removes Audit and preserves effects of its own clause
+ok 11 - handler removes Audit and preserves effects of its own clause
+  ---
+  duration_ms: 3597.850584
+  type: 'test'
+  ...
+# Subtest: one-shot resumption cannot escape into the callback
+ok 12 - one-shot resumption cannot escape into the callback
+  ---
+  duration_ms: 1779.46875
+  type: 'test'
+  ...
+# Subtest: a callback which logs cannot enter a transaction requiring purity
+ok 13 - a callback which logs cannot enter a transaction requiring purity
+  ---
+  duration_ms: 6141.181917
+  type: 'test'
+  ...
+# Subtest: unused instances disappear, expansion limit remains unknown
+ok 14 - unused instances disappear, expansion limit remains unknown
+  ---
+  duration_ms: 4860.543542
+  type: 'test'
+  ...
+# Subtest: typed domains, occurrences, ground constraints and intermediate overflow
+ok 15 - typed domains, occurrences, ground constraints and intermediate overflow
+  ---
+  duration_ms: 20.4215
+  type: 'test'
+  ...
+# Subtest: closed bag four-case audit and missing capacity inequality control
+ok 16 - closed bag four-case audit and missing capacity inequality control
+  ---
+  duration_ms: 11679.20325
+  type: 'test'
+  ...
+# Subtest: cheapest open-bag solution replays and cannot omit a cheaper row or falsify a proof
+ok 17 - cheapest open-bag solution replays and cannot omit a cheaper row or falsify a proof
+  ---
+  duration_ms: 9635.757167
+  type: 'test'
+  ...
+# Subtest: a working solution does not prove minimality under a cutoff
+ok 18 - a working solution does not prove minimality under a cutoff
+  ---
+  duration_ms: 6918.683125
+  type: 'test'
+  ...
+# Subtest: a removed waiter is existential and the visible result universal over these paths
+ok 19 - a removed waiter is existential and the visible result universal over these paths
+  ---
+  duration_ms: 3250.233541
+  type: 'test'
+  ...
+# Subtest: counterexamples prune expression holes, including repeated occurrences
+ok 20 - counterexamples prune expression holes, including repeated occurrences
+  ---
+  duration_ms: 15699.694542
+  type: 'test'
+  ...
+# Subtest: type evidence and FIFO evidence replay independently of search
+ok 21 - type evidence and FIFO evidence replay independently of search
+  ---
+  duration_ms: 4006.096542
+  type: 'test'
+  ...
+# Subtest: reject an unused resumption without proof and report exhausted execution separately
+ok 22 - reject an unused resumption without proof and report exhausted execution separately
+  ---
+  duration_ms: 1587.681166
+  type: 'test'
+  ...
+# Subtest: typed host probe and serving artifact replay without a fabricated host run
+ok 23 - typed host probe and serving artifact replay without a fabricated host run
+  ---
+  duration_ms: 2777.819
+  type: 'test'
+  ...
+# Subtest: library definitions can strengthen transitions but cannot add axioms or cycles
+ok 24 - library definitions can strengthen transitions but cannot add axioms or cycles
+  ---
+  duration_ms: 3.328292
+  type: 'test'
+  ...
+# Subtest: recheck every binder, proof node, transition and header from the original source
+ok 25 - recheck every binder, proof node, transition and header from the original source
+  ---
+  duration_ms: 8830.798542
+  type: 'test'
+  ...
+# Subtest: ordinary typechecking admits both sends but the second has no private slot
+ok 26 - ordinary typechecking admits both sends but the second has no private slot
+  ---
+  duration_ms: 3771.759833
+  type: 'test'
+  ...
+# Subtest: reject aliases, stale binders, capture, duplicate sends and missing publication
+ok 27 - reject aliases, stale binders, capture, duplicate sends and missing publication
+  ---
+  duration_ms: 9828.450583
+  type: 'test'
+  ...
+# Subtest: disjoint live resources and a second state machine share primitive rules
+ok 28 - disjoint live resources and a second state machine share primitive rules
+  ---
+  duration_ms: 1633.386875
+  type: 'test'
+  ...
+# Subtest: search exhaustion never writes evidence
+ok 29 - search exhaustion never writes evidence
+  ---
+  duration_ms: 1568.535291
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 150972.281584

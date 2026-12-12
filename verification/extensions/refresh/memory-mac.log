@@ -1,0 +1,397 @@
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.032s
+
+OK
+== annotated programs, FENRIR_MEMORY=rc
+artifact: 2 functions, 53 nodes, artifact sha256 601e3d2fb1b8de75f2e2ee141700db5ddebb786a54c101fd3fabb043149f96fd
+PASS tests/native/allocating-tail-swap.fen
+artifact: 3 functions, 85 nodes, artifact sha256 e68ea6fdf4c4b8c8f9cc52e296f8d4cf07ea1b30d964a8f053c9dfb31ba433de
+PASS tests/native/boxed-tuple-registers.fen
+artifact: 1 function, 45 nodes, artifact sha256 61e69da9b25bbf69cab795de048cebc214354dbf47d7aab9e6b4efe9407c3cdb
+PASS tests/native/cancel-during-trap.fen
+artifact: 2 functions, 22 nodes, artifact sha256 fbb9aef05a8babacf68e64c2ef4e0908210a9ff918c727354e5af22c0960acd5
+PASS tests/native/channel-capacity.fen
+artifact: 1 function, 23 nodes, artifact sha256 dd3c6a8b4eacf4168e7762c8a18cb93ca44a21fa433e092b5a6e1ae2ed21be6a
+PASS tests/native/channel-isolation.fen
+artifact: 2 functions, 41 nodes, artifact sha256 eaf053b864a659db619769c0529e861b957d7e5cf8fb1378c1db9c5eb6136c3c
+PASS tests/native/channel-reuse.fen
+artifact: 1 function, 28 nodes, artifact sha256 a1836712ab39a8e91c88443b99037bb4ae659679d15c916e681b75bdb0bc8360
+PASS tests/native/channel-waiter-isolation.fen
+artifact: 1 function, 17 nodes, artifact sha256 1467b8921eeb28fa9e2dfecaf4eafbc9387ad24ee8b339cb195a7811f164d817
+PASS tests/native/clock-cancel.fen
+artifact: 1 function, 11 nodes, artifact sha256 2530f2a74e3c1049c0fb1fb6130f0ca2454a374781e4460caa89b9c048b0d326
+PASS tests/native/clock-child-trap.fen
+artifact: 1 function, 14 nodes, artifact sha256 b586eadf5a3a37ff92505fb7762517ec46778a0b6abdfd55b63528ada5ba20c1
+PASS tests/native/clock-child.fen
+artifact: 1 function, 37 nodes, artifact sha256 1fc3436a38efe39d3ea06d27c593cd10c8dd0c9e41a079e5b3793b4c25319d82
+PASS tests/native/clock-close-full.fen
+artifact: 1 function, 6 nodes, artifact sha256 f2661eed4d0897270d389f9f581e121de0494572705624d146ff158f9ee7c115
+PASS tests/native/clock-invalid-duration.fen
+artifact: 1 function, 7 nodes, artifact sha256 c8a11933d3c99a41b4ff73a1c68290de14ce9a52a24c3659fc2dd617b4682e98
+PASS tests/native/clock-overflow.fen
+artifact: 1 function, 14 nodes, artifact sha256 65daeffa2dda82016894df6307359679400fab4c6dc54fc33835a3ec4c10d1cf
+PASS tests/native/clock-tied-cancel.fen
+artifact: 2 functions, 39 nodes, artifact sha256 29a0bc81a4c66fd70aa496ab8ee74650f072ce6e7ad61d3328a48f4f302160fb
+PASS tests/native/constant-graph.fen
+artifact: 2 functions, 41 nodes, artifact sha256 c7a7a1a05f4d70cbc22b29ae1e51df3931f0059754a1291f7180434682596692
+PASS tests/native/copy-match-fields.fen
+artifact: 1 function, 29 nodes, artifact sha256 09540f46b40af5e8bc334db0b47169383c61c924f2102b0bb24557cda9b5dd0d
+PASS tests/native/discontinue-joins-child.fen
+artifact: 1 function, 32 nodes, artifact sha256 9e2782d112e27e0a69eb0ccc78757fe01ab3152f5117618bfe94c53017eed8a2
+PASS tests/native/discontinue-pending-resume.fen
+artifact: 1 function, 8 nodes, artifact sha256 67a92bfde5bd9a2375864666fc3e11b6768e4355625d23e079c1eaf37ed08194
+PASS tests/native/elapsed-clock.fen
+artifact: 2 functions, 81 nodes, artifact sha256 4d84360f4245c49395900b04949b2a58db943440e3d2d277bb07b38b60435512
+PASS tests/native/loop-rebinding.fen
+artifact: 2 functions, 41 nodes, artifact sha256 4d70403879b20fd9fd6f84c1139c8541df936eb53eede7d6cfeb5da21d1a2782
+PASS tests/native/managed-root-rotation.fen
+artifact: 2 functions, 34 nodes, artifact sha256 5a1a62cd7db3b822bc9665790d59fcb5cb1d9785e698aad5dcd4d3965b477421
+PASS tests/native/match-argument-return.fen
+artifact: 2 functions, 18 nodes, artifact sha256 4ee1d6094c38a4cd62070d49e50d8a3870a50758754c1697548cd9979acf8f71
+PASS tests/native/match-capture.fen
+artifact: 3 functions, 51 nodes, artifact sha256 6880c48fd6fd6fc2d1fc03cf3b5f05729451b70f450c2d9f706507a944499ce9
+PASS tests/native/match-field-retention.fen
+artifact: 2 functions, 19 nodes, artifact sha256 70e2f93871280b90e3fcd99ae9a78eee6fd63fb720f4ec67285d5b135ca09aa2
+PASS tests/native/rc-borrowed-multi-use.fen
+artifact: 1 function, 10 nodes, artifact sha256 4fba42d0080621de7d56bbea3425deea1822b6327edb5f163ae864680d9e1209
+PASS tests/native/rc-bytes-borrowed-consume.fen
+artifact: 4 functions, 48 nodes, artifact sha256 6464119f61a40d5c106b31d8e30107bfa45cbb9ce46836defd22a4842743769e
+PASS tests/native/rc-discontinue-alias-live.fen
+artifact: 3 functions, 41 nodes, artifact sha256 a4001057e4543f72642174a495ceae8f2a2e1e3ac2888ae90f8fd7c401fbcfcd
+PASS tests/native/rc-discontinue-outer-leak.fen
+artifact: 4 functions, 42 nodes, artifact sha256 441b39594150e9b08d2d8e07b6bb09e631feee96618ae2f22efc822d897b8403
+PASS tests/native/rc-discontinue-pending-operand.fen
+artifact: 3 functions, 51 nodes, artifact sha256 824b41c8543ba1210037f06500ec88af6e88bb57facda21d99003cd1913b2cbb
+PASS tests/native/rc-mutual-tail-alloc.fen
+artifact: 1 function, 24 nodes, artifact sha256 44ccf2614e0bf0316019f83ea8440ef2c1033ff42b33dab6772e7075e4111c18
+PASS tests/native/resume-before-perform.fen
+artifact: 1 function, 20 nodes, artifact sha256 fc1c9a783268408911a8d37a50059021023d5f7b54c909d9f8229129e2dca646
+PASS tests/native/resume-conditional-earlier.fen
+artifact: 2 functions, 22 nodes, artifact sha256 a1fdfce2a8e723e1d507ba0f7242466adcab6335312bdc184f9f34085b204bd0
+PASS tests/native/resume-conditional-operand.fen
+artifact: 1 function, 21 nodes, artifact sha256 a125a7d535549af150a5218a54567c2445a88e85b258716a5919d0e98da2777f
+PASS tests/native/resume-conditional-trap.fen
+artifact: 1 function, 19 nodes, artifact sha256 88e9a17dd6e089cfa1771a1fe25f0f218d693e5d3b9daadb5695239bd971d398
+PASS tests/native/resume-first-operand.fen
+artifact: 1 function, 30 nodes, artifact sha256 04a46f8fcd80068ccecf2f4ab4339642d0395ac0bd53102f7887b5f6159287bb
+PASS tests/native/resume-match.fen
+artifact: 1 function, 28 nodes, artifact sha256 397e618e0bf81d9cac3267bdce8fecfccb3c623d679b562eb33ea8976ba2887a
+PASS tests/native/resume-nested-conditional.fen
+artifact: 1 function, 31 nodes, artifact sha256 54fab5b4969d1506716b1573aeb592be9127ee15ece2b46a6359a6ea2ea78034
+PASS tests/native/resume-nested-operand.fen
+artifact: 1 function, 26 nodes, artifact sha256 1d4836a05b4989ed34a0d3fd0063de00c47d11287c60f928faf2fb0201d5f4cc
+PASS tests/native/resume-operand.fen
+artifact: 1 function, 12 nodes, artifact sha256 55518ee1edeac424a03ab89ae37f964ef5424492b4c2cff175ffd361c04e9c01
+PASS tests/native/resume-perform-operand.fen
+artifact: 1 function, 22 nodes, artifact sha256 58c7d0075556b780bbb99e6e5f76ea999800b0d3d994cb6733948c35a1c3d734
+PASS tests/native/resume-under-perform.fen
+artifact: 1 function, 10 nodes, artifact sha256 8523ee38e58926a1741910d7d1048aa4465604861240465506a7848edcc3999e
+PASS tests/native/root-task-result.fen
+artifact: 1 function, 7 nodes, artifact sha256 3b79972c7365a5f833d554fdc00d1a065161d0f6905ed19d249dcf6c39375145
+PASS tests/native/root-yield.fen
+artifact: 3 functions, 37 nodes, artifact sha256 701b4db7d587a5daff59c566167306d87a7ec5e67c47dcf37d335fafd0cee78e
+PASS tests/native/scalar-call-traps.fen
+artifact: 2 functions, 46 nodes, artifact sha256 258e9455c3cb8df1ddf08bbbfc0f4d7078d3ae758f2f6812be4b2642c7ea8714
+PASS tests/native/shared-byte-prefix.fen
+artifact: 1 function, 51 nodes, artifact sha256 8da70f60667afa206b130262ee722734ad40ea3f580115c2636bcd6d0039825e
+PASS tests/native/short-bytes.fen
+artifact: 1 function, 12 nodes, artifact sha256 f3db04b9b56f246954cf2ca0707257d6117eaf134801a4b77edf0c35281fe238
+PASS tests/native/spawn-capture.fen
+artifact: 2 functions, 34 nodes, artifact sha256 90f5d5ef8c13d82f56d780625f10a55b4a6dda9f762a3e133606fe7e5104b0d5
+PASS tests/native/tail-call-operand-trap.fen
+artifact: 1 function, 12 nodes, artifact sha256 4ba7782f9a70189fe42b4165a0cc26982bc4e3f9f51744353e7bf62a7a518bef
+PASS tests/native/task-scope-handler-trap.fen
+artifact: 1 function, 12 nodes, artifact sha256 4f214b62fa219d4a71f7cdf1c77296db97543fc4706625b0af55875e717101dd
+PASS tests/native/task-scope-handler.fen
+artifact: 1 function, 13 nodes, artifact sha256 66ea09bd916b4345821a41269330058cc5230ef9d29823fa7779ca0f701166b9
+PASS tests/native/task-scope-trap.fen
+artifact: 1 function, 17 nodes, artifact sha256 1af72e71d8a80fbcdca02e01fdd5da7589f62e2e90efcc22b855bed25cc383f8
+PASS tests/native/task-scope.fen
+artifact: 2 functions, 35 nodes, artifact sha256 b56905e2850af427c546db2a2e9a5a854318783b4b9ca034882a85ea29587219
+PASS tests/native/tuple-recursion-handler.fen
+artifact: 3 functions, 103 nodes, artifact sha256 0d53cb12dc4a91f581f5651b64be43ebd3282a9ab990d99dc9c86a47b253a227
+PASS tests/native/tuple-registers.fen
+artifact: 1 function, 10 nodes, artifact sha256 b3792d48e6ea87ec741572532763616f9a3021e9542df1146b8597bfa1d5ece3
+PASS tests/native/virtual-clock.fen
+artifact: 1 function, 14 nodes, artifact sha256 c72901e587cb653e8e92275a314481201c6c7805f48e6ce5d9e6482889097a4f
+PASS tests/native/yield-bounds.fen
+artifact: 1 function, 11 nodes, artifact sha256 a28036f1933a4cec09b6c811b116cfcaf73298e96a2fa8ce8b3a9db780051377
+PASS tests/native/yield-events.fen
+artifact: 1 function, 14 nodes, artifact sha256 899f461ca228daac6183d401cef52b4f931e76f7901855ffb9744b3be637fe89
+PASS tests/native/yield-retention.fen
+artifact: 3 functions, 47 nodes, artifact sha256 4f3ac5b6ea11fed3ffd34636409aa7c320aaab7690d03a3c22e6f8ef2387cb77
+PASS examples/bytes.fen
+artifact: 2 functions, 11 nodes, artifact sha256 ffe734f6e097ea7d7a19438ec4f0894b158a93309665eae9ca5aa8f6d0688e63
+PASS examples/checked-arithmetic.fen
+artifact: 2 functions, 26 nodes, artifact sha256 e198f10604877c720502b155e9394a26c20f4ac976417d5d0ef2bc618e549870
+PASS examples/checked-pair.fen
+artifact: 3 functions, 34 nodes, artifact sha256 a5fdb62e1e3d1ecc5efcc8b259f97ff83dd5198e33c4120566255139dba8e1b3
+PASS examples/closures.fen
+artifact: 3 functions, 58 nodes, artifact sha256 45532e0230e25d4a06cfbe3921da068c66e9730caf1c054fd2edb08f9049413f
+PASS examples/early-exit.fen
+artifact: 1 function, 18 nodes, artifact sha256 81d58b05e1c8e3315361e1b88fe46866c47b7891539d4624faaa4ac89e9dc5b7
+PASS examples/handler-forwarding.fen
+artifact: 3 functions, 22 nodes, artifact sha256 a4c1d2cbfc0e7e322a71214f9634b65c3203ee926fd8fc65b4c602c0a47b5bd0
+PASS examples/heap-tuples.fen
+artifact: 3 functions, 36 nodes, artifact sha256 530d8169fb54981013e6732506edc1d56887485a8e3400f4bb17ffbdfcd8304d
+PASS examples/list-sum.fen
+artifact: 2 functions, 23 nodes, artifact sha256 4e1f09b4acad747743cde4e7d28bcf7bf21c36d9fe937873d58f1089343c4a84
+PASS examples/logging-handler.fen
+artifact: 3 functions, 22 nodes, artifact sha256 3a8fe3b707ebb70c7f5ecb36f0323dd1271ad7184a89732d8552c4f94895819b
+PASS examples/mutual-recursion.fen
+artifact: 1 function, 17 nodes, artifact sha256 fcb3ebcbdeb6f8a508a1d610001922be312f57e7d11fc2ddd5c61c19e1c4bb0b
+PASS examples/nested-resume.fen
+artifact: 2 functions, 25 nodes, artifact sha256 16857dd90a582c507e59797c7f3bcea9a65816b50ef3994bfc3318f72aa75d1a
+PASS examples/one-shot-choice.fen
+artifact: 2 functions, 20 nodes, artifact sha256 3e01d97cd8b26e339f18d0259fd78178c1d5736150bbd84aac0eb23222746bc0
+PASS examples/recursive-sum.fen
+artifact: 2 functions, 19 nodes, artifact sha256 63e1944c3d00f9ac86fda4bea27d25997d7f395f0ff05af36c8c8c3662e9d613
+PASS examples/tail-count.fen
+artifact: 2 functions, 37 nodes, artifact sha256 ca03eb7fcdef72a69c6d964ae13be2cc4cc9cb060b3e4e8f00369616358e8689
+PASS examples/tail-swap.fen
+artifact: 3 functions, 29 nodes, artifact sha256 b2c96389627e65f67f475c95a5bdc337eeeb10f3141bb0cee41ab080d5b39f70
+PASS examples/transaction.fen
+artifact: 2 functions, 19 nodes, artifact sha256 f54809276572ffcf79864aef7cb5d90b731923de944f6a1ed1eca7fa785b1c6f
+PASS examples/tuple-arguments.fen
+macos-arm64: 75 passed, 0 failed
+== annotated programs, FENRIR_MEMORY=gc
+artifact: 2 functions, 53 nodes, artifact sha256 601e3d2fb1b8de75f2e2ee141700db5ddebb786a54c101fd3fabb043149f96fd
+PASS tests/native/allocating-tail-swap.fen
+artifact: 3 functions, 85 nodes, artifact sha256 e68ea6fdf4c4b8c8f9cc52e296f8d4cf07ea1b30d964a8f053c9dfb31ba433de
+PASS tests/native/boxed-tuple-registers.fen
+artifact: 1 function, 45 nodes, artifact sha256 61e69da9b25bbf69cab795de048cebc214354dbf47d7aab9e6b4efe9407c3cdb
+PASS tests/native/cancel-during-trap.fen
+artifact: 2 functions, 22 nodes, artifact sha256 fbb9aef05a8babacf68e64c2ef4e0908210a9ff918c727354e5af22c0960acd5
+PASS tests/native/channel-capacity.fen
+artifact: 1 function, 23 nodes, artifact sha256 dd3c6a8b4eacf4168e7762c8a18cb93ca44a21fa433e092b5a6e1ae2ed21be6a
+PASS tests/native/channel-isolation.fen
+artifact: 2 functions, 41 nodes, artifact sha256 eaf053b864a659db619769c0529e861b957d7e5cf8fb1378c1db9c5eb6136c3c
+PASS tests/native/channel-reuse.fen
+artifact: 1 function, 28 nodes, artifact sha256 a1836712ab39a8e91c88443b99037bb4ae659679d15c916e681b75bdb0bc8360
+PASS tests/native/channel-waiter-isolation.fen
+artifact: 1 function, 17 nodes, artifact sha256 1467b8921eeb28fa9e2dfecaf4eafbc9387ad24ee8b339cb195a7811f164d817
+PASS tests/native/clock-cancel.fen
+artifact: 1 function, 11 nodes, artifact sha256 2530f2a74e3c1049c0fb1fb6130f0ca2454a374781e4460caa89b9c048b0d326
+PASS tests/native/clock-child-trap.fen
+artifact: 1 function, 14 nodes, artifact sha256 b586eadf5a3a37ff92505fb7762517ec46778a0b6abdfd55b63528ada5ba20c1
+PASS tests/native/clock-child.fen
+artifact: 1 function, 37 nodes, artifact sha256 1fc3436a38efe39d3ea06d27c593cd10c8dd0c9e41a079e5b3793b4c25319d82
+PASS tests/native/clock-close-full.fen
+artifact: 1 function, 6 nodes, artifact sha256 f2661eed4d0897270d389f9f581e121de0494572705624d146ff158f9ee7c115
+PASS tests/native/clock-invalid-duration.fen
+artifact: 1 function, 7 nodes, artifact sha256 c8a11933d3c99a41b4ff73a1c68290de14ce9a52a24c3659fc2dd617b4682e98
+PASS tests/native/clock-overflow.fen
+artifact: 1 function, 14 nodes, artifact sha256 65daeffa2dda82016894df6307359679400fab4c6dc54fc33835a3ec4c10d1cf
+PASS tests/native/clock-tied-cancel.fen
+artifact: 2 functions, 39 nodes, artifact sha256 29a0bc81a4c66fd70aa496ab8ee74650f072ce6e7ad61d3328a48f4f302160fb
+PASS tests/native/constant-graph.fen
+artifact: 2 functions, 41 nodes, artifact sha256 c7a7a1a05f4d70cbc22b29ae1e51df3931f0059754a1291f7180434682596692
+PASS tests/native/copy-match-fields.fen
+artifact: 1 function, 29 nodes, artifact sha256 09540f46b40af5e8bc334db0b47169383c61c924f2102b0bb24557cda9b5dd0d
+PASS tests/native/discontinue-joins-child.fen
+artifact: 1 function, 32 nodes, artifact sha256 9e2782d112e27e0a69eb0ccc78757fe01ab3152f5117618bfe94c53017eed8a2
+PASS tests/native/discontinue-pending-resume.fen
+artifact: 1 function, 8 nodes, artifact sha256 67a92bfde5bd9a2375864666fc3e11b6768e4355625d23e079c1eaf37ed08194
+PASS tests/native/elapsed-clock.fen
+artifact: 2 functions, 81 nodes, artifact sha256 4d84360f4245c49395900b04949b2a58db943440e3d2d277bb07b38b60435512
+PASS tests/native/loop-rebinding.fen
+artifact: 2 functions, 41 nodes, artifact sha256 4d70403879b20fd9fd6f84c1139c8541df936eb53eede7d6cfeb5da21d1a2782
+PASS tests/native/managed-root-rotation.fen
+artifact: 2 functions, 34 nodes, artifact sha256 5a1a62cd7db3b822bc9665790d59fcb5cb1d9785e698aad5dcd4d3965b477421
+PASS tests/native/match-argument-return.fen
+artifact: 2 functions, 18 nodes, artifact sha256 4ee1d6094c38a4cd62070d49e50d8a3870a50758754c1697548cd9979acf8f71
+PASS tests/native/match-capture.fen
+artifact: 3 functions, 51 nodes, artifact sha256 6880c48fd6fd6fc2d1fc03cf3b5f05729451b70f450c2d9f706507a944499ce9
+PASS tests/native/match-field-retention.fen
+artifact: 2 functions, 19 nodes, artifact sha256 70e2f93871280b90e3fcd99ae9a78eee6fd63fb720f4ec67285d5b135ca09aa2
+PASS tests/native/rc-borrowed-multi-use.fen
+artifact: 1 function, 10 nodes, artifact sha256 4fba42d0080621de7d56bbea3425deea1822b6327edb5f163ae864680d9e1209
+PASS tests/native/rc-bytes-borrowed-consume.fen
+artifact: 4 functions, 48 nodes, artifact sha256 6464119f61a40d5c106b31d8e30107bfa45cbb9ce46836defd22a4842743769e
+PASS tests/native/rc-discontinue-alias-live.fen
+artifact: 3 functions, 41 nodes, artifact sha256 a4001057e4543f72642174a495ceae8f2a2e1e3ac2888ae90f8fd7c401fbcfcd
+PASS tests/native/rc-discontinue-outer-leak.fen
+artifact: 4 functions, 42 nodes, artifact sha256 441b39594150e9b08d2d8e07b6bb09e631feee96618ae2f22efc822d897b8403
+PASS tests/native/rc-discontinue-pending-operand.fen
+artifact: 3 functions, 51 nodes, artifact sha256 824b41c8543ba1210037f06500ec88af6e88bb57facda21d99003cd1913b2cbb
+PASS tests/native/rc-mutual-tail-alloc.fen
+artifact: 1 function, 24 nodes, artifact sha256 44ccf2614e0bf0316019f83ea8440ef2c1033ff42b33dab6772e7075e4111c18
+PASS tests/native/resume-before-perform.fen
+artifact: 1 function, 20 nodes, artifact sha256 fc1c9a783268408911a8d37a50059021023d5f7b54c909d9f8229129e2dca646
+PASS tests/native/resume-conditional-earlier.fen
+artifact: 2 functions, 22 nodes, artifact sha256 a1fdfce2a8e723e1d507ba0f7242466adcab6335312bdc184f9f34085b204bd0
+PASS tests/native/resume-conditional-operand.fen
+artifact: 1 function, 21 nodes, artifact sha256 a125a7d535549af150a5218a54567c2445a88e85b258716a5919d0e98da2777f
+PASS tests/native/resume-conditional-trap.fen
+artifact: 1 function, 19 nodes, artifact sha256 88e9a17dd6e089cfa1771a1fe25f0f218d693e5d3b9daadb5695239bd971d398
+PASS tests/native/resume-first-operand.fen
+artifact: 1 function, 30 nodes, artifact sha256 04a46f8fcd80068ccecf2f4ab4339642d0395ac0bd53102f7887b5f6159287bb
+PASS tests/native/resume-match.fen
+artifact: 1 function, 28 nodes, artifact sha256 397e618e0bf81d9cac3267bdce8fecfccb3c623d679b562eb33ea8976ba2887a
+PASS tests/native/resume-nested-conditional.fen
+artifact: 1 function, 31 nodes, artifact sha256 54fab5b4969d1506716b1573aeb592be9127ee15ece2b46a6359a6ea2ea78034
+PASS tests/native/resume-nested-operand.fen
+artifact: 1 function, 26 nodes, artifact sha256 1d4836a05b4989ed34a0d3fd0063de00c47d11287c60f928faf2fb0201d5f4cc
+PASS tests/native/resume-operand.fen
+artifact: 1 function, 12 nodes, artifact sha256 55518ee1edeac424a03ab89ae37f964ef5424492b4c2cff175ffd361c04e9c01
+PASS tests/native/resume-perform-operand.fen
+artifact: 1 function, 22 nodes, artifact sha256 58c7d0075556b780bbb99e6e5f76ea999800b0d3d994cb6733948c35a1c3d734
+PASS tests/native/resume-under-perform.fen
+artifact: 1 function, 10 nodes, artifact sha256 8523ee38e58926a1741910d7d1048aa4465604861240465506a7848edcc3999e
+PASS tests/native/root-task-result.fen
+artifact: 1 function, 7 nodes, artifact sha256 3b79972c7365a5f833d554fdc00d1a065161d0f6905ed19d249dcf6c39375145
+PASS tests/native/root-yield.fen
+artifact: 3 functions, 37 nodes, artifact sha256 701b4db7d587a5daff59c566167306d87a7ec5e67c47dcf37d335fafd0cee78e
+PASS tests/native/scalar-call-traps.fen
+artifact: 2 functions, 46 nodes, artifact sha256 258e9455c3cb8df1ddf08bbbfc0f4d7078d3ae758f2f6812be4b2642c7ea8714
+PASS tests/native/shared-byte-prefix.fen
+artifact: 1 function, 51 nodes, artifact sha256 8da70f60667afa206b130262ee722734ad40ea3f580115c2636bcd6d0039825e
+PASS tests/native/short-bytes.fen
+artifact: 1 function, 12 nodes, artifact sha256 f3db04b9b56f246954cf2ca0707257d6117eaf134801a4b77edf0c35281fe238
+PASS tests/native/spawn-capture.fen
+artifact: 2 functions, 34 nodes, artifact sha256 90f5d5ef8c13d82f56d780625f10a55b4a6dda9f762a3e133606fe7e5104b0d5
+PASS tests/native/tail-call-operand-trap.fen
+artifact: 1 function, 12 nodes, artifact sha256 4ba7782f9a70189fe42b4165a0cc26982bc4e3f9f51744353e7bf62a7a518bef
+PASS tests/native/task-scope-handler-trap.fen
+artifact: 1 function, 12 nodes, artifact sha256 4f214b62fa219d4a71f7cdf1c77296db97543fc4706625b0af55875e717101dd
+PASS tests/native/task-scope-handler.fen
+artifact: 1 function, 13 nodes, artifact sha256 66ea09bd916b4345821a41269330058cc5230ef9d29823fa7779ca0f701166b9
+PASS tests/native/task-scope-trap.fen
+artifact: 1 function, 17 nodes, artifact sha256 1af72e71d8a80fbcdca02e01fdd5da7589f62e2e90efcc22b855bed25cc383f8
+PASS tests/native/task-scope.fen
+artifact: 2 functions, 35 nodes, artifact sha256 b56905e2850af427c546db2a2e9a5a854318783b4b9ca034882a85ea29587219
+PASS tests/native/tuple-recursion-handler.fen
+artifact: 3 functions, 103 nodes, artifact sha256 0d53cb12dc4a91f581f5651b64be43ebd3282a9ab990d99dc9c86a47b253a227
+PASS tests/native/tuple-registers.fen
+artifact: 1 function, 10 nodes, artifact sha256 b3792d48e6ea87ec741572532763616f9a3021e9542df1146b8597bfa1d5ece3
+PASS tests/native/virtual-clock.fen
+artifact: 1 function, 14 nodes, artifact sha256 c72901e587cb653e8e92275a314481201c6c7805f48e6ce5d9e6482889097a4f
+PASS tests/native/yield-bounds.fen
+artifact: 1 function, 11 nodes, artifact sha256 a28036f1933a4cec09b6c811b116cfcaf73298e96a2fa8ce8b3a9db780051377
+PASS tests/native/yield-events.fen
+artifact: 1 function, 14 nodes, artifact sha256 899f461ca228daac6183d401cef52b4f931e76f7901855ffb9744b3be637fe89
+PASS tests/native/yield-retention.fen
+artifact: 3 functions, 47 nodes, artifact sha256 4f3ac5b6ea11fed3ffd34636409aa7c320aaab7690d03a3c22e6f8ef2387cb77
+PASS examples/bytes.fen
+artifact: 2 functions, 11 nodes, artifact sha256 ffe734f6e097ea7d7a19438ec4f0894b158a93309665eae9ca5aa8f6d0688e63
+PASS examples/checked-arithmetic.fen
+artifact: 2 functions, 26 nodes, artifact sha256 e198f10604877c720502b155e9394a26c20f4ac976417d5d0ef2bc618e549870
+PASS examples/checked-pair.fen
+artifact: 3 functions, 34 nodes, artifact sha256 a5fdb62e1e3d1ecc5efcc8b259f97ff83dd5198e33c4120566255139dba8e1b3
+PASS examples/closures.fen
+artifact: 3 functions, 58 nodes, artifact sha256 45532e0230e25d4a06cfbe3921da068c66e9730caf1c054fd2edb08f9049413f
+PASS examples/early-exit.fen
+artifact: 1 function, 18 nodes, artifact sha256 81d58b05e1c8e3315361e1b88fe46866c47b7891539d4624faaa4ac89e9dc5b7
+PASS examples/handler-forwarding.fen
+artifact: 3 functions, 22 nodes, artifact sha256 a4c1d2cbfc0e7e322a71214f9634b65c3203ee926fd8fc65b4c602c0a47b5bd0
+PASS examples/heap-tuples.fen
+artifact: 3 functions, 36 nodes, artifact sha256 530d8169fb54981013e6732506edc1d56887485a8e3400f4bb17ffbdfcd8304d
+PASS examples/list-sum.fen
+artifact: 2 functions, 23 nodes, artifact sha256 4e1f09b4acad747743cde4e7d28bcf7bf21c36d9fe937873d58f1089343c4a84
+PASS examples/logging-handler.fen
+artifact: 3 functions, 22 nodes, artifact sha256 3a8fe3b707ebb70c7f5ecb36f0323dd1271ad7184a89732d8552c4f94895819b
+PASS examples/mutual-recursion.fen
+artifact: 1 function, 17 nodes, artifact sha256 fcb3ebcbdeb6f8a508a1d610001922be312f57e7d11fc2ddd5c61c19e1c4bb0b
+PASS examples/nested-resume.fen
+artifact: 2 functions, 25 nodes, artifact sha256 16857dd90a582c507e59797c7f3bcea9a65816b50ef3994bfc3318f72aa75d1a
+PASS examples/one-shot-choice.fen
+artifact: 2 functions, 20 nodes, artifact sha256 3e01d97cd8b26e339f18d0259fd78178c1d5736150bbd84aac0eb23222746bc0
+PASS examples/recursive-sum.fen
+artifact: 2 functions, 19 nodes, artifact sha256 63e1944c3d00f9ac86fda4bea27d25997d7f395f0ff05af36c8c8c3662e9d613
+PASS examples/tail-count.fen
+artifact: 2 functions, 37 nodes, artifact sha256 ca03eb7fcdef72a69c6d964ae13be2cc4cc9cb060b3e4e8f00369616358e8689
+PASS examples/tail-swap.fen
+artifact: 3 functions, 29 nodes, artifact sha256 b2c96389627e65f67f475c95a5bdc337eeeb10f3141bb0cee41ab080d5b39f70
+PASS examples/transaction.fen
+artifact: 2 functions, 19 nodes, artifact sha256 f54809276572ffcf79864aef7cb5d90b731923de944f6a1ed1eca7fa785b1c6f
+PASS examples/tuple-arguments.fen
+macos-arm64: 75 passed, 0 failed
+== reference counting against tracing GC, all programs
+SKIP tests/native/quota-children.fen: library exercised by check-task-limits.py
+SKIP tests/native/quota-handlers.fen: library exercised by check-task-limits.py
+PASS examples/bytes.fen
+PASS examples/checked-arithmetic.fen
+PASS examples/checked-pair.fen
+PASS examples/closures.fen
+PASS examples/early-exit.fen
+PASS examples/handler-forwarding.fen
+PASS examples/heap-tuples.fen
+PASS examples/list-sum.fen
+PASS examples/logging-handler.fen
+PASS examples/mutual-recursion.fen
+PASS examples/nested-resume.fen
+PASS examples/one-shot-choice.fen
+PASS examples/recursive-sum.fen
+PASS examples/tail-count.fen
+PASS examples/tail-swap.fen
+PASS examples/transaction.fen
+PASS examples/tuple-arguments.fen
+PASS tests/native/allocating-tail-swap.fen
+PASS tests/native/boxed-tuple-registers.fen
+PASS tests/native/cancel-and-await.fen
+PASS tests/native/cancel-during-trap.fen
+PASS tests/native/channel-capacity.fen
+PASS tests/native/channel-isolation.fen
+PASS tests/native/channel-join-deadlock.fen
+PASS tests/native/channel-reuse.fen
+PASS tests/native/channel-waiter-isolation.fen
+PASS tests/native/clock-cancel.fen
+PASS tests/native/clock-child-trap.fen
+PASS tests/native/clock-child.fen
+PASS tests/native/clock-close-full.fen
+PASS tests/native/clock-invalid-duration.fen
+PASS tests/native/clock-overflow.fen
+PASS tests/native/clock-tied-cancel.fen
+PASS tests/native/constant-graph.fen
+PASS tests/native/copy-match-fields.fen
+PASS tests/native/discontinue-joins-child.fen
+PASS tests/native/discontinue-pending-resume.fen
+PASS tests/native/dispatch-order.fen
+PASS tests/native/elapsed-clock.fen
+PASS tests/native/fresh-parent-match.fen
+PASS tests/native/immediate-constructor-match.fen
+PASS tests/native/immediate-tuple-project.fen
+PASS tests/native/local-tuple-projection.fen
+PASS tests/native/loop-rebinding.fen
+PASS tests/native/managed-root-rotation.fen
+PASS tests/native/match-argument-return.fen
+PASS tests/native/match-capture.fen
+PASS tests/native/match-field-retention.fen
+PASS tests/native/rc-borrowed-multi-use.fen
+PASS tests/native/rc-bytes-borrowed-consume.fen
+PASS tests/native/rc-discontinue-alias-live.fen
+PASS tests/native/rc-discontinue-outer-leak.fen
+PASS tests/native/rc-discontinue-pending-operand.fen
+PASS tests/native/rc-mutual-tail-alloc.fen
+PASS tests/native/recursive-tuple-specialization.fen
+PASS tests/native/resume-before-perform.fen
+PASS tests/native/resume-conditional-earlier.fen
+PASS tests/native/resume-conditional-operand.fen
+PASS tests/native/resume-conditional-trap.fen
+PASS tests/native/resume-first-operand.fen
+PASS tests/native/resume-match.fen
+PASS tests/native/resume-nested-conditional.fen
+PASS tests/native/resume-nested-operand.fen
+PASS tests/native/resume-operand.fen
+PASS tests/native/resume-perform-operand.fen
+PASS tests/native/resume-under-perform.fen
+PASS tests/native/retained-task-handle.fen
+PASS tests/native/root-task-result.fen
+PASS tests/native/root-yield.fen
+PASS tests/native/scalar-call-traps.fen
+PASS tests/native/shared-byte-prefix.fen
+PASS tests/native/short-bytes.fen
+PASS tests/native/spawn-capture.fen
+PASS tests/native/tail-call-operand-trap.fen
+PASS tests/native/task-scope-handler-trap.fen
+PASS tests/native/task-scope-handler.fen
+PASS tests/native/task-scope-trap.fen
+PASS tests/native/task-scope.fen
+PASS tests/native/tuple-recursion-handler.fen
+PASS tests/native/tuple-registers.fen
+PASS tests/native/virtual-clock.fen
+PASS tests/native/yield-bounds.fen
+PASS tests/native/yield-events.fen
+PASS tests/native/yield-retention.fen
+macos-arm64: 84/84 agreed, 0 failed

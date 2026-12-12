@@ -1,0 +1,190 @@
+TAP version 13
+# Subtest: two representations preserve old snapshots and FIFO across rear reversal
+ok 1 - two representations preserve old snapshots and FIFO across rear reversal
+  ---
+  duration_ms: 26646.681375
+  type: 'test'
+  ...
+# Subtest: signature-compatible stack is caught by a distinguishable order check
+ok 2 - signature-compatible stack is caught by a distinguishable order check
+  ---
+  duration_ms: 5412.704959
+  type: 'test'
+  ...
+# Subtest: private representation, opaque observation and qualified captures fail
+ok 3 - private representation, opaque observation and qualified captures fail
+  ---
+  duration_ms: 9788.388417
+  type: 'test'
+  ...
+# Subtest: separate interface check precedes the client and rejects hidden effects
+ok 4 - separate interface check precedes the client and rejects hidden effects
+  ---
+  duration_ms: 2161.088417
+  type: 'test'
+  ...
+# Subtest: mixed elements, nominally distinct equal representations and growing instantiations fail
+ok 5 - mixed elements, nominally distinct equal representations and growing instantiations fail
+  ---
+  duration_ms: 5550.945416
+  type: 'test'
+  ...
+# Subtest: handler removes Audit and preserves effects of its own clause
+ok 6 - handler removes Audit and preserves effects of its own clause
+  ---
+  duration_ms: 3967.2955
+  type: 'test'
+  ...
+# Subtest: one-shot resumption cannot escape into the callback
+ok 7 - one-shot resumption cannot escape into the callback
+  ---
+  duration_ms: 2498.615375
+  type: 'test'
+  ...
+# Subtest: a callback which logs cannot enter a transaction requiring purity
+ok 8 - a callback which logs cannot enter a transaction requiring purity
+  ---
+  duration_ms: 5889.178791
+  type: 'test'
+  ...
+# Subtest: unused instances disappear, expansion limit remains unknown
+ok 9 - unused instances disappear, expansion limit remains unknown
+  ---
+  duration_ms: 5093.741666
+  type: 'test'
+  ...
+# Subtest: nested aliases and distinct guards macos-arm64
+ok 10 - nested aliases and distinct guards macos-arm64
+  ---
+  duration_ms: 2556.801917
+  type: 'test'
+  ...
+# Subtest: trap drop, normal transfer and forged ledger macos-arm64
+ok 11 - trap drop, normal transfer and forged ledger macos-arm64
+  ---
+  duration_ms: 2043.6265
+  type: 'test'
+  ...
+# Subtest: nested aliases and distinct guards solo5-arm64-spt
+ok 12 - nested aliases and distinct guards solo5-arm64-spt
+  ---
+  duration_ms: 2856.575
+  type: 'test'
+  ...
+# Subtest: trap drop, normal transfer and forged ledger solo5-arm64-spt
+ok 13 - trap drop, normal transfer and forged ledger solo5-arm64-spt
+  ---
+  duration_ms: 3085.903167
+  type: 'test'
+  ...
+# Subtest: both layouts and relocation forms check independently for the two HTTP loops and fields
+ok 14 - both layouts and relocation forms check independently for the two HTTP loops and fields
+  ---
+  duration_ms: 15234.062709
+  type: 'test'
+  ...
+# Subtest: tampered proposals fall back to byte-identical ordinary lowering, required mode fails
+ok 15 - tampered proposals fall back to byte-identical ordinary lowering, required mode fails
+  ---
+  duration_ms: 4277.346417
+  type: 'test'
+  ...
+# Subtest: changing a helper after recognition, a receipt or final assembly fails replay
+ok 16 - changing a helper after recognition, a receipt or final assembly fails replay
+  ---
+  duration_ms: 2575.234208
+  type: 'test'
+  ...
+# Subtest: effectful predicate and overflow in recursive increment stay ordinary
+ok 17 - effectful predicate and overflow in recursive increment stay ordinary
+  ---
+  duration_ms: 4230.53775
+  type: 'test'
+  ...
+# Subtest: typed domains, occurrences, ground constraints and intermediate overflow
+ok 18 - typed domains, occurrences, ground constraints and intermediate overflow
+  ---
+  duration_ms: 6.056542
+  type: 'test'
+  ...
+# Subtest: closed bag four-case audit and missing capacity inequality control
+ok 19 - closed bag four-case audit and missing capacity inequality control
+  ---
+  duration_ms: 14015.588917
+  type: 'test'
+  ...
+# Subtest: cheapest open-bag solution replays and cannot omit a cheaper row or falsify a proof
+ok 20 - cheapest open-bag solution replays and cannot omit a cheaper row or falsify a proof
+  ---
+  duration_ms: 11716.121125
+  type: 'test'
+  ...
+# Subtest: a working solution does not prove minimality under a cutoff
+ok 21 - a working solution does not prove minimality under a cutoff
+  ---
+  duration_ms: 6659.879709
+  type: 'test'
+  ...
+# Subtest: a removed waiter is existential and the visible result universal over these paths
+ok 22 - a removed waiter is existential and the visible result universal over these paths
+  ---
+  duration_ms: 3951.390959
+  type: 'test'
+  ...
+# Subtest: counterexamples prune expression holes, including repeated occurrences
+ok 23 - counterexamples prune expression holes, including repeated occurrences
+  ---
+  duration_ms: 16774.905875
+  type: 'test'
+  ...
+# Subtest: refinement keeps input bindings and checked traps distinct across shared subtrees
+ok 24 - refinement keeps input bindings and checked traps distinct across shared subtrees
+  ---
+  duration_ms: 22921.691625
+  type: 'test'
+  ...
+# Subtest: library definitions can strengthen transitions but cannot add axioms or cycles
+ok 25 - library definitions can strengthen transitions but cannot add axioms or cycles
+  ---
+  duration_ms: 1.380375
+  type: 'test'
+  ...
+# Subtest: recheck every binder, proof node, transition and header from the original source
+ok 26 - recheck every binder, proof node, transition and header from the original source
+  ---
+  duration_ms: 10700.340708
+  type: 'test'
+  ...
+# Subtest: ordinary typechecking admits both sends but the second has no private slot
+ok 27 - ordinary typechecking admits both sends but the second has no private slot
+  ---
+  duration_ms: 3462.2825
+  type: 'test'
+  ...
+# Subtest: reject aliases, stale binders, capture, duplicate sends and missing publication
+ok 28 - reject aliases, stale binders, capture, duplicate sends and missing publication
+  ---
+  duration_ms: 8141.929
+  type: 'test'
+  ...
+# Subtest: disjoint live resources and a second state machine share primitive rules
+ok 29 - disjoint live resources and a second state machine share primitive rules
+  ---
+  duration_ms: 1200.54075
+  type: 'test'
+  ...
+# Subtest: search exhaustion never writes evidence
+ok 30 - search exhaustion never writes evidence
+  ---
+  duration_ms: 1766.249375
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 205713.759208

@@ -1,0 +1,57 @@
+Independent fixed checker replay passed
+Checked TC1-C1 fenrir-native-standalone/1 09540f46b40af5e8bc334db0b47169383c61c924f2102b0bb24557cda9b5dd0d input ["int","0"]
+tests/native/discontinue-joins-child.fen:4:1 main "I64" → "I64" effects ["Channel","Emit","Task"]
+tests/native/discontinue-joins-child.fen:5:8 #2 T-Let "I64" effects ["Channel","Emit","Task"] uses []
+tests/native/discontinue-joins-child.fen:5:15 #4 T-Channel ["Channel","I64"] effects ["Channel"] uses [] plain "I64"
+tests/native/discontinue-joins-child.fen:6:10 #5 T-Handle "I64" effects ["Channel","Emit","Task"] uses []
+tests/native/discontinue-joins-child.fen:8:12 #6 T-Scope "I64" effects ["Channel","Emit","Stop","Task"] uses [] plain "I64"
+tests/native/discontinue-joins-child.fen:8:19 #7 T-Let "I64" effects ["Channel","Emit","Stop","Task"] uses []
+tests/native/discontinue-joins-child.fen:8:31 #9 T-Spawn ["Task","I64"] effects ["Channel","Emit","Task"] uses [] plain "I64"
+tests/native/discontinue-joins-child.fen:8:38 #10 T-Lambda ["Arrow","Unit","I64",["Channel","Emit"]] effects [] uses []
+tests/native/discontinue-joins-child.fen:9:44 #12 T-Let "I64" effects ["Channel","Emit"] uses []
+tests/native/discontinue-joins-child.fen:9:44 #14 T-Receive ["ReceiveResult","I64"] effects ["Channel"] uses []
+tests/native/discontinue-joins-child.fen:9:53 #15 T-Var ["Channel","I64"] effects [] uses []
+tests/native/discontinue-joins-child.fen:9:56 #16 T-Let "I64" effects ["Emit"] uses []
+tests/native/discontinue-joins-child.fen:9:56 #18 T-Emit "Unit" effects ["Emit"] uses [] plain "I64"
+tests/native/discontinue-joins-child.fen:9:70 #19 T-Int "I64" effects [] uses []
+tests/native/discontinue-joins-child.fen:9:73 #20 T-Int "I64" effects [] uses []
+tests/native/discontinue-joins-child.fen:10:25 #21 T-Let "I64" effects ["Stop","Task"] uses []
+tests/native/discontinue-joins-child.fen:10:25 #23 T-Yield "Unit" effects ["Task"] uses []
+tests/native/discontinue-joins-child.fen:10:31 #24 T-Perform "I64" effects ["Stop"] uses []
+tests/native/discontinue-joins-child.fen:10:50 #25 T-Var "I64" effects [] uses []
+tests/native/discontinue-joins-child.fen:7:31 #28 T-Let "I64" effects ["Channel","Emit","Task"] uses ["30"]
+tests/native/discontinue-joins-child.fen:7:31 #30 T-Discontinue "Unit" effects [] uses ["30"] consumes resumption 27
+tests/native/discontinue-joins-child.fen:7:47 #31 T-Let "I64" effects ["Channel","Emit","Task"] uses []
+tests/native/discontinue-joins-child.fen:7:47 #33 T-Close "Unit" effects ["Channel"] uses []
+tests/native/discontinue-joins-child.fen:7:54 #34 T-Var ["Channel","I64"] effects [] uses []
+tests/native/discontinue-joins-child.fen:7:57 #35 T-Let "I64" effects ["Emit","Task"] uses []
+tests/native/discontinue-joins-child.fen:7:57 #37 T-Yield "Unit" effects ["Task"] uses []
+tests/native/discontinue-joins-child.fen:7:63 #38 T-Let "I64" effects ["Emit"] uses []
+tests/native/discontinue-joins-child.fen:7:63 #40 T-Emit "Unit" effects ["Emit"] uses [] plain "I64"
+tests/native/discontinue-joins-child.fen:7:77 #41 T-Var "I64" effects [] uses []
+tests/native/discontinue-joins-child.fen:7:80 #42 T-Int "I64" effects [] uses []
+Shen model, FIFO, zero-based steps, fuel 1000
+2 tests/native/discontinue-joins-child.fen:5:15 Channel {"capacity":"1","channel":"0","kind":"Channel","task":"0"}
+5 tests/native/discontinue-joins-child.fen:8:12 ScopeEnter {"kind":"ScopeEnter","scope":"1","task":"0"}
+10 tests/native/discontinue-joins-child.fen:8:31 Spawn {"child":"1","child_scope":"2","kind":"Spawn","scope":"1","task":"0"}
+15 tests/native/discontinue-joins-child.fen:10:25 Yield {"kind":"Yield","task":"0"}
+20 tests/native/discontinue-joins-child.fen:9:44 Receive {"channel":"0","kind":"Receive","task":"1"}
+20 tests/native/discontinue-joins-child.fen:9:44 ReceiveWait {"channel":"0","kind":"ReceiveWait","task":"1"}
+28 tests/native/discontinue-joins-child.fen:7:31 Ready → Abandon
+29 tests/native/discontinue-joins-child.fen:8:12 ScopeAbort → Join
+29 tests/native/discontinue-joins-child.fen:8:12 CancelRequest {"kind":"CancelRequest","new_request":true,"target":"1","task":"0"}
+29 tests/native/discontinue-joins-child.fen:8:12 ReceiveRemoved {"channel":"0","kind":"ReceiveRemoved","task":"1"}
+30 tests/native/discontinue-joins-child.fen:9:44 CancelEffective {"kind":"CancelEffective","task":"1"}
+34 machine ScopeAbort → Join
+35 machine ScopeExit {"kind":"ScopeExit","outcome":["Cancelled"],"scope":"2","task":"1"}
+36 machine Termination {"kind":"Termination","outcome":["Cancelled"],"task":"1"}
+37 tests/native/discontinue-joins-child.fen:8:12 Join → Abandon
+37 tests/native/discontinue-joins-child.fen:8:12 ScopeExit {"kind":"ScopeExit","outcome":["Abandoned"],"scope":"1","task":"0"}
+Scope 1 was abandoned. Join requires every child to terminate before the handler continues.
+38 tests/native/discontinue-joins-child.fen:6:10 AbandonFrame → Abandon
+45 tests/native/discontinue-joins-child.fen:7:47 Close {"channel":"0","first":true,"kind":"Close","task":"0"}
+49 tests/native/discontinue-joins-child.fen:7:57 Yield {"kind":"Yield","task":"0"}
+55 tests/native/discontinue-joins-child.fen:7:63 Emit {"kind":"Emit","label":"after","task":"0","value":["int","0"]}
+60 machine ScopeExit {"kind":"ScopeExit","outcome":["Ok",["int","42"]],"scope":"0","task":"0"}
+61 machine Termination {"kind":"Termination","outcome":["Ok",["int","42"]],"task":"0"}
+Completed ["Ok",["int","42"]]

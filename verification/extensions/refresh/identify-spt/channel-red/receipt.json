@@ -1,0 +1,29 @@
+{
+  "execution": {
+    "launcher_sha256": "61f84697343c3896404afd4f886aaadd45f89e32a2053f1e0d6f6337e7b1be1f",
+    "system": "Darwin",
+    "machine": "arm64",
+    "release": "27.2.0",
+    "solo5_container": "sha256:2973c75c0af0a7a3d9d960cd66031bbb994089a46b3741b9ce6ca08427902409"
+  },
+  "profile": {
+    "id": "fenrir-native-standalone/1",
+    "sha256": "45801a5a720975fc14075ca3bf76f66ffa43855c7613b3e361cd185bc23dc815"
+  },
+  "dispatches": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "schema": "fenrir-native-schedule/2",
+  "target": "solo5-arm64-spt",
+  "input": "0",
+  "image_sha256": "4129fb15470cd134fb1db5e90f0758af5a9b2fd057a3e289d263c8ed281210c4",
+  "exit_status": 0,
+  "observations": "MTEK"
+}

@@ -1,0 +1,207 @@
+{
+  "revision": "b423f066b9a65937c837bdd4ec2b772d208d399d",
+  "dirty": false,
+  "profile": "45801a5a720975fc14075ca3bf76f66ffa43855c7613b3e361cd185bc23dc815",
+  "jit": "b3ba966c117636709fe5ed96a8f20cb8db3fa700f80264c803387969e149d96b",
+  "adapter": "3e45c4edeb453b96b36582167ce939d6143a29548c950cefa92bd9aac4a479ba",
+  "lock": "e08fc17c063fe6af2d9612db9a2a4278c1a5858740060d28616b37c731e3a97b",
+  "node": "v22.23.3",
+  "cases": [
+    {
+      "source": "tests/native/channel-isolation.fen",
+      "sha256": "289691a4876292bf73180ca872ff57bf494871cbf678497669559cf7c2ba092d",
+      "target": "macos-arm64",
+      "memory": "rc",
+      "artifact": "dd3c6a8b4eacf4168e7762c8a18cb93ca44a21fa433e092b5a6e1ae2ed21be6a",
+      "image": "1f358f215a8e178ce2926324e97a3c123af6095b786d488adfa38f2985ebe99e",
+      "runs": [
+        {
+          "input": "0",
+          "expected": "22",
+          "exit": 0,
+          "output": "22\n",
+          "verdict": "PASS"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "source": "tests/native/channel-isolation.fen",
+      "sha256": "289691a4876292bf73180ca872ff57bf494871cbf678497669559cf7c2ba092d",
+      "target": "macos-arm64",
+      "memory": "gc",
+      "artifact": "dd3c6a8b4eacf4168e7762c8a18cb93ca44a21fa433e092b5a6e1ae2ed21be6a",
+      "image": "39fa29b88c65e24d37aeae976b5edf684de1eb0822eb7b077ff0d85fe59adfea",
+      "runs": [
+        {
+          "input": "0",
+          "expected": "22",
+          "exit": 0,
+          "output": "22\n",
+          "verdict": "PASS"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "source": "tests/native/channel-reuse.fen",
+      "sha256": "56b1d9aef9f27a641794c8a473b9081131b054dba1c2bd3417ace68834540360",
+      "target": "macos-arm64",
+      "memory": "rc",
+      "artifact": "eaf053b864a659db619769c0529e861b957d7e5cf8fb1378c1db9c5eb6136c3c",
+      "image": "92fc7455dc62fe6d48165871ba6df8af3b8af177a4d2478113271cd798b5e6a5",
+      "runs": [
+        {
+          "input": "0",
+          "expected": "#x6b65657021",
+          "exit": 0,
+          "output": "#x6b65657021\n",
+          "verdict": "PASS"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "source": "tests/native/channel-reuse.fen",
+      "sha256": "56b1d9aef9f27a641794c8a473b9081131b054dba1c2bd3417ace68834540360",
+      "target": "macos-arm64",
+      "memory": "gc",
+      "artifact": "eaf053b864a659db619769c0529e861b957d7e5cf8fb1378c1db9c5eb6136c3c",
+      "image": "e767d839dcf7b54347e2ea51a922e7e669aa28355738311a4374d54d236721eb",
+      "runs": [
+        {
+          "input": "0",
+          "expected": "#x6b65657021",
+          "exit": 0,
+          "output": "#x6b65657021\n",
+          "verdict": "PASS"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "source": "tests/native/channel-waiter-isolation.fen",
+      "sha256": "a93c8984572004b34e3bbeb98f04bfaee0a45c117b84a3ba143a854de7b47caa",
+      "target": "macos-arm64",
+      "memory": "rc",
+      "artifact": "a1836712ab39a8e91c88443b99037bb4ae659679d15c916e681b75bdb0bc8360",
+      "image": "2108a26e185bf2809dfebf5d7725d119dec85e3059b4de47baaacfcdf2f07788",
+      "runs": [
+        {
+          "input": "0",
+          "expected": "73",
+          "exit": 0,
+          "output": "73\n",
+          "verdict": "PASS"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "source": "tests/native/channel-waiter-isolation.fen",
+      "sha256": "a93c8984572004b34e3bbeb98f04bfaee0a45c117b84a3ba143a854de7b47caa",
+      "target": "macos-arm64",
+      "memory": "gc",
+      "artifact": "a1836712ab39a8e91c88443b99037bb4ae659679d15c916e681b75bdb0bc8360",
+      "image": "4dfcf56ae2cd98fb6b2072ad1eb6451658f6dde49d9b952a6d350a6a2b2b2e87",
+      "runs": [
+        {
+          "input": "0",
+          "expected": "73",
+          "exit": 0,
+          "output": "73\n",
+          "verdict": "PASS"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "source": "tests/native/clock-close-full.fen",
+      "sha256": "40aa6eb390de3dbbb87d34d57671a0fa72d31acd863101d266e4c27caefa8d31",
+      "target": "macos-arm64",
+      "memory": "rc",
+      "artifact": "1fc3436a38efe39d3ea06d27c593cd10c8dd0c9e41a079e5b3793b4c25319d82",
+      "image": "1f96c8d60994e7cc3c74bcf5a32fb7777237392778b6f4e9b1832323e0e3c7fa",
+      "runs": [
+        {
+          "input": "0",
+          "expected": "7",
+          "exit": 0,
+          "output": "7\n",
+          "verdict": "PASS"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "source": "tests/native/clock-close-full.fen",
+      "sha256": "40aa6eb390de3dbbb87d34d57671a0fa72d31acd863101d266e4c27caefa8d31",
+      "target": "macos-arm64",
+      "memory": "gc",
+      "artifact": "1fc3436a38efe39d3ea06d27c593cd10c8dd0c9e41a079e5b3793b4c25319d82",
+      "image": "958a9a20b6e101e1e1fe327ad42804e80f532dad464d46d6a2a4ea9a2c01b50b",
+      "runs": [
+        {
+          "input": "0",
+          "expected": "7",
+          "exit": 0,
+          "output": "7\n",
+          "verdict": "PASS"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "source": "tests/native/channel-capacity.fen",
+      "sha256": "3274d1367334efd48a126765f2f4a977ab162112da9551f2cca9fe371830a900",
+      "target": "macos-arm64",
+      "memory": "rc",
+      "artifact": "fbb9aef05a8babacf68e64c2ef4e0908210a9ff918c727354e5af22c0960acd5",
+      "image": "5baff9afc134ff47d9c9f30ccd6c50f9435ee54d22c90088f6468aa5189c090e",
+      "runs": [
+        {
+          "input": "0",
+          "expected": "64",
+          "exit": 0,
+          "output": "64\n",
+          "verdict": "PASS"
+        },
+        {
+          "input": "1",
+          "expected": "HeapExhausted at the channel allocation",
+          "exit": 1,
+          "output": "trap: HeapExhausted\ntrap at: tests/native/channel-capacity.fen:5:17\n",
+          "verdict": "PASS"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "source": "tests/native/channel-capacity.fen",
+      "sha256": "3274d1367334efd48a126765f2f4a977ab162112da9551f2cca9fe371830a900",
+      "target": "macos-arm64",
+      "memory": "gc",
+      "artifact": "fbb9aef05a8babacf68e64c2ef4e0908210a9ff918c727354e5af22c0960acd5",
+      "image": "6d87a3cddf895389b51c4244e432d2c5aeab6eafe15015e1bc7c804d0532ae41",
+      "runs": [
+        {
+          "input": "0",
+          "expected": "64",
+          "exit": 0,
+          "output": "64\n",
+          "verdict": "PASS"
+        },
+        {
+          "input": "1",
+          "expected": "HeapExhausted at the channel allocation",
+          "exit": 1,
+          "output": "trap: HeapExhausted\ntrap at: tests/native/channel-capacity.fen:5:17\n",
+          "verdict": "PASS"
+        }
+      ],
+      "verdict": "PASS"
+    }
+  ],
+  "clang": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "verdict": "PASS"
+}
