@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: nested aliases and distinct guards macos-arm64
+ok 1 - nested aliases and distinct guards macos-arm64
+  ---
+  duration_ms: 1954.072041
+  type: 'test'
+  ...
+# Subtest: trap drop, normal transfer and forged ledger macos-arm64
+ok 2 - trap drop, normal transfer and forged ledger macos-arm64
+  ---
+  duration_ms: 1595.167625
+  type: 'test'
+  ...
+# Subtest: nested aliases and distinct guards solo5-arm64-spt
+ok 3 - nested aliases and distinct guards solo5-arm64-spt
+  ---
+  duration_ms: 1886.621375
+  type: 'test'
+  ...
+# Subtest: trap drop, normal transfer and forged ledger solo5-arm64-spt
+ok 4 - trap drop, normal transfer and forged ledger solo5-arm64-spt
+  ---
+  duration_ms: 1488.464209
+  type: 'test'
+  ...
+# Subtest: both layouts and relocation forms check independently for the two HTTP loops and fields
+ok 5 - both layouts and relocation forms check independently for the two HTTP loops and fields
+  ---
+  duration_ms: 10697.224917
+  type: 'test'
+  ...
+# Subtest: tampered proposals fall back to byte-identical ordinary lowering, required mode fails
+ok 6 - tampered proposals fall back to byte-identical ordinary lowering, required mode fails
+  ---
+  duration_ms: 2001.346917
+  type: 'test'
+  ...
+# Subtest: changing a helper after recognition, a receipt or final assembly fails replay
+ok 7 - changing a helper after recognition, a receipt or final assembly fails replay
+  ---
+  duration_ms: 1062.229791
+  type: 'test'
+  ...
+# Subtest: effectful predicate and overflow in recursive increment stay ordinary
+ok 8 - effectful predicate and overflow in recursive increment stay ordinary
+  ---
+  duration_ms: 3601.329958
+  type: 'test'
+  ...
+# Subtest: exact reduction, source recurrence and entry convention
+ok 9 - exact reduction, source recurrence and entry convention
+  ---
+  duration_ms: 83.071708
+  type: 'test'
+  ...
+# Subtest: reject lost ownership guard, clobber, overread and both inverted overflow guards
+ok 10 - reject lost ownership guard, clobber, overread and both inverted overflow guards
+  ---
+  duration_ms: 47.381708
+  type: 'test'
+  ...
+# Subtest: required fails closed, checked records ordinary fallback, replay detects stale code
+ok 11 - required fails closed, checked records ordinary fallback, replay detects stale code
+  ---
+  duration_ms: 311.732917
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 24982.899667

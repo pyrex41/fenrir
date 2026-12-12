@@ -81,3 +81,16 @@ package=$(nix build --no-link --print-out-paths .#fenrir)
   --fenrir "$package/bin/fenrir" --proofs build/installed-proof-replay \
   --buri ../buri --kernel "$kernel" --debs "$cache"
 ```
+
+## Final package comparison
+
+The 12 December rebuild at `4ead709` produced `scnhv36cbk0cr6dcxvggy079d4mlkllf-fenrir-0.1-dev`. A recursive comparison of its installed `libexec/fenrir` tree with the package at `399a0ad` found only documentation, the kernel scorecard's archived header handling and the new isolated byte-sum benchmark. The CLI, proof runners, mathematical sources, compiler and runtime were identical. [Installed development replay](installed/final-checks.log) used `--checks-only` and a separate digest preflight. The full proof rebuild is the previous row of evidence. No new native or theorem result is inferred from this comparison.
+
+The [three sum tests](installed/final-sum.tap), all four ordinary regenerations and all eight intervals passed. The following [workflow](../../../.github/workflows/native-memory-modes.yml) commands passed locally at `b8256b0`. Results were [11 optimizer groups](installed/optimization.tap), five evidence tests and both original scorecard verdicts. The evidence tests include rejecting a swapped HTTP header between the archived and current layouts on both targets. The macOS hosted job has not been run here.
+
+```sh
+set -e
+nix develop --no-update-lock-file -c node --test --test-concurrency=1 tests/optimization/scan.test.mjs tests/optimization/reuse.test.mjs tests/optimization/sum.test.mjs
+nix develop --no-update-lock-file -c python3 -m unittest discover -s tests/evidence
+nix develop --no-update-lock-file -c python3 verification/extensions/replay-benchmarks.py
+```
