@@ -1,0 +1,22 @@
+{
+  "corpus": "2f83ba048b706245c5f66770020a39ba83dfcda387f843a6116ccd95f20a2d2c",
+  "fuel": "100000",
+  "jit": "b3ba966c117636709fe5ed96a8f20cb8db3fa700f80264c803387969e149d96b",
+  "model": "b3d154955f1a7faf6c3eadd58a87069f87b8d178fdf0464fabf06e24524fea56",
+  "results": [
+    {
+      "input": "0",
+      "observation": {
+        "exit": "0",
+        "lines": [
+          "emit \"order\": 22",
+          "emit \"order\": 33",
+          "(tuple 11 11 22 33 -1)"
+        ]
+      },
+      "steps": "601"
+    }
+  ],
+  "runner": "64b7514f50481d5927ca823c6edd37b858700e3ced2a4427f3d64c1f86bab8b0",
+  "verifier": "64542d71c9637bf9fe67c55413ee48a2cc1372801d8c789f5e1a030ba68068ab"
+}

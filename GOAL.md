@@ -4,7 +4,7 @@ Make Fenrir able to explain why a program typechecks, explore its permitted beha
 
 ## Checkpoint
 
-P0–P3 have [revision-specific development evidence](verification/shen-roadmap/README.md). Checkmarks below track those demonstrations. The final-tree rerun and release assessment are still due. P4 has [bounded host and native evidence](verification/extensions/README.md#durable-cancellation) under fenrir-wait/1. Keep mixed task and durable bodies outside that contract. The [extension proposal](docs/design/SHEN_EXTENSIONS.md) describes experiments for P5 and both research tracks.
+P0–P3 have [revision-specific development evidence](verification/shen-roadmap/README.md). Checkmarks below track those demonstrations. The final-tree rerun and release assessment are still due. P4 has [bounded host and native evidence](verification/extensions/README.md#durable-cancellation) under fenrir-wait/1. Keep mixed task and durable bodies outside that contract. [P5](verification/extensions/README.md#module-campaign) exercises two sealed queue implementations. The [extension proposal](docs/design/SHEN_EXTENSIONS.md) describes the continuing research tracks.
 
 ## Launch
 
@@ -29,7 +29,7 @@ The roadmap defines the detailed tests. Work in small, reviewable changes. Start
 - [x] **P2 — Explanation.** Ship `fenrir explain` with source locations and independently replayable derivations. Distinguish typing evidence from execution traces.
 - [x] **P3 — Counterexamples.** Ship `fenrir explore` and `fenrir compare`. Automatically find, shrink and replay the channel defect and a cancellation mutant. Recheck the repaired runtime with the same witnesses.
 - [x] **P4 — Durable cancellation.** Specify the combined behavior under a versioned contract. Replay cancellation, crash, restart and retry through Shen, Maude and the native service with OTP and SQLite. Inspect durable records, tenant isolation and waiter cleanup.
-- [ ] **P5 — Language reuse.** Run the prover and job dispatcher unchanged against two opaque queue implementations. Check effect-polymorphic traversal and required rejection cases.
+- [x] **P5 — Language reuse.** Run the prover and job dispatcher unchanged against two opaque queue implementations. Check effect-polymorphic traversal and required rejection cases.
 
 After protecting P0, run the roadmap's two bounded experiments. For **checked specialization**, compare the byte scanner and one ownership rewrite against ordinary lowering, including corrupted evidence. For **Búri**, attempt the checked-add theorem on the actual Shen implementation and replay its certificate. Record a negative experiment with its reproducer, precise limitation and next test. A missing proof stays open.
 

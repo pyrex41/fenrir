@@ -1,0 +1,18 @@
+{
+  "execution": {
+    "launcher_sha256": "61f84697343c3896404afd4f886aaadd45f89e32a2053f1e0d6f6337e7b1be1f",
+    "system": "Darwin",
+    "machine": "arm64",
+    "release": "27.2.0"
+  },
+  "profile": {
+    "id": "fenrir-native-standalone/1",
+    "sha256": "45801a5a720975fc14075ca3bf76f66ffa43855c7613b3e361cd185bc23dc815"
+  },
+  "schema": "fenrir-native-observations/3",
+  "target": "macos-arm64",
+  "input": "9223372036854775807",
+  "image_sha256": "1adb36eeb4611ceb9d296b1f5110915e6a8c7d5da58982b9586909894a3582ca",
+  "exit_status": 1,
+  "observations": "ZW1pdCAicmVhZHkiOiA0MQplbWl0ICJyZWFkeSI6IDQzCmVtaXQgInJlYWR5IjogNDQKZW1pdCAiZGlzcGF0Y2giOiAodHVwbGUgMCA0MSkKdHJhcDogT3ZlcmZsb3cKdHJhcCBhdDogc29sdXRpb24uZmVuOjE1OjI2OAo="
+}

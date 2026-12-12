@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: two representations preserve old snapshots and FIFO across rear reversal
+ok 1 - two representations preserve old snapshots and FIFO across rear reversal
+  ---
+  duration_ms: 15603.117084
+  type: 'test'
+  ...
+# Subtest: signature-compatible stack is caught by a distinguishable order check
+ok 2 - signature-compatible stack is caught by a distinguishable order check
+  ---
+  duration_ms: 3542.512959
+  type: 'test'
+  ...
+# Subtest: private representation, opaque observation and qualified captures fail
+ok 3 - private representation, opaque observation and qualified captures fail
+  ---
+  duration_ms: 4441.27175
+  type: 'test'
+  ...
+# Subtest: separate interface check precedes the client and rejects hidden effects
+ok 4 - separate interface check precedes the client and rejects hidden effects
+  ---
+  duration_ms: 1071.392209
+  type: 'test'
+  ...
+# Subtest: mixed elements, nominally distinct equal representations and growing instantiations fail
+ok 5 - mixed elements, nominally distinct equal representations and growing instantiations fail
+  ---
+  duration_ms: 4273.250667
+  type: 'test'
+  ...
+# Subtest: handler removes Audit and preserves effects of its own clause
+ok 6 - handler removes Audit and preserves effects of its own clause
+  ---
+  duration_ms: 2112.735083
+  type: 'test'
+  ...
+# Subtest: one-shot resumption cannot escape into the callback
+ok 7 - one-shot resumption cannot escape into the callback
+  ---
+  duration_ms: 1332.897917
+  type: 'test'
+  ...
+# Subtest: a callback which logs cannot enter a transaction requiring purity
+ok 8 - a callback which logs cannot enter a transaction requiring purity
+  ---
+  duration_ms: 3565.416875
+  type: 'test'
+  ...
+# Subtest: unused instances disappear, expansion limit remains unknown
+ok 9 - unused instances disappear, expansion limit remains unknown
+  ---
+  duration_ms: 3013.091458
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 38999.014458

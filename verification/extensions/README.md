@@ -12,7 +12,7 @@ Each row stays open until its exit tests have recorded evidence. A search engine
 | Wider synthesis | Generalize to cancellation with a real removed waiter, compare against task-aware generation under equal budgets, solve another application, then search retry histories. | Cancellation and temperature cases below. Retry model below. Generator comparison open |
 | Library rules | Check private builder operations against fixed primitive transitions. Use sequents for library constraints, affine use, fresh identities and source spans. Reject blanket rules, missing premises, lying wrappers, capture and stale evidence. | Private channel protocol below. Broader use open |
 | Durable cancellation P4 | [Versioned wait contract](../../spec/service/CANCELLATION.md) written. Compare Shen and Maude histories. Inject death, loss, retries, cancellation, digest and tenant changes in OTP and SQLite with both native workers. Inspect restart state and kill three mutants. | Bounded model and host campaign below |
-| Libraries P5 | Qualify names, check interfaces, seal private representations and instantiate reachable generics under profile budgets. Swap two persistent FIFOs beneath unchanged prover and dispatcher clients. Infer traversal effects and test handlers, escape and purity failures. | OPEN |
+| Libraries P5 | Qualify names, check interfaces, seal private representations and instantiate reachable generics under profile budgets. Swap two persistent FIFOs beneath unchanged prover and dispatcher clients. Infer traversal effects and test handlers, escape and purity failures. | Bounded results below |
 | Checked optimization | Independently validate scanner control flow, byte actions and layouts. Corrupt the table, range and guard. Check reuse ledgers including aliases and trap exits. Observe fallback separately. Pair ordinary and specialized runs on both targets. | OPEN |
 | Formal reasoning | Capture actual KLambda under the pin. Replay Búri's map example, prove measured decimal carry and then signed parsing, subtraction, normalization and checked addition including termination. Check changed terms, threshold and decrease. Track every semantic obligation separately from certificate acceptance. Then extend toward one-shot, ownership and compiler preservation. | OPEN |
 | Integration | Exercise CLI and examples across macOS ARM64 and Solo5 SPT, RC and GC where applicable. Refresh affected P0–P5 checks on final source. Publish matched benchmarks and separate proof, functional and performance assessments. | OPEN |
@@ -32,6 +32,7 @@ Record source and tool identities, bounds, exact command, expected and observed 
 | `f3e547f` | Private builder native runs | macOS and Solo5, RC and GC. All four images returned two doughnuts. | [Receipts](protocol) |
 | `c05794a` | [Wait contract](../../spec/service/CANCELLATION.md) | 500 states across three graphs, 1,497 labeled transitions. Three mutants detected. | [Replay and witnesses](wait.json) |
 | `e51488e` | [Durable cancellation](../../host/service/README.md#cancelling-a-wait) | Both targets and layouts. Ten normal cases, three faulty variants and an abrupt restart per configuration. | [Report](cancellation.json) |
+| `16a2cd6` | [Generic modules](../../examples/modules/README.md) | Two libraries, unchanged prover, dispatcher and FIFO laws. 104 native observations and replays. | [Modules](modules) and [controls](modules/tests.tap) |
 
 ## Recheck the development cases
 
@@ -116,6 +117,26 @@ In a separate run per configuration the BEAM halted with exit 86 at the post-com
 
 These are selected orderings under [fenrir-wait/1](../../spec/service/CANCELLATION.md). They assume an eventually scheduled retry, a working worker and available storage. They do not cover power loss, arbitrary scheduler interleavings, network delivery or external job side effects. The service exposes local waiting around a durable request. The frontend still refuses mixed task and transaction bodies.
 
+## Module campaign
+
+On 12 December 2026 a fresh detached checkout of `16a2cd6` ran both representations through the standalone profile under the locked local JIT. Each of the 26 model cases had a fuel bound of 100,000 steps. Both targets ran the same case in RC with leak checking and in GC. The runner matched exit status, event order and values against the model, required a source position for traps, checked image and artifact identities and replayed all 104 receipts. The earlier interrupted Solo5 campaign is excluded.
+
+| Client | Single list | Front and reversed rear | Observations for each representation |
+|---|---|---|---|
+| [Prover](../../examples/modules/prover.fen) | [837 nodes](modules/list-prover/model.json) | [864 nodes](modules/banked-prover/model.json) | All 10 original corpus results matched the independent verifier. Six proof tapes passed and all six extended tapes failed. Two countermodels and two exhausted budgets agreed. |
+| [Dispatcher](../../examples/modules/dispatcher.fen) | [144 nodes](modules/list-dispatcher/model.json) | [171 nodes](modules/banked-dispatcher/model.json) | Input 0 dispatched three pending jobs in FIFO order. Input 9223372036854775807 trapped on the first increment after emitting that dispatch. |
+| [Snapshot and order](../../examples/modules/laws.fen) | [122 nodes](modules/list-laws/model.json) | [149 nodes](modules/banked-laws/model.json) | Traversal emitted 22 then 33. The result was (11, 11, 22, 33, −1). |
+
+The [controls](../../tests/modules/modules.test.mjs) passed all nine groups after correcting the classification of an unknown private name as a budget cutoff. Cases include a stack implementation, forged substitution, duplicate representations with different nominal identities, private observation, hidden effects, unsupported instantiation, escaping resumption, logging in a pure transaction callback and a 17th traversal. The purity check uses a function accepting a pure thunk. These tests do not establish arbitrary implementation equivalence, parametricity or a universal FIFO law.
+
+```sh
+node --test tests/modules/modules.test.mjs
+bin/fenrir elaborate examples/modules/queue.fni examples/modules/banked.fnm examples/modules/prover.fen --replay verification/extensions/modules/banked-prover
+python3 tests/modules/native.py build/queue
+```
+
+Use a fresh output directory for the native run. It retains images locally. The committed records include the generated source, elaboration, model observations and receipts. Native receipt replay requires the matching image and environment.
+
 ## Next steps
 
-For P5, check the module interface separately, instantiate the prover and dispatcher against both implementations, and derive traversal effects with the existing Shen fixed point. Continue the forward-generator comparison and the optimization and proof tracks independently.
+Continue the task-aware forward-generator comparison, checked scanner and ownership rewrites, and the proof through Búri. Rerun affected milestones after compiler changes.

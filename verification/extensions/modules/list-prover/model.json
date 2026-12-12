@@ -1,0 +1,132 @@
+{
+  "corpus": "2f83ba048b706245c5f66770020a39ba83dfcda387f843a6116ccd95f20a2d2c",
+  "fuel": "100000",
+  "jit": "b3ba966c117636709fe5ed96a8f20cb8db3fa700f80264c803387969e149d96b",
+  "model": "b3d154955f1a7faf6c3eadd58a87069f87b8d178fdf0464fabf06e24524fea56",
+  "results": [
+    {
+      "input": "0",
+      "observation": {
+        "exit": "0",
+        "lines": [
+          "emit \"polarity\": false",
+          "emit \"verified\": true",
+          "emit \"extended\": false",
+          "(Proof #x737378 97)"
+        ]
+      },
+      "steps": "2337"
+    },
+    {
+      "input": "1",
+      "observation": {
+        "exit": "0",
+        "lines": [
+          "emit \"polarity\": false",
+          "emit \"verified\": true",
+          "emit \"extended\": false",
+          "(Proof #x73737378 96)"
+        ]
+      },
+      "steps": "2878"
+    },
+    {
+      "input": "2",
+      "observation": {
+        "exit": "0",
+        "lines": [
+          "emit \"polarity\": false",
+          "emit \"verified\": true",
+          "emit \"extended\": false",
+          "(Proof #x73737373627878 93)"
+        ]
+      },
+      "steps": "5547"
+    },
+    {
+      "input": "3",
+      "observation": {
+        "exit": "0",
+        "lines": [
+          "emit \"polarity\": false",
+          "emit \"verified\": true",
+          "emit \"extended\": false",
+          "(Proof #x7373737362626273787378627378737862627378737862737378737378 71)"
+        ]
+      },
+      "steps": "23164"
+    },
+    {
+      "input": "4",
+      "observation": {
+        "exit": "0",
+        "lines": [
+          "emit \"polarity\": false",
+          "emit \"verified\": true",
+          "emit \"extended\": false",
+          "(Proof #x7373736262737378737378627373737873737378 180)"
+        ]
+      },
+      "steps": "15976"
+    },
+    {
+      "input": "5",
+      "observation": {
+        "exit": "0",
+        "lines": [
+          "emit \"polarity\": false",
+          "emit \"verified\": true",
+          "emit \"extended\": false",
+          "(Proof #x73627373787378 193)"
+        ]
+      },
+      "steps": "5496"
+    },
+    {
+      "input": "6",
+      "observation": {
+        "exit": "0",
+        "lines": [
+          "emit \"polarity\": false",
+          "(Model 0 97)"
+        ]
+      },
+      "steps": "714"
+    },
+    {
+      "input": "7",
+      "observation": {
+        "exit": "0",
+        "lines": [
+          "emit \"polarity\": false",
+          "(Model 2 93)"
+        ]
+      },
+      "steps": "1841"
+    },
+    {
+      "input": "8",
+      "observation": {
+        "exit": "0",
+        "lines": [
+          "emit \"polarity\": false",
+          "Exhausted"
+        ]
+      },
+      "steps": "1426"
+    },
+    {
+      "input": "9",
+      "observation": {
+        "exit": "0",
+        "lines": [
+          "emit \"polarity\": false",
+          "Exhausted"
+        ]
+      },
+      "steps": "331"
+    }
+  ],
+  "runner": "64b7514f50481d5927ca823c6edd37b858700e3ced2a4427f3d64c1f86bab8b0",
+  "verifier": "64542d71c9637bf9fe67c55413ee48a2cc1372801d8c789f5e1a030ba68068ab"
+}
