@@ -1,0 +1,85 @@
+mod CANCELLABLE-WAIT is
+  protecting NAT .
+  sorts Scenario Stage Answer Slot Action State Maybe Graph .
+  subsort State < Maybe .
+  ops same changedTenant changedDigest : -> Scenario [ctor] .
+  ops cold registered running detached ready stale closed lost answered sealed discarded : -> Stage [ctor] .
+  ops none conflict accepted : -> Answer [ctor] .
+  ops empty original changed : -> Slot [ctor] .
+  ops register dispatch cancel commit reply duplicate kill restart : -> Action [ctor] .
+  op st : Stage Answer Stage Answer Slot Slot -> State [ctor] .
+  op visit : Scenario State -> Graph [ctor] .
+  op via : Scenario State Action Nat Maybe -> Graph [ctor] .
+  op initial : Scenario -> Graph .
+  op next : Scenario State Action Nat -> Maybe .
+  op local : State Action Slot -> Maybe .
+  op inverse : Scenario Maybe -> Maybe .
+  op recover : Stage -> Stage .
+  op retained : Stage Answer -> Answer .
+  op result : Slot Slot -> Answer .
+  op writeRecord : Slot Slot -> Slot .
+  op request : Scenario -> Slot .
+  vars P Q : Stage .
+  vars A B : Answer .
+  vars X Y D : Slot .
+  var K : Scenario .
+  vars S T : State .
+  var E : Action .
+  var I : Nat .
+  eq initial(K) = visit(K,st(cold,none,cold,none,empty,empty)) .
+  eq result(empty,D) = accepted .
+  eq result(D,D) = accepted .
+  eq result(X,D) = conflict [owise] .
+  eq writeRecord(empty,D) = D .
+  eq writeRecord(X,D) = X [owise] .
+  eq request(changedDigest) = changed .
+  eq request(K) = original [owise] .
+  *** Rotate attempt 1 into the acting position. Rotate stores only for a
+  *** distinct tenant. A different digest still addresses the same slot.
+  eq inverse(changedTenant,st(P,A,Q,B,X,Y)) = st(Q,B,P,A,Y,X) .
+  eq inverse(K,st(P,A,Q,B,X,Y)) = st(Q,B,P,A,X,Y) [owise] .
+  eq next(K,S,E,0) = local(S,E,original) .
+  eq next(K,S,E,1) = inverse(K,local(inverse(K,S),E,request(K))) .
+  eq local(st(cold,none,Q,B,X,Y),register,D) = st(registered,none,Q,B,X,Y) .
+  eq local(st(registered,none,Q,B,X,Y),dispatch,D) = st(running,none,Q,B,X,Y) .
+  eq local(st(registered,none,Q,B,X,Y),cancel,D) = st(closed,none,Q,B,X,Y) .
+  eq local(st(running,none,Q,B,X,Y),cancel,D) = st(detached,none,Q,B,X,Y) .
+  eq local(st(ready,A,Q,B,X,Y),cancel,D) = st(stale,A,Q,B,X,Y) .
+  eq local(st(running,none,Q,B,X,Y),commit,D) = st(ready,result(X,D),Q,B,writeRecord(X,D),Y) .
+  eq local(st(detached,none,Q,B,X,Y),commit,D) = st(stale,result(X,D),Q,B,writeRecord(X,D),Y) .
+  eq local(st(ready,A,Q,B,X,Y),reply,D) = st(answered,A,Q,B,X,Y) .
+  eq local(st(stale,A,Q,B,X,Y),reply,D) = st(discarded,A,Q,B,X,Y) .
+  eq local(st(answered,A,Q,B,X,Y),duplicate,D) = st(sealed,A,Q,B,X,Y) .
+  eq local(st(running,none,Q,B,X,Y),kill,D) = st(lost,none,Q,B,X,Y) .
+  eq local(st(detached,none,Q,B,X,Y),kill,D) = st(closed,none,Q,B,X,Y) .
+  eq local(st(ready,A,Q,B,X,Y),kill,D) = st(lost,none,Q,B,X,Y) .
+  eq local(st(stale,A,Q,B,X,Y),kill,D) = st(closed,none,Q,B,X,Y) .
+  eq recover(registered) = closed .
+  eq recover(running) = lost .
+  eq recover(detached) = closed .
+  eq recover(ready) = lost .
+  eq recover(stale) = closed .
+  eq recover(answered) = sealed .
+  eq recover(P) = P [owise] .
+  eq retained(ready,A) = none .
+  eq retained(stale,A) = none .
+  eq retained(P,A) = A [owise] .
+  eq next(K,st(P,A,Q,B,X,Y),restart,2) = st(recover(P),retained(P,A),recover(Q),retained(Q,B),X,Y) .
+  *** Disabled steps have sort Maybe only. The continuation and query require State.
+  rl visit(K,S) => via(K,S,register,0,next(K,S,register,0)) .
+  rl visit(K,S) => via(K,S,dispatch,0,next(K,S,dispatch,0)) .
+  rl visit(K,S) => via(K,S,cancel,0,next(K,S,cancel,0)) .
+  rl visit(K,S) => via(K,S,commit,0,next(K,S,commit,0)) .
+  rl visit(K,S) => via(K,S,reply,0,next(K,S,reply,0)) .
+  rl visit(K,S) => via(K,S,duplicate,0,next(K,S,duplicate,0)) .
+  rl visit(K,S) => via(K,S,kill,0,next(K,S,kill,0)) .
+  rl visit(K,S) => via(K,S,register,1,next(K,S,register,1)) .
+  rl visit(K,S) => via(K,S,dispatch,1,next(K,S,dispatch,1)) .
+  rl visit(K,S) => via(K,S,cancel,1,next(K,S,cancel,1)) .
+  rl visit(K,S) => via(K,S,commit,1,next(K,S,commit,1)) .
+  rl visit(K,S) => via(K,S,reply,1,next(K,S,reply,1)) .
+  rl visit(K,S) => via(K,S,duplicate,1,next(K,S,duplicate,1)) .
+  rl visit(K,S) => via(K,S,kill,1,next(K,S,kill,1)) .
+  crl visit(K,S) => via(K,S,restart,2,next(K,S,restart,2)) if S =/= next(K,S,restart,2) .
+  rl via(K,S,E,I,T) => visit(K,T) .
+endm
