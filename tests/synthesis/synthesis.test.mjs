@@ -113,3 +113,18 @@ test('counterexamples prune expression holes, including repeated occurrences',t=
   assert.deepEqual(exhausted.best,[]);
   assert.equal(exhausted.rows[1].verdict,'PRUNED');
 });
+
+test('refinement keeps input bindings and checked traps distinct across shared subtrees',t=>{
+  // Zero traps at division. One agrees on the first input only. The shared
+  // numerator must be evaluated under each binding before filtering two.
+  const q = {format:'fenrir-sketch/1',holes:[['d','I64',['0','1','2','3']]],
+    program:['return',['/',['+','input','input'],'$d']],
+    cases:[['0',['0']],['-5',['-5']],['8',['8']]],minimize:[]};
+  const run = setup(t,q);
+  const {record,replay} = run('inverse',0);
+  assert.deepEqual(record.best[1],[['d','2']]);
+  assert.deepEqual(record.rows.map(x=>x.verdict),['REJECT','REJECT','SAT','PRUNED']);
+  assert.equal(record.rows[3].refutation[1],'-5');
+  assert.deepEqual(record.best,run('all',0,'--mode','enumerate').record.best);
+  replay(0);
+});

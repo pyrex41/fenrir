@@ -79,7 +79,20 @@
   _ _ [trap T] -> [trap T]
   Op [ok L] [ok R] -> (tc0.arithmetic (sy.op Op) [L R]))
 
+\\ Only ground, pure I64 subtrees are eligible. Substitution eliminates
+\\ hole names before lookup. The sole remaining binder is the argument.
+\\ Keep full trap outcomes and ordered operands, including both signs.
 (define sy.eval
+  Expr I ->
+    (let Key [i64 [checked-arithmetic] [[input I]] Expr]
+         D (value sy.*memo*)
+         Hit (trap-error (shen.<-dict D Key) (/. E absent))
+      (if (= Hit absent)
+          (let Result (sy.compute Expr I)
+            (do (shen.dict-> D Key Result) Result))
+          Hit)))
+
+(define sy.compute
   "input" I -> [ok I]
   [Op L R] I -> (sy.calc Op (sy.eval L I) (sy.eval R I))
   V _ -> [ok V])
@@ -96,6 +109,7 @@
 
 (define sy.run
   "refine" [[ "return" Expr] Envs Cases] ->
-    (map (/. Env (sy.refine (sk.term Expr Env) Cases)) Envs)
+    (do (set sy.*memo* (shen.dict 4096))
+        (map (/. Env (sy.refine (sk.term Expr Env) Cases)) Envs))
   "propose" [Holes Query] -> (sy.generate Holes Query)
   "minimum" Rows -> (sy.best Rows []))
