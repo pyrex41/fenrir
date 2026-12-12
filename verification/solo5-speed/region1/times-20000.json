@@ -1,0 +1,1890 @@
+{
+  "base": "0cd55e6bf1ff8546ad4941eed27da5f759fa89a8abc7f7c82b16ff4b14c14f53",
+  "measurements": {
+    "mac/check": {
+      "median_ns": {
+        "ordinary": 15818458.5,
+        "reference": 2912896.0,
+        "region": 6879833.5
+      },
+      "ratios": {
+        "ordinary": [
+          0.3901374363969804,
+          0.37412564353209515,
+          0.4759250501982405
+        ],
+        "reference": [
+          2.0630173918616164,
+          1.9206510797006378,
+          2.3292206453945585
+        ]
+      },
+      "samples": [
+        {
+          "name": "ordinary",
+          "ns": 18445625,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 6504250,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 5948375,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 7263833,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 2606166,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 20995833,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 7205875,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 14044625,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 2896709,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 2908584,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 19159834,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 5586375,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 14403583,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 7034917,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 2709250,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 2765750,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 6442042,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 13535833,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 14972625,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 2846167,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 5788583,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 5740958,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 2706333,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 15345000,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 5759667,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 2917208,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 16490375,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 2908209,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 15718542,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 7132125,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 6724750,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 4577667,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 15581750,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 3531875,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 7429750,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 25210708,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 16285042,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 8523791,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 2673083,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 16499042,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 4096417,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 6120875,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 13501291,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 2943959,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 6576458,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 15161458,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 6097250,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 3114042,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 14921625,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 5813750,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 2778750,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 3404584,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 6004125,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 15679875,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 8300292,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 22014208,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 5027583,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 19214166,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 4333209,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 7506125,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 2677375,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 8591250,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 15368000,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 3516916,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 19734041,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 5940875,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 8208041,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 15918375,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 4055667,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 7268875,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 21063584,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 4551000,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 2725333,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 16146625,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 8203792,
+          "result": 120000,
+          "rounds": 20000
+        }
+      ]
+    },
+    "mac/search": {
+      "median_ns": {
+        "ordinary": 32838729.0,
+        "reference": 5330979.5,
+        "region": 12234708.0
+      },
+      "ratios": {
+        "ordinary": [
+          0.3773323822950639,
+          0.330547087297462,
+          0.4315865407912644
+        ],
+        "reference": [
+          2.422494452018042,
+          2.001559827946034,
+          2.8922990829005064
+        ]
+      },
+      "samples": [
+        {
+          "name": "ordinary",
+          "ns": 53666958,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 12603000,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 5053542,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 12836000,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 6880792,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 34106250,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 10920041,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 42895167,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 6145750,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 4088458,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 32567500,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 11487042,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 27237541,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 11174042,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 5582667,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 5099542,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 15378667,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 32808375,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 33266958,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 5645000,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 16585500,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 14060459,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 6894458,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 47389750,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 12475250,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 5550666,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 43741916,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 4281542,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 37203375,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 12383500,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 15325000,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 7880667,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 28149083,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 4000083,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 12085916,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 28003459,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 28359500,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 11517000,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 7259458,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 34031333,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 7049541,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 11248958,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 46184833,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 3933250,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 14995958,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 27736333,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 13735042,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 4432542,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 29126416,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 14667417,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 5774167,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 3998875,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 9534292,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 33372042,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 9751833,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 32642667,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 5089125,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 32869083,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 4533958,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 11156916,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 5155500,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 10953542,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 37125708,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 6320042,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 27376583,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 10356875,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 11649542,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 25270417,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 3983125,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 14135417,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 31019792,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 4487125,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 5506459,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 33657458,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 13653083,
+          "result": 200000,
+          "rounds": 20000
+        }
+      ]
+    },
+    "spt/check": {
+      "median_ns": {
+        "ordinary": 16653380.0,
+        "reference": 3038124.0,
+        "region": 6435187.5
+      },
+      "ratios": {
+        "ordinary": [
+          0.3913745841411348,
+          0.33477827667472587,
+          0.428533731176181
+        ],
+        "reference": [
+          2.0046518414449523,
+          1.7528412775713933,
+          2.3562765633139175
+        ]
+      },
+      "samples": [
+        {
+          "name": "ordinary",
+          "ns": 22121811,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 8448347,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 3341689,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 5664620,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 5428077,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 16668276,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 8188012,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 19107042,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 5066742,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 3309522,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 16102897,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 8243887,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 17478073,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 9392520,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 2996311,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 2668184,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 5414327,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 20436134,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 16467442,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 2681935,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 7036338,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 5669912,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 3141562,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 15630353,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 6881961,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 2752018,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 16746234,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 4556489,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 22303563,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 7986802,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 6651835,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 3849442,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 14942306,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 2528850,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 5570203,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 16638484,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 16983153,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 5614287,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 5583329,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 19402627,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 2713726,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 5373410,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 19377169,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 3079937,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 5808747,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 16186231,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 8613557,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 2549058,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 22586690,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 6422000,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 3297147,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 2602725,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 6625835,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 16354398,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 7185047,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 13249504,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 4206569,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 15990771,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 2702976,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 6368959,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 5425452,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 5403202,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 17585199,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 2697143,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 15761603,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 7970344,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 5301910,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 21240140,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 2531017,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 6205874,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 16141815,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 2668768,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 4411445,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 13330462,
+          "result": 120000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 6448375,
+          "result": 120000,
+          "rounds": 20000
+        }
+      ]
+    },
+    "spt/search": {
+      "median_ns": {
+        "ordinary": 33311718.0,
+        "reference": 5544640.0,
+        "region": 12740417.0
+      },
+      "ratios": {
+        "ordinary": [
+          0.3740479893058057,
+          0.3404666338453191,
+          0.4042914457772167
+        ],
+        "reference": [
+          2.3189259931334707,
+          2.0923411579334927,
+          2.546956456645638
+        ]
+      },
+      "samples": [
+        {
+          "name": "ordinary",
+          "ns": 41206145,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 13742215,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 6191416,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 12218664,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 8041511,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 43703495,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 11884952,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 32330170,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 5533744,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 6187832,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 33111050,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 14700555,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 33624095,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 11714535,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 5354160,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 6062248,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 12684291,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 28248685,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 29137108,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 5555536,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 12784375,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 11851161,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 7417007,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 31147579,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 12716750,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 5442285,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 32577880,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 6733336,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 33032842,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 10988780,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 15949646,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 4452362,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 33512386,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 4674031,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 11283824,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 31011536,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 27388430,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 12764084,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 4387071,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 29673403,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 5223118,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 11996703,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 39297966,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 5466119,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 12931293,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 32027419,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 12372915,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 7778092,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 31051453,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 12888876,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 4493030,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 4839031,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 14150343,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 45934176,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 15059016,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 46385387,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 5037908,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 36960867,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 4397737,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 11916786,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 8373222,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 11902953,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 40236764,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 8477556,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 45265255,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 15411309,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 16715735,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 43461202,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 5592703,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 16535692,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 35009438,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 6492334,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "reference",
+          "ns": 8639099,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "ordinary",
+          "ns": 46922308,
+          "result": 200000,
+          "rounds": 20000
+        },
+        {
+          "name": "region",
+          "ns": 16207939,
+          "result": 200000,
+          "rounds": 20000
+        }
+      ]
+    }
+  },
+  "rounds": 20000
+}
