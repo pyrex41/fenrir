@@ -1,0 +1,1057 @@
+{
+  "auditClosed": 59,
+  "buri": "47491e21b0747f6d62623aa9fc445c229838aa8c",
+  "buriSources": {
+    "docs/CONTRACT-LOGIC.md": "2092a9574a1a0c183efae21811f8eb569150bd918a86c88a0910e8003bdde75a",
+    "files": "5a478cdd510aea3e97696455f8a3c54bbf609a19f172e0f1c41c421212fd530a",
+    "ports/e2e07-klambda.bits": "d1616ae985d529c7d17f0c2092d43635d5f529b0dfb6dd2bc573213c31c9d7d6",
+    "rocq-packages.lock": "aea2c03806eabb1576fe031dda189747ed632f831a430877f16173544b62b8d8",
+    "rocq/AdapterCorrect.v": "0fb6f019862b8de74bed8235b2accb14d5ac5753dac652e44c11b337aca93ec9",
+    "rocq/AdapterInput.v": "5222267416d0b0619af7d34f4673a2c36a1fd031abb9620a554a044b15040ebf",
+    "rocq/Arithmetic.v": "bfa234f3a149762cfe4a24fa0d7dd7f2b4c4fc59831b27eddc3ff5dfcf9c03be",
+    "rocq/Audit.v": "158dc5be11bfda6d67eff4f345784d9abbe05b55767274ad232ed595c700b005",
+    "rocq/Audit_Chezprim.v": "49798a514824021c96e7ec19a30399f1c934132066f9ae61fd0e3a56bc83fa4a",
+    "rocq/Audit_Clcontracts.v": "7ba6ad8db40bb43a563629f50c1513660e47c6b4ce41c77894c992dcbed4f861",
+    "rocq/Audit_Contracts.v": "17ab412b912cc4b38eeabd2a28f31ef2cc6b292881dc72398433c16a2c9d015d",
+    "rocq/Audit_E2e07b.v": "b21629b08e79b9b5a9f0ba88ac849416a10577f679bb73e809bfb4db02ca89ff",
+    "rocq/Audit_Jit.v": "d73fefe7e3c3dab195938aa4694883244f19e08cb1f5a7e75adffb3cfba8b337",
+    "rocq/Audit_Nanopass.v": "62b49c8fbaaad22e3e365f5f96f3326f6a4ea890e92d9c94c05ffb0dc7f10844",
+    "rocq/Audit_Portfix.v": "cbcf903179d2273573252ed3a70b16d04f7e624f5c00bbe92ddff5ee38fe2a64",
+    "rocq/Audit_Prims2.v": "fdcd25ed431a06238dbc2394767e05dbe9a904d383f131d6003bd201011c9057",
+    "rocq/Audit_Repr.v": "80c2cb92e5539e248e36997c97b65940a4a6ad49402198811edc5d369070737d",
+    "rocq/Audit_Sbclnative.v": "2bf18324ffda1cbeeae1b63611029ff900c7533b364a8b720205262208bb74b1",
+    "rocq/Audit_Termination.v": "baf547a9192aa15f9d232207bb76e79db3ec13dfb692874e42156dc785f97678",
+    "rocq/BindingVersions.v": "385c64e4688de7564cb7c42ee4bef2a4989157a1b1fe26526c72d1cb1cd5ae29",
+    "rocq/BootstrapCorrect.v": "3d5c4635bbb8ab5ce369c373cf4f417c9960c91e84601603d50bc0d1ca0c9897",
+    "rocq/BootstrapInput.v": "1da2f1a262cb11cb57314760ba043e503999475d8e8fe8bc49186c67247f4fe5",
+    "rocq/ByteDomain.v": "e5572b48315500b35b9486d03ae961dc7edb4dc6ac8003f6a40ee2767a8903a6",
+    "rocq/CLContracts.v": "e712f8edd3db4fd0f719a3d8e0fd7ac945a1da5707f61065ab8b7a26c1351c96",
+    "rocq/CLLowering.v": "00650e2ceed9aad40312f4cd8c027efeba9eebb478dc026d1cacac6db86d0f45",
+    "rocq/CLLoweringCapture.v": "649091b0072c8a365e9505569fe15efd519e91baca084b25ca2f3c46ceca08db",
+    "rocq/CLLoweringPatch.v": "2f01be0dfcf2f48a63017fc1a57338ecbb8ce2b86b7ac4847ec967997a6d3940",
+    "rocq/CLLoweringPatchCapture.v": "bff7ee7575a6c24ab994d9650b363956f8e53c05f8710cb8e595057b38380f06",
+    "rocq/CLLoweringSamples.v": "7c7441ff379e9345aceaccd75c8502d3138072c02910a130a1c3d6e553fe98c5",
+    "rocq/CLMultiplyPatched.v": "27fad0d35b1db796e577002d2184fc2d90538f2f6de48f73fe9966d4bfa24c98",
+    "rocq/CLPortCapture.v": "ae363d17908abddc84a7ae460da854667fb8125c9fde42a646282f9de3554794",
+    "rocq/CLPortGuard.v": "43ae84e0fe9214fdef949ef901d771a0651e13d394267cb56cb92cad697b5cfa",
+    "rocq/CLStrings.v": "09416824cc9ded4a36b18d8b8e71a6df819719f9ec484a290ee57e9565307a41",
+    "rocq/CLWrappers.v": "ffae3551c6a36a01402e47510cbc8daef8c96a1853112dd686e17d4d89200469",
+    "rocq/CallRefinement.v": "c04d535b9f565968f3cc45876d2c7c753308e5cfb9e5785a2bd87ba24c13a1ee",
+    "rocq/CaptureTag.v": "7ebd00b06600f4b6de665db69a67bcb60c74580abd9885ce8f36c9b90c61fd03",
+    "rocq/CheckedFileIO.v": "76a5ede17b32462db452d844daabe14c75438d36de5d3ea3e6b7cffbf6aeb7b4",
+    "rocq/CheckedIOInput.v": "174eba3d3f17dce50d6603d1820827919e26405046c557f45bfcbda685bde23d",
+    "rocq/ChezLayout.v": "5fce26d5cd34fa4f6a38c2d70db1e263822b8ca3f0014b713762b1524a13b881",
+    "rocq/ChezNpCaptureInput.v": "483a0e019d7ec332a2bd5e67de4f019a74201e8bd4b02101d52ea25cf826d84a",
+    "rocq/ChezNpCore.v": "01c23cb84b58b41373aff1074664a8a5f5e68c1ba45c13c7961b1b41857ba8d0",
+    "rocq/ChezNpGrammar.v": "fcc6deae7e1c140ac4f673077ea8385f8e9cbaac05d8284d60ae8a822add1d9f",
+    "rocq/ChezNpGrammarCheck.v": "30c07e7f542244669f4a2750695a6d5ae027c646651b721513b09b986d4e405e",
+    "rocq/ChezNpLanguagesInput.v": "643215f008d9b16f08b2aac4e626ecd59367c056f515aca47687ebee325a684a",
+    "rocq/ChezNpReader.v": "436874dfb819a1cc37e1bda6c6422e5e235b0aed124897827d16f45f5330d2ba",
+    "rocq/ChezNpReloc.v": "d5a527ad0307f7aa10ce662cf644f7dba21a24b78fc5e35686ca33c3dcfe4eae",
+    "rocq/ChezNpSyntax.v": "2a286e9c3f938c68a795852be3bf9a7011438cda45b8460620edcb1c3da019a7",
+    "rocq/ChezNpValidate.v": "eba07854eb7856412afac6c4acfb505b19936e5c6b61b39af4f0cf2f4d2be4fa",
+    "rocq/ChezPrimBlocks.v": "a126e0a13dc45a63a854286fc62f22eb8dfab90b23ccfd7bee5c29382dfdea17",
+    "rocq/ChezPrimExpand.v": "fb282235be2b110274075081f825114e197be471f7201eb8b2d162d804b7db01",
+    "rocq/ChezPrimRaw.v": "841cf0f3d76f622deb8c01864a31f1c57bc53a1e483221b7e30d2d6f0de4b688",
+    "rocq/ChezPrimRawInput.v": "f3df0bd582b41cfdd3eda968744cd34ab795eef7f3f3d3ddd49fdbdb8f9bad0f",
+    "rocq/ChezPrimValidate.v": "a844f106258b6331bf7c9cfa25fd6edf4d49a14ad9b4f305cfd6d2324c1572ee",
+    "rocq/ChezRepr.v": "ba1907a2a66177a96a8887013c9a26141d0fdc4fe72c33015ed8c1a339d18408",
+    "rocq/ChezWord.v": "eb3676ed21a9fc2a59cf96c6cd52059604ed7563e73458cb33f3f2f00e4608bf",
+    "rocq/CodecCorrespondence.v": "6df0e7030b8038eddbe46de83d29789910af682ca9a5c949ab784665c0a5727c",
+    "rocq/CompilerBindings.v": "83a0ea46bab0ee5bcb8307a9082d92238405735651f2a10a0acec9159e0162d4",
+    "rocq/CompilerBranchesInput.v": "f4593c4d5217281c352aea29ed96b87155c24d3b0dda62b31bc5c083809c6b62",
+    "rocq/CompilerBranchesPatchedInput.v": "ca216659db7eeedc8573deb075a69a5801583965ccd95799c4b19bf421493647",
+    "rocq/CompilerPassCorrect.v": "7ad7f04a54e10a1e57cfcadf909a4db784d7d45e5e521228e72bfea95b9abcc7",
+    "rocq/CompilerPassInput.v": "d3e11184a3ce6c138e5f08f01d20341d16cc9027fbf4afc23a4e292f2bf90260",
+    "rocq/ConstructorInput.v": "7c929446707d6001b1e2e0d023400c6620b2cf334fd77fa4a6fbb0e039035b1b",
+    "rocq/ContractCert.v": "f041c92b13c6ef0e4a741053be8e7f79411fb2a543b68931b42811894a77a162",
+    "rocq/ContractCertExample.v": "d69de7df578bf59c0524b51df8c1b9e09a471a1901f800d55850424715416ac5",
+    "rocq/ContractExample.v": "0cb2c55dc8b6701df3c815b045089f4086503923a4fef2b82594008f001cbf0d",
+    "rocq/ContractLogic.v": "c8f93d3bce42fdcb6f17bf2ab8ea1d787c7258b30debad51f89d0947113f3b7d",
+    "rocq/ContractPrims.v": "8c29d3a5bbba207bb888625c45500c9c03988089da800a5e67d2d504ee7a8fb7",
+    "rocq/ContractTransport.v": "8e0449965d99f5c6de0e145a125a676db9eb9ccc116eaf19addb118a3aefd147",
+    "rocq/DecodeFacts.v": "7688d8cc1f6921d3478e8c0980bdb4b082dd6b9f7e4b822e288feed9b1058516",
+    "rocq/EffectBigStep.v": "04c6e68fe289dd922b81ce7a9541c6520cbf08fbd0b1d197742d83411ce66f76",
+    "rocq/EffectContract.v": "a980d808e5478d588122ebdfc47dd70d728480a0158f054fe437ff73c4814ca8",
+    "rocq/Encoder.v": "ccae7d15167f95350f80ed668ca42c010037ea871d5af537b885c98c1f56528b",
+    "rocq/EncoderFrontend.v": "0a74e980d1964f01ece2f689c81d7ce864f5ecc66b8bb419422e819cc1172b62",
+    "rocq/EncoderFrontendTests.v": "ae2e5cdd4a27d5c9ff9f8edc7ab4d333a14d016b491533868e29cdd90dede752",
+    "rocq/EncoderKLambda.v": "851acd43d3bdf08e84d1e8cca7fd463aa99d87ac416dab646b54d61aedb71f08",
+    "rocq/EncoderNames.v": "f35f0d2430a1a6bb44f5d5779af4e8bdfd5f92cf7a4c153571d9e1ed719aafcf",
+    "rocq/EncoderScheme.v": "34e8832c12958695a0af136493e276fdd5946c4bdd7bda374abadeaf3b88d517",
+    "rocq/EncoderSource.v": "ac8e67d71645d929558278b08f418d87cf407ca5780405abb5f16720e4f51f3e",
+    "rocq/EncoderTests.v": "1bbaf67002689064c924bb0ae62b11448c4079998d2547b0f812d7b291912a6c",
+    "rocq/Equality.v": "82aafde5824b06ac51b35d2228e42e28f3c84b5880e2d2562d6c94b986cb7ee7",
+    "rocq/EqualityAdmission.v": "bf311a9aee8f129b0a8e6bf1ed75fb9df65c52c5f6246a358f48365678ca33ec",
+    "rocq/EqualityCoreCorrect.v": "a2d57fff390ab5238a91c105f373efb4aa6d98732b5e2e95fcda60b15b31f9b5",
+    "rocq/EqualityCoreInput.v": "53e69e8c3fe9da5a68678304ebe2fb4c1e34d92aa592ff3ee754a3a3a3b57ec4",
+    "rocq/EqualityInductionBaseInput.v": "994f2a5a1767cee4e39f1a1cf9114ed581bb4dc41190dc4163bd55a8499632ca",
+    "rocq/EqualityInductionDrivers.v": "b572c5563e700e5862633e2a88db3564968aa102d92ed7c47e8add483730fd43",
+    "rocq/EqualityInductionEquationsInput.v": "a8750ed079f6063417fb8549bd45c73470979c880c506dadf4b631a26a021ac8",
+    "rocq/EqualityInductionHelpers.v": "bb266711e5e566d28caf5a6cba7031f01820db1d250eb9bab22a54e7c4fbbeb2",
+    "rocq/EqualityInductionKernel.v": "977c3154ccb6e7983ed6f1059a6eca1d65fc2cd773fff7e4772a3767a1a39920",
+    "rocq/EqualityInductionKernelInput.v": "d7ac533ab09f06d264d275b7344905d069d4ad26ad114cd561c077a9f41c19d7",
+    "rocq/EqualityInductionModel.v": "400fbb5b69f9aaf97e29a925ab8bfa1c400453021516792b56b7f390c6dec326",
+    "rocq/EqualityInductionOracle.v": "bf2e4b2601ab3ade6eb7ede38fdcf5b8453fe1aa372f36541fcccb6f12c07619",
+    "rocq/EqualityInductionRefinement.v": "db005798064eb900733f3942bc560a67c58d090a54db543fa75fd65f2e7bdb20",
+    "rocq/EqualityInductionSamples.v": "185c674b0f8e1b3bf22a5bce5b6e2925b8492086387c0bcf1fce3da5d09a736a",
+    "rocq/EqualityInductionSpecs.v": "8b7571909fdc18938cebced964a9969c681bfed819f71a1d343782e027d56007",
+    "rocq/EqualityInductionTermination.v": "5901e16fede8ea9a7f6400b1ca0271e2c4f568b99cd4017c512f0f52e4a49435",
+    "rocq/EqualityInductionTheoryInput.v": "886406505dd2441bbbb726a2690231e840a24387a3d4b2b6a288c37347b54b66",
+    "rocq/EqualityInductionTotalBase.v": "b5c7d336e19b3327eebd50da6722cb4740c0e98edc6766768d5ade1a920dd8a6",
+    "rocq/EqualityInductionTotalTerms.v": "71cd49a67b3cb48c5254acdb62794ebcdfcee641ada441db1ca4f81086ead026",
+    "rocq/EqualityInductionTrace.v": "0139edc87cb9e2c9ac59755d0fdc810b67ce5a0677dd78097552552e962391fb",
+    "rocq/EqualitySealCorrect.v": "8f6090f396459eef48cd617275ff8d2600f7457e1db9c375ad45c16a1e3fb549",
+    "rocq/EqualitySealInput.v": "1d11446354380bf20eb35b98522d73a31c3382035364bd57a25b266445a910a8",
+    "rocq/EquationBridge.v": "a95a5b14f1538a5c2156ab400a8a0ecc32b0382af19259d549ee54f342555732",
+    "rocq/FreshSupply.v": "c9f4eb9f52766f8b873c2134fcb3c1a015909005fcd651823a9485da5ec2bf3b",
+    "rocq/IOReadCorrect.v": "900281844854e588b583d0ff5b5539175888ecb7803c39990aa730e9ab42def1",
+    "rocq/IOReadInput.v": "8298fa822d7164497307e6934a20e6adbf4ebc78580a41dbdda2e11a1def1023",
+    "rocq/JitBytecode.v": "0ebba6444da81ee10f78e16c83ee17ab0106fb36dccb4eb88cf9d9401cfb2b4e",
+    "rocq/JitEmitCheck.v": "6d511671e138a275cfa5e9b7f3cd114ee6e8d56b1847f6dc3baa21f39e5919dc",
+    "rocq/JitEmitInv.v": "c64c51929313cfe5e0c7436bff7031e6c24c0bc9bb5207b89a4cfc25ac36a84f",
+    "rocq/JitEmitKont.v": "661557bd718345ef34d21b9afd868bfb43e4c6582975d8f2d3ba53463b299e01",
+    "rocq/JitEmitNestTest.v": "4b4c2da8dd32a680098e7ce42e7a5db55f793ae9fd149be6c37826b73a1b2c79",
+    "rocq/JitEmitRel.v": "48869bae3d40db202ed47cd2d509dde8d7a031c096db6e937af1843a83c1280a",
+    "rocq/JitEmitRuleApp.v": "efd5ac761311c568862cfd5b155cebfb3c7a8eb7a74bb6cba31cd081aba8b2a9",
+    "rocq/JitEmitRuleClo.v": "19e6013a2ea982c91370d58bcbd078cf3d70068b7fe4c2e838124bcc4201dc3d",
+    "rocq/JitEmitRuleDoFold.v": "86f0c9d97251a3afc0ecd962643744aa4099ff799a1884d6a4be6c6b1b18460c",
+    "rocq/JitEmitRuleEq.v": "9102eb2ce0c83319ea3175a715ebe6c609df9d11706fc12b35c3017eb3b05863",
+    "rocq/JitEmitRulePrim.v": "6d288c83fd5d6a357ea60f5ddb5c4cddddb52c3b90553bdad99d129732c4147a",
+    "rocq/JitEmitRuleStore.v": "6ee69fdcf154fa85c36f4a604a7202df00b6427342ca66ee101d8f6a4a58c2e1",
+    "rocq/JitEmitRuleTrap.v": "5a77a68ae1fd440d83e073053733315c51bf7f4c0de45a4dff5754fc4eeb707b",
+    "rocq/JitEmitSim.v": "b39062c892884f3ac7beeb6e27ee268daf202ee88981be4850d42a015fe955b8",
+    "rocq/JitEqBudget.v": "776873345a8e3bc4ac66425e5f6da6b85c2c26d1947abee201b1710698a1b9b7",
+    "rocq/JitEqBudgetCore.v": "1c62765a17d12bf0b1ae984ddb0666af0fa50b0d62da753c6a1aec472c075ec1",
+    "rocq/JitEqBudgetStep.v": "1f33d62c03ed8115bf7853c94c1a4db39fc8be64be3de21a00a1e76afa413f13",
+    "rocq/JitEqBudgetWalk.v": "7fd5de6f21ae94c1996b186d94cfec6aab511b98bcae613296684d7eebfdc79f",
+    "rocq/JitFloat.v": "931537868c630fb808284b86d8d42a61c62f1ef0f6140fc3bf42d4df6700f60d",
+    "rocq/JitFrontChainTest.v": "eae3e7b88d38407eaca655fccf8e5c1c8efce78aede1d3486d7c7a0f714aaf45",
+    "rocq/JitFrontCheck.v": "cb72e27db7970fb24d668b3e6ca26c2fb586896065bd4f7cf1af0d29617a9254",
+    "rocq/JitFrontCopyFold.v": "139526ad7bb0064845637f766099d02c13c6f06165c2841eb5481085ee1b96fb",
+    "rocq/JitFrontD.v": "26fbcc3c266a5e54e39f0de20d2d49eea1f052cb8d0854e55410f552bd842c50",
+    "rocq/JitFrontInline.v": "0abdea42c8fb58f07ca17a16f1a86eb6f87f75b026157c397cb54cbc857ca615",
+    "rocq/JitFrontProlog.v": "350215fe56b08157336fceed9ab9cef33fcfaf9cc5cf80c80a297fe2e3060d38",
+    "rocq/JitFrontShare.v": "5ee7d744cebc093ef151ffa9bfbc42c354f22c55d21bf578e37a3fa40a2aa8f3",
+    "rocq/JitFrontSugar.v": "c0cee70ff82c661b621029f069fe3d3876528b0c59d458cbb32fec7c1e328769",
+    "rocq/JitImage.v": "a7b24b12af58b3fffe7ababb76b7bbc0c71e8978086d1bc751a1e959265bccbb",
+    "rocq/JitKRef.v": "890c401a05176ecb4395d233e4216d48e5aa9bdb51102735de4b1b3aee33249c",
+    "rocq/JitKRefBase.v": "8b0cfd1fe3b84c156ef17cff54db7d13ed1c57cbe71e822583a5da3b99d080f6",
+    "rocq/JitKRefCallNoTableCex.v": "22ed774245081ad0b58291295a72a0b45d5befa0975ec408d124b5174e359f95",
+    "rocq/JitKRefCompatCall.v": "2b170d51e6a0bbdb1dd6d95718efb320259bb64d8b2407ff5d35a5d7bffd89d0",
+    "rocq/JitKRefCompatClo.v": "5093ab389c3a1798f1571a9a2a132b2f72fd32d3e2235b746ab38f7f71d9a71f",
+    "rocq/JitKRefCompatCtl.v": "76f95cfaf6ad85a7a8752ea44497d495e402300a1e3dd531596167d1435047e3",
+    "rocq/JitKRefCompose.v": "88731f42ff1abbecf79c87529c3e6454573d7ee4f417dccff887c36668ef185f",
+    "rocq/JitKRefFund.v": "2ad18851289112b46e7539c87f015ad23aed55cf352d4f8b3bb0e94b4d66d0de",
+    "rocq/JitKRefFv.v": "58945e5fe7ca0f961a414c998132c3c8e185a176b52fe36d8cfa61db254ee3cc",
+    "rocq/JitKRefGround.v": "a124a04cf8cebac7f6f4e0949d2b1e2f6f0cc6addf85118fd49b5844679503ed",
+    "rocq/JitKRefPrim.v": "941fb0411a4029c447257a1dee4436eaed256c904b6900b2ec37ba1d563feebd",
+    "rocq/JitKRefTerm.v": "25e19a01be98da7c93707d47dad47c5c18089fdcf7e4ea04001d9c4d435eadc6",
+    "rocq/JitKRefTermThm.v": "e8c86447fcc77b6d9bcc33e5a697cf34f256bca2d45e9af86ccc6bbd73832bd5",
+    "rocq/JitKTerm.v": "11719fec66d3e78a98e8f589aeeebbc38ca17a150b738dc70a79fea2ab5758e6",
+    "rocq/JitKTermBase.v": "40b36497eeae710e65b659389e690bb8877416bd299360202ab6a7eb6b1669d8",
+    "rocq/JitKTermCompatCall.v": "afa442797cd4c46320897c6956096b1f49a8582b1bc89017f108afcb87eea1f1",
+    "rocq/JitKTermCompatClo.v": "797b9de0fcc9f683c89d8952ec5c15cc393ac2739846404283a04418ac9ac153",
+    "rocq/JitKTermCompatCtl.v": "160d93f90e18bb25b46e6acf88c1cd595db48cea0012836792a92e6f6e7d62f1",
+    "rocq/JitKTermFund.v": "81d43dda6a8499b8d31bf9ade3702a39c1c712a97dd600a922035532f88cba77",
+    "rocq/JitKTermFv.v": "5b28730331d5b8c9162d1d577ed1e3a25df3ad9c0ce4d6f88d56b5f7d36535b6",
+    "rocq/JitKTermGround.v": "cf7cb0f039a356bc50c35e57c910db4a491d64cf0e7b03b943d87041867d41a8",
+    "rocq/JitKTermPrim.v": "f37e9089900220c34c20df507438ee9059569aeac0c39ec5db3a88e743edfd54",
+    "rocq/JitLowerCheck.v": "df5664a10809959397f7c39a28625430daf019481872b2c989f64f2283fb4603",
+    "rocq/JitLowerEquiv.v": "dac78c95b79d2eef75b9af879b1605a294a0b5a4805c84763898970edb8cebda",
+    "rocq/JitLowerKont.v": "4be6c6b043581e99c87c6491a4bb6f5652f01e3459b1e768a55568e325de41ab",
+    "rocq/JitLowerPrim.v": "30a04f43316355e30e615a122bd8c7b4a6f39bdcbc880e9289855c03a446df37",
+    "rocq/JitLowerRel.v": "a2c241d06136b25bb06a5ada1bb13e20f9659b73e8f05e3eefeb7c556875d636",
+    "rocq/JitLowerStable.v": "7227e8ddd15f697ab3a0f1c43bacadb4a14e91470d538b16c0fbec7ef572073f",
+    "rocq/JitLowerStage0.v": "c08754c83e560fea61a8e2fa5c2270d17eefd64de548fd746b4e7c2cba8153db",
+    "rocq/JitLowerStep.v": "27a5350027a768b904e692458afca68c4e8abc86f46662fe0f80f84a90b4a900",
+    "rocq/JitLowerThm.v": "f1f4e9afb48c5c44ecf1d9159b5d94dec2a3bd5b49743a73636682c7d2f8cbe4",
+    "rocq/JitMeta.v": "7e912aee0fa8484ecdd3a11ab4db8343fd3f06cc7d954a811d15a4cde9c1c728",
+    "rocq/JitNorm.v": "d18e449e5c9b6107d265a5880fa70a03ebf02f71b06915f2ff0a3a2c1e5580cb",
+    "rocq/JitNormStage0.v": "ec23b2fecaf795d88498740463e1a80fb1214a85ea0bda91af6f34008528d184",
+    "rocq/JitProfile.v": "c4d1083381ff2b23efe435d75a4a87daba275b867043032477c5c3681e9fa9d5",
+    "rocq/KLBridge.v": "4f4fb657a94a4d200b66060e8620cf718fefd7c5c8738d2ba8ab4f45764ce088",
+    "rocq/KLExamples.v": "bfbdb0fb804b05308fcd192618ec49e06ed98990d5f57ecf995e90a2a2406c66",
+    "rocq/KLMetatheory.v": "2ed6c64558bbe1894355f0e57497ea0deb36cc9608cd5242e948b5bad11f05f3",
+    "rocq/KLPort.v": "557456ee6a4470e9bc45e490513c086cd8a5bcf4d7ca6ad1c448b85ffa990d8a",
+    "rocq/KLSemantics.v": "2652db6feb7342b918121b30d52cea2349309c5229e06316f7143216189a0b84",
+    "rocq/KLSyntax.v": "649f69fddab22ae1acc3dceac29e108d8fca7f7fb242ab144303253adb135cdd",
+    "rocq/KLTail.v": "cde47bfa0d483d0f1a4fa7337fd7f738a65ce444bdd89943ed69c2052c870ff2",
+    "rocq/KLValue.v": "83663448730eaab7be030d87450be99b99c9be577cf4c246bb5d753dac22601e",
+    "rocq/KLWellFormed.v": "879886f091a7dcb6b60c23cd4d6286953d18c8d7f4614cc838c6c4a134067ddc",
+    "rocq/KLambdaEvaluatorCapture.v": "1e61b5c7d3f7e7aadf95a6f68f9e79a6ecf22b7a0f4aeab4a50ff7fd71c4049c",
+    "rocq/KLambdaEvaluatorComplete.v": "333aef48af0a8af624b61761c0966c9f97ba259052a645d7c205d9656ebe2c24",
+    "rocq/KLambdaEvaluatorEquations.v": "812524e800c5c27632bdefac87913019f6e72e06126017f571941b07f80e87b4",
+    "rocq/KLambdaEvaluatorExtended.v": "d6733ec821277cc527d93fdd905d3dd0c1cd3ad5a88593cde572fd82331e0cd8",
+    "rocq/KLambdaEvaluatorForward.v": "e531c48a69cfea666869a2922df3ab3dca243af60cff04a5a6c0a88eed351c8a",
+    "rocq/KLambdaEvaluatorGlobal.v": "04d05dfc69fd60f3ba467f71efda225475920c1a281b0804318b8a024864a83b",
+    "rocq/KLambdaEvaluatorInput.v": "79f64194c9758d588ee3d79b5017e9faec4f0770439c1e96175c80090b32e24b",
+    "rocq/KLambdaEvaluatorPrimitives.v": "8995983edf26d28a811135860a24b6076967144e4360e24287084dfd1a395315",
+    "rocq/KLambdaEvaluatorRefinement.v": "e117312786bd7f379d1ab6cbc67fb407dbaef75a47f2e6c515c5e51829a3e5c9",
+    "rocq/KLambdaEvaluatorSamples.v": "d63ca7d11966bfaea7c0ac66cc1708de36e84c50173fcfb17a076badb527c3b2",
+    "rocq/KernelElementInput.v": "f0057ac057b5db19fd2a1cc54e6f0ca3288d2ad597615a98cc1ea0d450dc4b96",
+    "rocq/KernelListInput.v": "16b02a6e369da211451b6c9f7c501e6a5703aa9a1358df3184a2f533c9c84ed5",
+    "rocq/Lambda.v": "50c96cef2b9af0be816936c1d766232cb0b63020a8bfefbb031b526c7ef48939",
+    "rocq/Native.v": "2ad47cef70cc9fd9def355af1de4b65e882fa71f43386b6d5732c7654230a926",
+    "rocq/NativeApplications.v": "78265872ab1d363f30802f485c194319c4901c1e9cc50824feb4cc5eff18565f",
+    "rocq/NativeArithmetic.v": "d966eee089e56c986a22ec78e8033eeaf36353bf3e81308bcf8bafea0d8cad43",
+    "rocq/NativeCapture.v": "bcc0ffa3d57f44afcc33d7a52d522e090436625f8dd5eb0653e3ab9cfb8c7b8f",
+    "rocq/NativeCodec.v": "e78e654ed1df789c8538327e99fbb52218a6c7800362644be78f87d940f092a8",
+    "rocq/NativeComposition.v": "b3c873eed28d1e78f473e84f96e75c9f7a95647d14ae775cc07ecaf6878dd8ee",
+    "rocq/NativeHelpers.v": "1a11cc01d93e5e46877d96a5bb4e007d89239fcfbb45e317a8febe867972db52",
+    "rocq/NativeOutput.v": "daf4a00ee1c62469e42a202fc47fb3af4da329b15876c04f7f303eab3aaf7c72",
+    "rocq/NativeReverse.v": "bea61d853507c6856fa2ac6ec926cac04e38d5118df99fcf2f4a30964bc88505",
+    "rocq/NativeRuntime.v": "88820e3a455fe7b6dcdd6914de659121a5d6498b55909f800928d77cc1cf210e",
+    "rocq/NativeSimulation.v": "77e5915bf32aed19c7b9647441bb1cd1a78dc19d8615afcb24e4372b3e49148d",
+    "rocq/NativeTests.v": "1a5ae3d7fd9ece40e60c9047f828f9bc4c25e4504f5f0a86d8fad3ad43774762",
+    "rocq/NativeValidation.v": "e9d530e1db5bba28a22f80144f2c7b6bd41da1d4ca0543e896115837ede432ef",
+    "rocq/Normalize.v": "c1e2b1c78ce9813f4238a8247c0549d7a76dcc124da493dfd9d69fda401de6d0",
+    "rocq/Observation.v": "1c37ac1277882acb52d72b1ad24a72b7eef3c0aa12ca12b4b903f11d157b9494",
+    "rocq/ObservedCapture.v": "a30995f36c4e3d3f8f61a8723bcc437922e06bba7a90513553f2fea10fd2be1f",
+    "rocq/ObservedEncoder.v": "4bae645b745e732697ff0054a357e3a9b48d9e2c5cae6c0d21e837522fa45b2f",
+    "rocq/ObservedTests.v": "8ad056d92845625b6ad4bd3eccae85be94efad58d8dfca9085f63015253b2c1b",
+    "rocq/ObserverEffects.v": "7301baa7bf7cd8ba318a9aff3fe502fe0cf2a440dc188ec16797d21267e5d6e4",
+    "rocq/ObserverFormsInput.v": "4459ac62887e82ac7aff7fc12cd8c00f35cbdd58272f927ccd7016462a369ae3",
+    "rocq/ObserverIO.v": "04eb9e5410ecb6b6f866c54cd4d9ed4df75958716388e9762b751fa27a328466",
+    "rocq/ObserverInput.v": "90cdd1b59012ac57dc1bafcdb8204ca0359dce4a4a9ddcbfe101ed0ef05cd556",
+    "rocq/ObserverPipeline.v": "b41b0629b47de507cb5abcda26f1ba4eb24ae7d7c6a4cd783664113bd0aa1c37",
+    "rocq/ObserverTotal.v": "4c2b50a6e98309c8cf64c97497328ccd0471263b26da4d4d7df63cf0e4bdaaaa",
+    "rocq/OrderCallCorrect.v": "1c837cea65625a5cd353a5e5c8a9a5de8122f2a3051b4294c85425545823215a",
+    "rocq/OrderCallInput.v": "67381f1f7539f2f50ad18996ad0b6ecebcd51a058f30074e4f08f31231d54d2c",
+    "rocq/OrderCallPass.v": "008ac408d44fdfd223553f7e8e7ea20e987c2334f7edb35b68059797d7d5750a",
+    "rocq/OrderCallPreserve.v": "f1636f591af4c2c3c3ac202a6ed36092aa825ecbf4e93a59a5cf800c8f2e476b",
+    "rocq/OrderCallProgress.v": "49c483b65392a354047c0e36d89657f9810995da0e5f0f3bddfe916d44a9818d",
+    "rocq/PatchedPrimitiveSources.v": "41887b4e1e4e3bfbb6e1b2e8ea07fa0ae26fe7206995927e7304f650c6cb186d",
+    "rocq/PortReader.v": "48ecd8f8234da8b49d8d480fe011e3e478fe85db8e31daa3d7b0855bac121f9b",
+    "rocq/PrimitiveSources.v": "19895d408b6f9880984f8578ce04191bfd1c4db9db027c4174eec6af5fe0a54b",
+    "rocq/Prims2Sources.v": "36c234db69a68ac99d9d6073be2b7a87f8e074b1fe637433b369ce7c60bef196",
+    "rocq/PureEffectBridge.v": "b72f7e683497c4a6c253cd8b47edc45fa59a22ccecd49fe6a77f1e05fa62f2b8",
+    "rocq/Resolve.v": "32451a0e8594489386005298bc7a5bab2b7f8a0f89425b617009393d830f9348",
+    "rocq/SbclA64.v": "8098d6e302774489cfaff91b24035f530a607e875e8f2ad2a335b3ef07aa8e8a",
+    "rocq/SbclHostOps.v": "0d768a21374d946783ea3045009d0ae34a97c5ac3098b9eec41481e1f6ac1814",
+    "rocq/SbclLayout.v": "ab1ae5f768e1ce6f94ae363637a32ee6de16baa9f793b21fbbe5cfde67bafe57",
+    "rocq/SbclRepr.v": "f4de9609871eaff4f0d3d34d287b55c79b29e77db7e9e355ee4de4f64ca860b9",
+    "rocq/SbclTests.v": "9e513c47580e3edffc294e2d1445846ba67796071ba4cce93da9c74032a1e369",
+    "rocq/SbclTypeTests.v": "cb4ac3f08879611d813e26550bea151d8a9b5c560614f0dcc781aad612b59d3b",
+    "rocq/SbclValues.v": "3fcac815f551a4d39e4fd0d990d5e155148b11a74ab174831deddc558c8f23b4",
+    "rocq/SbclWord.v": "971dc4f891d66086f0b8772e7d1d294fc93cc4266b327260396c746862cde6f1",
+    "rocq/SchemeBranches.v": "cfbffb620362d4dbc2da90db6215b7f9b84526e920a4602fc807591af3014530",
+    "rocq/SchemeCompose.v": "4d7c7aeecdf393fb3046e0901a1ad97cf1f31f2a231e8e5e3b2fbdd2abdbc061",
+    "rocq/SchemeIntern.v": "739b3ab3dbd07e7d0b3d164e0d9c7b8b3eeb7a8c69e5875d7216a1bd82328288",
+    "rocq/SchemePatched.v": "b1814a4977da70a8c2d7bb2ff73dd14bc4e1eaf67291c828cf8e59ef52de71c8",
+    "rocq/SchemePortMerge.v": "57fbaaee9e972f2dd1cd5f6d6d27c7c189fd8beb7fc67628634bce4aeac887eb",
+    "rocq/SchemeWrappers.v": "4dd94547959eb91740495d8c644fb08840e0a6cd6f4e2e6444cd70ab92095e41",
+    "rocq/Sealed.v": "6f1a04d0c0cfff20cf7a221192483ad1531578041c8b2a7461ab0e1074a69a91",
+    "rocq/SealedInput.v": "177164e1ec99947e7e5ff6a224479b6e667240652d92095fc5e5ad3450c38984",
+    "rocq/SourceReader.v": "2a909eeec9288b426568e51f5f2ad1c9a964cbdd6094dbb6420d54075daa91a7",
+    "rocq/StageTests.v": "3ef1534af08b5946a92a3a491587900c92b0d7eabc837ebc863f40c23a12a92e",
+    "rocq/StockDivision.v": "cc51c87430f4eb4711b169093d32757dc01ba1fd1d7707cccdbeef1ec199b2da",
+    "rocq/StockDivisionGeneral.v": "b926db87b109dafc3ba90f3d42fcae120bdb2cddedd964c031aae5fabacf861a",
+    "rocq/StockDivisionInput.v": "f93ea5715e28c69fb5fe7cf9aab1b3ad795974729a714383f23fedbd2fc8071c",
+    "rocq/Wire.v": "9ff07c6dccf59bd3fd3441701a3ed47c323c009296612eaf1a1c43636943fbd8",
+    "rocq/WireTests.v": "a6a202f5076516ed0bd391bcf412cae0a88d384806fbe00b80b1f299562c2e31",
+    "rocq/_CoqProject": "01cad0233a4d2ebca4e4bd26b13a410061c82a9ec4fcbdd89096fec5d582e3d5",
+    "rocq/audit.d/Audit.count": "5cd16be4700a8dc9e5fa233d8c4a2667f318f21c15d9b8c64791d5d15e9539d0",
+    "rocq/audit.d/Audit_Chezprim.count": "32c2643e0dc65524c9f1f6f9f00937322fd68d59986bc381d9ff2285d23e353d",
+    "rocq/audit.d/Audit_Clcontracts.count": "68ca3fba3b7e864770cb61aeb306d4bd4354b68ab4dd38450860c5d823e42a53",
+    "rocq/audit.d/Audit_Contracts.count": "be4ba010e48e7d5c7c60457e7f40538407a26f4ead94b392beff67a3a5546b8a",
+    "rocq/audit.d/Audit_E2e07b.count": "5378796307535df3ec8d8b15a2e2dc5641419c3d3060cfe32238c0fa973f7aa3",
+    "rocq/audit.d/Audit_Jit.count": "5dac334cf325e506d4304baaf990f2b52e7e4f5c21388e3f1bcad89b9aa830c8",
+    "rocq/audit.d/Audit_Nanopass.count": "5378796307535df3ec8d8b15a2e2dc5641419c3d3060cfe32238c0fa973f7aa3",
+    "rocq/audit.d/Audit_Portfix.count": "932ab0a0e4191d32c0af7b3f565b7b180dbe9869378abc5816f9add54b806e7f",
+    "rocq/audit.d/Audit_Prims2.count": "20d2add851bf39edcc6b5e830930f962db7e19dffa2cab8610eed551eda6c302",
+    "rocq/audit.d/Audit_Repr.count": "420002158111bff8adb3347d84029e480f45e60e1869b454b6adac3345f9f7d4",
+    "rocq/audit.d/Audit_Sbclnative.count": "bd5fa6e75f0ddfcd9ff32e0a2297554cd81188f177f14d7ce416310efa0b5c77",
+    "rocq/audit.d/Audit_Termination.count": "32c2643e0dc65524c9f1f6f9f00937322fd68d59986bc381d9ff2285d23e353d",
+    "rocq/modules.d/00-base.list": "2ef8373b384c307bb499b3292a29d3dc4cedca91afcae8a3495c95fec08816b1",
+    "rocq/modules.d/50-clcontracts.list": "2498c352b27b9b94b3d426f54e04ee74c32711c999310cb5b39e18b13f774d74",
+    "rocq/modules.d/50-e2e07b.list": "f6861a505673bcf4ffe0560fec27860f2f41d2915fc6fc58c0e0f92ca51ffd2a",
+    "rocq/modules.d/50-nanopass.list": "adbb6c770ef3a3f7937307d7822d8b10e6f001f0595c6daef86393b69607afd1",
+    "rocq/modules.d/50-portfix.list": "583881dfaea38bb0f05a9857e113382e5d2d4ea912449301fb0c7b9fe11d24ec",
+    "rocq/modules.d/50-prims2.list": "2d76234965c48845a751fd636ae2572d732686a85867afbfdc408c692348e957",
+    "rocq/modules.d/50-repr.list": "062541b77c853468520f2323e888b0e43b6d2c6f9a067dfc3f9570a2ac2b0a2a",
+    "rocq/modules.d/50-sbclnative.list": "fb87c4ec1fc8499036dd2983ce769c1f7a1b15c0170a68bf727a54a988e9e715",
+    "rocq/modules.d/50-termination.list": "6aca1586f2ad5aef11813a991beada3e5d2c9ce27300e9ffd26e9b8ebf4ca944",
+    "rocq/modules.d/60-chezprim.list": "eeb75d2fa8d57b42fca2bde580aacde8bdbe54b0f7bf4358f48e5d1f80d5dded",
+    "rocq/modules.d/60-contracts.list": "3a1ed40b073b49be5c9c8e6c7d5736e6b7c9e98caa903ed163c6ff915b6afe81",
+    "rocq/modules.d/70-jit.list": "7a171fb5bd17a3243b27e43a0e9425f247c0e8d85e68ca05b032ac51d8e7c79b",
+    "scripts/rocq": "bee31190ab7bae968abc20ff98e1f8176fd15719b4c653034dc493e4dcded907",
+    "shen/base.shen": "14ea5e5c1df41cc6c8ad83d4525c6295e5fb66aa0f25a5683e6fa55a526f809b",
+    "shen/contract-cert.shen": "e33b215a9c61fb533a7393b82c349f90bd07283a9600a0aeeed8b7956d1dfb9c",
+    "tests/contracts.shen": "fdb66cd6296d9d563a97a2a02e97d37f1fd302a968c0e8f400bcd72166b3ecae",
+    "tests/support.shen": "e532687205ce6afd1509b4c369ca344af1321ee6f17b6d7fa6b22ff032e42c17"
+  },
+  "checkedI64Add": "OPEN",
+  "conditional": {
+    "checked_branch": "fits and successful printing",
+    "fits_negative": "comparison",
+    "fits_positive": "comparison"
+  },
+  "controls": [
+    "stale",
+    "missing-measure",
+    "threshold",
+    "decrease"
+  ],
+  "coqchk": [
+    "Buri.Audit_Contracts",
+    "NarrowHash",
+    "Carry",
+    "Borrow",
+    "Bounds"
+  ],
+  "dependencies": {
+    "addArm": [
+      "tc0.i64.add",
+      "tc0.i64.add-carry",
+      "tc0.i64.add-mag",
+      "tc0.i64.checked",
+      "tc0.i64.cmp",
+      "tc0.i64.cmp-length",
+      "tc0.i64.cmp-msd",
+      "tc0.i64.digit",
+      "tc0.i64.digits",
+      "tc0.i64.drop-zeros",
+      "tc0.i64.fits?",
+      "tc0.i64.mag",
+      "tc0.i64.max-mag",
+      "tc0.i64.min-mag",
+      "tc0.i64.norm",
+      "tc0.i64.parse",
+      "tc0.i64.parse-chars",
+      "tc0.i64.show",
+      "tc0.i64.strip",
+      "tc0.i64.sub-borrow",
+      "tc0.i64.sub-mag"
+    ],
+    "definitions": {
+      "tc0.arithmetic": {
+        "calls": [
+          "=",
+          "cons",
+          "cons?",
+          "hd",
+          "tc0.i64.add",
+          "tc0.i64.checked",
+          "tc0.i64.div",
+          "tc0.i64.mul",
+          "tc0.i64.negate",
+          "tc0.i64.parse",
+          "tl"
+        ],
+        "line": 180,
+        "parameters": [
+          "V1448",
+          "V1449"
+        ],
+        "sha256": "1cd3cad88c04014181b697626aff72ad977e1dd50bcf17ad284d32ba1c0fc6a2"
+      },
+      "tc0.i64.add": {
+        "calls": [
+          "=",
+          ">",
+          "cons",
+          "cons?",
+          "hd",
+          "shen.f-error",
+          "tc0.i64.add-mag",
+          "tc0.i64.cmp",
+          "tc0.i64.sub-mag",
+          "tl"
+        ],
+        "line": 122,
+        "parameters": [
+          "V1380",
+          "V1381"
+        ],
+        "sha256": "c8f4a3913bb8579fb2ec03fdf029389535993af52bee232207b31f10989aa796"
+      },
+      "tc0.i64.add-carry": {
+        "calls": [
+          "+",
+          "-",
+          "=",
+          ">",
+          "cons",
+          "cons?",
+          "hd",
+          "shen.f-error",
+          "tc0.i64.add-carry",
+          "tl"
+        ],
+        "line": 60,
+        "parameters": [
+          "V1328",
+          "V1329",
+          "V1330"
+        ],
+        "sha256": "260d91bb19b3487c55f4669eb5587c88df33ebf953ec811cae08401cf5cf06bb"
+      },
+      "tc0.i64.add-mag": {
+        "calls": [
+          "tc0.i64.add-carry",
+          "tc0.i64.strip"
+        ],
+        "line": 71,
+        "parameters": [
+          "V1335",
+          "V1336"
+        ],
+        "sha256": "87dad62be60a54217b58aa00bf1f8a59c337265c88a61599419ed95b16696b05"
+      },
+      "tc0.i64.checked": {
+        "calls": [
+          "cons",
+          "tc0.i64.fits?",
+          "tc0.i64.show"
+        ],
+        "line": 162,
+        "parameters": [
+          "V1435"
+        ],
+        "sha256": "2fd4d729db2bae35c96288a9a3cae9b0ff61310702cf1c18a8a53d5ee71f2bbd"
+      },
+      "tc0.i64.cmp": {
+        "calls": [
+          "length",
+          "tc0.i64.cmp-length"
+        ],
+        "line": 57,
+        "parameters": [
+          "V1326",
+          "V1327"
+        ],
+        "sha256": "c18889d6a36917bdbe8fe04e188ccffd0a550837b5e7125c57fd42b06ca8efb5"
+      },
+      "tc0.i64.cmp-length": {
+        "calls": [
+          "<",
+          ">",
+          "reverse",
+          "tc0.i64.cmp-msd"
+        ],
+        "line": 51,
+        "parameters": [
+          "V1322",
+          "V1323",
+          "V1324",
+          "V1325"
+        ],
+        "sha256": "981a9bc0b663e3d1323f22d2c2ca25a78b03d9809a536be84b7cd099b5a21ea8"
+      },
+      "tc0.i64.cmp-msd": {
+        "calls": [
+          "<",
+          "=",
+          ">",
+          "cons?",
+          "hd",
+          "shen.f-error",
+          "tc0.i64.cmp-msd",
+          "tl"
+        ],
+        "line": 45,
+        "parameters": [
+          "V1308",
+          "V1309"
+        ],
+        "sha256": "30f64ab261233a143ecb9577ad5cbf2e9e25b02523311a2333f91b5a5fe4228a"
+      },
+      "tc0.i64.compare": {
+        "calls": [
+          "tc0.i64.parse",
+          "tc0.i64.signed-cmp"
+        ],
+        "line": 151,
+        "parameters": [
+          "V1429",
+          "V1430"
+        ],
+        "sha256": "58f822599e74d7b66672550490a1d0fb99eec84307fe51f2179a27e653366a5e"
+      },
+      "tc0.i64.digit": {
+        "calls": [
+          "-",
+          "string->n"
+        ],
+        "line": 10,
+        "parameters": [
+          "V1282"
+        ],
+        "sha256": "c702b37fd455bfc67bfb146072d775031b1d21bb46b6afea5cc1b32502426a6c"
+      },
+      "tc0.i64.digits": {
+        "calls": [
+          "=",
+          "cn",
+          "cons?",
+          "hd",
+          "shen.f-error",
+          "str",
+          "tc0.i64.digits",
+          "tl"
+        ],
+        "line": 36,
+        "parameters": [
+          "V1293"
+        ],
+        "sha256": "12daafa5424a20eb46d9fbaf33c762d99a54ff9c26c5e5e4ff8fb83c38c816f3"
+      },
+      "tc0.i64.div": {
+        "calls": [
+          "=",
+          "cons",
+          "cons?",
+          "hd",
+          "shen.f-error",
+          "tc0.i64.div-mag",
+          "tc0.i64.norm",
+          "tc0.i64.product-sign",
+          "tl"
+        ],
+        "line": 141,
+        "parameters": [
+          "V1408",
+          "V1409"
+        ],
+        "sha256": "0fa782435150bef5d59bcb093fd9d5c40d13c4dea76ba955a9f3183d7f568973"
+      },
+      "tc0.i64.div-ladder": {
+        "calls": [
+          "=",
+          ">",
+          "cons",
+          "cons?",
+          "hd",
+          "shen.f-error",
+          "tc0.i64.add-mag",
+          "tc0.i64.cmp",
+          "tc0.i64.div-ladder",
+          "tl"
+        ],
+        "line": 104,
+        "parameters": [
+          "V1362",
+          "V1363"
+        ],
+        "sha256": "d23b885add8eb2d9aafba33883995bc5facd08da1f30e809d040d1515b276311"
+      },
+      "tc0.i64.div-mag": {
+        "calls": [
+          "cons",
+          "tc0.i64.div-ladder",
+          "tc0.i64.div-walk"
+        ],
+        "line": 119,
+        "parameters": [
+          "V1377",
+          "V1378"
+        ],
+        "sha256": "9a6f561633225d8299c0b9c4816b4847ca044745557bc9d243b837217fbcb8a8"
+      },
+      "tc0.i64.div-walk": {
+        "calls": [
+          "=",
+          ">=",
+          "cons?",
+          "hd",
+          "shen.f-error",
+          "tc0.i64.add-mag",
+          "tc0.i64.cmp",
+          "tc0.i64.div-walk",
+          "tc0.i64.sub-mag",
+          "tl"
+        ],
+        "line": 111,
+        "parameters": [
+          "V1370",
+          "V1371",
+          "V1372"
+        ],
+        "sha256": "c37e8cdf2fa698477b38589042ff043d03342ec4a6d02c3ac8ad92a9b1eceddb"
+      },
+      "tc0.i64.drop-zeros": {
+        "calls": [
+          "=",
+          "cons?",
+          "hd",
+          "tc0.i64.drop-zeros",
+          "tl"
+        ],
+        "line": 13,
+        "parameters": [
+          "V1283"
+        ],
+        "sha256": "2500ce2720566357e319907aa1cc3046b7e517647f99f08c452b60fc26b73c6e"
+      },
+      "tc0.i64.fits?": {
+        "calls": [
+          "<=",
+          "=",
+          "cons?",
+          "hd",
+          "shen.f-error",
+          "tc0.i64.cmp",
+          "tc0.i64.max-mag",
+          "tc0.i64.min-mag",
+          "tl"
+        ],
+        "line": 158,
+        "parameters": [
+          "V1431"
+        ],
+        "sha256": "7eb3feac5182595bdf9216ba14bd99de935876a2c36922a650ba4634dcb38b4a"
+      },
+      "tc0.i64.horner": {
+        "calls": [
+          "*",
+          "+",
+          "=",
+          "cons?",
+          "hd",
+          "shen.f-error",
+          "tc0.i64.digit",
+          "tc0.i64.horner",
+          "tl"
+        ],
+        "line": 165,
+        "parameters": [
+          "V1436",
+          "V1437"
+        ],
+        "sha256": "fe3b35722ea2cb786ff83da845e2be8d89857ed147990ee0609fd3620f4fa075"
+      },
+      "tc0.i64.mag": {
+        "calls": [
+          "map",
+          "reverse",
+          "tc0.i64.digit",
+          "tc0.i64.strip"
+        ],
+        "line": 21,
+        "parameters": [
+          "V1285"
+        ],
+        "sha256": "344794e248ac7389db33cf35d4e2fbb3b47207be38a2ce8994d0f5eff00ef8c3"
+      },
+      "tc0.i64.max-mag": {
+        "calls": [
+          "cons"
+        ],
+        "line": 155,
+        "parameters": [],
+        "sha256": "d6625a34e0b4e9ff596e79b9b22a598f8f580adc231ff64d60c68c06d78392a9"
+      },
+      "tc0.i64.min-mag": {
+        "calls": [
+          "cons"
+        ],
+        "line": 156,
+        "parameters": [],
+        "sha256": "904bd69df3d477d6522d1945341d9b77bfffbd3df8bc130d39493273744ddf9c"
+      },
+      "tc0.i64.mul": {
+        "calls": [
+          "=",
+          "cons",
+          "cons?",
+          "hd",
+          "shen.f-error",
+          "tc0.i64.mul-mag",
+          "tc0.i64.norm",
+          "tc0.i64.product-sign",
+          "tc0.i64.strip",
+          "tl"
+        ],
+        "line": 137,
+        "parameters": [
+          "V1404",
+          "V1405"
+        ],
+        "sha256": "290515686540b31ee922a1598b61715d8eda41362e01c0bf4961278725822c02"
+      },
+      "tc0.i64.mul-mag": {
+        "calls": [
+          "=",
+          "cons",
+          "cons?",
+          "hd",
+          "shen.f-error",
+          "tc0.i64.add-mag",
+          "tc0.i64.mul-mag",
+          "tc0.i64.scale",
+          "tl"
+        ],
+        "line": 99,
+        "parameters": [
+          "V1360",
+          "V1361"
+        ],
+        "sha256": "88b66badbd2711c2eea79a49fdf70ec8f33032f2b167b8c241932912cae840b3"
+      },
+      "tc0.i64.negate": {
+        "calls": [
+          "-",
+          "=",
+          "cons",
+          "cons?",
+          "hd",
+          "shen.f-error",
+          "tc0.i64.norm",
+          "tl"
+        ],
+        "line": 130,
+        "parameters": [
+          "V1395"
+        ],
+        "sha256": "2379fae3bcc03983c47999fafbe68bc7c74c323a12636d7cc84683e8697ada68"
+      },
+      "tc0.i64.norm": {
+        "calls": [
+          "=",
+          "cons",
+          "cons?",
+          "hd",
+          "tl"
+        ],
+        "line": 25,
+        "parameters": [
+          "V1289"
+        ],
+        "sha256": "c03332a3688c68ddd59cba2a7dc98e44281ee70fd4b5c0f503d13cf4bf859879"
+      },
+      "tc0.i64.parse": {
+        "calls": [
+          "explode",
+          "tc0.i64.parse-chars"
+        ],
+        "line": 33,
+        "parameters": [
+          "V1292"
+        ],
+        "sha256": "172d023f5dfd2a0774989e0c2486376f89ba64048c62ff16ca5addda0eb52ba7"
+      },
+      "tc0.i64.parse-chars": {
+        "calls": [
+          "=",
+          "cons",
+          "cons?",
+          "hd",
+          "tc0.i64.mag",
+          "tc0.i64.norm",
+          "tl"
+        ],
+        "line": 29,
+        "parameters": [
+          "V1291"
+        ],
+        "sha256": "a2632db9ff0873716511fd77262a0d45cc7d8a0f5bc6c7c90cfab6973c20653d"
+      },
+      "tc0.i64.product-sign": {
+        "calls": [
+          "="
+        ],
+        "line": 133,
+        "parameters": [
+          "V1402",
+          "V1403"
+        ],
+        "sha256": "982ee44bb65ce7e5c657218cdf42734354e20dfa43a0be38763290c85b6f3766"
+      },
+      "tc0.i64.scale": {
+        "calls": [
+          "*",
+          "+",
+          "-",
+          "=",
+          "cons",
+          "cons?",
+          "hd",
+          "shen.f-error",
+          "tc0.i64.scale",
+          "tc0.i64.tens",
+          "tl"
+        ],
+        "line": 91,
+        "parameters": [
+          "V1352",
+          "V1353",
+          "V1354"
+        ],
+        "sha256": "c8239d2ea6987abc348dd5b8993370ecc8ca9375a4ae3ae68bf88aff9c48d252"
+      },
+      "tc0.i64.show": {
+        "calls": [
+          "=",
+          "cn",
+          "cons?",
+          "hd",
+          "reverse",
+          "shen.f-error",
+          "tc0.i64.digits",
+          "tl"
+        ],
+        "line": 40,
+        "parameters": [
+          "V1296"
+        ],
+        "sha256": "b71ce98d4aa0f3d24a5b7e8c9051f8a3f68deb51ee9ccaea536af94b55fcb90b"
+      },
+      "tc0.i64.signed-cmp": {
+        "calls": [
+          "=",
+          "cons?",
+          "hd",
+          "shen.f-error",
+          "tc0.i64.cmp",
+          "tl"
+        ],
+        "line": 144,
+        "parameters": [
+          "V1420",
+          "V1421"
+        ],
+        "sha256": "f8625f92b32c1f2753d0cf8fa9e30383a1750aef07df18c96d5da97d36a5b568"
+      },
+      "tc0.i64.small": {
+        "calls": [
+          "explode",
+          "tc0.i64.small-chars"
+        ],
+        "line": 176,
+        "parameters": [
+          "V1441"
+        ],
+        "sha256": "4d83460f3f2f154fe2fa79ca2607c0b59f00b47812067ca4fb5b06f91e23dbe0"
+      },
+      "tc0.i64.small-chars": {
+        "calls": [
+          "=",
+          ">",
+          "cons?",
+          "hd",
+          "length",
+          "tc0.i64.horner"
+        ],
+        "line": 169,
+        "parameters": [
+          "V1440"
+        ],
+        "sha256": "16b5805e53d3fcbeb02bb598e17b33a446c1e7637dcdfd576518a55c2bf00404"
+      },
+      "tc0.i64.strip": {
+        "calls": [
+          "reverse",
+          "tc0.i64.drop-zeros"
+        ],
+        "line": 18,
+        "parameters": [
+          "V1284"
+        ],
+        "sha256": "131c41c22dc8aecdb3b64e32bfcecdbadbf253da8bf85adf963368b1b200c9d1"
+      },
+      "tc0.i64.sub-borrow": {
+        "calls": [
+          "+",
+          "-",
+          "<",
+          "=",
+          "cons",
+          "cons?",
+          "hd",
+          "shen.f-error",
+          "tc0.i64.sub-borrow",
+          "tl"
+        ],
+        "line": 74,
+        "parameters": [
+          "V1339",
+          "V1340",
+          "V1341"
+        ],
+        "sha256": "2ccea2a924b22c429e41bb5a4645397cd96e0bd776fe21a5be2d38263c9a33dc"
+      },
+      "tc0.i64.sub-mag": {
+        "calls": [
+          "tc0.i64.strip",
+          "tc0.i64.sub-borrow"
+        ],
+        "line": 84,
+        "parameters": [
+          "V1344",
+          "V1345"
+        ],
+        "sha256": "e5449d349d0d919ab46784ec7c554e845ec08fc35abdbc37a353a48c69be67f3"
+      },
+      "tc0.i64.tens": {
+        "calls": [
+          "+",
+          "-",
+          "<",
+          "tc0.i64.tens"
+        ],
+        "line": 87,
+        "parameters": [
+          "V1346",
+          "V1347"
+        ],
+        "sha256": "445f967a4fbfcfaf92b04c58e9e6f5336634801ccd6730203c00a3232ed03ffa"
+      }
+    },
+    "directHelpers": [
+      "explode",
+      "length",
+      "map",
+      "reverse",
+      "shen.f-error"
+    ],
+    "directPrimitives": [
+      "+",
+      "-",
+      "<",
+      "<=",
+      "=",
+      ">",
+      "cn",
+      "cons",
+      "cons?",
+      "hd",
+      "str",
+      "string->n",
+      "tl"
+    ],
+    "kernelArchive": "55911dd95b719aa0eaeff8fbd926fcbbb9cfafab04dc01f6e283750b9461e487",
+    "kernelSources": {
+      "explode": {
+        "blockSha256": "026a215d046cfdd20066c618f5ba69878903a04d6deda74d2f355d3609b2a55f",
+        "file": "ShenOSKernel-43.7/klambda/sys.kl",
+        "fileSha256": "a7faffb59597f31eb9be7a0bd1c8003d79286878f7bf86f93c68d4db647dda24",
+        "line": 160
+      },
+      "hdstr": {
+        "blockSha256": "ac4d71fe4d184f1322a7475876154d2debe6389d91f2072752e591e91dbcbf58",
+        "file": "ShenOSKernel-43.7/klambda/sys.kl",
+        "fileSha256": "a7faffb59597f31eb9be7a0bd1c8003d79286878f7bf86f93c68d4db647dda24",
+        "line": 138
+      },
+      "length": {
+        "blockSha256": "f531e7a637ed5be4e86762709ba6d2f9df3fd2c8096c21b6e3c1b5d57d963a76",
+        "file": "ShenOSKernel-43.7/klambda/sys.kl",
+        "fileSha256": "a7faffb59597f31eb9be7a0bd1c8003d79286878f7bf86f93c68d4db647dda24",
+        "line": 172
+      },
+      "map": {
+        "blockSha256": "3a3fae6a01d2d87c44f1994b9088f1c8000735aa6edb92e96c6dd6865bef3d4f",
+        "file": "ShenOSKernel-43.7/klambda/sys.kl",
+        "fileSha256": "a7faffb59597f31eb9be7a0bd1c8003d79286878f7bf86f93c68d4db647dda24",
+        "line": 168
+      },
+      "reverse": {
+        "blockSha256": "1d02c87bb13bd06a4a36cb294d44d8fa1df9417ced9b4bc4b5453eac918212c9",
+        "file": "ShenOSKernel-43.7/klambda/sys.kl",
+        "fileSha256": "a7faffb59597f31eb9be7a0bd1c8003d79286878f7bf86f93c68d4db647dda24",
+        "line": 143
+      },
+      "shen.+string?": {
+        "blockSha256": "a720dc8be8564f8bddea3ba5e6b0f0e6901add8b6eac4ccdb7e2569ab83117b6",
+        "file": "ShenOSKernel-43.7/klambda/core.kl",
+        "fileSha256": "f5795a451f457a0c71dbc37fad0306bada509c9c5fc0b7bf4120ed25367072fa",
+        "line": 113
+      },
+      "shen.app": {
+        "blockSha256": "70a6adb764187d7f1b2ca8cb49c5986012c8bae7d9e29bb40c4cf9257d72cf98",
+        "file": "ShenOSKernel-43.7/klambda/writer.kl",
+        "fileSha256": "f88e188b402e9073d001064cbbec87a4e61fb7324449bcc823691ab227b36b02",
+        "line": 25
+      },
+      "shen.arg->str": {
+        "blockSha256": "012493ef0678cad0baa8510a3d8bbaae3cb8468dd3736ba6c53ced42283adea6",
+        "file": "ShenOSKernel-43.7/klambda/writer.kl",
+        "fileSha256": "f88e188b402e9073d001064cbbec87a4e61fb7324449bcc823691ab227b36b02",
+        "line": 27
+      },
+      "shen.explode-h": {
+        "blockSha256": "42b24bed276d342a7c7985c6139b165b03d7519dc330d3beb9338f6d544cfcb6",
+        "file": "ShenOSKernel-43.7/klambda/sys.kl",
+        "fileSha256": "a7faffb59597f31eb9be7a0bd1c8003d79286878f7bf86f93c68d4db647dda24",
+        "line": 162
+      },
+      "shen.f-error": {
+        "blockSha256": "f46c278088eced6febffe49f37fdd06efb26895c0d389cbc18376cc050fe2ef5",
+        "file": "ShenOSKernel-43.7/klambda/track.kl",
+        "fileSha256": "b9cf8fd14fc247557e2248248ed52c58f0d7b72f2d50cc061363d1be1251b9a7",
+        "line": 1
+      },
+      "shen.length-h": {
+        "blockSha256": "7bf1d86fb77ff2699ece77c5d04ed60a6f37635dde1441b2811361c6e9f4d607",
+        "file": "ShenOSKernel-43.7/klambda/sys.kl",
+        "fileSha256": "a7faffb59597f31eb9be7a0bd1c8003d79286878f7bf86f93c68d4db647dda24",
+        "line": 174
+      },
+      "shen.map-h": {
+        "blockSha256": "155e8b78d3cce5732367a4afcd317865183d0683b08798bfc74c4f59914ba280",
+        "file": "ShenOSKernel-43.7/klambda/sys.kl",
+        "fileSha256": "a7faffb59597f31eb9be7a0bd1c8003d79286878f7bf86f93c68d4db647dda24",
+        "line": 170
+      },
+      "shen.reverse-help": {
+        "blockSha256": "c9608b6fe9a6e9083fd8b0041e4b958e5c9902776d717a1c3bc2fd8443749794",
+        "file": "ShenOSKernel-43.7/klambda/sys.kl",
+        "fileSha256": "a7faffb59597f31eb9be7a0bd1c8003d79286878f7bf86f93c68d4db647dda24",
+        "line": 145
+      },
+      "shen.str->str": {
+        "blockSha256": "cfb5d887983611de3b38cb8b400d6699b521a9b36fdc4b959ddd348a34a5eeb0",
+        "file": "ShenOSKernel-43.7/klambda/writer.kl",
+        "fileSha256": "f88e188b402e9073d001064cbbec87a4e61fb7324449bcc823691ab227b36b02",
+        "line": 35
+      }
+    }
+  },
+  "format": "fenrir-carry-v1",
+  "image": "ubuntu@sha256:78d4744ead1f5b19b04d0df558ab182a5300903900755e515b2ca4d10eb2044d",
+  "jit": {
+    "VERSION": "29d707027ad99264288617ab4835a3704d6c95f9398523c5494206c942be6f11",
+    "bin/shen-jit": "b3ba966c117636709fe5ed96a8f20cb8db3fa700f80264c803387969e149d96b",
+    "lib/json.shen": "27cca11d2783148df7d956374ce7ecb17796275ae307bf78c02e86a29aa3f152",
+    "lib/json.shenmod": "dde2d9dddc5273e6615aab317e25ea814b209639615799a73370f1d67b2e934e"
+  },
+  "loweredShape": "accepted with obligations",
+  "machine": [
+    "carry_total",
+    "carry_run",
+    "borrow_correct"
+  ],
+  "mapTests": 19,
+  "outputs": {
+    "CarryTerm.v": "bb013bea72b3d9f0a05f123f540539f4d46c01c3c034ef569e308789b6b55629",
+    "Terms.v": "811225d697f5fe396ca6b8d6cfe65f6a12138855bbaff24ee31a029ef1a339f8",
+    "mutant/CarryTerm.v": "d52b4e53d0f2c838cb317cebb8dce65f5bfc4b5808ffda1647a772df48e67bfd",
+    "mutant/real.json": "9b6456bd8a9d4df2f210ed66f41769b7ca74f075181507162268dd701ff26dd5",
+    "mutant/real.json.carry": "2fc679c8c38a28fdc7aeb87202fdbff84fbee8668d2a494da6ee866d737093b0",
+    "mutant/threshold.log": "fcc7e20f5256e04c14c1327ff436158b7710d670910630bf9d41dd9c5c732929",
+    "rank/decrease.log": "5ba91ea7a7f97d4c96ad241f522fe47718ca55e39239022c2085116fe010cc18",
+    "real.json": "681dc558c8ef03500c33062f926335fa275e63fbec213f04cd188dd25d014bc4",
+    "real.json.carry": "06c64a0639709273590c36d0860e6b1379017b0157708862b41f91c14b826894"
+  },
+  "rawShape": "rejected body-shape",
+  "sources": {
+    "flake.lock": "e08fc17c063fe6af2d9612db9a2a4278c1a5858740060d28616b37c731e3a97b",
+    "flake.nix": "8b461fafda03fc9de488d0dfb053ffdc5df0ec85c03a5500538edc5904deb0af",
+    "models/tc0/i64.shen": "e8d2bda7edaeb29c20b1f9d01ef54d39bbaa5a36cab6bf9605e7de9f5d933641",
+    "models/tc0/pure-call-machine.shen": "c9a400a03e4f7f24ccd01dba4ab52919be461b11724a0b18e604ebc516be45dc",
+    "verification/contracts/Carry.v": "3ea5feb89cb3e0e10ac01a7ac7f28b2e51a1d36ce6ed51cd51bf4598458d0bc7",
+    "verification/contracts/Machine.v": "a30288fda8ff9a0d7670f7d6f1d04a72be23a7fc4e8e0a4e107d59a6feab21c1",
+    "verification/contracts/NarrowHash.v": "f07ef053aee5a15539d1f38bf642a37540035f001c337d83a294a2e4da9726a2",
+    "verification/contracts/capture.py": "e7cfcf3e4dc8214eadb2e5307702543849ac75dfd37d1201e42e02ddc67a87d8",
+    "verification/contracts/capture.shen": "080a402c6394eeae6d2d75007f43251f1c7062f5215e9f33965c57a650450bfa",
+    "verification/contracts/carry-cert.shen": "6770e345bc8ed9c47f060cd7990193b1b107ea02300fe7ad909078e184dee255",
+    "verification/contracts/check.py": "b84530d10c5430cafd8cdcb4cadaa9901c490bab4e89350143effa712421be18",
+    "verification/contracts/narrow-hash.shen": "6664494ff6033448dd5a4c5632ba44f1da30bb6f61c3fdd764400ed2151757ce",
+    "verification/contracts/render.py": "c529b7c9000214b33975a40532d09e2ae868db9c51a239dad8ac078b5544f0ed",
+    "verification/contracts/signed/Borrow.v": "a043d8bb2b20f10177270bc2d9e07267eb12df5e985190bb7ebd481b7c598bdd",
+    "verification/contracts/signed/Bounds.v": "c305697915222315f958b743b04fddf629f0ddd16b25d6b1dfb06ee0530cc4ea",
+    "verification/contracts/signed/terms.py": "14e5c09b3e30ee0b4c030dc6658078346af9978c93134f813a067ef4f2e41036",
+    "verification/contracts/toolchain.py": "483f750e5e5692a2ce01641dcd4e1252ffbe22539e25b449fa0133c2082a560d"
+  }
+}
