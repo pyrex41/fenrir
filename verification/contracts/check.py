@@ -8,6 +8,7 @@ import subprocess
 
 from capture import check_capture, source_map
 from render import generate
+from signed.terms import render
 from toolchain import BURI, IMAGE, audit, container, prepare, require, sha
 
 HERE = Path(__file__).resolve().parent
@@ -44,6 +45,7 @@ def capture(out, kernel):
         raw, case = check_capture(path, witness)
         (folder/"CarryTerm.v").write_text(generate(case))
         if folder == out:
+            (out/"Terms.v").write_text(render(raw["definitions"]))
             deps = source_map(src, raw["definitions"], kernel, buri)
             fingerprint = case["certificate"][3][2]
         else:
@@ -54,6 +56,8 @@ def capture(out, kernel):
 def compile_proofs(out):
     for name in ["Machine.v", "Carry.v", "NarrowHash.v"]:
         shutil.copy(HERE/name, out)
+    for name in ["Bounds.v", "Borrow.v"]:
+        shutil.copy(HERE/"signed"/name, out)
     bad = out/"rank"
     bad.mkdir()
     rank = "[], _::_ | _::_, [] => 1"
@@ -63,7 +67,7 @@ def compile_proofs(out):
     result = container(out, """
 cd /proof
 compile() { /proof/buri/scripts/rocq coqc -q -Q /proof/buri/rocq Buri "$1.v"; }
-for name in NarrowHash Machine CarryTerm Carry; do compile "$name"; done
+for name in NarrowHash Machine CarryTerm Carry Terms Borrow Bounds; do compile "$name"; done
 cp Machine.vo Carry.v mutant/
 cp Machine.vo CarryTerm.vo rank/
 cd mutant
@@ -72,7 +76,9 @@ if compile Carry > threshold.log 2>&1; then exit 1; else test "$?" = 1; fi
 cd ../rank
 if compile Carry > decrease.log 2>&1; then exit 1; else test "$?" = 1; fi
 """, "proof.log", timeout=600)
-    require(result.splitlines() == ["Closed under the global context"] * 7, "assumption audit")
+    require(result.splitlines() == ["Closed under the global context"] * 11, "assumption audit")
+    for log in [out/"mutant/threshold.log", out/"rank/decrease.log"]:
+        log.write_text(log.read_text().rstrip()+"\n")
     threshold = (out/"mutant/threshold.log").read_text()
     decrease = (out/"rank/decrease.log").read_text()
     require('Found no subterm matching "x + (y + c) >? 9"' in threshold, "wrong threshold failure")
@@ -84,21 +90,23 @@ def finish(out, inputs, count, deps, replay):
     print("Checking the compiled Búri and Fenrir proof objects", flush=True)
     container(out, """
 cd /proof
-/proof/buri/scripts/rocq coqchk -silent -Q /proof/buri/rocq Buri NarrowHash Carry
+/proof/buri/scripts/rocq coqchk -silent -Q /proof/buri/rocq Buri NarrowHash Carry Borrow Bounds
 """, "check-fenrir.log")
     container(out, "scripts/rocq coqchk -silent -Q rocq Buri Buri.Audit_Contracts", "check-buri.log")
-    files = ["real.json", "real.json.carry", "CarryTerm.v", "mutant/real.json",
+    files = ["Terms.v", "real.json", "real.json.carry", "CarryTerm.v", "mutant/real.json",
              "mutant/real.json.carry", "mutant/CarryTerm.v", "mutant/threshold.log", "rank/decrease.log"]
     report = dict(
         format="fenrir-carry-v1", buri=BURI, image=IMAGE, buriSources=inputs,
         sources={str(p.relative_to(ROOT)): sha(p) for p in sorted([
             MODEL, MODEL.with_name("pure-call-machine.shen"), ROOT/"flake.lock", ROOT/"flake.nix",
-            *(p for p in HERE.iterdir() if p.suffix in (".py", ".shen", ".v"))])},
+            *(p for p in HERE.rglob("*") if p.suffix in (".py", ".shen", ".v"))])},
         jit={name: sha(JIT/name) for name in ["bin/shen-jit", "VERSION", "lib/json.shen", "lib/json.shenmod"]},
         dependencies=deps, outputs={name: sha(out/name) for name in files},
-        auditClosed=count, coqchk=["Buri.Audit_Contracts", "NarrowHash", "Carry"],
+        auditClosed=count, coqchk=["Buri.Audit_Contracts", "NarrowHash", "Carry", "Borrow", "Bounds"],
         mapTests=19, rawShape="rejected body-shape", loweredShape="accepted with obligations",
-        machine=["carry_total", "carry_run"], checkedI64Add="OPEN",
+        machine=["carry_total", "carry_run", "borrow_correct"],
+        conditional={"fits_positive": "comparison", "fits_negative": "comparison",
+                     "checked_branch": "fits and successful printing"}, checkedI64Add="OPEN",
         controls=["stale", "missing-measure", "threshold", "decrease"])
     if replay:
         require(json.loads((replay/"report.json").read_text()) == report, "different proof inputs or results")

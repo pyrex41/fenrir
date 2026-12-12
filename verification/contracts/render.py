@@ -6,7 +6,7 @@ import sys
 
 
 def text(s):
-    if not re.fullmatch(r'[A-Za-z0-9+?. /=>_-]+',s):
+    if not re.fullmatch(r'[A-Za-z0-9+?. /<=>_-]+',s):
         raise ValueError(s)
     return '(t "'+s+'")'
 
