@@ -27,7 +27,12 @@ SHEN_PATHS = [p for p in SHARED_PATHS if p not in {
       "backends/arm64/printer.shen", "backends/arm64/handler-context.shen",
       "backends/arm64/handlers.shen", "backends/arm64/tasks.shen", "backends/arm64/arguments.shen", "backends/arm64/constants.shen", "backends/arm64/byte-scan.shen",
       "tools/aarch64/check-scan.mjs", "tools/aarch64/check-reuse.mjs", "backends/arm64/perceus.shen", "backends/arm64/hotpath.shen",
-      "backends/arm64/rc-emit.shen"]
+      "backends/arm64/rc-emit.shen", "backends/arm64/region.shen", "backends/arm64/bitset.shen",
+      "tools/aarch64/region-image.sh", "tools/aarch64/check-region.mjs", "tools/aarch64/check-bitset.mjs",
+      "harness/region.sh", "harness/span-loop.sh"] + [
+          f"benchmarks/optimization/{phase}/{name}"
+          for phase in ("fields","path","sum","span-loop") for name in ("propose.shen","check.mjs")
+      ]
 
 
 def shared_inputs():

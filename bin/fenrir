@@ -7,6 +7,7 @@ usage() {
 fenrir profile
 fenrir verify-scan DIR
 fenrir verify-region DIR
+fenrir verify-span DIR
 fenrir verify-reuse DIR
 fenrir prove-sides --from DIR -o DIR/NAME [--replay DIR]
 fenrir prove-add --kernel ARCHIVE [--buri REPO] [--debs CACHE | --fetch] -o DIR [--replay DIR]
@@ -44,6 +45,9 @@ case ${1:-} in
         if [ "$1" = prove-sides ]; then proof=preservation/verify.py; fi
         shift
         exec python3 "$root/verification/$proof" "$@" ;;
+    verify-span)
+        [ "$#" -eq 2 ] || invalid_usage
+        exec node "$root/benchmarks/optimization/span-loop/check.mjs" replay "$2" ;;
     verify-region)
         [ "$#" -eq 2 ] || invalid_usage
         exec node "$root/tools/aarch64/check-region.mjs" replay "$2" ;;

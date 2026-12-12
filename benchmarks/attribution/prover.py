@@ -55,7 +55,7 @@ def build(d, image, lane, rows):
     (d/"benchmark.fen").write_text(source)
     (d/"corpus.h").write_text(SPT["c_table"](corpus, rows, lane))
     shutil.copyfile(PROVER/"reference.c", d/"reference.c")
-    env = dict(os.environ, FENRIR_NATIVE_BUILD="1", FENRIR_NATIVE_BACKEND="shen")
+    env = dict(os.environ, FENRIR_NATIVE_BUILD="1", FENRIR_NATIVE_BACKEND="shen", FENRIR_REGION="ordinary")
     command("sh", ROOT/"frontend/fenrir.sh", "emit", "benchmark.fen", "artifact", cwd=d, env=env)
     artifact = json.loads((d/"artifact").read_bytes())
     names = {f["id"]: f["name"] for f in artifact["functions"]}

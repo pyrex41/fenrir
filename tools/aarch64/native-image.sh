@@ -2,6 +2,11 @@
 # Select the standalone backend for the CLI and the directly linked benchmarks.
 set -eu
 root=$(cd "$(dirname "$0")/../.." && pwd)
+# The pure RC pass starts with independently generated ordinary lowering.
+# Its opt-out must go directly to the base emitter, including on refusal.
+if [ "${FENRIR_REGION:-checked}" != ordinary ]; then
+    exec sh "$root/tools/aarch64/region-image.sh" "$@"
+fi
 case ${FENRIR_NATIVE_BACKEND:-shen} in
     shen) exec sh "$root/harness/emit-arm64.sh" "$1" "$2" "$3" "${4:---application}" ;;
     javascript)

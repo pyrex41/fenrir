@@ -1,5 +1,5 @@
 #!/bin/sh
-# Experimental opt-in for a standalone application. Keep the ordinary
+# Checked scalar region for standalone applications. Keep the ordinary
 # pipeline intact for proof profiles and for explicit comparison runs.
 set -eu
 root=$(cd "$(dirname "$0")/../.." && pwd)
@@ -32,4 +32,4 @@ if [ "$region" != ordinary ]; then
     mv "$stage/selected.s" "$3"
     exit 0
 fi
-exec sh "$root/tools/aarch64/native-image.sh" "$@"
+FENRIR_REGION=ordinary exec sh "$root/tools/aarch64/native-image.sh" "$@"

@@ -18,7 +18,7 @@ def main(out,comparison=None):
     image=command("docker","image","inspect","--format","{{.Id}}",os.environ["FENRIR_SOLO5_IMAGE"]).strip()
     expected=write_workload(out/"corpus","mixed")
     env=dict(os.environ,FENRIR_NATIVE_BUILD="1",FENRIR_NATIVE_BACKEND="shen",
-             FENRIR_SCAN="checked",FENRIR_REUSE="legacy",FENRIR_RC_CHECK="0")
+             FENRIR_SCAN="checked",FENRIR_SPAN_LOOP="ordinary",FENRIR_REUSE="legacy",FENRIR_RC_CHECK="0")
     modes=("rc","gc","c")
     if comparison:
         modes=("ordinary","combined","c")
