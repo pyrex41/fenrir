@@ -9,9 +9,9 @@ Each row stays open until its exit tests have recorded evidence. A search engine
 | Work | Next implementation and required controls | Status |
 |---|---|---|
 | Synthesis | Start with typed finite grammar holes, inverse constraints, cost order, learned failing inputs and schedules. Audit the four fixed-order breakfast cases and discover a one-slot concurrent solution. Check each cheaper candidate. Replay without synthesis search. | Bounded cases below |
-| Wider synthesis | Generalize to cancellation with a real removed waiter, compare against task-aware generation under equal budgets, solve another application, then search retry histories. | Cancellation and temperature cases below. Generator comparison and retry open |
+| Wider synthesis | Generalize to cancellation with a real removed waiter, compare against task-aware generation under equal budgets, solve another application, then search retry histories. | Cancellation and temperature cases below. Retry model below. Generator comparison open |
 | Library rules | Check private builder operations against fixed primitive transitions. Use sequents for library constraints, affine use, fresh identities and source spans. Reject blanket rules, missing premises, lying wrappers, capture and stale evidence. | Private channel protocol below. Broader use open |
-| Durable cancellation P4 | [Versioned wait contract](../../spec/service/CANCELLATION.md) written. Compare Shen and Maude histories. Inject death, loss, retries, cancellation, digest and tenant changes in OTP and SQLite with both native workers. Inspect restart state and kill three mutants. | OPEN |
+| Durable cancellation P4 | [Versioned wait contract](../../spec/service/CANCELLATION.md) written. Compare Shen and Maude histories. Inject death, loss, retries, cancellation, digest and tenant changes in OTP and SQLite with both native workers. Inspect restart state and kill three mutants. | Model cross-check below. Real service open |
 | Libraries P5 | Qualify names, check interfaces, seal private representations and instantiate reachable generics under profile budgets. Swap two persistent FIFOs beneath unchanged prover and dispatcher clients. Infer traversal effects and test handlers, escape and purity failures. | OPEN |
 | Checked optimization | Independently validate scanner control flow, byte actions and layouts. Corrupt the table, range and guard. Check reuse ledgers including aliases and trap exits. Observe fallback separately. Pair ordinary and specialized runs on both targets. | OPEN |
 | Formal reasoning | Capture actual KLambda under the pin. Replay Búri's map example, prove measured decimal carry and then signed parsing, subtraction, normalization and checked addition including termination. Check changed terms, threshold and decrease. Track every semantic obligation separately from certificate acceptance. Then extend toward one-shot, ownership and compiler preservation. | OPEN |
@@ -29,6 +29,8 @@ Record source and tool identities, bounds, exact command, expected and observed 
 | `bbe7001` | [Temperature](synthesis/temperature/synthesis.json) | Minimum 7 nodes. 0, 100, −40, 20 map to 32, 212, −40, 68. Two failed candidates constrain five further rejections. | [Program](synthesis/temperature/solution.fen) |
 | `1194015` | [Synthesis controls](../../tests/synthesis/synthesis.test.mjs) | 6/6 groups passed on the serial rerun. The initial attempt timed out in two groups. | [TAP](synthesis/tests.tap) |
 | `f3e547f` | [Private builder](../../examples/protocols/README.md) | Four transitions, occupancy 0 → 1 → 2, then publish. Model input 0 returned two doughnuts in 112 transitions. All six protocol groups passed. | [Certificate](protocol/bakery.json) and [TAP](protocol/tests.tap) |
+| `f3e547f` | Private builder native runs | macOS and Solo5, RC and GC. All four images returned two doughnuts. | [Receipts](protocol) |
+| `c05794a` | [Wait contract](../../spec/service/CANCELLATION.md) | 500 states across three graphs, 1,497 labeled transitions. Three mutants detected. | [Replay and witnesses](wait.json) |
 
 ## Recheck the development cases
 
@@ -61,3 +63,40 @@ The [runner](../../tests/synthesis/native.py) selects the Shen backend with RC l
 python3 tests/synthesis/native.py macos-arm64 verification/extensions/synthesis build/check-mac
 python3 tests/synthesis/native.py solo5-arm64-spt verification/extensions/synthesis build/check-spt
 ```
+
+## Native protocol example
+
+Each native run at input zero matched the sole complete model observation `(tuple Doughnut Doughnut)` and replayed. The checked artifact hash in each comparison matched the private protocol certificate. Only the certificate and four native receipts are retained. The measurements show ordinary native behavior on this example. The separate protocol check remains opt-in.
+
+```sh
+mkdir -p build
+for target in macos-arm64 solo5-arm64-spt; do
+  for mode in rc gc; do
+    out=build/bakery-$target-$mode
+    export FENRIR_MEMORY=$mode FENRIR_NATIVE_BACKEND=shen
+    if [ "$mode" = rc ]; then export FENRIR_RC_CHECK=1; else export FENRIR_RC_CHECK=0; fi
+    bin/fenrir compare --target "$target" examples/protocols/bakery.fen -o "$out" || exit
+    bin/fenrir compare --replay "$out" --image "$out/image" || exit
+  done
+done
+```
+
+## Wait graph and retry search
+
+The [Shen model](../../models/service/wait.shen) calls the A1 submit operation. The [independent Maude module](../maude/wait.maude) records each tenant's one-key store as empty or containing a particular digest. In the Shen projection a nonempty slot requires the exact corresponding report, pending job, key, digest, receipt and next counter. Each graph permits two attempts, one per fresh owner, a single dispatch, at most one commit and one duplicate delivery per attempt. There is no job completion. Repeated host restarts without state change are omitted. Lost and closed attempts have no waiter. Restart can interrupt both attempts. The graph omits a separate authorization step and assumes validated inputs. It does not model actual SQLite busy and port behavior, wall time, delivery of external work, or unbounded retries.
+
+| Tenant and digest on attempt 1 relative to attempt 0 | States | Edges | Result of retry after post-commit restart |
+|---|---:|---:|---|
+| Same | 141 | 448 | Original receipt |
+| Same tenant, changed digest | 190 | 565 | Conflict |
+| Other tenant | 169 | 484 | Independent receipt |
+
+On 11 December 2026 the full labeled graphs agreed. The checks retain histories for cancellation on either side of commit, pre-dispatch cancellation, a late result during a new wait, response winning, duplicates, worker loss, and restart. A second graph search in Shen looks for a lost reply with a committed record before retry, followed by two jobs for that tenant. The correct-model query remains UNKNOWN. With retry deduplication removed it finds a seven-step schedule. A separate breadth-first distance check verifies minimal length through the required intermediate state. The same schedule in Maude ends with one record. Missing cleanup differs after two steps and an early reply after three. The [report](wait.json) contains the schedules, observations, source identities and canonical graph digests. No runtime or service correspondence is claimed.
+
+```sh
+mkdir -p build
+# MAUDE may be an absolute executable path. This run used Maude 3.5.1.
+python3 verification/maude/check-wait.py > build/wait.json && cmp verification/extensions/wait.json build/wait.json
+```
+
+Next execute these orderings through monitored host waiters, worker fault injection, real restart and independent persisted state inspection. Continue P5, the forward-generator comparison and the optimization and proof tracks independently.
