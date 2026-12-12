@@ -1,0 +1,2525 @@
+{
+  "builds": "988ba2bd258c23e5d1efeb3df6becf208d6a52b23ded69b5806da90e760ea64a",
+  "measurements": {
+    "macos-arm64/check/gc": {
+      "ratio": [
+        0.8444984659031024,
+        0.6995595832221946,
+        1.0343460822618205
+      ],
+      "samples": [
+        {
+          "mode": "ordinary",
+          "ns": 6750,
+          "result": 18,
+          "rounds": 0
+        },
+        {
+          "mode": "selected",
+          "ns": 5916,
+          "result": 18,
+          "rounds": 0
+        },
+        {
+          "mode": "ordinary",
+          "ns": 7620042,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 7422834,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 9303416,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 13602958,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 10033042,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 7982584,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 10519500,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 11040333,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 13261167,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 11029625,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 11346791,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 9678500,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 10785042,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 6525458,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 9993958,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 11753458,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 8303708,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 12606667,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 12907625,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 15390083,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 12998000,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 6610334,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 9930584,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 9600833,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 13286458,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 7224625,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 9001667,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 13805917,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 8531792,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 10163875,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 11990042,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 11268459,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 13846958,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 9409791,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 11638750,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 16540875,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 9958500,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 10957667,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 7967750,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 11389666,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 12578125,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 11266792,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 13703208,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 13785459,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 8368208,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 11931875,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 12272750,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 9880792,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 12868083,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 7930000,
+          "result": 30000,
+          "rounds": 5000
+        }
+      ]
+    },
+    "macos-arm64/check/rc": {
+      "ratio": [
+        0.9201460844462928,
+        0.7741488372545574,
+        0.9756134743843533
+      ],
+      "samples": [
+        {
+          "mode": "ordinary",
+          "ns": 8500,
+          "result": 18,
+          "rounds": 0
+        },
+        {
+          "mode": "selected",
+          "ns": 7500,
+          "result": 18,
+          "rounds": 0
+        },
+        {
+          "mode": "ordinary",
+          "ns": 4769500,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 3238416,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 4990166,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 3292667,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 6577708,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 5092125,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 5638292,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 5246750,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 5859167,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 5463250,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 5792041,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 3439083,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 3292667,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 3211584,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 3060125,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 3232541,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 7342250,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 3356958,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 6203959,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 6137625,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 4756416,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 3970042,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 3315083,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 3517291,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 3302209,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 2997958,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 5520791,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 3253833,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 3184750,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 2995000,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 3072708,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 5860166,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 3964875,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 4441541,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 4100292,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 5851750,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 5965916,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 3198000,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 3407084,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 3363250,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 6041417,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 5160667,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 2829125,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 3818625,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 7664500,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 2751708,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 3451917,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 5372209,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 3581833,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 3135875,
+          "result": 30000,
+          "rounds": 5000
+        }
+      ]
+    },
+    "macos-arm64/search/gc": {
+      "ratio": [
+        0.9922787122414991,
+        0.8503773091579437,
+        1.1018195787471716
+      ],
+      "samples": [
+        {
+          "mode": "ordinary",
+          "ns": 18455042,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 13880125,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 20174375,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 20993667,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 13244709,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 11263000,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 13681125,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 22528875,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 18566209,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 19991625,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 12733333,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 21490000,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 16951625,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 17219166,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 18370167,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 19975125,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 18178583,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 18362875,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 17840333,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 19709333,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 21096459,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 15980000,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 20287708,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 17118291,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 18935042,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 20863000,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 20576958,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 15186500,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 15404917,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 17328083,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 16599833,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 23757667,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 15301083,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 15357416,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 25971916,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 20502625,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 16678250,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 21815292,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 11094750,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 16644708,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 13729458,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 16191375,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 17231250,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 17567209,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 19896875,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 26586958,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 11033917,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 21215209,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 20265833,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 14514000,
+          "result": 50000,
+          "rounds": 5000
+        }
+      ]
+    },
+    "macos-arm64/search/rc": {
+      "ratio": [
+        0.9117606612908515,
+        0.795984778809326,
+        1.1042486912127374
+      ],
+      "samples": [
+        {
+          "mode": "ordinary",
+          "ns": 7619708,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 5511292,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 8616875,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 5944000,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 5781000,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 5889167,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 8027208,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 10084625,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 12327208,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 5607625,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 10827458,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 9225958,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 5838458,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 8190250,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 7465375,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 8886958,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 9043250,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 6029125,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 6380625,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 5778250,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 9718000,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 8845083,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 8022041,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 11693917,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 9782958,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 8162750,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 10021709,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 6062667,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 5753041,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 5782375,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 9794000,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 10723208,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 7907333,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 5313333,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 8241334,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 9333834,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 9693000,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 7289292,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 5326083,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 12325791,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 10933000,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 8634334,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 10992167,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 9646000,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 5713625,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 5515583,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 9687625,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 8338250,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 6539709,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 7353542,
+          "result": 50000,
+          "rounds": 5000
+        }
+      ]
+    },
+    "solo5-arm64-spt/check/gc": {
+      "ratio": [
+        0.8557997096532824,
+        0.771147118728522,
+        0.9442410535348216
+      ],
+      "samples": [
+        {
+          "mode": "ordinary",
+          "ns": 15000,
+          "result": 18,
+          "rounds": 0
+        },
+        {
+          "mode": "selected",
+          "ns": 12792,
+          "result": 18,
+          "rounds": 0
+        },
+        {
+          "mode": "ordinary",
+          "ns": 11567032,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 7203879,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 10796777,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 11630116,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 7921759,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 10328690,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 9153934,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 18214908,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 11480031,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 9826480,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 7470589,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 10735027,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 8741514,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 7281088,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 7499381,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 7837633,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 7616131,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 6752335,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 7520506,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 9474269,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 10823861,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 12329537,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 11192279,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 11853201,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 9107766,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 8633596,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 12121952,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 10134357,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 16076185,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 11397823,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 11006653,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 14273091,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 11135404,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 6306165,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 10417149,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 8037343,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 9551811,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 8599763,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 8466137,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 12367329,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 12382329,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 8824431,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 9419727,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 11009028,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 7759966,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 10404816,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 9578353,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 11956242,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 13892963,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 9817646,
+          "result": 30000,
+          "rounds": 5000
+        }
+      ]
+    },
+    "solo5-arm64-spt/check/rc": {
+      "ratio": [
+        1.0322004809736915,
+        0.9629395591682504,
+        1.374413276928683
+      ],
+      "samples": [
+        {
+          "mode": "ordinary",
+          "ns": 8917,
+          "result": 18,
+          "rounds": 0
+        },
+        {
+          "mode": "selected",
+          "ns": 6250,
+          "result": 18,
+          "rounds": 0
+        },
+        {
+          "mode": "ordinary",
+          "ns": 3297062,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 3444856,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 3829733,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 3623065,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 3183354,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 4888448,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 3912108,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 3925567,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 3147437,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 3035061,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 3009185,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 3166562,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 4266111,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 5480451,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 6017705,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 3978901,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 3196479,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 4384402,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 5966996,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 4341486,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 3133395,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 3017270,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 2985602,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 3703399,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 3252938,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 6115414,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 5381743,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 3267354,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 3584689,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 3672815,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 3179437,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 3230562,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 3210228,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 4664613,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 2775851,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 3559023,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 4292278,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 5971413,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 3814275,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 5077865,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 4646654,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 2885352,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 3946692,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 5193450,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 3141728,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 6170539,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 3505981,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 3371729,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 4291277,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 2972560,
+          "result": 30000,
+          "rounds": 5000
+        }
+      ]
+    },
+    "solo5-arm64-spt/search/gc": {
+      "ratio": [
+        0.8575743438862715,
+        0.8240630553070563,
+        0.9258869733694419
+      ],
+      "samples": [
+        {
+          "mode": "ordinary",
+          "ns": 19598224,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 14582802,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 14349800,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 15498436,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 17933209,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 14778095,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 17628748,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 18341921,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 18203710,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 16478861,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 18157419,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 21277739,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 24398476,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 17919750,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 11703734,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 14124548,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 13038913,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 13450917,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 10573265,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 14307549,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 14890722,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 11991153,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 11720234,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 13163747,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 14109756,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 11914695,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 14420092,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 11466606,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 18474047,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 15920857,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 13715752,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 13936755,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 14547635,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 13554792,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 11211229,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 13550459,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 13529167,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 10949019,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 10827850,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 17827249,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 14024505,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 27686882,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 12594033,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 12806994,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 15725521,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 10632515,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 10486431,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 11589067,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 15385268,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 10465764,
+          "result": 50000,
+          "rounds": 5000
+        }
+      ]
+    },
+    "solo5-arm64-spt/search/rc": {
+      "ratio": [
+        0.9492008978220003,
+        0.8003485708331238,
+        1.0931899738737867
+      ],
+      "samples": [
+        {
+          "mode": "ordinary",
+          "ns": 5759453,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 5256700,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 7917925,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 8104093,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 5688953,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 5959663,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 5378784,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 7482048,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 9836716,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 7138608,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 7745947,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 8406953,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 8175784,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 6292767,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 6108348,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 9711715,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 7857531,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 7738489,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 11039269,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 9128251,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 7936407,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 6351892,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 6361142,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 8029825,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 8172409,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 10330638,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 8397578,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 9368462,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 5843179,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 6190683,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 6529019,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 8826207,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 6799688,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 8165992,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 8340161,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 6527769,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 6577853,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 8253827,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 6586852,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 7736321,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 6363559,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 5745512,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 8690873,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 6324101,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 9030417,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 5679928,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 6455643,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 5952972,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "ordinary",
+          "ns": 5971555,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "mode": "selected",
+          "ns": 10619057,
+          "result": 50000,
+          "rounds": 5000
+        }
+      ]
+    }
+  }
+}

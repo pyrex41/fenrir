@@ -15,7 +15,7 @@ The starting tree is `7d59cea`, clean on Apple Silicon on 12 December 2026. The 
 | Question | Control | Decision |
 |---|---|---|
 | Does SPT account for the prover slowdown? | Same generated source, oracle, C table and timed entry calls across the three environments | Gap also present on Mac and Linux |
-| Are root-frame costs still dominant? | Compare current RC and GC code and dynamic work against the historical GC evidence | No root frame calls in RC. Prioritize recursive state traffic. | |
+| Are root-frame costs still dominant? | Compare current RC and GC code and dynamic work against the historical GC evidence | No root frame calls in RC. Prioritize recursive state traffic. |
 | Does faster summation solve streaming? | [Existing mixed and wide trials](../../benchmarks/optimization/sum/README.md) | Mixed improved at most 34% in the guest. Profile the remaining work before enabling any rewrite. |
 
 ## Matched prover entry experiment
@@ -53,4 +53,31 @@ set -e
 d=$(nix build --no-link --print-out-paths .#fenrir)
 "$d/bin/fenrir-toolchain" python3 benchmarks/attribution/prover.py build/prover-profile
 "$d/bin/fenrir-toolchain" python3 tests/evidence/test_attribution.py
+```
+
+## Guarded arithmetic
+
+On 12 December 2026 [Shen](../../backends/arm64/bitset.shen) identified an arithmetic encoding of testing and setting a bit. The [checker](../../tools/aarch64/check-bitset.mjs) validates the two parameters, their types and identities, exact operations, membership dependency, ABI, instructions and source sites. Both direct arguments remain intact at fallback. The fast path requires a nonnegative mask and a positive power of two. Division by that operand yields a nonnegative quotient whose parity tests the bit. The doubled half cannot exceed the quotient. If the bit is absent, setting it by addition cannot overflow into the sign bit. Other inputs run the original arithmetic at its original source positions. This argument assumes correct ordinary lowering and target instruction semantics.
+
+The [native probe](../../benchmarks/attribution/bit-probe.c) checked 197 × 197 operand pairs, including duplicates at small powers, per binary and both operations per pair. It compared values and statuses against independent signed arithmetic and compared a rolling checksum of all trap site strings between builds. Every checksum was `735957e74bc7bcfa`. The first attempt needed a static array because the freestanding linker lacked an implicit memset. After this change both targets and both layouts passed. [Controls](bits/controls.tap) include a near miss, forged predicate, changed operands, inverted result, missing sign check, stale assembly and exact optional fallback. The first control fixture used a reserved word and was renamed.
+
+[Measurements](bits/times.json) at `9c072b4` use the [original builds](prover.json), 5,000 rounds, one warmup and 24 alternating pairs per cell. Smaller is better. Intervals resample the ratios 10,000 times. All counts and checker mutations matched. Host load average was 37.60 at the start.
+
+| Target | Layout | Search selected / ordinary (95%) | Check selected / ordinary (95%) |
+|---|---|---:|---:|
+| Solo5 | RC | 0.949 (0.800–1.093) | 1.032 (0.963–1.374) |
+| Solo5 | GC | 0.858 (0.824–0.926) | 0.856 (0.771–0.944) |
+| macOS | RC | 0.912 (0.796–1.104) | 0.920 (0.774–0.976) |
+| macOS | GC | 0.992 (0.850–1.102) | 0.844 (0.700–1.034) |
+
+**Decision.** Solo5 RC improvement is UNKNOWN. Keep the pass outside the default pipeline. Optimize recursive state traffic and repeat the measurement on a quieter host. These diagnostic ratios cannot replace the installed comparison against C.
+
+The [replay](../../tests/optimization/replay-bits.py) binds the [bundles](bits/code.tar.gz) to the ordinary artifact and assembly hashes in the profile, reconstructs all eight decisions and checks each paired summary. Rebuild the native probe to repeat execution. Run after generating a fresh prover profile as above.
+
+```sh
+set -e
+"$d/bin/fenrir-toolchain" python3 tests/optimization/replay-bits.py
+"$d/bin/fenrir-toolchain" node --test tests/optimization/bitset.test.mjs
+"$d/bin/fenrir-toolchain" python3 benchmarks/attribution/bitset.py prepare build/prover-profile build/bits
+"$d/bin/fenrir-toolchain" python3 benchmarks/attribution/bitset.py time build/prover-profile build/bits
 ```
