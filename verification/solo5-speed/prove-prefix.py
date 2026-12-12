@@ -14,7 +14,7 @@ LOCK="aea2c03806eabb1576fe031dda189747ed632f831a430877f16173544b62b8d8"
 LAUNCHER="bee31190ab7bae968abc20ff98e1f8176fd15719b4c653034dc493e4dcded907"
 
 
-def prove(base,out):
+def stage(base,out):
     out.mkdir(parents=True)
     (out/"buri/scripts").mkdir(parents=True)
     (out/"debs").mkdir()
@@ -28,6 +28,10 @@ def prove(base,out):
         dest=out/"debs"/Path(path).name
         shutil.copyfile(base/"debs"/dest.name,dest)
         require(sha(dest)==expected,"invalid tool package")
+
+
+def prove(base,out):
+    stage(base,out)
     src=HERE/"prefix/Prefix.v"
     shutil.copyfile(src,out/"Prefix.v")
     # Alter the upper comparison and demand that the last capital still folds.
