@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import random
 import runpy
+import shutil
 import statistics
 import subprocess
 import sys
@@ -42,8 +43,16 @@ def score(target, work):
     src = HERE / "kernels" / target
     names = ["prover/report.json", "router/report.json", "stream/report.json"]
     unpack(src / "reports.tar.gz", work, names)
+    # Use the source schema that produced the archived reports. The
+    # scorecard implementation and all its acceptance criteria are current.
+    scorer = work / "scorer/kernel-scorecard.py"
+    scorer.parent.mkdir()
+    for name in ("prover", "http", "framed-log"):
+        (scorer.parent / name).symlink_to(ROOT / "benchmarks" / name)
+    shutil.copyfile(ROOT / "benchmarks/kernel-scorecard.py", scorer)
+    shutil.copyfile(HERE / "legacy/benchmarks/solo5-build-inputs.py", scorer.parent / "solo5-build-inputs.py")
     result = subprocess.check_output(
-        [sys.executable, ROOT / "benchmarks/kernel-scorecard.py", *names], cwd=work, timeout=120)
+        [sys.executable, scorer, *names], cwd=work, timeout=120)
     got = json.loads(result)
     if got["target"] != target or got != json.loads((src / "score.json").read_bytes()):
         raise ValueError(f"scorecard mismatch on {target}")
@@ -74,7 +83,21 @@ def ratios(row):
 def sums(work):
     src = HERE / "sum"
     bench = ROOT / "benchmarks/optimization/sum"
-    api = runpy.run_path(str(bench / "run.py"))
+    # Reconstruct the exact input set for this historical measurement.
+    # Only the registry and two dispatchers changed. Re-hash both archived
+    # dispatchers and all the other live files against the original stamp.
+    snapshot = work.parent / "sum-source"
+    shutil.copytree(HERE / "legacy", snapshot)
+    registry = runpy.run_path(str(snapshot / "benchmarks/solo5-build-inputs.py"))
+    for name in [*registry["SHEN_PATHS"], "benchmarks/application-memory.sh"]:
+        dest = snapshot / name
+        if not dest.exists():
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.symlink_to(ROOT / name)
+    (snapshot / "benchmarks/framed-log").symlink_to(ROOT / "benchmarks/framed-log")
+    archived = snapshot / "benchmarks/optimization/sum"
+    shutil.copytree(bench, archived)
+    api = runpy.run_path(str(archived / "run.py"))
     sha = api["sha"]
     checks = json.loads((src / "checks.json").read_bytes())
     stamp = checks["stamp"]
