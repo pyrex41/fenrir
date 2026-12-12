@@ -1,0 +1,484 @@
+{
+  "base": "a3f88117ec6912ecdb17ed80cbf65282932a0125d91f014e71f81eaf77bf51af",
+  "cpu": "0",
+  "files": {
+    "artifact": "d14e17bc22f7d2d26a590f479c52449af891d48a6749fb6811f1f967c043aedf",
+    "c.spt": "903742f0802d1d6850cdbe9a82c2eaf556e7f85c457d10098d418d568a1d3565",
+    "corpus.h": "6c914c490e8eb6e3d27bd5a9e7b47b7431a069e06c7c795554d384af98f0dc3d",
+    "decision.json": "c56802265a06faa4983e4aba5401bc9526a0b41183398cc38aa84de61e236581",
+    "fenrir.spt": "6eed5e6a4f262192dc1053f8d9391c31c0f7ad87e382b7899b3771d5cea1be9e",
+    "main.c": "bffa343cdb3014824e9329c6d3a0bad1f8d17ecd723dcf38f73fc3560e463ef6",
+    "ordinary.s": "f0869993a765da03274c897418232094b4c9b95aa4e2b73f91dbb89831d6be6a",
+    "proposal.json": "bb3f380229fb19a4bd38de7fce5dff55c62b9e53b9f8cf1f684fd8ddfd01e5d7",
+    "router-loop.h": "cce98dc6c6d0aeb3e7a82c50bd44cee78cda3d7188c7cca5afcfb0a953b67c6c",
+    "selected.s": "05bad8e1c347bc7a0df32ac7c12586232b8cafcb550804a13c7e0b010693d8d9",
+    "selected.spt": "0ed5bfb72854c593c151215ae3d7e17df46a4e60eeff1f14d2ea7f64a8c84a66"
+  },
+  "image": "sha256:2973c75c0af0a7a3d9d960cd66031bbb994089a46b3741b9ce6ca08427902409",
+  "jit": "7cefe322dd52be290864e0b24bee8ff867b68a847878e160d44f8ac2d67f4508",
+  "ratios": {
+    "c": [
+      0.9596891512213387,
+      0.707617958513158,
+      0.9797507396710943
+    ],
+    "fenrir": [
+      0.4979886553252916,
+      0.41108695746245144,
+      0.5244107500561359
+    ]
+  },
+  "samples": [
+    {
+      "name": "fenrir",
+      "ns": 5562145,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "selected",
+      "ns": 4416974,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "c",
+      "ns": 4583224,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "selected",
+      "ns": 2811176,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "c",
+      "ns": 2917218,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "fenrir",
+      "ns": 7672527,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "selected",
+      "ns": 4296140,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "fenrir",
+      "ns": 7900569,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "c",
+      "ns": 2907468,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "c",
+      "ns": 3081386,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "fenrir",
+      "ns": 7163859,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "selected",
+      "ns": 2944969,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "fenrir",
+      "ns": 6374981,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "selected",
+      "ns": 2819843,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "c",
+      "ns": 2802677,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "c",
+      "ns": 4236765,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "selected",
+      "ns": 2998011,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "fenrir",
+      "ns": 9555575,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "fenrir",
+      "ns": 10829205,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "c",
+      "ns": 6781940,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "selected",
+      "ns": 2768551,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "selected",
+      "ns": 3007427,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "c",
+      "ns": 2904051,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "fenrir",
+      "ns": 5438561,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "selected",
+      "ns": 2815510,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "c",
+      "ns": 2905510,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "fenrir",
+      "ns": 8143946,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "c",
+      "ns": 4717183,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "fenrir",
+      "ns": 5457311,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "selected",
+      "ns": 2825635,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "selected",
+      "ns": 2819968,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "c",
+      "ns": 2891135,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "fenrir",
+      "ns": 7191025,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "c",
+      "ns": 4661766,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "selected",
+      "ns": 2880552,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "fenrir",
+      "ns": 5561853,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "fenrir",
+      "ns": 5513477,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "selected",
+      "ns": 2730842,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "c",
+      "ns": 3875306,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "fenrir",
+      "ns": 5864312,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "c",
+      "ns": 2944552,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "selected",
+      "ns": 2884927,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "fenrir",
+      "ns": 11975500,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "c",
+      "ns": 3523179,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "selected",
+      "ns": 5076642,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "fenrir",
+      "ns": 7601901,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "selected",
+      "ns": 2792260,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "c",
+      "ns": 2867718,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "fenrir",
+      "ns": 5435102,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "selected",
+      "ns": 4784600,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "c",
+      "ns": 6077646,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "c",
+      "ns": 2896427,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "selected",
+      "ns": 2975219,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "fenrir",
+      "ns": 5599728,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "selected",
+      "ns": 2875927,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "fenrir",
+      "ns": 9006031,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "c",
+      "ns": 3935097,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "fenrir",
+      "ns": 5439602,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "c",
+      "ns": 2878593,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "selected",
+      "ns": 3717222,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "c",
+      "ns": 7843569,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "selected",
+      "ns": 2801510,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "fenrir",
+      "ns": 5531103,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "c",
+      "ns": 2861176,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "fenrir",
+      "ns": 8253321,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "selected",
+      "ns": 4365640,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "selected",
+      "ns": 2784593,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "fenrir",
+      "ns": 5561686,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "c",
+      "ns": 4957309,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "selected",
+      "ns": 5155642,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "fenrir",
+      "ns": 5551270,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "c",
+      "ns": 5433852,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "c",
+      "ns": 6646732,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "fenrir",
+      "ns": 5633645,
+      "result": 27000,
+      "rounds": 1000
+    },
+    {
+      "name": "selected",
+      "ns": 2954344,
+      "result": 27000,
+      "rounds": 1000
+    }
+  ],
+  "script": "cc92d9b91be05d1aa80eccc563cd2ecedfff483aefb6f2dff2c0c99780d72a0e"
+}

@@ -1,0 +1,239 @@
+{
+  "base": "a3f88117ec6912ecdb17ed80cbf65282932a0125d91f014e71f81eaf77bf51af",
+  "compiler": "cc (Alpine 14.2.0) 14.2.0",
+  "counts": {
+    "c": {
+      "blocks": 98,
+      "calls": {
+        "equal": 69,
+        "trim": 33
+      },
+      "executed": 29400,
+      "functions": {
+        "equal": {
+          "instructions": 3718,
+          "memory": 508
+        },
+        "http_response": {
+          "calls": 102,
+          "instructions": 94919,
+          "memory": 10604,
+          "sp": 292
+        },
+        "trim": {
+          "instructions": 641,
+          "memory": 76
+        }
+      },
+      "instructions": 99278,
+      "opcodes": {
+        "add": 10212,
+        "adrp": 237,
+        "and": 9071,
+        "b": 270,
+        "bcs": 43,
+        "beq": 9456,
+        "bhi": 90,
+        "bl": 102,
+        "bls": 8703,
+        "bne": 1146,
+        "cbnz": 285,
+        "cbz": 798,
+        "ccmp": 9193,
+        "cmp": 19679,
+        "cset": 271,
+        "ldp": 124,
+        "ldr": 156,
+        "ldrb": 10666,
+        "mov": 9111,
+        "ret": 129,
+        "stp": 163,
+        "str": 79,
+        "sub": 9262,
+        "subs": 30,
+        "sxtw": 2
+      }
+    },
+    "router": {
+      "blocks": 1121,
+      "calls": {
+        "Ldirect0": 664,
+        "Ldirect128": 25,
+        "Ldirect167": 2,
+        "Ldirect202": 22,
+        "Ldirect257": 19,
+        "Ldirect313": 31,
+        "Ldirect34": 124,
+        "Ldirect349": 28,
+        "Ldirect403": 20,
+        "Ldirect435": 4,
+        "Ldirect469": 4,
+        "Ldirect502": 3,
+        "Ldirect95": 49,
+        "Lfn22": 312,
+        "Lfn291": 173,
+        "Lfn393": 38,
+        "Lfn702": 27,
+        "fen_bytes_index": 1746,
+        "fen_split_drop": 27
+      },
+      "executed": 23804,
+      "functions": {
+        "between": {
+          "instructions": 15795,
+          "memory": 3984,
+          "sp": 3984
+        },
+        "colon-at": {
+          "calls": 375,
+          "instructions": 6284,
+          "memory": 450,
+          "sp": 248
+        },
+        "comma-at": {
+          "calls": 32,
+          "instructions": 828,
+          "memory": 24,
+          "sp": 24
+        },
+        "contains-byte": {
+          "calls": 168,
+          "instructions": 4875,
+          "memory": 322,
+          "sp": 152
+        },
+        "digits": {
+          "calls": 12,
+          "instructions": 261,
+          "memory": 22,
+          "sp": 20
+        },
+        "field-is": {
+          "instructions": 1762,
+          "memory": 539,
+          "sp": 490
+        },
+        "headers": {
+          "calls": 192,
+          "instructions": 5667,
+          "memory": 2038,
+          "sp": 514
+        },
+        "lower": {
+          "calls": 312,
+          "instructions": 8724,
+          "memory": 1872,
+          "sp": 1872
+        },
+        "parse-head": {
+          "calls": 97,
+          "instructions": 3256,
+          "memory": 766,
+          "sp": 424
+        },
+        "path-end": {
+          "instructions": 1989,
+          "memory": 313
+        },
+        "response": {
+          "calls": 54,
+          "instructions": 2524,
+          "memory": 1027,
+          "sp": 594
+        },
+        "route-path": {
+          "calls": 7,
+          "instructions": 1170,
+          "memory": 351,
+          "sp": 274
+        },
+        "same-at": {
+          "calls": 1439,
+          "instructions": 39154,
+          "memory": 5645,
+          "sp": 1776
+        },
+        "skip-white": {
+          "calls": 66,
+          "instructions": 1247,
+          "memory": 220,
+          "sp": 200
+        },
+        "token-byte": {
+          "calls": 538,
+          "instructions": 9262,
+          "memory": 1787,
+          "sp": 1768
+        },
+        "trim-end": {
+          "calls": 10,
+          "instructions": 228,
+          "memory": 44,
+          "sp": 40
+        },
+        "value-end": {
+          "instructions": 8000,
+          "memory": 814
+        },
+        "wants-close": {
+          "calls": 16,
+          "instructions": 309,
+          "memory": 53,
+          "sp": 38
+        },
+        "white": {
+          "instructions": 866,
+          "memory": 228,
+          "sp": 228
+        }
+      },
+      "instructions": 112201,
+      "opcodes": {
+        "add": 1324,
+        "adds": 1758,
+        "adrp": 333,
+        "and": 885,
+        "b": 4430,
+        "b.eq": 464,
+        "b.ge": 717,
+        "b.gt": 31,
+        "b.hi": 53,
+        "b.le": 31,
+        "b.lo": 707,
+        "b.ls": 3,
+        "b.lt": 651,
+        "b.ne": 2448,
+        "b.vc": 1814,
+        "bl": 3318,
+        "cbnz": 1558,
+        "cbz": 3376,
+        "cmhs": 1254,
+        "cmp": 5774,
+        "cset": 670,
+        "ldp": 6120,
+        "ldr": 5281,
+        "ldrb": 407,
+        "ldrh": 91,
+        "mov": 51189,
+        "movi": 106,
+        "movk": 9,
+        "movz": 1640,
+        "ret": 1572,
+        "stp": 6142,
+        "str": 2412,
+        "strh": 46,
+        "sub": 2530,
+        "subs": 57,
+        "tbz": 1746,
+        "uminv": 627,
+        "umov": 627
+      }
+    }
+  },
+  "files": {
+    "benchmarks/attribution/blocks.py": "a053584a1a0530b6425eea3b5dfaa49ee6e17e81894c235458fb51c378de225b",
+    "benchmarks/attribution/timed.c": "dc286e923e4e533e48dbeb8203d77dc6b3b1fbfd989cd98f50b52133eb85b20f",
+    "benchmarks/region/router.py": "cf72ccf9f3c4812091d0388e9781d901c6d45d9e2e7f5b035b50864338a7ace8"
+  },
+  "image": "sha256:2973c75c0af0a7a3d9d960cd66031bbb994089a46b3741b9ce6ca08427902409"
+}

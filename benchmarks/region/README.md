@@ -32,3 +32,27 @@ fenrir verify-region region
 ```
 
 Required mode refuses other backends, GC, RC debug checking, proof profiles and explicit scan or reuse controls. Application exports stay on the original path. The compiler wrapper runs ordinary lowering first on a private copy of the artifact. It verifies the full proposed fragment before publishing assembly. The verifier also bounds fragment length so every short bit-test branch reaches its bailout label. The [shell controls](../../tests/optimization/region-image.sh) exercise positive selection, unsupported literals, required refusal, optional fallback and ordinary identity.
+
+## Byte-prefix comparisons
+
+The application driver looks for a pair of byte arrays and their indices with a fold flag. The [Shen pass](../../backends/arm64/byte-prefix.shen) recognizes a recursive prefix comparison, ASCII lowercase conversion and an inclusive signed interval. It makes no assumptions about declaration order or function names. The [checker](../../tools/aarch64/check-prefix.mjs) reconstructs the expression trees, binding identities, helper dependencies, calling convention and complete instruction sequences. It starts from ordinary assembly produced privately by the driver. Standalone replay trusts that assembly as input.
+
+The comparison returns true when the pattern is finished, even if the buffer position is invalid. For other positions the leaf loop requires both lengths to fit signed I64, both unsigned indices to be in range and both objects to be immortal flat leaves. A shorter remaining buffer cannot match. On a mismatch, a completed comparison or a shorter buffer the direct path returns without allocation. All declined cases retain their original arguments and go through ordinary code, including traps and their source locations. Joined and inline strings, debug RC, GC and explicit scan or reuse configurations retain their existing behavior.
+
+Use `FENRIR_PREFIX=ordinary|checked|required` and optionally set `FENRIR_PREFIX_EVIDENCE` to a new directory. The default is checked. Required mode fails when no proposal validates. A saved decision can contain separate leaf helper optimizations, so inspect the kinds in `proposal.json` when testing a specific operation.
+
+```sh
+set -e
+FENRIR_PREFIX=required FENRIR_PREFIX_EVIDENCE="$PWD/build/router-decision" \
+  sh benchmarks/http/build-mac.sh build/router-service
+fenrir verify-prefix build/router-decision
+python3 tests/optimization/replay-prefix.py
+python3 benchmarks/region/prefix-cases.py build/prefix-cases
+```
+
+For new timing use an installed Solo5 router directory built before this pass or with `FENRIR_PREFIX=ordinary`. Both drivers expect fresh destinations. The first counts the application assembly in a separate Linux binary. The second keeps both original guest executables, links the candidate and measures 24 balanced comparisons in stock SPT.
+
+```sh
+python3 benchmarks/region/router.py "$ordinary/solo5-arm64-spt/router" build/router-counts
+python3 benchmarks/region/prefix.py "$ordinary/solo5-arm64-spt/router" build/router-times
+```
