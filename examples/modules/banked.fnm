@@ -1,0 +1,30 @@
+(implementation Queue $A)
+(datatype Self.List Self.Nil (Self.Link $A Self.List))
+(datatype Self.T (Self.Banks Self.List Self.List))
+(datatype Self.View Self.Empty (Self.Next $A Self.T))
+
+(define Self.empty {Unit --> Self.T}
+  _ -> (Self.Banks Self.Nil Self.Nil))
+
+(define Self.push {(Tuple Self.T $A) --> Self.T}
+  q item -> (match q
+    ((Self.Banks f r) -> (Self.Banks f (Self.Link item r)))))
+
+(define Self.reverse {(Tuple Self.List Self.List) --> Self.List}
+  from acc -> (match from
+    (Self.Nil -> acc)
+    ((Self.Link x xs) -> (Self.reverse xs (Self.Link x acc)))))
+
+(define Self.pop {Self.T --> Self.View}
+  q -> (match q
+    ((Self.Banks f r) ->
+      (match f
+        ((Self.Link x xs) -> (Self.Next x (Self.Banks xs r)))
+        (Self.Nil -> (match (Self.reverse r Self.Nil)
+          (Self.Nil -> Self.Empty)
+          ((Self.Link x xs) -> (Self.Next x (Self.Banks xs Self.Nil)))))))))
+
+(define Self.each {(Tuple Self.T ($A --> Unit ! $e)) --> Unit}
+  q visit -> (match (Self.pop q)
+    (Self.Empty -> unit)
+    ((Self.Next x tail) -> (do (visit x) (Self.each tail visit)))))

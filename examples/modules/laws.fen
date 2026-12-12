@@ -1,0 +1,13 @@
+(use Q Queue I64)
+(define head {Q.T --> I64}
+  q -> (match (Q.pop q) (Q.Empty -> -1) ((Q.Next x tail) -> x)))
+(define tail {Q.T --> Q.T}
+  q -> (match (Q.pop q) (Q.Empty -> q) ((Q.Next x rest) -> rest)))
+(define main {I64 --> (Tuple I64 I64 I64 I64 I64)}
+  n -> (let old (Q.push (Q.empty unit) 11)
+            pair (Q.push old 22)
+            next (Q.push (tail pair) 33)
+         (do (Q.each old (lambda (x : I64) unit))
+             (Q.each next (lambda (x : I64) (emit "order" x)))
+             (tuple (head old) (head pair) (head next)
+                    (head (tail next)) (head (tail (tail next)))))))

@@ -1,0 +1,7 @@
+(interface Queue $A)
+(opaque Self.T)
+(datatype Self.View Self.Empty (Self.Next $A Self.T))
+(export Self.empty {Unit --> Self.T})
+(export Self.push {(Tuple Self.T $A) --> Self.T})
+(export Self.pop {Self.T --> Self.View})
+(export Self.each {(Tuple Self.T ($A --> Unit ! $e)) --> Unit})

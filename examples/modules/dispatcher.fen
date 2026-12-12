@@ -1,0 +1,35 @@
+\\ Schedule pending work. The caller retains its snapshot for audit.
+(use Ready Queue Job)
+(datatype Job (Work I64 I64 Bool))
+(effect Audit (selected I64 --> Unit))
+
+(define stage {(Tuple Ready.T Job) --> Ready.T}
+  q job -> (match job
+    ((Work id tenant pending) -> (if pending (Ready.push q job) q))))
+
+(define inspect {Job --> Unit}
+  job -> (match job
+    ((Work id tenant pending) -> (perform Audit selected id))))
+
+(define audit {Ready.T --> Unit}
+  q -> (Ready.each q (lambda (job : Job) (inspect job))))
+
+(define silent {Ready.T --> Unit}
+  q -> (handle Audit ((selected id) -> unit) (audit q)))
+
+(define dispatch {(Tuple Ready.T I64) --> I64}
+  q count -> (match (Ready.pop q)
+    (Ready.Empty -> count)
+    ((Ready.Next job rest) -> (match job
+      ((Work id tenant pending) ->
+        (do (emit "dispatch" (tuple tenant id))
+            (dispatch rest (+ count 1))))))))
+
+(define main {I64 --> I64}
+  completed -> (let a (stage (Ready.empty unit) (Work 41 0 true))
+                    b (stage a (Work 42 0 false))
+                    c (stage b (Work 43 1 true))
+                    d (stage c (Work 44 0 true))
+    (do (silent a)
+        (handle Audit ((selected id) -> (emit "ready" id)) (audit d))
+        (dispatch d completed))))
