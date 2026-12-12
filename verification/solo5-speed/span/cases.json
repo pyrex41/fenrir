@@ -1,0 +1,19 @@
+{
+  "cases": 12,
+  "files": {
+    "macos-arm64/artifact": "d9bd8d5c82970aa9048c8dc8a7da6291e1fef16caea46edddced302f9ad9fb05",
+    "macos-arm64/decision.json": "f04ca1d5958efca0a670e5061c2265114088d4c6a1e8a4114cb834e7b54551ce",
+    "macos-arm64/ordinary-stream-main": "f91ef3e08707b4ef0b49efb678d93ba434fef6998abc9827f7fca97300272ee3",
+    "macos-arm64/ordinary.s": "d28493acb1c71f94ce0b733ae73b200df8df94893e4c103d96206b8461f2e64f",
+    "macos-arm64/selected-stream-main": "00d1712eefca4b92230e51e2dc9a20c663fcf183d0d2491d7b2f0d06d6d8d039",
+    "macos-arm64/selected.s": "835f5955e16bf84ae931db48d9c7f0644fa332da3dbe6a93cbc7aac1a704e35a",
+    "span1/artifact": "d9bd8d5c82970aa9048c8dc8a7da6291e1fef16caea46edddced302f9ad9fb05",
+    "span1/decision.json": "cd54e7b2bc492089c92171429222a523c475b81a164b792c589741ee0a935a50",
+    "span1/ordinary-stream-main": "e7a5068bf24c02b6e5e6624a9df675667fc7d9eeff966e001b5ae2fd0d4ec478",
+    "span1/ordinary.s": "6a744365f4175c7985fe540ebec882dfd0b9aec7d771236554c1013bb9f6a7fa",
+    "span1/selected-stream-main": "6a0671ca9082a9739e4666ef127199d825fda0f34dfca266e280652603114485",
+    "span1/selected.s": "e808f12c13a2ac3eb966294395a6b9541e84d64f0151d0c448074c2836529927"
+  },
+  "image": "sha256:2973c75c0af0a7a3d9d960cd66031bbb994089a46b3741b9ce6ca08427902409",
+  "seed": 4835
+}
