@@ -79,7 +79,7 @@ def main(out):
     (out / "expected.rows").write_text(rows)
     tag = os.getenv("FENRIR_SOLO5_IMAGE", "fenrir-track1-solo5:38e0c348be23-arm64")
     image = command("docker", "image", "inspect", "--format", "{{.Id}}", tag)
-    docker = ["docker", "run", "--rm", "--network", "none", "--platform", "linux/arm64", "--cpuset-cpus", cpu,
+    docker = ["docker", "run", "--rm", "-e", "FENRIR_MEMORY", "--network", "none", "--platform", "linux/arm64", "--cpuset-cpus", cpu,
               "--user", f"{os.getuid()}:{os.getgid()}", "-v", f"{root}:/src:ro",
               "-v", f"{out}:/work", "-w", "/work", "--entrypoint", "sh", image, "-ec"]
     report = dict(target="solo5-arm64-spt", container=image, guest_cpu=cpu, rounds=5000, lanes={},

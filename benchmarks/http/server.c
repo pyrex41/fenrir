@@ -47,7 +47,15 @@ static int respond(int fd, request *head, int complete) {
     uint64_t acquired = clock_gettime_nsec_np(CLOCK_MONOTONIC);
 #endif
     outcome result = http_response(&args);
-    if (!result.status) memcpy(fields, result.result->fields, sizeof fields);
+    if (!result.status) {
+        memcpy(fields, result.result->fields, sizeof fields);
+#ifdef FEN_MEM_RC
+        fen_drop(result.result);
+#ifdef FEN_RC_CHECK
+        if (fen_live_objects() != 0) abort();
+#endif
+#endif
+    }
 #ifdef FENRIR_HTTP_PROFILE_LOCK
     uint64_t releasing = clock_gettime_nsec_np(CLOCK_MONOTONIC);
 #endif

@@ -30,7 +30,7 @@ def corpus_header(cases):
     for i, (head, expected) in enumerate(cases):
         encoded = ",".join(map(str, head))
         heads.append(f"static struct {{ fen_object leaf; unsigned char bytes[{len(head)}]; }} head{i} = "
-                     f"{{ {{.fields={{{len(head)}}}, .tag=UINT32_MAX, .live=FEN_IMAGE_OBJECT}}, {{{encoded}}} }};")
+                     f"{{ {{.fields={{{len(head)}}}, .tag=FEN_BYTE_LEAF_TAG, .live=FEN_IMAGE_OBJECT}}, {{{encoded}}} }};")
         rows.append(f'{{ &head{i}.leaf, {{{",".join(map(str, fields(expected)))}}} }}')
     return "\n".join(heads) + "\nstatic const struct test_case cases[] = {\n" + ",\n".join(rows) + "\n};\n"
 
@@ -59,7 +59,7 @@ def main(out):
         return subprocess.check_output(args, timeout=180, text=True, **kwargs).strip()
     image = command("docker", "image", "inspect", "--format", "{{.Id}}",
                     os.getenv("FENRIR_SOLO5_IMAGE", "fenrir-track1-solo5:38e0c348be23-arm64"))
-    docker = ["docker", "run", "--rm", "--network", "none", "--platform", "linux/arm64", "--cpuset-cpus", cpu,
+    docker = ["docker", "run", "--rm", "-e", "FENRIR_MEMORY", "--network", "none", "--platform", "linux/arm64", "--cpuset-cpus", cpu,
               "--user", f"{os.getuid()}:{os.getgid()}", "-v", f"{root}:/src:ro",
               "-v", f"{out}:/work", "-w", "/work", "--entrypoint", "sh", image, "-ec"]
     command("sh", root / "frontend/fenrir.sh", "emit", "service.fen", out / "artifact", cwd=here,
@@ -68,7 +68,7 @@ def main(out):
     (out / "reference.c").write_bytes((here / "reference.c").read_bytes())
     command(*docker, '''export PATH=/opt/solo5-install/bin:$PATH FENRIR_SOLO5_MAIN=/work/main.c
         sh /src/tools/aarch64/link-spt.sh /work/router.s fenrir.spt
-        sh /src/tools/aarch64/link-spt.sh /work/reference.c c.spt''')
+        FENRIR_MEMORY=gc sh /src/tools/aarch64/link-spt.sh /work/reference.c c.spt''')
     rounds = 1000
     orders = [["fenrir", "c"] if i % 2 == 0 else ["c", "fenrir"] for i in range(13)]
     console = command(*docker, 'rounds=$1; shift; for guest do /usr/bin/time -f %M -o /tmp/rss /opt/solo5-install/bin/solo5-spt "$guest.spt" --solo5:quiet "$rounds"; cat /tmp/rss; done',

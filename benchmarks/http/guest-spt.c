@@ -40,8 +40,16 @@ int solo5_app_main(const struct solo5_start_info *info) {
         head.leaf.fields[0] = frame[0];
         fen_object args = {.fields = {(uintptr_t)&head.leaf, frame[1]}, .live = FEN_IMAGE_OBJECT};
         outcome result = http_response(&args);
-        if (result.status || solo5_net_write(output, (uint8_t *)result.result->fields,
-                                             4*sizeof(uint64_t)) != SOLO5_R_OK) return 2;
+        if (result.status) return 2;
+        solo5_result_t written = solo5_net_write(output, (uint8_t *)result.result->fields,
+                                                 4*sizeof(uint64_t));
+#ifdef FEN_MEM_RC
+        fen_drop(result.result);
+#ifdef FEN_RC_CHECK
+        if (fen_live_objects() != 0) return 2;
+#endif
+#endif
+        if (written != SOLO5_R_OK) return 2;
     }
     return 0;
 }

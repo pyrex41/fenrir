@@ -2,13 +2,15 @@
 set -eu
 root=$(cd "$(dirname "$0")/../.." && pwd)
 out=$1
+impl=fenrir
 shift
 case "$#" in
     0) ;;
     1) [ "$1" = --profile-lock ] || exit 2; set -- -DFENRIR_HTTP_PROFILE_LOCK ;;
     *) exit 2 ;;
 esac
-if [ "${FENRIR_MEMORY:-rc}" = rc ]; then set -- "$@" -DFEN_MEM_RC; fi
+. "$root/benchmarks/application-memory.sh"
+set -- "$@" $memory_flags
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 source_manifest() {
@@ -22,7 +24,7 @@ import sys
 root = Path(sys.argv[1])
 inputs = run_path(str(root / "benchmarks/solo5-build-inputs.py"))["shared_inputs"]()
 for name in ("benchmarks/http/service.fen", "benchmarks/http/router.fen",
-             "benchmarks/http/build-mac.sh", "benchmarks/http/build-service.mjs",
+             "benchmarks/application-memory.sh", "benchmarks/http/build-mac.sh", "benchmarks/http/build-service.mjs",
              "benchmarks/http/server.c", "runtime/native/task-state.h",
              "tools/tc0/canonical.mjs", "harness/jit.sh"):
     inputs[name] = hashlib.sha256((root / name).read_bytes()).hexdigest()

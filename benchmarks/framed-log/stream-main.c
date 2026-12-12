@@ -94,5 +94,8 @@ done:
     fen_drop(state);
 #endif
     fen_leave();
+#if defined(FEN_MEM_RC) && defined(FEN_RC_CHECK)
+    if (fen_live_objects() != 0) return 2;
+#endif
     return rc;
 }
