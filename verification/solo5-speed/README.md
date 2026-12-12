@@ -154,3 +154,14 @@ sh tests/optimization/installed-region.sh "$d" build/prover-profile build/instal
 ```
 
 The opt-in CLI is a validation step. Default standalone and application drivers still use their original lowering. Release elapsed, memory, router and service gates remain open. Use the unmodified installed scorecard after default selection. The direct comparison to compact C above cannot count as the Mac release comparison against Rust.
+
+## Indexed parent and child update
+
+On 12 December 2026 the [parent experiment](../../benchmarks/optimization/path/README.md) changed only the parent entry, incorporating the validated child update. [Both target bundles](path/code.tar.gz) passed replay and 15 corruptions per target. The ordinary and selected RC builds on both targets passed all 320 ownership and overflow cases per binary. The probes include a repeated pointer within the parent and an external reference to the child.
+
+| RC mixed workload | Selected / ordinary | Bootstrap 95% |
+|---|---:|---:|
+| Solo5 SPT | 0.699 | 0.493–0.797 |
+| macOS ARM64 | 0.945 | 0.806–0.987 |
+
+[Measurements](path/report.json) use the same alternating 24 pairs and one warmup as the leaf experiment. The export used by the probes differs between the two experiments. Only within-experiment ratios are paired. The parent experiment reduced SPT time on this workload. The next comparison must measure the combined pass against the same C guest and ordinary lowering. Do not multiply isolated improvements to estimate a score.

@@ -10,18 +10,19 @@ import subprocess
 import tempfile
 
 ROOT=Path(__file__).resolve().parents[2]
-HERE=ROOT/"verification/solo5-speed/fields"
-TOOLS=ROOT/"benchmarks/optimization/fields"
 unpack=runpy.run_path(str(ROOT/"verification/extensions/replay-benchmarks.py"))["unpack"]
-files=["artifact","proposal.json","ordinary.s","selected.s","decision.json"]
+BASE_FILES=["artifact","proposal.json","ordinary.s","selected.s","decision.json"]
 
 
-def replay(d):
-    report=json.loads((HERE/"report.json").read_bytes())
+def replay(d,experiment):
+    here=ROOT/"verification/solo5-speed"/experiment
+    tools=ROOT/"benchmarks/optimization"/experiment
+    files=BASE_FILES+(["leaves.json"] if experiment=="path" else [])
+    report=json.loads((here/"report.json").read_bytes())
     targets=["macos-arm64","solo5-arm64-spt"]
     if set(report["builds"])!=set(targets):
         raise ValueError("missing target")
-    unpack(HERE/"code.tar.gz",d,["/".join(x) for x in itertools.product(targets,files)])
+    unpack(here/"code.tar.gz",d,["/".join(x) for x in itertools.product(targets,files)])
     for t in targets:
         record=report["builds"][t]
         work=d/t
@@ -31,8 +32,8 @@ def replay(d):
         decision=json.loads((work/"decision.json").read_bytes())
         if [decision[k] for k in ("target","memory","mode","verdict")]!=[t,"rc","required","checked"]:
             raise ValueError("unexpected decision")
-        subprocess.run(["node",TOOLS/"check.mjs","replay",work],check=True,timeout=90)
-        subprocess.run(["node",TOOLS/"controls.mjs",work],check=True,timeout=270)
+        subprocess.run(["node",tools/"check.mjs","replay",work],check=True,timeout=90)
+        subprocess.run(["node",tools/"controls.mjs",work],check=True,timeout=270)
         times=record["times"]
         pairs=[]
         for i,(row,_) in enumerate(zip([times["warmup"],*times["samples"]],range(25),strict=True)):
@@ -51,4 +52,5 @@ def replay(d):
 
 if __name__=="__main__":
     with tempfile.TemporaryDirectory() as d:
-        replay(Path(d))
+        for experiment in ("fields","path"):
+            replay(Path(d)/experiment,experiment)

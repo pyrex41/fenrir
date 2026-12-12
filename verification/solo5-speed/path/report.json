@@ -1,0 +1,619 @@
+{
+  "builds": {
+    "macos-arm64": {
+      "files": {
+        "artifact": "d9bd8d5c82970aa9048c8dc8a7da6291e1fef16caea46edddced302f9ad9fb05",
+        "decision.json": "429609546ebbe655b28bbf6339105c368679b47778c29403cb5a5cdf3afcfd2d",
+        "leaves.json": "5337fe690654d3263349fdc322fe99a0f4aebe4c8434e19957a4f5b0e3221331",
+        "mixed.expected": "8f24e1a4ade355dfdd2a074ec07dc3209dad54f7ea5d8ee64b2168c89cccd038",
+        "mixed.input": "b130de978596d0ca5f6ed95f6dbd625ee82258d30df3038e08ce8dce1d881b66",
+        "ordinary-probe": "5959c27a4cd0a5bb692b5460734a448e07503612941eeac816f0d13990dca174",
+        "ordinary-stream-main": "f91ef3e08707b4ef0b49efb678d93ba434fef6998abc9827f7fca97300272ee3",
+        "ordinary.s": "d28493acb1c71f94ce0b733ae73b200df8df94893e4c103d96206b8461f2e64f",
+        "proposal.json": "62be5903eb83659a64f009ff95576f71759ddd04179813e4fc94514c69ff0296",
+        "selected-probe": "267da425fb97c5cd65c4c5ccc044df78c6cbd346fdc97917278ce9d74be7273e",
+        "selected-stream-main": "287e25e73236a9de6b7769cb4e9fcb6e3505086d8e29a683d3b7fd9cb8ef7b5c",
+        "selected.s": "b318d10433430bb92c613ea0089ea232d98c55613db62baf4943444e8f9b9d3a"
+      },
+      "times": {
+        "bootstrap95": [
+          0.8058881116339917,
+          0.9871730495770602
+        ],
+        "median": 0.9449507836483283,
+        "samples": [
+          {
+            "ns": {
+              "ordinary": 13512584,
+              "selected": 20238000
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 13563916,
+              "selected": 14890833
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 14065917,
+              "selected": 12239250
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 14082042,
+              "selected": 14048167
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 14406542,
+              "selected": 14221750
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 13759250,
+              "selected": 11088416
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 11758292,
+              "selected": 11101458
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 13128917,
+              "selected": 10076000
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 12988291,
+              "selected": 12652542
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 14328292,
+              "selected": 11457958
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 11284792,
+              "selected": 11086292
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 12779208,
+              "selected": 12563375
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 10710417,
+              "selected": 14239583
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 13919625,
+              "selected": 11015000
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 11173959,
+              "selected": 10567916
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 13686541,
+              "selected": 10694583
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 12808458,
+              "selected": 9728625
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 14408166,
+              "selected": 14745125
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 14432375,
+              "selected": 12637917
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 12520375,
+              "selected": 12397125
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 13925375,
+              "selected": 9788625
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 12068000,
+              "selected": 12012833
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 14610791,
+              "selected": 10932917
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 14054500,
+              "selected": 12097500
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          }
+        ],
+        "warmup": {
+          "ns": {
+            "ordinary": 113507208,
+            "selected": 183448375
+          },
+          "order": [
+            "ordinary",
+            "selected"
+          ]
+        }
+      }
+    },
+    "solo5-arm64-spt": {
+      "files": {
+        "artifact": "d9bd8d5c82970aa9048c8dc8a7da6291e1fef16caea46edddced302f9ad9fb05",
+        "decision.json": "ab0e8e18e80bb1910c97fd76164afa9200758d59a188382e7a91d978886bb066",
+        "leaves.json": "5337fe690654d3263349fdc322fe99a0f4aebe4c8434e19957a4f5b0e3221331",
+        "mixed.expected": "8f24e1a4ade355dfdd2a074ec07dc3209dad54f7ea5d8ee64b2168c89cccd038",
+        "mixed.input": "b130de978596d0ca5f6ed95f6dbd625ee82258d30df3038e08ce8dce1d881b66",
+        "ordinary-probe": "e028f268726af874a99a28f53e3772e9fa17b71b900226a62b54bb0589161fc3",
+        "ordinary-stream-main": "e7a5068bf24c02b6e5e6624a9df675667fc7d9eeff966e001b5ae2fd0d4ec478",
+        "ordinary.s": "6a744365f4175c7985fe540ebec882dfd0b9aec7d771236554c1013bb9f6a7fa",
+        "proposal.json": "62be5903eb83659a64f009ff95576f71759ddd04179813e4fc94514c69ff0296",
+        "selected-probe": "25fe74371e7396e86e15d8c42c0c91df3ce68799bcec4f6d77b0dec7a58e433e",
+        "selected-stream-main": "06bd301dd9f81e118209b53d04d01403a007a25106c9ad6edb3062e0cdc98edb",
+        "selected.s": "e297e45da17a614a20c0d80ee6f616f81304bf11218032ed17d1ee9ca69dc7f1"
+      },
+      "times": {
+        "bootstrap95": [
+          0.4927273357440762,
+          0.7973959494532058
+        ],
+        "median": 0.6987071161277401,
+        "samples": [
+          {
+            "ns": {
+              "ordinary": 5019953,
+              "selected": 5342998
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 6165295,
+              "selected": 5174746
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 6603923,
+              "selected": 4633576
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 4985162,
+              "selected": 22522997
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 4694118,
+              "selected": 8157768
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 6390421,
+              "selected": 2867271
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 6721132,
+              "selected": 3017356
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 3898028,
+              "selected": 3303524
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 7813473,
+              "selected": 2833312
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 7898891,
+              "selected": 4442032
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 4294782,
+              "selected": 3244524
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 8828814,
+              "selected": 4350198
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 7043926,
+              "selected": 3001021
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 8910482,
+              "selected": 3307024
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 4979036,
+              "selected": 3793361
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 9248109,
+              "selected": 4814035
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 6335254,
+              "selected": 4407907
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 6939134,
+              "selected": 4284864
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 6040961,
+              "selected": 2900604
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 6359463,
+              "selected": 2735603
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 3786902,
+              "selected": 3341233
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 7618514,
+              "selected": 5520040
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 4720451,
+              "selected": 4058863
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 7464929,
+              "selected": 5658208
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          }
+        ],
+        "warmup": {
+          "ns": {
+            "ordinary": 6377130,
+            "selected": 5451457
+          },
+          "order": [
+            "ordinary",
+            "selected"
+          ]
+        }
+      }
+    }
+  },
+  "cpu": "0",
+  "image": "sha256:2973c75c0af0a7a3d9d960cd66031bbb994089a46b3741b9ce6ca08427902409",
+  "jit": "7cefe322dd52be290864e0b24bee8ff867b68a847878e160d44f8ac2d67f4508",
+  "sources": {
+    "backends/arm64/arguments.shen": "395427a375e4a10158b18fc05e3bedc01ff829bbcfaa9c711cc79c846a76dfab",
+    "backends/arm64/byte-scan.shen": "8bfce10d98f443dff18f7491b95fd121a1553f4887504c0c9dfdcc0319726b3a",
+    "backends/arm64/constants.shen": "1b38eca1cc083d76a4ec51c244f8aa52865e1430a3aeb8dc5ae48c41657c204f",
+    "backends/arm64/emit.shen": "88f40bfe1db81e99f79f09e834909e2afc6da9ecf197c34cca3f5388c8da71ca",
+    "backends/arm64/handler-context.shen": "6892b5e9939cfd65fd4e5bd848eecb8ba5a04387b5b5d703e5e04b556ad7d82c",
+    "backends/arm64/handlers.shen": "088772fcab2ca15a60a21088cf75691e2b2ba3ef83fbedaca8bea706a3c3764b",
+    "backends/arm64/hotpath.shen": "70165134fa94b93d877cd6c6b48b5ee23dc94cdf1855f88cff526ba032fb0ab8",
+    "backends/arm64/managed.shen": "576074d805698e113b4b032616fded65a565936986bba8eeb0fa5cfcbfa20861",
+    "backends/arm64/perceus.shen": "49386f7bb48369e8c792944f1d9ac38281e50060deb386f459cf6be9eb9b0156",
+    "backends/arm64/printer.shen": "fa69da7807b33e0a12b4ae12359932bc2bd735744339f5601ee49ef37ca6206e",
+    "backends/arm64/rc-emit.shen": "ebd4e7c5c637b2cab87f61b440e6763844e08cf4aad7f3a6753d9a998de11efd",
+    "backends/arm64/scalar.shen": "682164ab2f596a1a5046f640eebc408bb1a4d9f865ba3f47e1c785731ac1ddfe",
+    "backends/arm64/tasks.shen": "2d11d75421c5becae6bfb03d998c92c043bf4d04004684a113f739ace63fa7eb",
+    "benchmarks/application-memory.sh": "42104e10a8af034eede2f2cd2dfa3a154fd6f7ac2a0d0c1ed7d7cc9c204dedcf",
+    "benchmarks/framed-log/check-spt.py": "a0cdc3460f9ee7fff87baa43b30ef1014563b1e48ce1f25735761723d19924d9",
+    "benchmarks/framed-log/check.py": "df7ed4508a797cc50c34641df1359c406812f3d8961cad053c6068856c4a02b7",
+    "benchmarks/framed-log/measure.py": "5f4cbeade183552dd643514a09a362c62ad25a36becf7e3b6e48ce32788f1a41",
+    "benchmarks/framed-log/processor.fen": "0ba2f8d3bf77f51d1ea5d4d450c265b0f42b836b9e103767e2e9be3253bd802d",
+    "benchmarks/framed-log/stream-darwin.c": "990fc936ec1cd128dd9dad868be7407a87273d5fc6f7934b7670480b07475875",
+    "benchmarks/framed-log/stream-io.h": "701488010bbe4f7fdb078e7eaafbc761bbd5712ef844a894279c14e7f00bb87c",
+    "benchmarks/framed-log/stream-main.c": "af9351041b865cf9aa7bae260037f0e00a9243a8f50de0f4b89031f6cc6dde4d",
+    "benchmarks/framed-log/stream-spt.c": "d82b93332dc6d085d2c2836c4507d12958326aa8d3c1571eb4794d45abbe1002",
+    "benchmarks/framed-log/stream.fen": "b24e9e605bb78fee1f13256f2a4a7145624e13b4481c43f687f24240cb47cbe7",
+    "benchmarks/optimization/fields/check.mjs": "a5b2bc7600e61533285ef32ef2bcba14c582833e9cfd9a1e91c232f29396c433",
+    "benchmarks/optimization/fields/propose.shen": "aec9a3d690155336deaf543640f61773a8146a110030d5d1a90047929ccf7cdb",
+    "benchmarks/optimization/path/check.mjs": "9de81b8e3700f71b28cd2b110d2f6dca00beb03db0f745d47ab7cadc34a7619d",
+    "benchmarks/optimization/path/link.sh": "2a4a26d090b1786f49df076bf488a45cfc34eacf5f6d08f92e106f47745a0bbe",
+    "benchmarks/optimization/path/probe.c": "eda6c376c13ae4e186dc740047de976ba1d21123d9b052cbd35de4ce874f4580",
+    "benchmarks/optimization/path/propose.shen": "b3d1fba00c75161ad9a4aeead00dd6c9b2c2ce56021b3fae94199a4bf68b50f2",
+    "benchmarks/optimization/path/run.py": "d6471e4b7f2d048c8013327b8b31ca297de03686f3e95c0d771b5970b2b48e57",
+    "benchmarks/optimization/sum/check.mjs": "89df90aa91521211168cda2a5c58c3c7e4fb2cc38dfceb054798a5f6e2b3413d",
+    "benchmarks/optimization/sum/link.sh": "b0f562316a92ceddbc5986cab4d3736258dc9b7fecf3a49c2491445896324112",
+    "benchmarks/optimization/sum/probe.c": "00dc00a4800c196cb7de6ea1774d78b0268b5c5adb6321c0cb574874b9809001",
+    "benchmarks/optimization/sum/propose.shen": "8badd0aa08854eb90555e103d9548b5b873873ae75f8cc09cf4656985b547213",
+    "benchmarks/optimization/sum/run.py": "fa817a2d231cde3da714da23c20892fe1a1a7aa3c00cf289ace2fde7fe2e190b",
+    "frontend/elaborate.shen": "9c4ce70da3cb9289ed7a18d72acee8d78caa98eb7e33a9b4649efc95dded7d27",
+    "frontend/fenrir.sh": "268c15bd1f6f1903805581cb0904b0eb39d9a99f76d5b9c6f97e036c797897fe",
+    "frontend/main.shen": "b0d061dad75d982dc4d2117146832c74436fbe65aab4c6498f0782fae65a32d8",
+    "frontend/reader.shen": "b9da175b9c972ebfd8de2d22cc2c7cf50fc352fde49e6206e634fefe71d7e175",
+    "frontend/validate.mjs": "b03c9fbe6cdfa6c8ac260756241b72fc056f51f867890f7ab10d28f532101f73",
+    "harness/common.shen": "e0052bf16eb9273b652f221592cdeefc6c2054f9bb0be084bf3d882ac240bdca",
+    "harness/emit-arm64.sh": "d661eafd53727ae155ae2c096ec1bdb1d312e8e7b4915c6dd77b579f45760801",
+    "harness/jit.sh": "afee66fdc803519d929dbe91fa1093a64bb0ff14e3b317503b9a815c9d5d211a",
+    "models/tc0/i64.shen": "e8d2bda7edaeb29c20b1f9d01ef54d39bbaa5a36cab6bf9605e7de9f5d933641",
+    "models/tc0/pure-call-machine.shen": "c9a400a03e4f7f24ccd01dba4ab52919be461b11724a0b18e604ebc516be45dc",
+    "models/tc1/handler-machine.shen": "ca52add8cb01872f143254d794e0fbb66f7cfdee87893fbc8f47169ec3f1b807",
+    "runtime/native/heap.c": "65e41ec4d84b81f5e43b5ac3ef3e067eeade8b290f67d08c86cd197442a5f259",
+    "runtime/native/heap.h": "bc9a48ac69a811592299388e0864cd63cb40b39f417888a6275bbe7ea0f9f676",
+    "runtime/native/managed.c": "0b03c7ffaa53beed3f811d5f22ba86bddf37c0989998a20f9b6765ee368a9db0",
+    "runtime/native/task-state.h": "c961cf0188b6030472daf75fde94cce0f6a6fff19d38b0a79e59de4b9aafc832",
+    "spec/native/standalone-v1.json": "45801a5a720975fc14075ca3bf76f66ffa43855c7613b3e361cd185bc23dc815",
+    "tools/aarch64/application-image.mjs": "ba43b5998ef977c416cf23e7e780f43251b3a14ebb89022574bb3261a1920c9b",
+    "tools/aarch64/check-reuse.mjs": "7c01d52900a22c673ec62eaba2bd8c1b0044a32ae09c77e52534f0267e3257ef",
+    "tools/aarch64/check-scan.mjs": "15ca28ff4c71e5e29abdacb5da7193c615d3fbb777f1a1e7fbaad9c6c1479299",
+    "tools/aarch64/native-image.sh": "c9008cc7d8f1ea9e100e1d280e972b857f2218e49e85df7b570f8ec732633331",
+    "tools/aarch64/native-profile.mjs": "dc6e9a7d23e19d2e440f18bab8cbf3a042c6ee6d268c49ece4edb8cec4ba8316",
+    "tools/aarch64/shen-profile.mjs": "9193845559813a33179e737c93851eac51aff7ee4d517e711c82c9c6ef0b1fb2",
+    "tools/tc0/canonical.mjs": "b6dd007121efa752f52bd89042e491c2dc0ba40751c7c2b195bc1aa5342b73e2",
+    "tools/tc0/pure-call-artifact.mjs": "e5c132dc4792739552e5f80ff65be076bb9c3341eaac4ccccd633e1510998578",
+    "tools/tc1/native-profile.mjs": "f5474e8475b03a5fba2cd1647f151a282ba8aa26c1fcc5ea2a6116db87b7d4ba"
+  }
+}
