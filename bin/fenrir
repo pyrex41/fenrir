@@ -5,6 +5,8 @@ solo5_image=${FENRIR_SOLO5_IMAGE:-fenrir-track1-solo5:38e0c348be23-arm64}
 usage() {
     cat <<'HELP'
 fenrir profile
+fenrir synthesize SKETCH -o DIR [--mode inverse|supply|enumerate] [--proposals N] [--fuel N] [--paths N] [--budget N]
+fenrir synthesize SKETCH --replay DIR
 fenrir explain SOURCE [-o BUNDLE] [--profile PROFILE] [--fuel STEPS]
 fenrir explain --replay BUNDLE
 fenrir explore SOURCE [--input I64] [--profile PROFILE] [--fuel N] [--paths N] [--budget N] [-o FILE]
@@ -25,6 +27,12 @@ HELP
 invalid_usage() { usage >&2; exit 2; }
 case ${1:-} in
     --help|-h) usage; exit 0 ;;
+    synthesize)
+        . "$root/harness/jit.sh"
+        FENRIR_SHEN_JIT=$(cd "$jit" && pwd)
+        export FENRIR_SHEN_JIT
+        shift
+        exec node "$root/frontend/synthesize.mjs" "$@" ;;
     explore|compare)
         . "$root/harness/jit.sh"
         export FENRIR_SHEN_JIT="$jit"

@@ -1,0 +1,11 @@
+{
+  "format": "fenrir-sketch/1",
+  "holes": [
+    ["factor", "I64", ["5", "9"]],
+    ["divisor", "I64", ["5", "9"]],
+    ["offset", "I64", ["0", "32"]]
+  ],
+  "program": ["return", ["+", ["/", ["*", "input", "$factor"], "$divisor"], "$offset"]],
+  "cases": [["0", ["32"]], ["100", ["212"]], ["-40", ["-40"]], ["20", ["68"]]],
+  "minimize": []
+}

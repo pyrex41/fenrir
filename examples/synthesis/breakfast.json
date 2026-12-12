@@ -1,0 +1,11 @@
+{
+  "format": "fenrir-sketch/1",
+  "holes": [
+    ["slots", "Capacity", ["1", "2"]],
+    ["copies", "Count", ["1", "2"]],
+    ["launch", "Phase", ["closed", "open"]]
+  ],
+  "program": ["share", "Breakfast", "Doughnut", "Crumbs", "Bandit", "Waffles", "$slots", "$copies", "$launch"],
+  "cases": [["0", ["emit \"Bandit\": Doughnut (task 0)", "emit \"Waffles\": Doughnut (task 0)", "(tuple Doughnut Doughnut)"]]],
+  "minimize": ["slots", "copies"]
+}
