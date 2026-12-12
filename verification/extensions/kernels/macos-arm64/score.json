@@ -1,0 +1,244 @@
+{
+  "kernel_verdict": "meets-threshold",
+  "host_identity": "matched",
+  "prover_input_identity": "matched",
+  "prover_completed_work": "matched",
+  "prover_work_rates": "matched",
+  "router_and_stream_input_identity": "matched",
+  "shared_source_identity": "matched",
+  "target": "macos-arm64",
+  "stream_profile": "mixed",
+  "rows": {
+    "search": {
+      "reference": "rust",
+      "pairs": 20,
+      "median": 0.9086155786708069,
+      "rss_ratio": 0.8134328358208955,
+      "eligible_references": {
+        "nim": {
+          "pairs": 20,
+          "median": 0.44968713720878556,
+          "bootstrap95": [
+            0.41694973684147474,
+            0.49286690823544904
+          ]
+        },
+        "rust": {
+          "pairs": 20,
+          "median": 0.9086155786708069,
+          "bootstrap95": [
+            0.8501389559135699,
+            0.9368917631756247
+          ]
+        },
+        "koka": {
+          "pairs": 20,
+          "median": 0.67950239619575,
+          "bootstrap95": [
+            0.6361857613072371,
+            0.7405629875372886
+          ]
+        },
+        "shen": {
+          "pairs": 20,
+          "median": 0.4861538833580668,
+          "bootstrap95": [
+            0.45973875590891355,
+            0.5032754394841971
+          ]
+        }
+      },
+      "memory": {
+        "pairs": 20,
+        "ratio": 0.8134328358208955,
+        "bootstrap95": [
+          0.8134328358208955,
+          0.8195488721804511
+        ],
+        "verdict": "meets-threshold"
+      },
+      "elapsed_bootstrap95": [
+        0.8501389559135699,
+        0.9368917631756247
+      ],
+      "elapsed_verdict": "meets-threshold"
+    },
+    "check": {
+      "reference": "rust",
+      "pairs": 20,
+      "median": 0.8117591402260357,
+      "rss_ratio": 0.8244274809160306,
+      "eligible_references": {
+        "nim": {
+          "pairs": 20,
+          "median": 0.4273887670676794,
+          "bootstrap95": [
+            0.39284176897619305,
+            0.46633796229124236
+          ]
+        },
+        "rust": {
+          "pairs": 20,
+          "median": 0.8117591402260357,
+          "bootstrap95": [
+            0.6758102120842935,
+            0.8978336086718295
+          ]
+        },
+        "koka": {
+          "pairs": 20,
+          "median": 0.6979936156769037,
+          "bootstrap95": [
+            0.6829529889256991,
+            0.7587432239663711
+          ]
+        },
+        "shen": {
+          "pairs": 20,
+          "median": 0.39161722505272306,
+          "bootstrap95": [
+            0.36683164289721326,
+            0.39815171830962964
+          ]
+        }
+      },
+      "memory": {
+        "pairs": 20,
+        "ratio": 0.8244274809160306,
+        "bootstrap95": [
+          0.8244274809160306,
+          0.8244274809160306
+        ],
+        "verdict": "meets-threshold"
+      },
+      "elapsed_bootstrap95": [
+        0.6758102120842935,
+        0.8978336086718295
+      ],
+      "elapsed_verdict": "meets-threshold"
+    },
+    "router": {
+      "reference": "rust",
+      "pairs": 15,
+      "median": 1.1804057236925414,
+      "rss_ratio": 0.9083333333333333,
+      "eligible_references": {
+        "nim": {
+          "pairs": 15,
+          "median": 0.21346322173784088,
+          "bootstrap95": [
+            0.20583682686417357,
+            0.25566687551207284
+          ]
+        },
+        "rust": {
+          "pairs": 15,
+          "median": 1.1804057236925414,
+          "bootstrap95": [
+            1.0338039849180423,
+            1.3698351884078641
+          ]
+        },
+        "koka": {
+          "pairs": 15,
+          "median": 0.1927279133722929,
+          "bootstrap95": [
+            0.16718114468332365,
+            0.1995204658331906
+          ]
+        }
+      },
+      "memory": {
+        "pairs": 15,
+        "ratio": 0.9083333333333333,
+        "bootstrap95": [
+          0.9083333333333333,
+          0.9083333333333333
+        ],
+        "verdict": "meets-threshold"
+      },
+      "elapsed_bootstrap95": [
+        1.0338039849180423,
+        1.3698351884078641
+      ],
+      "elapsed_verdict": "meets-threshold"
+    },
+    "stream": {
+      "reference": "rust",
+      "pairs": 80,
+      "median": 1.9120267181094466,
+      "rss_ratio": 0.925,
+      "eligible_references": {
+        "nim": {
+          "pairs": 80,
+          "median": 1.8075228046501324,
+          "bootstrap95": [
+            1.759373490883574,
+            1.8636433192328266
+          ]
+        },
+        "rust": {
+          "pairs": 80,
+          "median": 1.9120267181094466,
+          "bootstrap95": [
+            1.810502315401244,
+            1.971578601309741
+          ]
+        },
+        "koka": {
+          "pairs": 80,
+          "median": 0.4988909832747709,
+          "bootstrap95": [
+            0.4882418601131354,
+            0.5099489217199419
+          ]
+        },
+        "shen": {
+          "pairs": 80,
+          "median": 0.3668902299463053,
+          "bootstrap95": [
+            0.3541478867667769,
+            0.37494340677018173
+          ]
+        }
+      },
+      "memory": {
+        "pairs": 80,
+        "ratio": 0.925,
+        "bootstrap95": [
+          0.925,
+          0.925
+        ],
+        "verdict": "meets-threshold"
+      },
+      "elapsed_bootstrap95": [
+        1.810502315401244,
+        1.971578601309741
+      ],
+      "elapsed_verdict": "meets-threshold"
+    }
+  },
+  "elapsed_ratio_geomean": 1.1358818428598,
+  "bootstrap95": [
+    1.0773116893003232,
+    1.191241075934667
+  ],
+  "bootstrap_seed": 1147,
+  "geomean_verdict": "meets-threshold",
+  "elapsed_verdict": "meets-threshold",
+  "elapsed_point_estimates_within_gates": true,
+  "reports": {
+    "prover": {
+      "path": "prover/report.json",
+      "sha256": "b299d05e280dabe412f05444bd8b5c113e8f3123cf8037b67c717f609b491546"
+    },
+    "router": {
+      "path": "router/report.json",
+      "sha256": "59e642ed2a8570e9a8ad31830627befe3583c3141aa6a642a6968884ddfcbd09"
+    },
+    "stream": {
+      "path": "stream/report.json",
+      "sha256": "ad29cf90508cf70efb3bf5e3fc822841f2d5d2cd0c0d0b369edf730ab46542de"
+    }
+  }
+}
