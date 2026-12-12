@@ -1,0 +1,11 @@
+(define digit {(Tuple I64 I64 I64) --> Bool}
+  c a b -> (if (< c a) false (<= c b)))
+
+(define field-end {(Tuple Bytes I64) --> I64}
+  buf i -> (if (= i (bytes-length buf)) -1
+    (let c (bytes-index buf i)
+      (if (= c 44) i
+        (if (digit c 48 57) (field-end buf (+ i 1)) -1)))))
+
+(define main {I64 --> I64}
+  start -> (field-end "1234567890123456," start))

@@ -25,7 +25,9 @@ SHEN_PATHS = [p for p in SHARED_PATHS if p not in {
 }] + ["tools/aarch64/native-image.sh", "tools/aarch64/application-image.mjs", "tools/aarch64/shen-profile.mjs", "harness/emit-arm64.sh",
       "backends/arm64/emit.shen", "backends/arm64/scalar.shen", "backends/arm64/managed.shen",
       "backends/arm64/printer.shen", "backends/arm64/handler-context.shen",
-      "backends/arm64/handlers.shen", "backends/arm64/tasks.shen", "backends/arm64/arguments.shen", "backends/arm64/constants.shen", "backends/arm64/byte-scan.shen"]
+      "backends/arm64/handlers.shen", "backends/arm64/tasks.shen", "backends/arm64/arguments.shen", "backends/arm64/constants.shen", "backends/arm64/byte-scan.shen",
+      "tools/aarch64/check-scan.mjs", "backends/arm64/perceus.shen", "backends/arm64/hotpath.shen",
+      "backends/arm64/rc-emit.shen"]
 
 
 def shared_inputs():

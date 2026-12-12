@@ -18,7 +18,10 @@
   [Input Output Entry Exports Operations Profile Kind] ->
     (arm.compile-file [Input Output Entry Exports Operations Profile Kind "rc"])
   [Input Output Entry Exports Operations Profile Kind Memory] ->
-    (let Artifact (json.parse (read-file-as-string Input) [[byte-limit 16777216]])
+    (arm.compile-file [Input Output Entry Exports Operations Profile Kind Memory ""])
+  [Input Output Entry Exports Operations Profile Kind Memory Proposals] ->
+    (let ScanPath (set scan.*output* Proposals)
+         Artifact (json.parse (read-file-as-string Input) [[byte-limit 16777216]])
          Descriptor (json.parse (read-file-as-string Profile) [])
          Limits (set arm.*limits* (arm.field "limits" Descriptor))
          ImageKind (set arm.*image-kind* (intern Kind))

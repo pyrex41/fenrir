@@ -1469,7 +1469,7 @@
                                       "add sp, sp, #64" "ldp x29, x30, [sp], #16" "ret"]))
                       (arm.line "ldp x29, x30, [sp], #16"))
                   (arm.line (make-string "Ldirect~A:" Id))))
-          (scan.fast (scan.match F Shape) Id)
+          (if (and (cons? BorrowFlags) (hd BorrowFlags)) (scan.propose F Shape) skip)
           (rc.frame (value mg.*peak*) (value mg.*word-peak*) (value rc.*reg-peak*) IsLambda)
           (if UseTrmc (rc.access "str" "xzr" (value rc.*trmc-hole*)) skip)
           (if (= Guarded none)

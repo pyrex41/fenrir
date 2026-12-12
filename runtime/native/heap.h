@@ -22,7 +22,7 @@ typedef struct fen_object {
 } fen_object;
 
 enum { FEN_IMAGE_OBJECT = 2 };
-_Static_assert(sizeof(fen_object) == 72 &&
+_Static_assert(sizeof(fen_object) == 72 && sizeof(fen_tag_t) == 2 &&
                offsetof(fen_object, rc) == 0 &&
                offsetof(fen_object, tag) == 4 &&
                offsetof(fen_object, pointer_mask) == 6 &&
@@ -57,7 +57,8 @@ typedef struct fen_object {
 } fen_object;
 
 enum { FEN_IMAGE_OBJECT = 2 };
-_Static_assert(sizeof(fen_object) == 80 && offsetof(fen_object, tag) == 72 &&
+_Static_assert(sizeof(fen_object) == 80 && sizeof(fen_tag_t) == 4 &&
+               offsetof(fen_object, fields) == 0 && offsetof(fen_object, tag) == 72 &&
                offsetof(fen_object, live) == 77, "ARM64 literal object layout");
 #endif
 

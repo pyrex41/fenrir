@@ -54,9 +54,10 @@
 
 (define scan.match
   F [[[B "Bytes"] [I "I64"]]
-      ["if" _ ["prim" _ "eq" ["var" _ I] ["prim" _ "bytes_length" ["var" _ B]]]
-              ["int" _ "-1"] ["let" _ V ["prim" _ "bytes_index" ["var" _ B] ["var" _ I]] E]]] ->
-    (scan.table 0 V E (arm.field "name" F) B I [])
+      ["if" Guard ["prim" _ "eq" ["var" _ I] ["prim" _ "bytes_length" ["var" _ B]]]
+              ["int" _ "-1"] ["let" Bind V ["prim" Read "bytes_index" ["var" _ B] ["var" _ I]] E]]] ->
+    (let Table (scan.table 0 V E (arm.field "name" F) B I [])
+      (if (= Table []) [] [B I Guard Bind Read V Table]))
   _ _ -> [])
 
 (define scan.range
@@ -65,11 +66,29 @@
     (scan.range Rest (+ I 1) Start (if (> (- I Start) (- Hi Lo)) [Start I] [Lo Hi]))
   [_ | Rest] I _ Best -> (scan.range Rest (+ I 1) (+ I 1) Best))
 
-(define scan.fast
+\\ No prefix or table enters the ordinary assembly stream. Buffer proposed
+\\ instructions as data for the separate translation validator.
+(define scan.propose
+  _ _ -> skip where (= (value scan.*output*) "")
+  F Shape -> (scan.capture (scan.match F Shape) (arm.field "id" F)))
+
+(define scan.capture
   [] _ -> skip
-  Table Id ->
-    (let Label (cn "LscanTable" Id) Range (scan.range Table 0 0 [0 -1])
-      (do (set mg.*scan-data* [[Label Table] | (value mg.*scan-data*)])
+  [B I Guard Bind Read V Table] Id ->
+    (let Range (scan.range Table 0 0 [0 -1])
+         Previous (value arm.*buffer*)
+         Start (set arm.*buffer* [])
+         Code (scan.prefix (cn "LscanTable" Id) Range)
+         Lines (reverse (value arm.*buffer*))
+         Restored (set arm.*buffer* Previous)
+         Plan [object ["id" Id] ["buf" B] ["i" I] ["guardId" Guard] ["letId" Bind]
+                      ["indexId" Read] ["byteBinder" V] ["table" (map (function str) Table)]
+                      ["range" (map (function str) Range)] ["prefix" Lines]]
+      (set mg.*scan-data* [Plan | (value mg.*scan-data*)])))
+
+(define scan.prefix
+  Label Range ->
+      (do
           (if (rc.enabled?)
               (arm.lines ["ldrh w3, [x8, #4]" "mov w4, #0xffff" "cmp w3, w4" "b.ne 9f" "ldr x4, [x8, #8]"
                           "cmp x9, x4" "b.hi 9f" "add x2, x8, #72"])
@@ -85,7 +104,9 @@
                         "cbz w5, 7f" "add x9, x9, #16" "b 6b" "7:"]))
           (arm.lines ["cmp x9, x4" "b.eq 8f" "ldrb w5, [x2, x9]" "ldrb w5, [x0, x5]"
                       "cbz w5, 8f" "cmp w5, #1" "b.eq 7f" "add x9, x9, #1" "b 6b" "8:"
-                      "mov x9, #-1" "7:" "mov x0, x9" "mov x1, #0" "ret" "9:"]))))
+                      "mov x9, #-1" "7:" "mov x0, x9" "mov x1, #0" "ret" "9:"])))
 
-(define scan.data
-  [Label Table] -> (do (arm.line (cn Label ":")) (map (/. N (arm.line (make-string ".byte ~A" N))) Table)))
+(define scan.save
+  [] -> skip
+  Plans -> (write-to-file (value scan.*output*)
+            (json.stringify (reverse Plans) [[byte-limit 1048576]])))
