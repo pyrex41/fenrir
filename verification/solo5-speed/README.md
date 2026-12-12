@@ -233,3 +233,17 @@ The shared Mac had a load average of 37.68 at the Solo5 start. A separate local 
 To separate pair noise from compiler changes, [the control](../../benchmarks/attribution/placement.py) runs the exact C search and checker binaries against themselves. Each pair uses a fresh container, the stock tender, the original guest clock, 5,000 rounds and checked counts. It tests logical CPU 0, CPU 1, the midpoint and the last CPU. Every shuffled block covers all placements and both kernels. After one warmup block the next 12 blocks give 24 pairs per CPU.
 
 Before observing any results, the selection rule is the smallest 75th percentile of slower / faster C time within pairs. Ties use the median and then CPU number. The rule never reads Fenrir timings. The result is diagnostic. Qualification must run an entire fresh campaign using the existing `FENRIR_BENCH_CPU` control with one fixed CPU for all Solo5 rows. Retain every earlier score and every sample. The scorecard, references, round counts and thresholds stay fixed.
+
+### Repeat and required-pass verification
+
+The repeat at a starting load of 38.36 gave **undetermined** on [Solo5](kernels/929a883-2/solo5-arm64-spt/score.json) at 1.292× (1.161–1.518). Search and checking upper bounds reached 2.428× and 2.038×. The [Mac repeat](kernels/929a883-2/macos-arm64/score.json) passed at 0.733× (0.647–0.798). Both runs used guest CPU 0. Removing other Fenrir work during measurement was insufficient.
+
+[Mandatory selection](../../tests/optimization/installed-kernels.py) rebuilt all eight kernels through the installed tools in required mode and matched the repeat. Both router assemblies, both Solo5 prover assemblies, the Solo5 stream guest, both Mac prover executables and the Mac stream executable were byte-identical. The Mac stream driver omits the executable digest, so only the local rebuild could compare that last binary. The [replay](../../tests/optimization/replay-installed-kernels.py) reruns all eight validators on the [code bundles](installed/code.tar.gz), checks their [digests](installed/report.json), and compares the seven available identities to the installed reports. It does not repeat linking or execution.
+
+The [installed HTTP smoke test](../../tests/optimization/installed-http.sh) passed exact response bytes, pipelining, fragmented writes, malformed requests, abandoned requests, slow readers and concurrent clients on macOS and through the Solo5 guest devices under RC and GC. The Rust service passed the same corpus. These checks cover correctness. Service throughput and p99 still require separate measurements.
+
+```sh
+"$package/bin/fenrir-toolchain" python3 tests/optimization/installed-kernels.py "$work" build/required
+sh tests/optimization/installed-http.sh "$package" build/wire
+"$package/bin/fenrir-toolchain" python3 tests/optimization/replay-installed-kernels.py
+```
