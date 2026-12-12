@@ -377,7 +377,7 @@ function main(dir) {
 
 try { scratch(main); }
 catch (e) {
-  const unknown = e.code==='ETIMEDOUT'||/UNKNOWN|node limit|at most \d+ (functions|datatypes)|exceeds.*limit/i.test(e.message);
+  const unknown = e.code==='ETIMEDOUT'||/\bUNKNOWN\b/.test(e.message)||/node limit|at most \d+ (functions|datatypes)|exceeds.*limit/i.test(e.message);
   console.error(unknown?'UNKNOWN':'Module rejected',e.message.slice(-1300));
   process.exitCode=unknown?4:1;
 }
