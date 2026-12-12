@@ -1,0 +1,8 @@
+macos-arm64 rc ordinary large summary SHA-256 f7777f4c6cc75d5d623aea157d54aea3aa6b4a403dc22ccfb94351ca0a44ebc5
+macos-arm64 rc selected large summary SHA-256 f7777f4c6cc75d5d623aea157d54aea3aa6b4a403dc22ccfb94351ca0a44ebc5
+macos-arm64 gc ordinary large summary SHA-256 f7777f4c6cc75d5d623aea157d54aea3aa6b4a403dc22ccfb94351ca0a44ebc5
+macos-arm64 gc selected large summary SHA-256 f7777f4c6cc75d5d623aea157d54aea3aa6b4a403dc22ccfb94351ca0a44ebc5
+solo5-arm64-spt rc ordinary Solo5 block stream passed 24 cases
+solo5-arm64-spt rc selected Solo5 block stream passed 24 cases
+solo5-arm64-spt gc ordinary Solo5 block stream passed 24 cases
+solo5-arm64-spt gc selected Solo5 block stream passed 24 cases

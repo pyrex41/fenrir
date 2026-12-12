@@ -1,8 +1,13 @@
 """Replay recorded scorecards. No native execution or new timing samples."""
+import argparse
 import gzip
 import io
 import json
+import os
 from pathlib import Path
+import random
+import runpy
+import statistics
 import subprocess
 import sys
 import tarfile
@@ -45,7 +50,80 @@ def score(target, work):
     print(target, got["kernel_verdict"], got["elapsed_ratio_geomean"], flush=True)
 
 
+def ratios(row):
+    pairs = [row["warmup"], *row["samples"]]
+    if len(pairs) != 25:
+        raise ValueError("expected warmup and 24 samples")
+    results = []
+    for i, pair in enumerate(pairs):
+        names = ["ordinary", "selected"]
+        if i % 2:
+            names.reverse()
+        times = pair["ns"]
+        if (pair["order"] != names or set(times) != set(names)
+                or not all(type(t) is int and t > 0 for t in times.values())):
+            raise ValueError("bad order or sample")
+        if i:
+            results.append(times["selected"] / times["ordinary"])
+    rng = random.Random(1147)
+    draws = sorted(statistics.median(rng.choices(results, k=24)) for _ in range(10000))
+    if row["median"] != statistics.median(results) or row["bootstrap95"] != [draws[249], draws[9749]]:
+        raise ValueError("wrong interval or median")
+
+
+def sums(work):
+    src = HERE / "sum"
+    bench = ROOT / "benchmarks/optimization/sum"
+    api = runpy.run_path(str(bench / "run.py"))
+    sha = api["sha"]
+    checks = json.loads((src / "checks.json").read_bytes())
+    stamp = checks["stamp"]
+    times = json.loads((src / "times.json").read_bytes())
+    if (times["sha256"] != sha(src / "checks.json") or stamp["sources"] != api["inputs"]()
+            or stamp["jit"] != sha(api["JIT"] / "bin/shen-jit")):
+        raise ValueError("changed benchmark inputs")
+    files = ("artifact.json", "proposal.json", "ordinary.s", "selected.s", "decision.json")
+    keys = {f"{t}/{m}" for t in TARGETS for m in ("rc", "gc")}
+    if keys != set(checks["checks"]) or keys != set(times["samples"]):
+        raise ValueError("configuration mismatch")
+    unpack(src / "bundles.tar.gz", work, [f"{k}/{n}" for k in keys for n in files])
+    for key in sorted(keys):
+        d = work / key
+        target, memory = key.split("/")
+        sample = times["samples"][key]
+        hashes = checks["checks"][key]["files"]
+        if set(sample) != {"mixed", "wide"}:
+            raise ValueError("missing workload")
+        for profile, row in sample.items():
+            ratios(row)
+            api["workload"](d, profile)
+        for path in d.iterdir():
+            if sha(path) != hashes[path.name]:
+                raise ValueError(f"content mismatch for {path}")
+        decision = json.loads((d / "decision.json").read_bytes())
+        if [decision[k] for k in ("target", "memory", "mode", "verdict")] != [
+                target, memory, "required", "checked"]:
+            raise ValueError("unexpected decision")
+        env = dict(os.environ, FENRIR_MEMORY=memory, FENRIR_SCAN="ordinary", FENRIR_REUSE="legacy",
+                   FENRIR_NATIVE_BUILD="1", FENRIR_NATIVE_BACKEND="shen", FENRIR_REQUIRE_SHEN_TYPING="1",
+                   FENRIR_RC_CHECK="0")
+        run = api["command"]
+        run("sh", ROOT / "frontend/fenrir.sh", "emit", "stream.fen", d / "fresh.json",
+            cwd=api["STREAM"], env=env)
+        run("sh", "harness/emit-arm64.sh", target, d / "fresh.json", d / "fresh.s",
+            "--application", json.dumps(api["EXPORTS"]), env=env)
+        if sha(d / "fresh.json") != hashes["artifact.json"] or sha(d / "fresh.s") != hashes["ordinary.s"]:
+            raise ValueError(f"ordinary lowering changed on {key}")
+        run("node", bench / "check.mjs", "replay", d)
+        print(key, "checked byte sum and both paired intervals", flush=True)
+
+
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--sums", action="store_true", help="also regenerate ordinary ARM64 with locked Shen")
+    args = parser.parse_args()
     with tempfile.TemporaryDirectory() as temp:
         for target in TARGETS:
             score(target, Path(temp) / target)
+        if args.sums:
+            sums(Path(temp) / "sum")

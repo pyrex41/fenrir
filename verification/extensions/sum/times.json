@@ -1,0 +1,2085 @@
+{
+  "samples": {
+    "macos-arm64/gc": {
+      "mixed": {
+        "bootstrap95": [
+          0.7481416383501149,
+          0.7982363734950958
+        ],
+        "median": 0.7770696789211733,
+        "samples": [
+          {
+            "ns": {
+              "ordinary": 13258375,
+              "selected": 9541833
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 13128666,
+              "selected": 9768625
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 12594125,
+              "selected": 9010583
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 12522916,
+              "selected": 9648416
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 12081583,
+              "selected": 9643959
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 12784916,
+              "selected": 10018291
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 14933292,
+              "selected": 11165375
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 12970625,
+              "selected": 10054959
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 13359584,
+              "selected": 10471041
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 13524959,
+              "selected": 10500125
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 13629042,
+              "selected": 10942000
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 13310875,
+              "selected": 11279916
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 12627209,
+              "selected": 11680250
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 13380750,
+              "selected": 9677292
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 13121458,
+              "selected": 10205708
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 13503292,
+              "selected": 10102375
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 12847167,
+              "selected": 10069083
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 12988750,
+              "selected": 10441334
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 13395625,
+              "selected": 10288084
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 13527625,
+              "selected": 11911292
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 13170291,
+              "selected": 9706167
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 12919459,
+              "selected": 19315291
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 13227334,
+              "selected": 9867792
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 12622083,
+              "selected": 10259583
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          }
+        ],
+        "warmup": {
+          "ns": {
+            "ordinary": 12568292,
+            "selected": 11390166
+          },
+          "order": [
+            "ordinary",
+            "selected"
+          ]
+        }
+      },
+      "wide": {
+        "bootstrap95": [
+          1.0073458328314653,
+          1.1485675814678478
+        ],
+        "median": 1.0607737338253165,
+        "samples": [
+          {
+            "ns": {
+              "ordinary": 6178959,
+              "selected": 7079042
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 8576291,
+              "selected": 8639291
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 7535291,
+              "selected": 7825958
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 7717958,
+              "selected": 8212750
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 7985000,
+              "selected": 9994542
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 5974375,
+              "selected": 8292375
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 6182250,
+              "selected": 7844667
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 5939834,
+              "selected": 7174417
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 6229416,
+              "selected": 8193541
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 7819500,
+              "selected": 8217417
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 7579875,
+              "selected": 8015250
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 6854125,
+              "selected": 7187417
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 9325792,
+              "selected": 7804542
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 7690709,
+              "selected": 6723500
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 7759583,
+              "selected": 6942334
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 6078042,
+              "selected": 6981042
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 6256541,
+              "selected": 7860709
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 7553334,
+              "selected": 7330917
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 8110208,
+              "selected": 8971084
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 5902125,
+              "selected": 8469541
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 7479125,
+              "selected": 6980500
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 10108500,
+              "selected": 7428875
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 7605500,
+              "selected": 8235792
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 10640125,
+              "selected": 8506542
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          }
+        ],
+        "warmup": {
+          "ns": {
+            "ordinary": 10135917,
+            "selected": 7483083
+          },
+          "order": [
+            "ordinary",
+            "selected"
+          ]
+        }
+      }
+    },
+    "macos-arm64/rc": {
+      "mixed": {
+        "bootstrap95": [
+          0.8694041788693919,
+          1.0015831164775684
+        ],
+        "median": 0.9450215764957295,
+        "samples": [
+          {
+            "ns": {
+              "ordinary": 9135000,
+              "selected": 10222000
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 8857584,
+              "selected": 8474708
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 11640292,
+              "selected": 10194083
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 11444041,
+              "selected": 9835584
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 10158250,
+              "selected": 8831625
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 9607000,
+              "selected": 9622209
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 13282291,
+              "selected": 9690500
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 11405167,
+              "selected": 9265500
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 8877917,
+              "selected": 9711917
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 8665709,
+              "selected": 8151750
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 11501041,
+              "selected": 8402958
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 9546500,
+              "selected": 8441041
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 9913375,
+              "selected": 7564042
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 9694417,
+              "selected": 10156167
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 8442417,
+              "selected": 7773417
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 8295084,
+              "selected": 9639584
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 9199375,
+              "selected": 6773792
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 8309708,
+              "selected": 8853167
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 7389333,
+              "selected": 7015083
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 11297166,
+              "selected": 7881500
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 7508875,
+              "selected": 7393542
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 7527417,
+              "selected": 7691750
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 7942125,
+              "selected": 7982625
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 7627834,
+              "selected": 7572083
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          }
+        ],
+        "warmup": {
+          "ns": {
+            "ordinary": 12375334,
+            "selected": 13234000
+          },
+          "order": [
+            "ordinary",
+            "selected"
+          ]
+        }
+      },
+      "wide": {
+        "bootstrap95": [
+          1.0058028041199691,
+          1.145890961030781
+        ],
+        "median": 1.0840190240199417,
+        "samples": [
+          {
+            "ns": {
+              "ordinary": 7736041,
+              "selected": 7283750
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 7445792,
+              "selected": 9330667
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 7353958,
+              "selected": 8426834
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 8476042,
+              "selected": 7047375
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 14413875,
+              "selected": 9797625
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 9920917,
+              "selected": 10860416
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 8808667,
+              "selected": 9384083
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 8299333,
+              "selected": 10176375
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 9695834,
+              "selected": 14054291
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 8264625,
+              "selected": 8312583
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 11244416,
+              "selected": 12347250
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 8462959,
+              "selected": 11316375
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 9365250,
+              "selected": 9058958
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 7951250,
+              "selected": 8333625
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 8725500,
+              "selected": 6961166
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 6141666,
+              "selected": 6899375
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 6911375,
+              "selected": 7418250
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 6118167,
+              "selected": 7021208
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 8221334,
+              "selected": 7428750
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 8179000,
+              "selected": 7426084
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 6301584,
+              "selected": 7227584
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 6541125,
+              "selected": 9478167
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 7120791,
+              "selected": 7241458
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 6738250,
+              "selected": 7659666
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          }
+        ],
+        "warmup": {
+          "ns": {
+            "ordinary": 6337334,
+            "selected": 7479875
+          },
+          "order": [
+            "ordinary",
+            "selected"
+          ]
+        }
+      }
+    },
+    "solo5-arm64-spt/gc": {
+      "mixed": {
+        "bootstrap95": [
+          0.6497386856178059,
+          0.6812640655334886
+        ],
+        "median": 0.6663218946827685,
+        "samples": [
+          {
+            "ns": {
+              "ordinary": 9380521,
+              "selected": 6026291
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 9399730,
+              "selected": 6285584
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 9992275,
+              "selected": 6800296
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 10875406,
+              "selected": 7066172
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 9795191,
+              "selected": 6840171
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 9887775,
+              "selected": 6039998
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 8757851,
+              "selected": 6018040
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 9313562,
+              "selected": 6129166
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 9549231,
+              "selected": 6087624
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 9204354,
+              "selected": 6337584
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 9583939,
+              "selected": 6086166
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 8930518,
+              "selected": 6084041
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 9187520,
+              "selected": 6155916
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 9474313,
+              "selected": 6385210
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 9264478,
+              "selected": 6439668
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 9476814,
+              "selected": 6046832
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 9372104,
+              "selected": 6472794
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 9664273,
+              "selected": 6336084
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 9508188,
+              "selected": 6312918
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 9680273,
+              "selected": 6413918
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 9132936,
+              "selected": 6265917
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 9481855,
+              "selected": 6090083
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 9671940,
+              "selected": 6234250
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 9456396,
+              "selected": 6529377
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          }
+        ],
+        "warmup": {
+          "ns": {
+            "ordinary": 11443118,
+            "selected": 7802719
+          },
+          "order": [
+            "ordinary",
+            "selected"
+          ]
+        }
+      },
+      "wide": {
+        "bootstrap95": [
+          0.12557779767156343,
+          0.15643475881823132
+        ],
+        "median": 0.13917461091376737,
+        "samples": [
+          {
+            "ns": {
+              "ordinary": 3511357,
+              "selected": 452378
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 3764400,
+              "selected": 434711
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 4631572,
+              "selected": 521504
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 3650108,
+              "selected": 561671
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 3379981,
+              "selected": 648379
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 3540399,
+              "selected": 459503
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 3874610,
+              "selected": 476628
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 4525322,
+              "selected": 726296
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 3954818,
+              "selected": 618671
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 3997193,
+              "selected": 612004
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 4022611,
+              "selected": 703713
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 5421119,
+              "selected": 706630
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 5560246,
+              "selected": 693963
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 3773358,
+              "selected": 558463
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 3710358,
+              "selected": 481462
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 4388821,
+              "selected": 773089
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 3705233,
+              "selected": 465295
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 4089944,
+              "selected": 447086
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 3796234,
+              "selected": 578963
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 4097111,
+              "selected": 482170
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 4227070,
+              "selected": 688338
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 4556864,
+              "selected": 766464
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 4921116,
+              "selected": 612546
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 6370001,
+              "selected": 1128591
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          }
+        ],
+        "warmup": {
+          "ns": {
+            "ordinary": 3526440,
+            "selected": 433837
+          },
+          "order": [
+            "ordinary",
+            "selected"
+          ]
+        }
+      }
+    },
+    "solo5-arm64-spt/rc": {
+      "mixed": {
+        "bootstrap95": [
+          0.7305317603491075,
+          0.786201548049733
+        ],
+        "median": 0.7642560138424851,
+        "samples": [
+          {
+            "ns": {
+              "ordinary": 8855601,
+              "selected": 4484947
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 4634572,
+              "selected": 2871436
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 5589287,
+              "selected": 2857561
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 5131743,
+              "selected": 2952104
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 3853734,
+              "selected": 2827144
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 3916485,
+              "selected": 3670233
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 3750316,
+              "selected": 3062146
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 3856776,
+              "selected": 2936145
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 3730650,
+              "selected": 2941895
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 3779441,
+              "selected": 2953395
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 6932005,
+              "selected": 3253814
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 4218987,
+              "selected": 3082104
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 5069659,
+              "selected": 5012826
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 8609933,
+              "selected": 6529336
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 4356779,
+              "selected": 5002242
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 6737254,
+              "selected": 5302577
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 4061569,
+              "selected": 2833311
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 4774782,
+              "selected": 3753941
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 4257029,
+              "selected": 3506940
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 3694275,
+              "selected": 2834310
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 4164278,
+              "selected": 3023437
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 3881734,
+              "selected": 2990145
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 3731233,
+              "selected": 2922186
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 3714109,
+              "selected": 2803477
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          }
+        ],
+        "warmup": {
+          "ns": {
+            "ordinary": 4491738,
+            "selected": 3896401
+          },
+          "order": [
+            "ordinary",
+            "selected"
+          ]
+        }
+      },
+      "wide": {
+        "bootstrap95": [
+          0.1688065224198494,
+          0.22526542820809806
+        ],
+        "median": 0.20077574766811762,
+        "samples": [
+          {
+            "ns": {
+              "ordinary": 3583857,
+              "selected": 586004
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 3084313,
+              "selected": 628879
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 3068438,
+              "selected": 691213
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 2329057,
+              "selected": 704671
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 3059645,
+              "selected": 695088
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 3245230,
+              "selected": 706463
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 2663393,
+              "selected": 649379
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 3293189,
+              "selected": 850464
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 2516808,
+              "selected": 497461
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 2647310,
+              "selected": 429753
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 2333016,
+              "selected": 514045
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 4610656,
+              "selected": 610087
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 4075569,
+              "selected": 515503
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 2596309,
+              "selected": 684796
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 3459398,
+              "selected": 431462
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 3567774,
+              "selected": 677963
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 3726109,
+              "selected": 426919
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 3389356,
+              "selected": 774838
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 3080813,
+              "selected": 652046
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 3298189,
+              "selected": 646129
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 2996895,
+              "selected": 675254
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 2580392,
+              "selected": 435587
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 3132188,
+              "selected": 446669
+            },
+            "order": [
+              "selected",
+              "ordinary"
+            ]
+          },
+          {
+            "ns": {
+              "ordinary": 2470724,
+              "selected": 434211
+            },
+            "order": [
+              "ordinary",
+              "selected"
+            ]
+          }
+        ],
+        "warmup": {
+          "ns": {
+            "ordinary": 2585850,
+            "selected": 460837
+          },
+          "order": [
+            "ordinary",
+            "selected"
+          ]
+        }
+      }
+    }
+  },
+  "sha256": "5c0356048f18cb73c4c20127ae82b965a1884fc8f3f4794ccecb0bd5c6517dbb"
+}
