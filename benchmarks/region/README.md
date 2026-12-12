@@ -1,0 +1,7 @@
+# Experimental scalar return regions
+
+This is an isolated compiler experiment. The installed compiler never loads this script. Do not use its generated assembly for applications or claim translation validation. The pass still needs independent reconstruction, rejection controls and resource analysis.
+
+For an effect-free fragment with I64 entry and result, lower the original validated expression tree directly in Shen. Nothing allocated by a call returning a scalar can escape through that scalar. Pass fields in registers, preserve the live caller values around non-tail calls and rewind the bump pointer on a scalar return. A tail transfer first resolves parallel copies, including cycles. A constructor holds the runtime's tag, pointer mask and size class. No mutable values, escaped closures, effectful calls or external arguments are supported.
+
+The entry saves the original input and registers. A checked arithmetic trap, a failed index, a full arena or an internal depth guard abandons the whole computation and transfers to ordinary lowering with its original input. This requires purity of every reachable operation. No result pointer crosses the boundary. The scratch area uses 3,840 bytes, plus 96 bytes of saved registers, below the 4,080-byte managed frame limit. Nested internal calls also use stack for live registers. The guard on those calls is separate from the managed frame limit. A full proof of stack and heap sufficiency is open.
