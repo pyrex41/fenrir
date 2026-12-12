@@ -1,0 +1,7 @@
+(datatype Counter (Count I64))
+
+(define bump {Counter --> Counter}
+  counter -> (match counter ((Count n) -> (Count (+ n 1)))))
+
+(define main {I64 --> I64}
+  input -> (match (bump (Count input)) ((Count value) -> value)))
