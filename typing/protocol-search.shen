@@ -1,0 +1,54 @@
+\\ Untrusted sequent search for library rules. Rule bodies are quoted data,
+\\ with no eval and no user-defined Shen predicates. The source checker
+\\ independently reconstructs every ground premise and checks each proof.
+(set pr.*rules* [])
+
+(datatype fenrir-protocol
+  if (< (tc0.i64.small X) (tc0.i64.small Y))
+  ______________________________________________
+  ["lt" X Y] : (pr.j ["Lt" X Y]);
+
+  ______________________________________________
+  ["eq" X X] : (pr.j ["Eq" X]);
+
+  if (= (+ (tc0.i64.small X) 1) (tc0.i64.small Y))
+  ______________________________________________
+  ["succ" X Y] : (pr.j ["Succ" X Y]);
+
+  ______________________________________________
+  ["member" X [X | Xs]] : (pr.j ["Here" X]);
+
+  ["member" X Xs] : (pr.j D);
+  ______________________________________________
+  ["member" X [Y | Xs]] : (pr.j ["There" Y D]);
+
+  ______________________________________________
+  ["subset" [] Ys] : (pr.j ["Empty"]);
+
+  ["member" X Ys] : (pr.j D);
+  ["subset" Xs Ys] : (pr.j E);
+  ______________________________________________
+  ["subset" [X | Xs] Ys] : (pr.j ["Subset" D E]);
+
+  A : (pr.j D);
+  B : (pr.j E);
+  ______________________________________________
+  ["and" A B] : (pr.j ["And" D E]);
+
+  let Body (ts.q (fh.assoc Name (value pr.*rules*)))
+  Body : (pr.j D);
+  ______________________________________________
+  ["use" Name] : (pr.j ["Use" Name D]);)
+
+(define pr.prove
+  [Rules Goal] ->
+    (let Installed (set pr.*rules* Rules)
+         T (shen.typecheck (ts.q Goal) [pr.j (protect D)])
+      (if (= T false) ["no-derivation"] ["derived" (ts.uq (nth 2 T))])))
+
+(define pr.search
+  [Budget Goals] ->
+    (trap-error
+      (do (maxinferences (+ (inferences) (tc0.i64.small Budget)))
+          (map (function pr.prove) Goals))
+      (/. E (if (ts.budget-error? (error-to-string E)) ["unknown"] (simple-error (error-to-string E))))))

@@ -1,0 +1,15 @@
+{
+  "format": "fenrir-protocol/1",
+  "name": "BreakfastService",
+  "wrappers": ["new", "put", "publish"],
+  "rules": [
+    ["private", ["subset", "effects", ["Channel"]]],
+    ["fits", ["and", ["lt", "used", "capacity"], ["succ", "used", "next"]]],
+    ["ready", ["and", ["eq", "used", "2"], ["member", "Channel", "effects"]]]
+  ],
+  "steps": [
+    ["new", "Fresh", "Filling", ["use", "private"]],
+    ["put", "Filling", "Filling", ["and", ["use", "private"], ["use", "fits"]]],
+    ["publish", "Filling", "Shared", ["use", "ready"]]
+  ]
+}

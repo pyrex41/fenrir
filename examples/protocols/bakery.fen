@@ -1,0 +1,18 @@
+(datatype Breakfast Doughnut Crumbs)
+
+(define new {Unit --> (Channel Breakfast)}
+  _ -> (channel Breakfast 2))
+
+(define put {(Tuple (Channel Breakfast) Breakfast) --> (Channel Breakfast)}
+  q item -> (do (send q item) q))
+
+(define publish {(Channel Breakfast) --> (Channel Breakfast)}
+  q -> (do (close q) q))
+
+(define main {I64 --> (Tuple Breakfast Breakfast)}
+  n -> (let empty (new unit)
+            first (put empty Doughnut)
+            second (put first Doughnut)
+            bag (publish second)
+         (tuple (match (receive bag) ((Item x) -> x) (End -> Crumbs))
+                (match (receive bag) ((Item y) -> y) (End -> Crumbs)))))

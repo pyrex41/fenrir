@@ -1,0 +1,8 @@
+(set fh.*lib* (cn (nth 2 (value *argv*)) "/"))
+(set fh.*root* (cn (nth 3 (value *argv*)) "/"))
+(map (/. F (load (cn (value fh.*root*) F)))
+     ["harness/common.shen" "typing/validate.shen" "typing/protocol-search.shen"])
+(let Path (nth 4 (value *argv*))
+     Query (json.parse (read-file-as-string (cn Path "/constraints.json")) [[byte-limit 1048576] [depth-limit 64]])
+     R (pr.search Query)
+  (write-to-file (cn Path "/witnesses.json") (json.stringify R [[byte-limit 1048576] [depth-limit 96]])))
