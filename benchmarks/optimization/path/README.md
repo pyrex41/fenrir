@@ -13,3 +13,13 @@ set -e
 "$d/bin/fenrir-toolchain" python3 benchmarks/optimization/path/run.py build/parent
 "$d/bin/fenrir-toolchain" python3 tests/optimization/replay-fields.py
 ```
+
+## Composition with checked byte summation
+
+After the standalone path experiment, apply the [byte reduction](../sum/README.md) to the checked output. Each pass retains its own decision. The [composition driver](combined.py) requires unchanged inputs, compares the generated output with the full stream oracle, and runs the same block checks on ordinary, combined and C guests before timing.
+
+```sh
+set -e
+"$d/bin/fenrir-toolchain" python3 benchmarks/optimization/path/combined.py build/parent build/combined
+"$d/bin/fenrir-toolchain" python3 tests/optimization/replay-stream.py
+```

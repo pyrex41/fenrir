@@ -165,3 +165,14 @@ On 12 December 2026 the [parent experiment](../../benchmarks/optimization/path/R
 | macOS ARM64 | 0.945 | 0.806–0.987 |
 
 [Measurements](path/report.json) use the same alternating 24 pairs and one warmup as the leaf experiment. The export used by the probes differs between the two experiments. Only within-experiment ratios are paired. The parent experiment reduced SPT time on this workload. The next comparison must measure the combined pass against the same C guest and ordinary lowering. Do not multiply isolated improvements to estimate a score.
+
+## Combined stream control
+
+On 12 December 2026 the [combined driver](../../benchmarks/optimization/path/combined.py) linked the checked parent and child update followed by the existing checked byte reduction. Both ownership probes and the three complete Solo5 block tests passed, including large input, sector padding, split frames and malformed streams. The [timings](path/combined.json) cover warm blocks, the 1 MiB mixed workload and one warmup followed by all six orders four times each. The guest clock measures the stream and its I/O.
+
+| SPT mixed workload | Median ratio | Bootstrap 95% |
+|---|---:|---:|
+| Combined / ordinary RC | 0.413 | 0.370–0.489 |
+| Combined / C | 2.707 | 2.487–3.227 |
+
+[Replay](../../tests/optimization/replay-stream.py) chains the parent's selected bytes to the [sum decision](path/sum.tar.gz), checks the final assembly digest, and reconstructs the timing intervals. This is a diagnostic build with an extra probe export. The C comparison still misses the target. Next isolate the remaining decoder loop's frame, flat-input reads and division of work between the decoder, reducer and tree update. The default compiler is unchanged.

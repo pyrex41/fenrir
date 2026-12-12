@@ -1,0 +1,350 @@
+{
+  "base": "4daf34dd8e9ba2818cb849f2f1e5e7ef2c93a6686b088685acf52f5baf37ccc5",
+  "files": {
+    "fold/artifact.json": "d9bd8d5c82970aa9048c8dc8a7da6291e1fef16caea46edddced302f9ad9fb05",
+    "fold/decision.json": "753e18309a917041bc363fe62997e0ca50e41dccb54692548a7021ea7a6d7e67",
+    "fold/ordinary.s": "e297e45da17a614a20c0d80ee6f616f81304bf11218032ed17d1ee9ca69dc7f1",
+    "fold/proposal.json": "8620b6422b2d36b3140b115d14366e34ca0bd53dcd80c9fb62828d8923d9e67a",
+    "fold/selected.s": "f7a936414862dbe1e3ecff66bf8a7602487e05c9c111c441067384ee42524ed1",
+    "heap.o": "405963ded5f57b80339a17f151b49b5ae18e44e98d78a72c5eab6205cdadbbd3",
+    "managed.o": "e84770b89d4247e78578b581e02af29cc651423c15ef6135d5d8bdc0c9d45f0b",
+    "manifest.c": "7b473e15618e6bff37488c1d3210ce2fb5047932986123fe3b7434f0b7093d7a",
+    "manifest.json": "4f9a6601c64dc6229406c1589f36ecee8bea1a3b6cc0ae73736a3e46b412b55c",
+    "manifest.o": "7ba14ac6b18609196d3fcb7e293be3fd32534879a04c68a27e87a7fb6c01a7a8",
+    "mixed.expected": "8f24e1a4ade355dfdd2a074ec07dc3209dad54f7ea5d8ee64b2168c89cccd038",
+    "mixed.input": "b130de978596d0ca5f6ed95f6dbd625ee82258d30df3038e08ce8dce1d881b66",
+    "ordinary-probe": "e028f268726af874a99a28f53e3772e9fa17b71b900226a62b54bb0589161fc3",
+    "ordinary-stream-main": "e7a5068bf24c02b6e5e6624a9df675667fc7d9eeff966e001b5ae2fd0d4ec478",
+    "ordinary.o": "8e6865c13d98befcc2b83bc330fbc86446df30f6be91dd7c1607621481ee4712",
+    "ordinary.s": "6a744365f4175c7985fe540ebec882dfd0b9aec7d771236554c1013bb9f6a7fa",
+    "probe.o": "8541048789c114f71c55243a9c8d056688e121ffad8fdbbf6201412915b67737",
+    "reference": "14cf1bfcf871d38b03ab10eafb9dd5d2763a623c75ba94cce2f6a24abb586350",
+    "selected-probe": "079452b15165433e3ebb7c9dc02392bd2a4320561560d15a10b424223212d660",
+    "selected-stream-main": "6f7a67ec89ec8f277b2794d73babaae2b6357d8b5ffddee8378f3318b661d2d3",
+    "selected.o": "6d36cc411d79d9fde1be9acbf323d1f9e3fc612bf8d5ee6081fb1c263af0bf9a",
+    "selected.s": "f7a936414862dbe1e3ecff66bf8a7602487e05c9c111c441067384ee42524ed1",
+    "stream-main.o": "8c5a53fa935982a2a06c91eb3e7c0363cfed5a85174c9b98fb22f7b1fa0bc2d6",
+    "stream-spt.o": "52580ae16ab1ada98265bb5884e26acfe73cc19ed3f255734f47ee91b1946ce4"
+  },
+  "image": "sha256:2973c75c0af0a7a3d9d960cd66031bbb994089a46b3741b9ce6ca08427902409",
+  "ratios": {
+    "ordinary-stream-main": [
+      0.41263220867685646,
+      0.36972996834780264,
+      0.48906498622787187
+    ],
+    "reference": [
+      2.707070490282043,
+      2.4869753329212787,
+      3.227452705273849
+    ]
+  },
+  "samples": [
+    {
+      "ns": {
+        "ordinary-stream-main": 5908415,
+        "reference": 749089,
+        "selected-stream-main": 3467107
+      },
+      "order": [
+        "ordinary-stream-main",
+        "selected-stream-main",
+        "reference"
+      ]
+    },
+    {
+      "ns": {
+        "ordinary-stream-main": 5948125,
+        "reference": 718005,
+        "selected-stream-main": 2142348
+      },
+      "order": [
+        "selected-stream-main",
+        "reference",
+        "ordinary-stream-main"
+      ]
+    },
+    {
+      "ns": {
+        "ordinary-stream-main": 4673866,
+        "reference": 1224384,
+        "selected-stream-main": 1958389
+      },
+      "order": [
+        "selected-stream-main",
+        "ordinary-stream-main",
+        "reference"
+      ]
+    },
+    {
+      "ns": {
+        "ordinary-stream-main": 5075327,
+        "reference": 933173,
+        "selected-stream-main": 2086097
+      },
+      "order": [
+        "reference",
+        "ordinary-stream-main",
+        "selected-stream-main"
+      ]
+    },
+    {
+      "ns": {
+        "ordinary-stream-main": 7315550,
+        "reference": 692171,
+        "selected-stream-main": 1798554
+      },
+      "order": [
+        "ordinary-stream-main",
+        "selected-stream-main",
+        "reference"
+      ]
+    },
+    {
+      "ns": {
+        "ordinary-stream-main": 5027952,
+        "reference": 696879,
+        "selected-stream-main": 1958181
+      },
+      "order": [
+        "reference",
+        "selected-stream-main",
+        "ordinary-stream-main"
+      ]
+    },
+    {
+      "ns": {
+        "ordinary-stream-main": 3990235,
+        "reference": 711880,
+        "selected-stream-main": 1770428
+      },
+      "order": [
+        "ordinary-stream-main",
+        "reference",
+        "selected-stream-main"
+      ]
+    },
+    {
+      "ns": {
+        "ordinary-stream-main": 6050291,
+        "reference": 748297,
+        "selected-stream-main": 3495774
+      },
+      "order": [
+        "selected-stream-main",
+        "reference",
+        "ordinary-stream-main"
+      ]
+    },
+    {
+      "ns": {
+        "ordinary-stream-main": 6750505,
+        "reference": 724088,
+        "selected-stream-main": 2796311
+      },
+      "order": [
+        "selected-stream-main",
+        "reference",
+        "ordinary-stream-main"
+      ]
+    },
+    {
+      "ns": {
+        "ordinary-stream-main": 9014312,
+        "reference": 1269258,
+        "selected-stream-main": 1962055
+      },
+      "order": [
+        "reference",
+        "ordinary-stream-main",
+        "selected-stream-main"
+      ]
+    },
+    {
+      "ns": {
+        "ordinary-stream-main": 7734220,
+        "reference": 710297,
+        "selected-stream-main": 2073597
+      },
+      "order": [
+        "selected-stream-main",
+        "reference",
+        "ordinary-stream-main"
+      ]
+    },
+    {
+      "ns": {
+        "ordinary-stream-main": 6952298,
+        "reference": 692505,
+        "selected-stream-main": 3820318
+      },
+      "order": [
+        "reference",
+        "selected-stream-main",
+        "ordinary-stream-main"
+      ]
+    },
+    {
+      "ns": {
+        "ordinary-stream-main": 5170536,
+        "reference": 831173,
+        "selected-stream-main": 4097611
+      },
+      "order": [
+        "ordinary-stream-main",
+        "selected-stream-main",
+        "reference"
+      ]
+    },
+    {
+      "ns": {
+        "ordinary-stream-main": 5404996,
+        "reference": 834923,
+        "selected-stream-main": 1998389
+      },
+      "order": [
+        "ordinary-stream-main",
+        "reference",
+        "selected-stream-main"
+      ]
+    },
+    {
+      "ns": {
+        "ordinary-stream-main": 4083070,
+        "reference": 1095841,
+        "selected-stream-main": 3536775
+      },
+      "order": [
+        "ordinary-stream-main",
+        "reference",
+        "selected-stream-main"
+      ]
+    },
+    {
+      "ns": {
+        "ordinary-stream-main": 3930402,
+        "reference": 758130,
+        "selected-stream-main": 1922222
+      },
+      "order": [
+        "ordinary-stream-main",
+        "selected-stream-main",
+        "reference"
+      ]
+    },
+    {
+      "ns": {
+        "ordinary-stream-main": 4067861,
+        "reference": 928631,
+        "selected-stream-main": 3451524
+      },
+      "order": [
+        "ordinary-stream-main",
+        "selected-stream-main",
+        "reference"
+      ]
+    },
+    {
+      "ns": {
+        "ordinary-stream-main": 7756429,
+        "reference": 1034507,
+        "selected-stream-main": 2312933
+      },
+      "order": [
+        "reference",
+        "selected-stream-main",
+        "ordinary-stream-main"
+      ]
+    },
+    {
+      "ns": {
+        "ordinary-stream-main": 7598303,
+        "reference": 804006,
+        "selected-stream-main": 1842554
+      },
+      "order": [
+        "selected-stream-main",
+        "ordinary-stream-main",
+        "reference"
+      ]
+    },
+    {
+      "ns": {
+        "ordinary-stream-main": 4039028,
+        "reference": 1066091,
+        "selected-stream-main": 3698734
+      },
+      "order": [
+        "ordinary-stream-main",
+        "reference",
+        "selected-stream-main"
+      ]
+    },
+    {
+      "ns": {
+        "ordinary-stream-main": 5793331,
+        "reference": 869047,
+        "selected-stream-main": 2263182
+      },
+      "order": [
+        "reference",
+        "selected-stream-main",
+        "ordinary-stream-main"
+      ]
+    },
+    {
+      "ns": {
+        "ordinary-stream-main": 4357655,
+        "reference": 884631,
+        "selected-stream-main": 2794853
+      },
+      "order": [
+        "reference",
+        "ordinary-stream-main",
+        "selected-stream-main"
+      ]
+    },
+    {
+      "ns": {
+        "ordinary-stream-main": 6193001,
+        "reference": 680671,
+        "selected-stream-main": 2532684
+      },
+      "order": [
+        "selected-stream-main",
+        "ordinary-stream-main",
+        "reference"
+      ]
+    },
+    {
+      "ns": {
+        "ordinary-stream-main": 4528031,
+        "reference": 843880,
+        "selected-stream-main": 2195432
+      },
+      "order": [
+        "selected-stream-main",
+        "ordinary-stream-main",
+        "reference"
+      ]
+    },
+    {
+      "ns": {
+        "ordinary-stream-main": 7920430,
+        "reference": 881964,
+        "selected-stream-main": 2060889
+      },
+      "order": [
+        "reference",
+        "ordinary-stream-main",
+        "selected-stream-main"
+      ]
+    }
+  ],
+  "sources": {
+    "benchmarks/framed-log/build-spt.sh": "c9b16c584bb5ffc2385b935f8c060647b3d79e87431d8509db81160d8d135ca9",
+    "benchmarks/framed-log/check-spt.py": "a0cdc3460f9ee7fff87baa43b30ef1014563b1e48ce1f25735761723d19924d9",
+    "benchmarks/framed-log/reference.c": "1cacaf37e8704dcfd118355538100bdcb4af6c49fc4e9233ddbd58db60b9e47e",
+    "benchmarks/optimization/path/combined.py": "361188545b427e5fa92de9f45bcf769d44a24e7cfd050cc6910ecf7641fc6ab5"
+  }
+}
