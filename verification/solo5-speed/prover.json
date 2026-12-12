@@ -1,0 +1,2931 @@
+{
+  "builds": {
+    "check": {
+      "cases": 6,
+      "counts": {
+        "c": {
+          "blocks": 89,
+          "calls": {
+            "strlen": 6,
+            "visit": 18
+          },
+          "executed": 841,
+          "functions": {
+            "fenrir_entry": {
+              "calls": 12,
+              "instructions": 247,
+              "memory": 91,
+              "sp": 58
+            },
+            "visit": {
+              "calls": 12,
+              "instructions": 3557,
+              "memory": 1204,
+              "sp": 324
+            }
+          },
+          "instructions": 3804,
+          "opcodes": {
+            "add": 299,
+            "adrp": 40,
+            "and": 70,
+            "b": 70,
+            "beq": 146,
+            "bhi": 70,
+            "bl": 24,
+            "ble": 71,
+            "bls": 70,
+            "bne": 203,
+            "cbnz": 17,
+            "cbz": 108,
+            "ccmp": 25,
+            "cmp": 520,
+            "cset": 24,
+            "ldp": 229,
+            "ldr": 362,
+            "ldrb": 145,
+            "ldrsh": 70,
+            "lsl": 45,
+            "mov": 276,
+            "mvn": 98,
+            "neg": 8,
+            "orr": 27,
+            "ret": 19,
+            "stp": 165,
+            "str": 269,
+            "strh": 55,
+            "sub": 159,
+            "subs": 19,
+            "sxth": 44,
+            "tst": 45,
+            "uxtw": 12
+          }
+        },
+        "gc": {
+          "blocks": 573,
+          "calls": {
+            "Ldirect0": 5,
+            "Ldirect111": 18,
+            "Ldirect35": 8,
+            "Ldirect377": 6,
+            "Ldirect56": 45,
+            "Ldirect85": 27,
+            "Lfn401": 1,
+            "Lfn415": 1,
+            "Lfn430": 1,
+            "Lfn452": 1,
+            "Lfn486": 1,
+            "Lfn516": 1,
+            "Lfn538": 1,
+            "fen_allocate": 63,
+            "fen_bytes_index": 70,
+            "fen_enter": 52,
+            "fen_leave_result": 52
+          },
+          "executed": 4541,
+          "functions": {
+            "append-queue": {
+              "calls": 36,
+              "instructions": 999,
+              "memory": 388,
+              "sp": 52
+            },
+            "case-0": {
+              "calls": 3,
+              "instructions": 50,
+              "memory": 15,
+              "sp": 4
+            },
+            "case-1": {
+              "calls": 3,
+              "instructions": 50,
+              "memory": 15,
+              "sp": 4
+            },
+            "case-2": {
+              "calls": 3,
+              "instructions": 50,
+              "memory": 15,
+              "sp": 4
+            },
+            "case-3": {
+              "calls": 3,
+              "instructions": 50,
+              "memory": 15,
+              "sp": 4
+            },
+            "case-4": {
+              "calls": 3,
+              "instructions": 50,
+              "memory": 15,
+              "sp": 4
+            },
+            "case-5": {
+              "calls": 3,
+              "instructions": 50,
+              "memory": 15,
+              "sp": 4
+            },
+            "enqueue": {
+              "calls": 24,
+              "instructions": 440,
+              "memory": 184,
+              "sp": 32
+            },
+            "insert": {
+              "instructions": 864,
+              "memory": 378,
+              "sp": 108
+            },
+            "main": {
+              "calls": 2,
+              "instructions": 50,
+              "memory": 17,
+              "sp": 4
+            },
+            "present": {
+              "instructions": 2501,
+              "memory": 1115,
+              "sp": 180
+            },
+            "repeat-round": {
+              "calls": 1,
+              "instructions": 77,
+              "memory": 38,
+              "sp": 4
+            },
+            "round-ok": {
+              "calls": 6,
+              "instructions": 90,
+              "memory": 49,
+              "sp": 4
+            },
+            "verify-proof": {
+              "calls": 24,
+              "instructions": 576,
+              "memory": 258,
+              "sp": 24
+            },
+            "verify-step": {
+              "calls": 242,
+              "instructions": 17341,
+              "memory": 8799,
+              "sp": 72
+            }
+          },
+          "instructions": 23238,
+          "opcodes": {
+            "add": 204,
+            "adds": 104,
+            "adrp": 78,
+            "and": 126,
+            "b": 346,
+            "b.eq": 408,
+            "b.ne": 2234,
+            "b.vc": 128,
+            "bl": 353,
+            "cbnz": 225,
+            "cbz": 483,
+            "cmn": 46,
+            "cmp": 807,
+            "cset": 399,
+            "ldp": 252,
+            "ldr": 5103,
+            "mov": 1684,
+            "movk": 1071,
+            "movz": 357,
+            "mul": 23,
+            "ret": 117,
+            "sdiv": 46,
+            "smulh": 23,
+            "stp": 252,
+            "str": 5709,
+            "sub": 378,
+            "subs": 2212,
+            "tbz": 70
+          }
+        },
+        "rc": {
+          "blocks": 1188,
+          "calls": {
+            "Ldirect0": 5,
+            "Ldirect111": 18,
+            "Ldirect35": 8,
+            "Ldirect377": 6,
+            "Ldirect56": 45,
+            "Ldirect85": 27,
+            "Lfn401": 1,
+            "Lfn415": 1,
+            "Lfn430": 1,
+            "Lfn452": 1,
+            "Lfn486": 1,
+            "Lfn516": 1,
+            "Lfn538": 1,
+            "fen_bytes_index": 70,
+            "fen_drop_slow": 12,
+            "fen_split_drop": 20
+          },
+          "executed": 2737,
+          "functions": {
+            "append-queue": {
+              "calls": 2,
+              "instructions": 865,
+              "memory": 343,
+              "sp": 156
+            },
+            "case-0": {
+              "calls": 1,
+              "instructions": 42,
+              "memory": 13,
+              "sp": 12
+            },
+            "case-1": {
+              "calls": 1,
+              "instructions": 42,
+              "memory": 13,
+              "sp": 12
+            },
+            "case-2": {
+              "calls": 1,
+              "instructions": 42,
+              "memory": 13,
+              "sp": 12
+            },
+            "case-3": {
+              "calls": 1,
+              "instructions": 42,
+              "memory": 13,
+              "sp": 12
+            },
+            "case-4": {
+              "calls": 1,
+              "instructions": 42,
+              "memory": 13,
+              "sp": 12
+            },
+            "case-5": {
+              "calls": 1,
+              "instructions": 42,
+              "memory": 13,
+              "sp": 12
+            },
+            "enqueue": {
+              "instructions": 432,
+              "memory": 176,
+              "sp": 80
+            },
+            "insert": {
+              "instructions": 621,
+              "memory": 162,
+              "sp": 162
+            },
+            "main": {
+              "instructions": 23,
+              "memory": 10,
+              "sp": 10
+            },
+            "present": {
+              "instructions": 1841,
+              "memory": 360,
+              "sp": 360
+            },
+            "repeat-round": {
+              "calls": 1,
+              "instructions": 43,
+              "memory": 8,
+              "sp": 8
+            },
+            "round-ok": {
+              "calls": 6,
+              "instructions": 81,
+              "memory": 6,
+              "sp": 6
+            },
+            "verify-proof": {
+              "calls": 6,
+              "instructions": 525,
+              "memory": 139,
+              "sp": 60
+            },
+            "verify-step": {
+              "calls": 197,
+              "instructions": 10736,
+              "memory": 4132,
+              "sp": 230
+            }
+          },
+          "instructions": 15419,
+          "opcodes": {
+            "add": 376,
+            "adds": 104,
+            "adrp": 191,
+            "and": 81,
+            "asr": 46,
+            "b": 452,
+            "b.eq": 408,
+            "b.ge": 142,
+            "b.gt": 2,
+            "b.ls": 7,
+            "b.lt": 70,
+            "b.ne": 224,
+            "b.vc": 128,
+            "bl": 218,
+            "cbnz": 201,
+            "cbz": 606,
+            "cmn": 23,
+            "cmp": 884,
+            "cset": 66,
+            "ldp": 559,
+            "ldr": 2028,
+            "ldrb": 62,
+            "ldrh": 230,
+            "mov": 5181,
+            "movz": 96,
+            "mul": 23,
+            "ret": 117,
+            "sdiv": 23,
+            "smulh": 23,
+            "stp": 626,
+            "str": 1783,
+            "strh": 126,
+            "sub": 207,
+            "subs": 36,
+            "tbz": 70
+          }
+        }
+      },
+      "emission_ns": {
+        "gc.darwin.s": 651141500,
+        "gc.s": 673364542,
+        "rc.darwin.s": 568808000,
+        "rc.s": 534477667
+      },
+      "files": {
+        "artifact": [
+          "5e2afb65e43a89a17b3e3ecb29f81be3fa4fe0d5c5f3e1d0763b35381df1d8c9",
+          81911
+        ],
+        "benchmark.fen": [
+          "a8b2119d163b9289b3fe05e0f06b60c1872dd6e3a3017984c932a1790ee09f70",
+          6892
+        ],
+        "c.count": [
+          "5ac3f1d1a40c91f84fcbf8188cd82d82a743da5d2ee12a858e95791ae9d6fe47",
+          75688
+        ],
+        "c.count.s": [
+          "4402e39c56d3c846ee862ddff073f45cc41bef2fa732e10564cde4c12356600f",
+          20069
+        ],
+        "c.hits": [
+          "759079680379654f3750a5271fc434698d7e6eb892ab2ede9645fd58130d9879",
+          216
+        ],
+        "c.linux": [
+          "fe50891aeda4b85b152d0b8d9ad2889bd12da20d169cd42e77aed8ab765501e7",
+          75632
+        ],
+        "c.linux.dis": [
+          "9cbfe5f380f2203f51356ac42f8f17a06a584c55320f29a0a221a69565ad4d03",
+          74923
+        ],
+        "c.mac": [
+          "de8746d560ca623c89a3b7698f24e50e450878cc4d9dd067868680015bf1cf59",
+          52712
+        ],
+        "c.mac.dis": [
+          "b6773c0a9f4aab53f9b8d423b1b79333b83cb5ca729776372a04bc5de1902b34",
+          80374
+        ],
+        "c.s": [
+          "989169a99fe6844eb20668771f16caad52207ac61d4daf87330602488b79e634",
+          11288
+        ],
+        "c.spt": [
+          "aebd258ed3f488e006dcbb7b68a5207c6a1911a9a3568f4506bbe1c178a0d056",
+          100272
+        ],
+        "c.spt.dis": [
+          "2683b3bbf6543b8530830dfb367289f5eb5eaacb0d0ee6774b8c3cfbcccb144d",
+          181554
+        ],
+        "corpus.h": [
+          "4a3eb42e9a426045efdbc6dff28af50f93423829611cf92740f9ac2e0ad5e05a",
+          610
+        ],
+        "gc.count": [
+          "abb5ad71a82c5d61900f33b1e732018392a4d7356a2df1b512deb20e4bf6739f",
+          89192
+        ],
+        "gc.count.s": [
+          "97fb52752e2315a73a4b3ec8c4629b60c37d7ba8bebfedf30f08ecb3df79ab8a",
+          129200
+        ],
+        "gc.darwin.s": [
+          "4c4d6055a0058519310ce289a810dbd77f23edd71d901dea3a10ec9cef5e2d60",
+          72650
+        ],
+        "gc.darwin.s.log": [
+          "d48773c16ad2a155f4a7679fb1d5a7316573831b987b7f6b1926c6d4b092de70",
+          7590
+        ],
+        "gc.hits": [
+          "6759606b995a6bd44c6d84b11dca48ca67fded79c00c9f0ea5b00fd4263b4889",
+          1230
+        ],
+        "gc.linux": [
+          "027883fbf509e7801244f3a5c65efb2a0c0d3d6a680f10cdd0d6325f92aa3963",
+          89144
+        ],
+        "gc.linux.dis": [
+          "8c66ff754758a1c0887332d6c21a78dab5150e5aa1ab0e23ae3ec83d4c5a95d5",
+          198693
+        ],
+        "gc.mac": [
+          "aeb49fdc62abd79796386d2c34a81cad0820566d63274d85d4e9c3def4cfadb2",
+          69096
+        ],
+        "gc.mac.dis": [
+          "46a77c2fd7ee46a3c0e0d9ef34a5c2bd3bbe5e988f97b38e7737388e55b10b0e",
+          216971
+        ],
+        "gc.s": [
+          "8ae9086a400a356c97cb017c239b049728697163e8457cc61b9a055a8e3243a6",
+          71607
+        ],
+        "gc.s.log": [
+          "96ef11acb9fae1f336a627e6aebb29861fe51bf31a21798fd92be2e25b90db53",
+          7589
+        ],
+        "gc.spt": [
+          "5c9c876f811b059973ea17a9488a04a1d8b997a3e247bab2ab8606d19f2be303",
+          124136
+        ],
+        "gc.spt.dis": [
+          "81119229eaf79294ae713f051b3005a74d52403efeec069c3bfd84058207cdbb",
+          307574
+        ],
+        "rc.count": [
+          "9d86bb1d1669a39102f83c1a2c4830c8871c0922e003173c1ac23516dc0b24db",
+          90256
+        ],
+        "rc.count.s": [
+          "630b59bc4990e57927ac605171f346a95504d2a84d0ebd9c795d8ca3f56226fe",
+          225919
+        ],
+        "rc.darwin.s": [
+          "74f5224fc2b7bc47ade48b2c96911fbf3f74f73db0968aca79c935833e5d2c42",
+          108199
+        ],
+        "rc.darwin.s.log": [
+          "1e463afefc7590be3652b4bc2357f17d5b4bdbb40e7f2c728b978ad15ddea00a",
+          7565
+        ],
+        "rc.hits": [
+          "f8f271cb28c18d23acebda0aca40aaa6019e9e4d0568a066dcd7bf21e68eeb6f",
+          2456
+        ],
+        "rc.linux": [
+          "07c9018c5a4798d5ac42891aafdde1e389f1461929d56ad8eec638a9f753f3d7",
+          90200
+        ],
+        "rc.linux.dis": [
+          "67b2ff55a5d3797a04566cf422a6fe713e3214971d85421c99836a4a86d32dcd",
+          306435
+        ],
+        "rc.mac": [
+          "6b6062f8b84f1af4afab49b52b14ef9c570f7d52add2bd0758b0c479e4b75aed",
+          70104
+        ],
+        "rc.mac.dis": [
+          "b89b0f22d830fd30774b97c8a5cbabf8be13ad8a9c14e6b2bdba4834997c3853",
+          340415
+        ],
+        "rc.s": [
+          "56f22803ae120bba8c6f0a8836cb56cb604b60313fb176cfe0e7813f03c56fdf",
+          106211
+        ],
+        "rc.s.log": [
+          "c9433d93d0f444d5e086913a3ae29bed76157e301e60320a275c8461a97eb771",
+          7589
+        ],
+        "rc.spt": [
+          "883a3abe09f027de44a488941b3db954a34163e094bdaa8fd722ed94c60f0863",
+          133392
+        ],
+        "rc.spt.dis": [
+          "b6855bdfbc7cacd67b89db6146a6c069733715c363061d6bf96d4b1f1e38dd5c",
+          413487
+        ],
+        "reference.c": [
+          "737de5c899321344b4ceb9c6c2788ba205d4ed21aadfa3fa46b942a65eea62dd",
+          5350
+        ]
+      },
+      "size": "cc (Alpine 14.2.0) 14.2.0\ncc (Alpine 14.2.0) 14.2.0\n   text\t   data\t    bss\t    dec\t    hex\tfilename\n  46251\t    216\t  82064\t 128531\t  1f613\trc.spt\n   text\t   data\t    bss\t    dec\t    hex\tfilename\n  34676\t    768\t  82032\t 117476\t  1cae4\trc.linux\n   text\t   data\t    bss\t    dec\t    hex\tfilename\n  36291\t    160\t  82064\t 118515\t  1cef3\tgc.spt\n   text\t   data\t    bss\t    dec\t    hex\tfilename\n  24457\t    704\t  82032\t 107193\t  1a2b9\tgc.linux\n   text\t   data\t    bss\t    dec\t    hex\tfilename\n  21840\t   2224\t  82064\t 106128\t  19e90\tc.spt\n   text\t   data\t    bss\t    dec\t    hex\tfilename\n  10328\t   2776\t  82032\t  95136\t  173a0\tc.linux\n",
+      "units": 6
+    },
+    "search": {
+      "cases": 10,
+      "counts": {
+        "c": {
+          "blocks": 77,
+          "calls": {
+            "strlen": 6,
+            "visit": 24
+          },
+          "executed": 1254,
+          "functions": {
+            "fenrir_entry": {
+              "calls": 16,
+              "instructions": 995,
+              "memory": 293,
+              "sp": 88
+            },
+            "visit": {
+              "calls": 14,
+              "instructions": 4420,
+              "memory": 1551,
+              "sp": 416
+            }
+          },
+          "instructions": 5415,
+          "opcodes": {
+            "add": 590,
+            "adrp": 52,
+            "and": 81,
+            "b": 179,
+            "beq": 363,
+            "bhi": 81,
+            "bl": 30,
+            "ble": 82,
+            "bne": 128,
+            "cbnz": 28,
+            "cbz": 214,
+            "ccmp": 32,
+            "cmp": 610,
+            "cset": 30,
+            "ldp": 286,
+            "ldr": 474,
+            "ldrb": 230,
+            "ldrsh": 81,
+            "lsl": 49,
+            "mov": 413,
+            "mvn": 120,
+            "neg": 11,
+            "orr": 31,
+            "ret": 25,
+            "stp": 215,
+            "str": 406,
+            "strb": 81,
+            "strh": 71,
+            "sub": 277,
+            "subs": 25,
+            "sxth": 57,
+            "tst": 49,
+            "uxtw": 14
+          }
+        },
+        "gc": {
+          "blocks": 615,
+          "calls": {
+            "Ldirect0": 6,
+            "Ldirect267": 26,
+            "Ldirect35": 9,
+            "Ldirect538": 10,
+            "Ldirect56": 50,
+            "Ldirect85": 31,
+            "Lfn171": 18,
+            "Lfn219": 12,
+            "Lfn564": 1,
+            "Lfn587": 1,
+            "Lfn611": 1,
+            "Lfn642": 1,
+            "Lfn685": 1,
+            "Lfn724": 1,
+            "Lfn755": 1,
+            "Lfn778": 1,
+            "Lfn809": 1,
+            "Lfn850": 1,
+            "Lfn867": 1,
+            "fen_allocate": 101,
+            "fen_bytes_concat": 24,
+            "fen_enter": 100,
+            "fen_equal": 10,
+            "fen_leave_result": 100
+          },
+          "executed": 6564,
+          "functions": {
+            "append-queue": {
+              "calls": 40,
+              "instructions": 1117,
+              "memory": 424,
+              "sp": 60
+            },
+            "branch-rules": {
+              "calls": 24,
+              "instructions": 1344,
+              "memory": 528,
+              "sp": 48
+            },
+            "case-0": {
+              "calls": 4,
+              "instructions": 73,
+              "memory": 25,
+              "sp": 4
+            },
+            "case-1": {
+              "calls": 4,
+              "instructions": 73,
+              "memory": 25,
+              "sp": 4
+            },
+            "case-2": {
+              "calls": 4,
+              "instructions": 73,
+              "memory": 25,
+              "sp": 4
+            },
+            "case-3": {
+              "calls": 4,
+              "instructions": 73,
+              "memory": 25,
+              "sp": 4
+            },
+            "case-4": {
+              "calls": 4,
+              "instructions": 73,
+              "memory": 25,
+              "sp": 4
+            },
+            "case-5": {
+              "calls": 4,
+              "instructions": 73,
+              "memory": 25,
+              "sp": 4
+            },
+            "case-6": {
+              "calls": 4,
+              "instructions": 73,
+              "memory": 25,
+              "sp": 4
+            },
+            "case-7": {
+              "calls": 4,
+              "instructions": 73,
+              "memory": 25,
+              "sp": 4
+            },
+            "case-8": {
+              "calls": 4,
+              "instructions": 73,
+              "memory": 25,
+              "sp": 4
+            },
+            "case-9": {
+              "calls": 4,
+              "instructions": 73,
+              "memory": 25,
+              "sp": 4
+            },
+            "closing-rules": {
+              "calls": 36,
+              "instructions": 2016,
+              "memory": 792,
+              "sp": 72
+            },
+            "enqueue": {
+              "calls": 27,
+              "instructions": 495,
+              "memory": 207,
+              "sp": 36
+            },
+            "insert": {
+              "calls": 1,
+              "instructions": 994,
+              "memory": 435,
+              "sp": 124
+            },
+            "main": {
+              "instructions": 23,
+              "memory": 8,
+              "sp": 4
+            },
+            "present": {
+              "instructions": 2750,
+              "memory": 1225,
+              "sp": 200
+            },
+            "repeat-round": {
+              "calls": 1,
+              "instructions": 77,
+              "memory": 38,
+              "sp": 4
+            },
+            "round-ok": {
+              "calls": 10,
+              "instructions": 134,
+              "memory": 77,
+              "sp": 4
+            },
+            "search": {
+              "instructions": 330,
+              "memory": 160,
+              "sp": 40
+            },
+            "search-steps": {
+              "calls": 329,
+              "instructions": 22872,
+              "memory": 10997,
+              "sp": 144
+            }
+          },
+          "instructions": 32882,
+          "opcodes": {
+            "add": 321,
+            "adds": 90,
+            "adrp": 127,
+            "and": 194,
+            "b": 437,
+            "b.eq": 512,
+            "b.ne": 3585,
+            "b.vc": 220,
+            "bl": 508,
+            "cbnz": 348,
+            "cbz": 542,
+            "cmn": 50,
+            "cmp": 956,
+            "cset": 444,
+            "ldp": 388,
+            "ldr": 6220,
+            "mov": 2498,
+            "movk": 1791,
+            "movz": 597,
+            "mul": 25,
+            "ret": 174,
+            "sdiv": 50,
+            "smulh": 25,
+            "stp": 388,
+            "str": 8145,
+            "sub": 582,
+            "subs": 3665
+          }
+        },
+        "rc": {
+          "blocks": 1356,
+          "calls": {
+            "Ldirect0": 6,
+            "Ldirect267": 26,
+            "Ldirect35": 9,
+            "Ldirect538": 10,
+            "Ldirect56": 50,
+            "Ldirect85": 31,
+            "Lfn171": 18,
+            "Lfn219": 12,
+            "Lfn564": 1,
+            "Lfn587": 1,
+            "Lfn611": 1,
+            "Lfn642": 1,
+            "Lfn685": 1,
+            "Lfn724": 1,
+            "Lfn755": 1,
+            "Lfn778": 1,
+            "Lfn809": 1,
+            "Lfn850": 1,
+            "Lfn867": 1,
+            "fen_bytes_concat": 24,
+            "fen_drop_slow": 21,
+            "fen_equal": 10,
+            "fen_split_drop": 21
+          },
+          "executed": 3792,
+          "functions": {
+            "append-queue": {
+              "calls": 2,
+              "instructions": 937,
+              "memory": 371,
+              "sp": 180
+            },
+            "branch-rules": {
+              "instructions": 576,
+              "memory": 156,
+              "sp": 144
+            },
+            "case-0": {
+              "calls": 3,
+              "instructions": 66,
+              "memory": 16,
+              "sp": 12
+            },
+            "case-1": {
+              "calls": 3,
+              "instructions": 66,
+              "memory": 16,
+              "sp": 12
+            },
+            "case-2": {
+              "calls": 3,
+              "instructions": 66,
+              "memory": 16,
+              "sp": 12
+            },
+            "case-3": {
+              "calls": 3,
+              "instructions": 66,
+              "memory": 16,
+              "sp": 12
+            },
+            "case-4": {
+              "calls": 3,
+              "instructions": 66,
+              "memory": 16,
+              "sp": 12
+            },
+            "case-5": {
+              "calls": 3,
+              "instructions": 66,
+              "memory": 16,
+              "sp": 12
+            },
+            "case-6": {
+              "calls": 2,
+              "instructions": 79,
+              "memory": 23,
+              "sp": 12
+            },
+            "case-7": {
+              "calls": 2,
+              "instructions": 79,
+              "memory": 23,
+              "sp": 12
+            },
+            "case-8": {
+              "calls": 2,
+              "instructions": 60,
+              "memory": 14,
+              "sp": 12
+            },
+            "case-9": {
+              "calls": 2,
+              "instructions": 60,
+              "memory": 14,
+              "sp": 12
+            },
+            "closing-rules": {
+              "instructions": 864,
+              "memory": 234,
+              "sp": 216
+            },
+            "enqueue": {
+              "instructions": 486,
+              "memory": 198,
+              "sp": 90
+            },
+            "insert": {
+              "calls": 1,
+              "instructions": 715,
+              "memory": 186,
+              "sp": 186
+            },
+            "main": {
+              "instructions": 12,
+              "memory": 4,
+              "sp": 4
+            },
+            "present": {
+              "instructions": 2025,
+              "memory": 400,
+              "sp": 400
+            },
+            "repeat-round": {
+              "calls": 1,
+              "instructions": 43,
+              "memory": 8,
+              "sp": 8
+            },
+            "round-ok": {
+              "calls": 10,
+              "instructions": 125,
+              "memory": 6,
+              "sp": 6
+            },
+            "search": {
+              "instructions": 320,
+              "memory": 100,
+              "sp": 100
+            },
+            "search-steps": {
+              "calls": 209,
+              "instructions": 15163,
+              "memory": 7238,
+              "sp": 496
+            }
+          },
+          "instructions": 21940,
+          "opcodes": {
+            "add": 601,
+            "adds": 90,
+            "adrp": 301,
+            "and": 166,
+            "asr": 50,
+            "b": 633,
+            "b.eq": 512,
+            "b.ge": 171,
+            "b.gt": 2,
+            "b.ls": 8,
+            "b.lt": 30,
+            "b.ne": 381,
+            "b.vc": 220,
+            "bl": 249,
+            "cbnz": 380,
+            "cbz": 847,
+            "cmn": 25,
+            "cmp": 1109,
+            "cset": 73,
+            "ldp": 933,
+            "ldr": 3273,
+            "ldrb": 128,
+            "ldrh": 299,
+            "mov": 6080,
+            "movz": 159,
+            "mul": 25,
+            "ret": 174,
+            "sdiv": 25,
+            "smulh": 25,
+            "stp": 1164,
+            "str": 3060,
+            "strb": 24,
+            "strh": 190,
+            "sub": 360,
+            "subs": 173
+          }
+        }
+      },
+      "emission_ns": {
+        "gc.darwin.s": 1070131375,
+        "gc.s": 791098041,
+        "rc.darwin.s": 803224416,
+        "rc.s": 750778625
+      },
+      "files": {
+        "artifact": [
+          "367f07d927179b49a0b6fbde235ad20579d2d0926e3fc57a1930e0b6bf1d1ebd",
+          74798
+        ],
+        "benchmark.fen": [
+          "4a2630b1ec854ce1bc48bc99b05906402f8d1b5af111c8139f25e529289f9055",
+          6667
+        ],
+        "c.count": [
+          "f1d63b45d3092396ea5b5e27c4f23885d5750352fbf7e303d1585c01c41af3d8",
+          75688
+        ],
+        "c.count.s": [
+          "818bd4f20753101e1da701247e3ba01acc0a970a1079aa973e618e928441a080",
+          18101
+        ],
+        "c.hits": [
+          "10ce61b4e7da44a6e0bc680c54b0babacf834f294f59d537691dde566b9d9d36",
+          203
+        ],
+        "c.linux": [
+          "4c5fee5cf44a74533bfb47a24a314060fef9a92e4f30414bf9e56de387cf1884",
+          75632
+        ],
+        "c.linux.dis": [
+          "c1a0ee080b4b9a3753add9c3e2109dafda47f5870b883fa9bb36802a959431c1",
+          70923
+        ],
+        "c.mac": [
+          "d39349a5a90c4da8b202e0d2553b2b071713ff3e6d868e894f45fe06ee543dbe",
+          52712
+        ],
+        "c.mac.dis": [
+          "96a7fd6f30cd8ef83700bf713546847580598faeb3a9c15cfcaa00b7cd8a497d",
+          77101
+        ],
+        "c.s": [
+          "16d08c6f21549bc527ad9ba473a5eecb4bb6958e8d2f67bb6ce49bc4f64816ac",
+          10508
+        ],
+        "c.spt": [
+          "0ffd3fa49b803c8e5be7a64c179c095f27bd9753bf9dddc194ee7233195c4d2e",
+          101648
+        ],
+        "c.spt.dis": [
+          "e470751cb7074678c3a8915b488d2b1b1cdb47a6bd531db2a88efcf74548d99f",
+          177321
+        ],
+        "corpus.h": [
+          "78ed3c66a859ca13ea20c3878e610f12fdbee161f1c60de7084871ea44319cc1",
+          863
+        ],
+        "gc.count": [
+          "d223dbcbcaaaaf8daf2ef6110626664a993ad667e4218e9d874a992fc4d02d95",
+          91120
+        ],
+        "gc.count.s": [
+          "edb351e41eb158fbf300b8b6327ee5adab449c3eeccf9aabfa6a597964fe7b3e",
+          142938
+        ],
+        "gc.darwin.s": [
+          "e92eb3435eefb1822780b1deedd98e9003831ddd3b713f39d5dd76392f69709c",
+          82371
+        ],
+        "gc.darwin.s.log": [
+          "7dc33df652e5a44e7eb02758e629690ea3a0525115128a88aa0432773721257e",
+          7591
+        ],
+        "gc.hits": [
+          "2f5620be88a6ae845c1132f03ef77a9e5a17997a39682bb6257ed168372c875d",
+          1352
+        ],
+        "gc.linux": [
+          "bd82e9a476eab2a7585cfd2a83d99addb2ee880b80c9cfba3bd2d2f54ebc7cf8",
+          91064
+        ],
+        "gc.linux.dis": [
+          "dd605bb1980948dc150d07004ed2a308aa30ce3fd03ca31806c25223d7448625",
+          220463
+        ],
+        "gc.mac": [
+          "e9ca88b6acaef65045bcb7d9c637912907299d058d3417c63f87fb7b76a23f82",
+          69096
+        ],
+        "gc.mac.dis": [
+          "5d39867ef3ebb4114d61467057c4641e53a04af5e021d815f0e3975fb71a48ed",
+          238391
+        ],
+        "gc.s": [
+          "f2126fb3531329898df424b1c44d0291018592b0bb527ce3cd41c972f1b73b0f",
+          81103
+        ],
+        "gc.s.log": [
+          "641d8ec5b972bb2f34cf98a287d296966dfd826a8705634bd49b310c2df0b47e",
+          7592
+        ],
+        "gc.spt": [
+          "6923e8375772614ae9211e93f6044290f48faeef384656039f69e9600258fbab",
+          130160
+        ],
+        "gc.spt.dis": [
+          "48117c68d7472b97e2c2600de8e8210743ab63de5831c1e3e67f152192b349ec",
+          329044
+        ],
+        "rc.count": [
+          "83bbab8a84b9fb31d4da94ae89ca254151b12f0f14298fd95e23fdbe2f72dba0",
+          158088
+        ],
+        "rc.count.s": [
+          "641b050be9646212707b8291771e98aaab1db242771a850b01613e296b644999",
+          258704
+        ],
+        "rc.darwin.s": [
+          "d9358fe878b2268ad0934a826d70d7e5dabfbbafac1de1bcd5653602f2a792b0",
+          124210
+        ],
+        "rc.darwin.s.log": [
+          "e54490048ff5523071fc1c3158ce8c313b09bd6388f2898590b3c1c563f81879",
+          7590
+        ],
+        "rc.hits": [
+          "b910bfd6e38281e57581351211ad88037bc4093a7e2ab0e0b4fe830eb5b6382e",
+          2845
+        ],
+        "rc.linux": [
+          "36edf8745c9d3f1fb4b9b6e79e5a4fbc0c000da8961e6959ed54ed7c3796ae17",
+          92504
+        ],
+        "rc.linux.dis": [
+          "8cccb87fdf6c6b6e55bcb7c15b1848dc87cb44f3cfda4651fe17e39ef2762a47",
+          342411
+        ],
+        "rc.mac": [
+          "99b57e6ab41272dc4cb520d4934352078db82975cf461f7a4e4930e0bb9afc88",
+          86616
+        ],
+        "rc.mac.dis": [
+          "b5f69ffe347e19b265647d38212e400dbe71fecff66d97a896b5a078643bf642",
+          376714
+        ],
+        "rc.s": [
+          "9b15b7edb28f61f99f870872bc6547e7c941d9f7bb364f731021a2db56e671db",
+          121816
+        ],
+        "rc.s.log": [
+          "1730040bb612b99574b42b61fbbf44d8ecc75523de00d6467c2aa7ea03a709bb",
+          7589
+        ],
+        "rc.spt": [
+          "ebe4488c1f8374debce0e1d80e64705c783ddb563f763812bf62c37e45aad98b",
+          139784
+        ],
+        "rc.spt.dis": [
+          "971f894a48c4ff400b8f4a4c8bd02683782c1b1f6d7b56ca8c9f32fac6852b77",
+          449305
+        ],
+        "reference.c": [
+          "737de5c899321344b4ceb9c6c2788ba205d4ed21aadfa3fa46b942a65eea62dd",
+          5350
+        ]
+      },
+      "size": "cc (Alpine 14.2.0) 14.2.0\ncc (Alpine 14.2.0) 14.2.0\n   text\t   data\t    bss\t    dec\t    hex\tfilename\n  50587\t    216\t  82064\t 132867\t  20703\trc.spt\n   text\t   data\t    bss\t    dec\t    hex\tfilename\n  39012\t    768\t  82032\t 121812\t  1dbd4\trc.linux\n   text\t   data\t    bss\t    dec\t    hex\tfilename\n  40371\t    160\t  82064\t 122595\t  1dee3\tgc.spt\n   text\t   data\t    bss\t    dec\t    hex\tfilename\n  28537\t    704\t  82032\t 111273\t  1b2a9\tgc.linux\n   text\t   data\t    bss\t    dec\t    hex\tfilename\n  21408\t   3600\t  82064\t 107072\t  1a240\tc.spt\n   text\t   data\t    bss\t    dec\t    hex\tfilename\n   9920\t   4152\t  82032\t  96104\t  17768\tc.linux\n",
+      "units": 83
+    }
+  },
+  "clang": "clang version 21.1.8",
+  "cpu": "0",
+  "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "image": "sha256:2973c75c0af0a7a3d9d960cd66031bbb994089a46b3741b9ce6ca08427902409",
+  "jit": "7cefe322dd52be290864e0b24bee8ff867b68a847878e160d44f8ac2d67f4508",
+  "measurements": {
+    "check/linux": {
+      "median_ns": {
+        "c": 1153548.5,
+        "gc": 14794614.5,
+        "rc": 5849808.0
+      },
+      "observations": [
+        {
+          "name": "rc",
+          "ns": 8250,
+          "result": 18,
+          "rounds": 0
+        },
+        {
+          "name": "gc",
+          "ns": 19583,
+          "result": 18,
+          "rounds": 0
+        },
+        {
+          "name": "c",
+          "ns": 1792,
+          "result": 18,
+          "rounds": 0
+        },
+        {
+          "name": "rc",
+          "ns": 6177498,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 16141144,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 688213,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 5981955,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 17245443,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 727130,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 5792037,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 1965720,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 11886700,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 11911034,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 6307915,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 1515009,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 13516877,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 709755,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 5247492,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 936089,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 5211242,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 15948643,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 1577176,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 19910459,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 6740709,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 4750697,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 21528678,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 1832803,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 5907579,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 662546,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 14587134,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 15106929,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 5510701,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 896422,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 14655176,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 1371008,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 7094503,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 1579343,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 4783697,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 14934053,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 666671,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 13348335,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 6609625,
+          "result": 30000,
+          "rounds": 5000
+        }
+      ],
+      "ratios": {
+        "gc": [
+          14.738297280890146,
+          10.072604070539327,
+          19.533399476245123
+        ],
+        "rc": [
+          5.370849447754793,
+          3.596265675501212,
+          7.810093838167099
+        ]
+      },
+      "wall_ns": []
+    },
+    "check/mac": {
+      "median_ns": {
+        "c": 1389458.0,
+        "gc": 15014771.5,
+        "rc": 5786667.0
+      },
+      "observations": [
+        {
+          "name": "rc",
+          "ns": 8500,
+          "result": 18,
+          "rounds": 0
+        },
+        {
+          "name": "gc",
+          "ns": 7458,
+          "result": 18,
+          "rounds": 0
+        },
+        {
+          "name": "c",
+          "ns": 1625,
+          "result": 18,
+          "rounds": 0
+        },
+        {
+          "name": "rc",
+          "ns": 4360791,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 13978291,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 1009000,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 5984166,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 14541166,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 701584,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 5769792,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 1679792,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 15364041,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 15050084,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 7249458,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 1252625,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 16887041,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 828583,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 5803542,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 1373750,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 4336791,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 12531000,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 1456667,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 16546042,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 5090666,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 6313667,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 35310083,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 1525792,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 5177542,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 1405166,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 14979459,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 11953250,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 7006833,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 886791,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 12100250,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 1630917,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 5694500,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 819625,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 4150333,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 15173500,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 1457167,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 12117459,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 6965667,
+          "result": 30000,
+          "rounds": 5000
+        }
+      ],
+      "ratios": {
+        "gc": [
+          11.686836173316372,
+          9.134070976782315,
+          19.44668070398007
+        ],
+        "rc": [
+          4.459120492679146,
+          3.4931647887780235,
+          6.395794921840999
+        ]
+      },
+      "wall_ns": [
+        1964256583,
+        897446917,
+        1273242709,
+        82289333,
+        141083292,
+        68375958,
+        105563917,
+        59214250,
+        50322459,
+        39807875,
+        59248042,
+        191882459,
+        112728500,
+        120872833,
+        179980833,
+        144307541,
+        108061041,
+        99043583,
+        78918125,
+        84324333,
+        83947458,
+        79853708,
+        78282417,
+        126199750,
+        72809041,
+        108315500,
+        56858250,
+        67747792,
+        65220500,
+        67363042,
+        74494708,
+        50849125,
+        107191958,
+        80830708,
+        66572166,
+        55047125,
+        67482625,
+        61820042,
+        53232416,
+        76450084,
+        47831500,
+        44325417
+      ]
+    },
+    "check/spt": {
+      "median_ns": {
+        "c": 1429676.0,
+        "gc": 15685161.5,
+        "rc": 6156684.5
+      },
+      "observations": [
+        {
+          "name": "rc",
+          "ns": 9917,
+          "result": 18,
+          "rounds": 0
+        },
+        {
+          "name": "gc",
+          "ns": 20375,
+          "result": 18,
+          "rounds": 0
+        },
+        {
+          "name": "c",
+          "ns": 10876,
+          "result": 18,
+          "rounds": 0
+        },
+        {
+          "name": "rc",
+          "ns": 8712680,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 11532615,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 660004,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 7424589,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 62669564,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 1523635,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 16174186,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 5045240,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 20402629,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 21660721,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 6460040,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 1675594,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 17794446,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 1357217,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 7944717,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 5413493,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 5849620,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 10675526,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 1767802,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 15295013,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 4392528,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 5058823,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 16075310,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 1284883,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 6915336,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 1502135,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 13344502,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 13340792,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 6093455,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 1166549,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 13970964,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 665296,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 4848906,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 888255,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 5420493,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 16129102,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 851672,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 15226138,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 6219914,
+          "result": 30000,
+          "rounds": 5000
+        }
+      ],
+      "ratios": {
+        "gc": [
+          12.719148708982896,
+          8.767842305912161,
+          18.0180626924582
+        ],
+        "rc": [
+          4.738308038336321,
+          3.5306019610864823,
+          5.978044303832538
+        ]
+      },
+      "wall_ns": []
+    },
+    "search/linux": {
+      "median_ns": {
+        "c": 2273347.5,
+        "gc": 24462280.0,
+        "rc": 10980319.5
+      },
+      "observations": [
+        {
+          "name": "rc",
+          "ns": 9000,
+          "result": 10,
+          "rounds": 1
+        },
+        {
+          "name": "gc",
+          "ns": 8583,
+          "result": 10,
+          "rounds": 1
+        },
+        {
+          "name": "c",
+          "ns": 1583,
+          "result": 10,
+          "rounds": 1
+        },
+        {
+          "name": "rc",
+          "ns": 11173113,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 26024123,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 2918435,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 12087243,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 24141862,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 2382598,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 8700139,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 2263556,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 17836613,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 21271760,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 8181511,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 2283139,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 23668525,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 2653559,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 10857319,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 1854386,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 15346764,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 27171381,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 3230896,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 27389590,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 11174529,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 13163708,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 24782698,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 2683892,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 11374280,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 1088799,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 27608092,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 23041355,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 9285601,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 1718260,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 25343410,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 2159180,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 9516227,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 2432890,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 9032307,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 21507636,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 2115055,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 26079207,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 11103320,
+          "result": 50000,
+          "rounds": 5000
+        }
+      ],
+      "ratios": {
+        "gc": [
+          9.724735516420882,
+          8.879952460078343,
+          12.869987968880302
+        ],
+        "rc": [
+          4.656021168932034,
+          3.778077371289923,
+          5.326866158535384
+        ]
+      },
+      "wall_ns": []
+    },
+    "search/mac": {
+      "median_ns": {
+        "c": 1811729.0,
+        "gc": 19105312.5,
+        "rc": 11157625.0
+      },
+      "observations": [
+        {
+          "name": "rc",
+          "ns": 20333,
+          "result": 10,
+          "rounds": 1
+        },
+        {
+          "name": "gc",
+          "ns": 9917,
+          "result": 10,
+          "rounds": 1
+        },
+        {
+          "name": "c",
+          "ns": 1416,
+          "result": 10,
+          "rounds": 1
+        },
+        {
+          "name": "rc",
+          "ns": 12301417,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 23836458,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 1555042,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 12066333,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 19387500,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 1941833,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 12338833,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 1992917,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 21273583,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 24348125,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 11219875,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 1721250,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 20446459,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 1902208,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 10038125,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 2022833,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 7859917,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 17223292,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 2275916,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 16450125,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 11095375,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 10848042,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 16977250,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 1009625,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 9165709,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 1301125,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 18593542,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 16960791,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 13231542,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 1244042,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 19677083,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 1414083,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 11225250,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 1029791,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 11013583,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 18823125,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 2075500,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 22021750,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 11534459,
+          "result": 50000,
+          "rounds": 5000
+        }
+      ],
+      "ratios": {
+        "gc": [
+          12.191209518823467,
+          10.297229053783894,
+          14.217982175081296
+        ],
+        "rc": [
+          6.366167005934825,
+          5.417263714613343,
+          9.287055975661643
+        ]
+      },
+      "wall_ns": [
+        434005875,
+        523307916,
+        518007792,
+        59570417,
+        119924541,
+        107426625,
+        56913000,
+        72276042,
+        45116250,
+        58099917,
+        28157416,
+        53811458,
+        81529917,
+        54108000,
+        22316417,
+        57295958,
+        49183042,
+        32211375,
+        24840875,
+        59526167,
+        36472834,
+        26610709,
+        29832250,
+        46715708,
+        27751375,
+        88660250,
+        56957542,
+        32261417,
+        34424834,
+        52161667,
+        34681041,
+        44509584,
+        22078250,
+        46020584,
+        26261000,
+        29860708,
+        30730042,
+        53978417,
+        37947875,
+        33110500,
+        58797166,
+        85121208
+      ]
+    },
+    "search/spt": {
+      "median_ns": {
+        "c": 2318014.5,
+        "gc": 22868811.5,
+        "rc": 13024686.5
+      },
+      "observations": [
+        {
+          "name": "rc",
+          "ns": 11834,
+          "result": 10,
+          "rounds": 1
+        },
+        {
+          "name": "gc",
+          "ns": 11916,
+          "result": 10,
+          "rounds": 1
+        },
+        {
+          "name": "c",
+          "ns": 3000,
+          "result": 10,
+          "rounds": 1
+        },
+        {
+          "name": "rc",
+          "ns": 62106602,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 34392010,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 2192222,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 28969142,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 36187104,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 4035276,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 10196356,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 2046180,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 22210974,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 27031213,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 9339767,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 2311265,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 19510874,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 5727202,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 10156856,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 2324764,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 28798808,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 36938317,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 12176119,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 61866892,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 33577296,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 23542566,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 21994806,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 2154472,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 14977303,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 2006804,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 17863530,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 21030925,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 11072070,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 2333140,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 22688893,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 2624725,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 7608798,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 2073888,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 19441290,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 23048730,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "c",
+          "ns": 2130555,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "gc",
+          "ns": 23619108,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "rc",
+          "ns": 11001237,
+          "result": 50000,
+          "rounds": 5000
+        }
+      ],
+      "ratios": {
+        "gc": [
+          9.611454121557049,
+          8.772887779932724,
+          11.099836060387572
+        ],
+        "rc": [
+          5.073336188270085,
+          3.469934834899001,
+          8.418790801003116
+        ]
+      },
+      "wall_ns": []
+    }
+  },
+  "rows": "f22995d66531175a51f47259f92cd78a8a36154e173b36bf90863ebbbeea245a",
+  "sources": {
+    "backends/arm64/arguments.shen": "395427a375e4a10158b18fc05e3bedc01ff829bbcfaa9c711cc79c846a76dfab",
+    "backends/arm64/byte-scan.shen": "8bfce10d98f443dff18f7491b95fd121a1553f4887504c0c9dfdcc0319726b3a",
+    "backends/arm64/constants.shen": "1b38eca1cc083d76a4ec51c244f8aa52865e1430a3aeb8dc5ae48c41657c204f",
+    "backends/arm64/emit.shen": "88f40bfe1db81e99f79f09e834909e2afc6da9ecf197c34cca3f5388c8da71ca",
+    "backends/arm64/handler-context.shen": "6892b5e9939cfd65fd4e5bd848eecb8ba5a04387b5b5d703e5e04b556ad7d82c",
+    "backends/arm64/handlers.shen": "088772fcab2ca15a60a21088cf75691e2b2ba3ef83fbedaca8bea706a3c3764b",
+    "backends/arm64/hotpath.shen": "70165134fa94b93d877cd6c6b48b5ee23dc94cdf1855f88cff526ba032fb0ab8",
+    "backends/arm64/managed.shen": "576074d805698e113b4b032616fded65a565936986bba8eeb0fa5cfcbfa20861",
+    "backends/arm64/perceus.shen": "49386f7bb48369e8c792944f1d9ac38281e50060deb386f459cf6be9eb9b0156",
+    "backends/arm64/printer.shen": "fa69da7807b33e0a12b4ae12359932bc2bd735744339f5601ee49ef37ca6206e",
+    "backends/arm64/rc-emit.shen": "ebd4e7c5c637b2cab87f61b440e6763844e08cf4aad7f3a6753d9a998de11efd",
+    "backends/arm64/scalar.shen": "682164ab2f596a1a5046f640eebc408bb1a4d9f865ba3f47e1c785731ac1ddfe",
+    "backends/arm64/tasks.shen": "2d11d75421c5becae6bfb03d998c92c043bf4d04004684a113f739ace63fa7eb",
+    "benchmarks/attribution/blocks.py": "a053584a1a0530b6425eea3b5dfaa49ee6e17e81894c235458fb51c378de225b",
+    "benchmarks/attribution/linux.sh": "22b0603a923c2ac50221d438d2883a410a9356c901dc63084a3b61ce290d1ad4",
+    "benchmarks/attribution/prover.py": "660c763e71dc35cbbb598ee860551f387354851ec3baa43d1917f25ea77eee82",
+    "benchmarks/attribution/timed.c": "dc286e923e4e533e48dbeb8203d77dc6b3b1fbfd989cd98f50b52133eb85b20f",
+    "benchmarks/prover/certificate.fen": "4638db757d3db0e3e492f94a6c0d11074f96d37b11931fe7d99de174d888b67a",
+    "benchmarks/prover/certificates-v1.txt": "a5dc05608b3d9c301d1600a98c08331e05693b22c82ff96d7928a50cad123c40",
+    "benchmarks/prover/corpus-v1.txt": "2f83ba048b706245c5f66770020a39ba83dfcda387f843a6116ccd95f20a2d2c",
+    "benchmarks/prover/fenrir_driver.py": "2357c67a0dc805a0612592cf99d95ea54167ea634dddc9cc72172a46bc8ed1b7",
+    "benchmarks/prover/formula.fen": "a707332f9921c12528e67df79bca878538e5bf87331349466bcea45b62c3c19b",
+    "benchmarks/prover/measure-spt.py": "f311ebb7ede88f552d36ff25aa2b2b16cdd8ea0db79da283047d9820e0eb6e57",
+    "benchmarks/prover/reference.c": "737de5c899321344b4ceb9c6c2788ba205d4ed21aadfa3fa46b942a65eea62dd",
+    "benchmarks/prover/reference.rs": "53eb0b21e7696e27cbe1f1a6725522b39fb1667025e6914a279c98103f67927b",
+    "benchmarks/prover/search.fen": "0c3b5d9e6b0a727b71117378fe5d672a53407231df702ddd6e4b7fb6dd93aca3",
+    "benchmarks/prover/timed-spt.c": "630e8ab888b471a37a5f731f78e5b209cc7023cd207c6c18eca053e030928ba2",
+    "benchmarks/prover/verify.py": "64542d71c9637bf9fe67c55413ee48a2cc1372801d8c789f5e1a030ba68068ab",
+    "benchmarks/solo5-build-inputs.py": "c624f08b4aa9e42fc5b767a46c94c13772514eccd9c8fdbfc6452221640eddd5",
+    "frontend/elaborate.shen": "9c4ce70da3cb9289ed7a18d72acee8d78caa98eb7e33a9b4649efc95dded7d27",
+    "frontend/fenrir.sh": "268c15bd1f6f1903805581cb0904b0eb39d9a99f76d5b9c6f97e036c797897fe",
+    "frontend/main.shen": "b0d061dad75d982dc4d2117146832c74436fbe65aab4c6498f0782fae65a32d8",
+    "frontend/reader.shen": "b9da175b9c972ebfd8de2d22cc2c7cf50fc352fde49e6206e634fefe71d7e175",
+    "frontend/validate.mjs": "b03c9fbe6cdfa6c8ac260756241b72fc056f51f867890f7ab10d28f532101f73",
+    "harness/common.shen": "e0052bf16eb9273b652f221592cdeefc6c2054f9bb0be084bf3d882ac240bdca",
+    "harness/emit-arm64.sh": "d661eafd53727ae155ae2c096ec1bdb1d312e8e7b4915c6dd77b579f45760801",
+    "harness/jit.sh": "afee66fdc803519d929dbe91fa1093a64bb0ff14e3b317503b9a815c9d5d211a",
+    "models/tc0/i64.shen": "e8d2bda7edaeb29c20b1f9d01ef54d39bbaa5a36cab6bf9605e7de9f5d933641",
+    "models/tc0/pure-call-machine.shen": "c9a400a03e4f7f24ccd01dba4ab52919be461b11724a0b18e604ebc516be45dc",
+    "models/tc1/handler-machine.shen": "ca52add8cb01872f143254d794e0fbb66f7cfdee87893fbc8f47169ec3f1b807",
+    "runtime/native/heap.c": "65e41ec4d84b81f5e43b5ac3ef3e067eeade8b290f67d08c86cd197442a5f259",
+    "runtime/native/heap.h": "bc9a48ac69a811592299388e0864cd63cb40b39f417888a6275bbe7ea0f9f676",
+    "runtime/native/managed.c": "0b03c7ffaa53beed3f811d5f22ba86bddf37c0989998a20f9b6765ee368a9db0",
+    "runtime/native/task-state.h": "c961cf0188b6030472daf75fde94cce0f6a6fff19d38b0a79e59de4b9aafc832",
+    "spec/native/standalone-v1.json": "45801a5a720975fc14075ca3bf76f66ffa43855c7613b3e361cd185bc23dc815",
+    "tools/aarch64/application-image.mjs": "ba43b5998ef977c416cf23e7e780f43251b3a14ebb89022574bb3261a1920c9b",
+    "tools/aarch64/check-reuse.mjs": "7c01d52900a22c673ec62eaba2bd8c1b0044a32ae09c77e52534f0267e3257ef",
+    "tools/aarch64/check-scan.mjs": "15ca28ff4c71e5e29abdacb5da7193c615d3fbb777f1a1e7fbaad9c6c1479299",
+    "tools/aarch64/link-spt.sh": "6af7fa1b00a0ce4adb395373ef6a7c971bbdd8de6d83cef04e6a5c31d1228482",
+    "tools/aarch64/native-image.sh": "c9008cc7d8f1ea9e100e1d280e972b857f2218e49e85df7b570f8ec732633331",
+    "tools/aarch64/native-profile.mjs": "dc6e9a7d23e19d2e440f18bab8cbf3a042c6ee6d268c49ece4edb8cec4ba8316",
+    "tools/aarch64/shen-profile.mjs": "9193845559813a33179e737c93851eac51aff7ee4d517e711c82c9c6ef0b1fb2",
+    "tools/tc0/canonical.mjs": "b6dd007121efa752f52bd89042e491c2dc0ba40751c7c2b195bc1aa5342b73e2",
+    "tools/tc0/pure-call-artifact.mjs": "e5c132dc4792739552e5f80ff65be076bb9c3341eaac4ccccd633e1510998578",
+    "tools/tc1/native-profile.mjs": "f5474e8475b03a5fba2cd1647f151a282ba8aa26c1fcc5ea2a6116db87b7d4ba"
+  }
+}

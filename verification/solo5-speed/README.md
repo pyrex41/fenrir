@@ -14,6 +14,43 @@ The starting tree is `7d59cea`, clean on Apple Silicon on 12 December 2026. The 
 
 | Question | Control | Decision |
 |---|---|---|
-| Does SPT account for the prover slowdown? | Same generated source, oracle, C table and timed entry calls across the three environments | Pending |
-| Are root-frame costs still dominant? | Compare current RC and GC code and dynamic work against the historical GC evidence | Pending |
+| Does SPT account for the prover slowdown? | Same generated source, oracle, C table and timed entry calls across the three environments | Gap also present on Mac and Linux |
+| Are root-frame costs still dominant? | Compare current RC and GC code and dynamic work against the historical GC evidence | No root frame calls in RC. Prioritize recursive state traffic. | |
 | Does faster summation solve streaming? | [Existing mixed and wide trials](../../benchmarks/optimization/sum/README.md) | Mixed improved at most 34% in the guest. Profile the remaining work before enabling any rewrite. |
+
+## Matched prover entry experiment
+
+The [driver](../../benchmarks/attribution/prover.py) at `8af510b` uses the same validated prover source (including the mutation preflight), C source, generated C input table, result checks and 5,000-round entry boundary everywhere. The first invocation checks one search round or all 18 invalid certificates. After a warmup, each of the six execution orders occurs twice. Numbers below are median milliseconds per invocation. Ratios use the median of 12 paired ratios and a 10,000-draw bootstrap. [Raw observations and build identities](prover.json) include the pinned Shen/JIT digest, source hashes, compiler, linked sizes, disassembly digests and image ID.
+
+| Kernel | Environment | RC | GC | C | RC / C (95%) |
+|---|---|---:|---:|---:|---:|
+| Search | macOS | 11.16 | 19.11 | 1.81 | 6.37 (5.42–9.29) |
+| Search | Linux | 10.98 | 24.46 | 2.27 | 4.66 (3.78–5.33) |
+| Search | SPT | 13.02 | 22.87 | 2.32 | 5.07 (3.47–8.42) |
+| Check | macOS | 5.79 | 15.01 | 1.39 | 4.46 (3.49–6.40) |
+| Check | Linux | 5.85 | 14.79 | 1.15 | 5.37 (3.60–7.81) |
+| Check | SPT | 6.16 | 15.69 | 1.43 | 4.74 (3.53–5.98) |
+
+On 12 December 2026 the shared Mac was under heavy load. The median Mac process wall times including launch for RC checking and compact C were 70.28 and 71.97 ms. Their respective internal times were 5.79 and 1.39 ms. The release Mac comparison uses Rust. The internal measurements against C establish a large gap even without SPT. Linux and SPT shared an ARM64 VM, CPU 0, GCC 14.2 and identical Fenrir ELF assembler inputs. Neither timer includes tender startup. The wide intervals cannot establish a precise SPT penalty. Darwin uses Clang, Mach-O and its own scheduler, so the comparison does not isolate a virtualization tax.
+
+The [block counter](../../benchmarks/attribution/blocks.py) inserts flag-preserving probes into separate Linux builds. It refuses assembly using x16/x17. Counts below are executed assembler instructions per corpus round, excluding linked runtime and library bodies and the probes. Memory counts are load/store instructions, counting a pair once. SP counts include only explicit SP operands. C counts use GCC assembly, distinct from the SPT link. The uninstrumented linked binaries were disassembled separately. Search RC assembler matched the release campaign byte for byte. Both generated search and check functions save six register pairs and reserve additional scratch storage. The SPT C search entry reserves 480 bytes and uses compact inline queues in the traversal.
+
+| Kernel | Mode | Instructions | Loads and stores | Explicit SP | Calls |
+|---|---|---:|---:|---:|---:|
+| Search | RC | 21,940 | 9,071 | 1,950 | 249 |
+| Search | GC | 32,882 | 15,141 | 776 | 508 |
+| Search | C | 5,415 | 1,844 | 504 | 30 |
+| Check | RC | 15,419 | 5,414 | 1,144 | 218 |
+| Check | GC | 23,238 | 11,316 | 504 | 353 |
+| Check | C | 3,804 | 1,295 | 382 | 24 |
+
+RC calls no `fen_enter`. GC calls it 100 times in search and 52 in checking. Root registration cannot explain the RC miss. Search and checking spend 2,740 and 2,462 generated instructions respectively just in arithmetic set operations. Their main recursive functions account for 15,163 and 10,736 instructions. Test guarded scalar simplification first and then attack the much larger cost of moving and owning recursive state.
+
+Run on Apple Silicon with Rust and the stock ARM64 Solo5 image. Use a new output path. The first development attempt stopped on a zero-duration empty Mac search and inspection exposed undotted GCC conditional branches. The recorded rerun uses a nonempty search preflight, a raw monotonic Mac timer and counts both branch spellings.
+
+```sh
+set -e
+d=$(nix build --no-link --print-out-paths .#fenrir)
+"$d/bin/fenrir-toolchain" python3 benchmarks/attribution/prover.py build/prover-profile
+"$d/bin/fenrir-toolchain" python3 tests/evidence/test_attribution.py
+```
