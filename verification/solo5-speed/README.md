@@ -198,3 +198,38 @@ Run `python3 verification/solo5-speed/kernels.py` to re-score all installed camp
 The [Linux instruction counters](prefix/counts.json) on the first installed router assembly saw 112,201 generated instructions and 1,746 calls to the index helper per 27 heads. The prefix comparator accounted for 39,154 instructions. GCC emitted 99,278 executed instructions for the same C workload. These counts exclude helper interiors. The [paired guest experiment](prefix/times.json) added the three checked leaf rewrites together. Across 24 shuffled triples, selected RC took **0.498×** the original guest time (0.411–0.524) and **0.960×** C (0.708–0.980). This isolates the group of transformations. It does not measure the contribution of each helper separately.
 
 [The model differential](prefix/cases.json) used new function names, all 256 byte values, late suffixes, lengths zero and one, extreme indices, inline and joined strings and both fold settings. All 278 outcomes matched executable Shen in ordinary RC, selected RC and GC on each target. The six binaries agreed on native trap sites and RC reported no outstanding objects. [Replay](../../tests/optimization/replay-prefix.py) checks the [retained code](prefix/code.tar.gz) against both archived application inputs, rejects 23 changes per target, checks fallback and resamples the timings. See the [driver commands](../../benchmarks/region/README.md#byte-prefix-comparisons) for fresh execution.
+
+## Rebuild and measure
+
+Use a clean checkout of the recorded revision on Apple Silicon. Install Rust and Nim, set `KOKA` to the absolute path of the Koka 3.2.3 executable and prepare the stock Solo5 SPT image. Use a fresh shell with no optimization overrides. Both targets use the same installed source tree. The writable copy lets reference compilers create temporary files. Keep compilation and timing serial and avoid other work on the benchmark host.
+
+```sh
+set -eu
+export FENRIR_SOLO5_IMAGE=sha256:2973c75c0af0a7a3d9d960cd66031bbb994089a46b3741b9ce6ca08427902409
+export FENRIR_MEMORY=rc FENRIR_NATIVE_BACKEND=shen
+work=$(mktemp -d)
+package=$(nix build --no-link --print-out-paths .#fenrir)
+printf '%s\n' "$package" >"$work/package"
+cp -R "$package/libexec/fenrir" "$work/src"
+chmod -R u+w "$work/src"
+(
+  cd "$work/src"
+  for target in solo5-arm64-spt macos-arm64; do
+    "$package/bin/fenrir-toolchain" python3 benchmarks/run-kernels.py "$target" "$work/$target"
+  done
+)
+```
+
+To archive a new measurement from a checkout with the [archive script](kernels.py), run `python3 verification/solo5-speed/kernels.py --archive "$work" --revision "$revision"` with the source revision used to build the package. Use `--run 2` for a second run of the identical installation. Each target's three raw reports, including warmups and all samples, are compressed without rewriting the JSON. Replaying a failed or uncertain verdict is a successful reproduction of that verdict.
+
+### Installed byte comparisons at 929a883
+
+On 12 December 2026 the [Solo5 campaign](kernels/929a883/solo5-arm64-spt/score.json) passed the aggregate elapsed interval at 1.236× (1.041–1.467) and all memory checks. Its overall verdict was **undetermined**. Certificate checking was 1.559× C (1.389–2.878). The [Mac campaign](kernels/929a883/macos-arm64/score.json) passed at 0.742× (0.652–0.815). The checker guests on Solo5 had identical hashes to the preceding campaign. Fenrir checker times ranged from 1.034 to 2.371 ms, and C from 0.651 to 1.601 ms. Several C samples near 0.65 ms were paired with Fenrir samples near 2 ms. No pair was discarded or reclassified.
+
+The shared Mac had a load average of 37.68 at the Solo5 start. A separate local proof check overlapped part of that campaign. This observation cannot establish the cause of the timing dispersion. We scheduled one complete repeat of both targets from a new writable copy of the exact same package, with other Fenrir tests and proofs deferred until both drivers finished.
+
+### Placement control
+
+To separate pair noise from compiler changes, [the control](../../benchmarks/attribution/placement.py) runs the exact C search and checker binaries against themselves. Each pair uses a fresh container, the stock tender, the original guest clock, 5,000 rounds and checked counts. It tests logical CPU 0, CPU 1, the midpoint and the last CPU. Every shuffled block covers all placements and both kernels. After one warmup block the next 12 blocks give 24 pairs per CPU.
+
+Before observing any results, the selection rule is the smallest 75th percentile of slower / faster C time within pairs. Ties use the median and then CPU number. The rule never reads Fenrir timings. The result is diagnostic. Qualification must run an entire fresh campaign using the existing `FENRIR_BENCH_CPU` control with one fixed CPU for all Solo5 rows. Retain every earlier score and every sample. The scorecard, references, round counts and thresholds stay fixed.
