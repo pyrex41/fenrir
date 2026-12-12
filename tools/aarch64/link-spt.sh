@@ -17,7 +17,7 @@ solo5-elftool gen-manifest "$work/manifest.json" "$work/manifest.c"
 cc=aarch64-solo5-none-static-cc
 runtime=${FENRIR_NATIVE_RUNTIME:-$root/../../runtime/native}
 "$cc" -O2 -I"$runtime" -c "$assembly" -o "$work/program.o"
-"$cc" -O2 -c "${FENRIR_SOLO5_MAIN:-$root/solo5-main.c}" -o "$work/main.o"
+"$cc" "$@" -O2 -c "${FENRIR_SOLO5_MAIN:-$root/solo5-main.c}" -o "$work/main.o"
 "$cc" -c "$work/manifest.c" -o "$work/manifest.o"
 "$cc" "$@" -O2 -c "$runtime/heap.c" -o "$work/heap.o"
 "$cc" "$@" -O2 -c "$runtime/managed.c" -o "$work/managed.o"

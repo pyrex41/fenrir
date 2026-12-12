@@ -1,0 +1,11 @@
+\\ > outcome: Ok 73
+(define main {I64 --> I64}
+  n -> (let a (channel I64 1)
+            child (spawn (lambda (_ : Unit) (receive a)))
+         (do yield
+             (let b (channel I64 1)
+               (do (send b 73) (cancel child)
+                   (match (await child)
+                     (Cancelled -> (match (receive b) ((Item x) -> x) (End -> 0)))
+                     ((Ok v) -> -1)
+                     ((Failed code) -> -2)))))))

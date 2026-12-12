@@ -15,11 +15,12 @@ annotated=$(grep -l '^\\\\ > outcome: ' tests/native/*.fen examples/*.fen)
 [ -n "$annotated" ] || { echo 'no annotated programs found' >&2; exit 2; }
 
 status=0
+python3 tests/native/test-memory-modes.py || status=1
 for memory in rc gc; do
     echo "== annotated programs, FENRIR_MEMORY=$memory"
     # shellcheck disable=SC2086
     FENRIR_MEMORY=$memory FENRIR_RC_CHECK=1 bin/fenrir test --target "$target" $annotated || status=1
 done
 echo '== reference counting against tracing GC, all programs'
-python3 tools/aarch64/compare-memory-modes.py "$target" tests/native/*.fen examples/*.fen || status=1
+python3 tools/aarch64/compare-memory-modes.py "$target" --suite || status=1
 exit "$status"

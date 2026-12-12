@@ -132,18 +132,8 @@ unsigned fen_tag(const fen_object *object) { return object->tag; }
  * remaining payload words inline. Larger joins trace their two children.
  * Field zero holds length in all forms. Reserved tags distinguish Bytes
  * from declared constructors even inside a polymorphic equality traversal. */
-#ifdef FEN_MEM_RC
-#define BYTE_LEAF UINT16_MAX
-#define BYTE_JOIN (UINT16_MAX - 1)
-#define BYTE_INLINE (UINT16_MAX - 2)
-#else
-#define BYTE_LEAF UINT32_MAX
-#define BYTE_JOIN (UINT32_MAX - 1)
-#define BYTE_INLINE (UINT32_MAX - 2)
-#endif
-
 static const unsigned char *leaf_data(const fen_object *leaf) {
-    return leaf->tag == BYTE_INLINE ? (const unsigned char *)leaf->fields + sizeof leaf->fields[0]
+    return leaf->tag == FEN_BYTE_INLINE_TAG ? (const unsigned char *)leaf->fields + sizeof leaf->fields[0]
                                     : (const unsigned char *)(leaf + 1);
 }
 
@@ -152,7 +142,7 @@ static const unsigned char *leaf_data(const fen_object *leaf) {
 typedef struct { int64_t value; uintptr_t used; } fen_byte_sum_result;
 fen_byte_sum_result fen_try_byte_sum(const fen_object *bytes, uintptr_t start,
                                      uintptr_t end, int64_t initial) {
-    if ((bytes->tag != BYTE_LEAF && bytes->tag != BYTE_INLINE) || start > end || end > bytes->fields[0])
+    if ((bytes->tag != FEN_BYTE_LEAF_TAG && bytes->tag != FEN_BYTE_INLINE_TAG) || start > end || end > bytes->fields[0])
         return (fen_byte_sum_result){0, 0};
     uintptr_t length = end - start;
     if (length > INT64_MAX / 255 || initial > INT64_MAX - (int64_t)(length * 255))
@@ -178,8 +168,8 @@ fen_object *fen_bytes_concat(fen_object *a, fen_object *b) {
     }
     if (a->fields[0] > INT64_MAX - b->fields[0]) return NULL;
     uintptr_t length = a->fields[0] + b->fields[0];
-    if (length <= sizeof a->fields - sizeof a->fields[0] && a->tag != BYTE_JOIN && b->tag != BYTE_JOIN) {
-        fen_object *leaf = fen_allocate(0, BYTE_INLINE);
+    if (length <= sizeof a->fields - sizeof a->fields[0] && a->tag != FEN_BYTE_JOIN_TAG && b->tag != FEN_BYTE_JOIN_TAG) {
+        fen_object *leaf = fen_allocate(0, FEN_BYTE_INLINE_TAG);
         if (!leaf) return NULL;
         leaf->fields[0] = length;
         unsigned char *dst = (unsigned char *)leaf->fields + sizeof leaf->fields[0];
@@ -188,7 +178,7 @@ fen_object *fen_bytes_concat(fen_object *a, fen_object *b) {
         for (uintptr_t i = 0; i < b->fields[0]; ++i) *dst++ = right[i];
         return leaf;
     }
-    fen_object *out = fen_allocate(6, BYTE_JOIN);
+    fen_object *out = fen_allocate(6, FEN_BYTE_JOIN_TAG);
     if (out) {
         out->fields[0] = a->fields[0] + b->fields[0];
         out->fields[1] = (uintptr_t)a;
@@ -210,7 +200,7 @@ static const fen_object *byte_child(const fen_object *node, uintptr_t *offset) {
 
 int64_t fen_bytes_index(const fen_object *node, uintptr_t i) {
     if (i >= node->fields[0]) return -1;
-    while (node->tag == BYTE_JOIN) node = byte_child(node, &i);
+    while (node->tag == FEN_BYTE_JOIN_TAG) node = byte_child(node, &i);
     return leaf_data(node)[i];
 }
 
@@ -220,11 +210,11 @@ static int equal_bytes(const fen_object *left, const fen_object *right) {
     for (uintptr_t offset = 0; offset < length;) {
         uintptr_t i = offset, j = offset;
         const fen_object *a = left, *b = right;
-        while ((a != b || i != j) && (a->tag == BYTE_JOIN || b->tag == BYTE_JOIN)) {
+        while ((a != b || i != j) && (a->tag == FEN_BYTE_JOIN_TAG || b->tag == FEN_BYTE_JOIN_TAG)) {
             // Descend the longer remaining span first so differently grouped
             // ropes can meet at a shared subtree before reaching its leaves.
             uintptr_t remaining_a = a->fields[0] - i, remaining_b = b->fields[0] - j;
-            if (a->tag == BYTE_JOIN && (b->tag != BYTE_JOIN || remaining_a >= remaining_b))
+            if (a->tag == FEN_BYTE_JOIN_TAG && (b->tag != FEN_BYTE_JOIN_TAG || remaining_a >= remaining_b))
                 a = byte_child(a, &i);
             else
                 b = byte_child(b, &j);
@@ -255,7 +245,7 @@ void fen_print_bytes(const fen_object *b) {
  * and unused fields are zero-initialized. Constructed Fenrir data is acyclic. */
 uintptr_t fen_equal(const fen_object *left, const fen_object *right) {
     if (left == right) return 1;
-    if (left->tag >= BYTE_INLINE && right->tag >= BYTE_INLINE)
+    if (left->tag >= FEN_BYTE_INLINE_TAG && right->tag >= FEN_BYTE_INLINE_TAG)
         return equal_bytes(left, right);
     if (left->tag != right->tag || left->pointer_mask != right->pointer_mask) return 0;
 #ifdef FEN_MEM_RC

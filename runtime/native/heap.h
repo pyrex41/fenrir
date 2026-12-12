@@ -7,13 +7,13 @@
 /* Small fixed-layout objects. Only fields selected by pointer_mask are
  * references into this heap. A zero reference denotes no object. */
 #ifdef FEN_MEM_RC
-#define FEN_BYTE_LEAF_TAG UINT16_MAX
+typedef uint16_t fen_tag_t;
 typedef struct fen_object {
     union {
         struct fen_object *next;
         struct {
             uint32_t rc; /* 0 = immortal static image literal (FEN_IMAGE_OBJECT), >= 1 = heap RC */
-            uint16_t tag;
+            fen_tag_t tag;
             uint8_t pointer_mask;
             uint8_t live; /* bits 0..1 = size_class (0..3), bits 2..3 = live (0=free,1=live,2=image) */
         };
@@ -43,14 +43,14 @@ static inline unsigned fen_size_class_fields(uint8_t sc) {
     return t[sc & 3u];
 }
 #else
-#define FEN_BYTE_LEAF_TAG UINT32_MAX
+typedef uint32_t fen_tag_t;
 typedef struct fen_object {
     uintptr_t fields[8];
     union {
         struct fen_object *next;
         uint64_t rc; /* 0 = immortal static image literal (FEN_IMAGE_OBJECT), >= 1 = heap RC */
     };
-    uint32_t tag;
+    fen_tag_t tag;
     uint8_t pointer_mask;
     uint8_t live;
     uint8_t marked;
@@ -60,6 +60,20 @@ enum { FEN_IMAGE_OBJECT = 2 };
 _Static_assert(sizeof(fen_object) == 80 && offsetof(fen_object, tag) == 72 &&
                offsetof(fen_object, live) == 77, "ARM64 literal object layout");
 #endif
+
+/* The emitter starts user tags at 7, with at most 16 types of 16
+ * constructors. Bytes occupy the last three tags in either layout.
+ * Keep channel handles below the byte range used by structural equality. */
+#define FEN_BYTE_LEAF_TAG ((fen_tag_t)~0u)
+#define FEN_BYTE_JOIN_TAG (FEN_BYTE_LEAF_TAG - 1u)
+#define FEN_BYTE_INLINE_TAG (FEN_BYTE_LEAF_TAG - 2u)
+#define FEN_CHANNEL_TAG (FEN_BYTE_LEAF_TAG - 3u)
+_Static_assert(FEN_CHANNEL_TAG >= 7 + 16 * 16 &&
+               FEN_CHANNEL_TAG < FEN_BYTE_INLINE_TAG &&
+               FEN_BYTE_INLINE_TAG < FEN_BYTE_JOIN_TAG &&
+               FEN_BYTE_JOIN_TAG < FEN_BYTE_LEAF_TAG &&
+               (fen_tag_t)FEN_CHANNEL_TAG == FEN_CHANNEL_TAG,
+               "reserved tags must fit the object header and be distinct");
 
 /* Caller-owned root frames. Link frames before allocating; keep each frame
  * and its slots valid until unlinked. The scheduler must include suspended

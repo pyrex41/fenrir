@@ -194,14 +194,17 @@ void fen_cancel_handle(fen_object *handle) {
 
 /* A handle owns its managed ring buffer. The pool keeps weak references so
  * discarded channels and their queued payloads can be collected together. */
-enum { channel_slots = 64, channel_tag = 0x40000000 };
+#ifndef FEN_CHANNEL_SLOTS
+#define FEN_CHANNEL_SLOTS 64
+#endif
+enum { channel_slots = FEN_CHANNEL_SLOTS };
 typedef struct { fen_object *weak; fen_channel channel; } channel_slot;
 static channel_slot channels[channel_slots];
 extern void fen_collect(void);
 
 #ifdef FEN_MEM_RC
 static void release_channel_object(fen_object *obj) {
-    if (obj->tag != channel_tag) return;
+    if (obj->tag != FEN_CHANNEL_TAG) return;
     for (size_t i = 0; i < channel_slots; ++i) {
         if (channels[i].weak == obj) {
             channels[i].weak = NULL;
@@ -216,7 +219,7 @@ static channel_slot *free_channel(void) {
     for (size_t i = 0; i < channel_slots; ++i) {
         channel_slot *slot = &channels[i];
         fen_object *h = slot->weak;
-        if (!h || !h->live || h->tag != channel_tag || h->fields[0] != (uintptr_t)&slot->channel)
+        if (!h || !h->live || h->tag != FEN_CHANNEL_TAG || h->fields[0] != (uintptr_t)&slot->channel)
             return slot;
     }
     return NULL;
@@ -231,7 +234,7 @@ fen_object *fen_new_channel(size_t capacity, int managed) {
         slot = free_channel();
         if (!slot) return NULL;
     }
-    fen_object *handle = fen_allocate(2, channel_tag);
+    fen_object *handle = fen_allocate(2, FEN_CHANNEL_TAG);
     if (!handle) return NULL;
     fen_roots frame;
     fen_enter(&frame, &handle, 1);
@@ -244,6 +247,9 @@ fen_object *fen_new_channel(size_t capacity, int managed) {
         fen_fiber_yield(&scheduler);
     }
     fen_leave();
+#ifdef FEN_MEM_RC
+    if (!buffer) fen_drop(handle);
+#endif
     return buffer ? handle : NULL;
 }
 

@@ -741,11 +741,12 @@
 (define rc.failed-cases
   [] _ _ -> done
   [[Status TrapTag] | More] Id T ->
-    (do (arm.lines [(make-string "cmp x1, #~A" Status) "b.ne 4f"])
-        (mg.task-null TrapTag "TrapCode")
-        (rc.consume-slot "x0" (rc.aggregate Id 2 T [(rc.save "TrapCode")]))
-        (arm.lines [(cn "b " (rc.lbl "LawaitDone" Id)) "4:"])
-        (rc.failed-cases More Id T)))
+    (let Next (rc.lbl (make-string "LawaitNext~Ax" Status) Id)
+      (do (arm.lines [(make-string "cmp x1, #~A" Status) (cn "b.ne " Next)])
+          (mg.task-null TrapTag "TrapCode")
+          (rc.consume-slot "x0" (rc.aggregate Id 2 T [(rc.save "TrapCode")]))
+          (arm.lines [(cn "b " (rc.lbl "LawaitDone" Id)) (cn Next ":")])
+          (rc.failed-cases More Id T))))
 
 (define rc.await
   Id E Env Live ->
@@ -792,9 +793,10 @@
           (arm.line "stp x0, x1, [sp, #-16]!")
           (rc.drop-slot C)
           (arm.line "ldp x0, x1, [sp], #16")
-          (arm.line "cbz x1, 4f")
+          (arm.line (cn "cbz x1, " (rc.lbl "LreceiveEnd" Id)))
           (rc.consume-slot "x0" (rc.aggregate Id 0 T [(rc.save P)]))
-          (arm.lines ["b 5f" "4:"]) (mg.task-null 1 T) (arm.line "5:") (rc.save T)))
+          (arm.lines [(cn "b " (rc.lbl "LreceiveDone" Id)) (cn (rc.lbl "LreceiveEnd" Id) ":")])
+          (mg.task-null 1 T) (arm.line (cn (rc.lbl "LreceiveDone" Id) ":")) (rc.save T)))
   ["close" _ E] Env Live ->
     (let S (rc.expr E Env Live)
       (do (rc.access "ldr" "x0" S) (mg.runtime "close_handle") (rc.drop-slot S) (rc.unit)))
@@ -1314,7 +1316,7 @@
           (if NeedFP (arm.line "stp x19, x20, [sp, #-16]!") skip)
           (rc.push-regs Pairs)
           (rc.zero-oregs (value rc.*oreg-peak*))
-          (if (value mg.*link*) (arm.lines ["sub sp, sp, #32" "mov x5, sp"]) skip)
+          (if (value mg.*link*) (arm.line "sub sp, sp, #32") skip)
           (if (> Size 0)
               (arm.lines [(make-string "mov x3, #~A" (+ Size 15)) "and x3, x3, #-16"
                           "sub sp, sp, x3" "mov x19, sp"
@@ -1332,8 +1334,12 @@
                       (arm.lines ["mov x0, x1"
                                   (make-string "mov x1, #~A" (* 2 (rc.mask (map (/. C (hd (tl C))) (value mg.*capture-slots*)))))])
                       (mg.runtime "split_drop"))))
+          \\ Lambda capture setup can call split_drop or drop_slow. Recompute
+          \\ the root frame below x19/x20 and the saved register pairs after
+          \\ those calls instead of retaining its address in caller-saved x5.
           (if (value mg.*link*)
-              (do (arm.lines ["mov x0, x5" "mov x1, x19" (make-string "mov x2, #~A" Roots)])
+              (do (arm.lines [(make-string "sub x0, x29, #~A" (+ 48 (* 16 Pairs)))
+                              "mov x1, x19" (make-string "mov x2, #~A" Roots)])
                   (mg.runtime "enter"))
               skip))))
 

@@ -113,6 +113,7 @@ static inline fen_object *take_slot(fen_heap *heap) {
 }
 
 fen_object *fen_heap_alloc_full(fen_heap *heap, uint32_t tag, uint8_t pointer_mask) {
+    if ((fen_tag_t)tag != tag) return NULL;
     fen_object *slot = take_slot(heap);
     if (!slot) return NULL;
 #ifdef FEN_MEM_RC
@@ -130,6 +131,7 @@ fen_object *fen_heap_alloc_full(fen_heap *heap, uint32_t tag, uint8_t pointer_ma
 }
 
 fen_object *fen_heap_alloc(fen_heap *heap, uint32_t tag, uint8_t pointer_mask) {
+    if ((fen_tag_t)tag != tag) return NULL;
     fen_object *slot = take_slot(heap);
     if (!slot) return NULL;
 #ifdef FEN_MEM_RC

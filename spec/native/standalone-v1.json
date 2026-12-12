@@ -22,6 +22,7 @@
   "limits": {
     "max_nodes": 2000,
     "max_live_nonroot_children": 16,
+    "max_live_channels": 64,
     "max_inherited_handlers": 32,
     "managed_heap_slots": 1024,
     "task_stack_bytes": 262144,

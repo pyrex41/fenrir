@@ -1,0 +1,10 @@
+\\ > outcome: Ok 64
+\\ Keep each handle live across the recursive call. Input 1 requests a 65th.
+(define hold {I64 --> I64}
+  n -> (if (= n 0) 0
+         (let c (channel I64 1)
+              count (hold (- n 1))
+           (do (close c) (+ count 1)))))
+
+(define main {I64 --> I64}
+  extra -> (hold (+ 64 extra)))

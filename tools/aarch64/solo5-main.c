@@ -6,6 +6,15 @@ extern struct outcome fenrir_entry(int64_t argument);
 extern const char *fen_trap_location;
 extern const char *fen_schedule_request;
 extern void fen_print_result(uintptr_t value);
+#ifdef FEN_RC_CHECK
+extern void fen_drop_result(uintptr_t value);
+extern size_t fen_live_objects(void);
+static int leaked(void) {
+    if (!fen_live_objects()) return 0;
+    solo5_console_write("rc leak\n", sizeof("rc leak\n") - 1);
+    return 1;
+}
+#endif
 void fen_write(const char *s, size_t n) { solo5_console_write(s, n); }
 void fen_write_i64(int64_t value) {
     char digits[22];
@@ -64,9 +73,16 @@ int solo5_app_main(const struct solo5_start_info *info) {
             while (fen_trap_location[n]) ++n;
             solo5_console_write(fen_trap_location, n);
         }
+#ifdef FEN_RC_CHECK
+        leaked();
+#endif
         return SOLO5_EXIT_FAILURE;
     }
     fen_print_result((uintptr_t)result.value);
     solo5_console_write("\n", 1);
+#ifdef FEN_RC_CHECK
+    fen_drop_result((uintptr_t)result.value);
+    if (leaked()) return SOLO5_EXIT_FAILURE;
+#endif
     return SOLO5_EXIT_SUCCESS;
 }

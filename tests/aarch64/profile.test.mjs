@@ -7,13 +7,14 @@ import {fixture} from '../../tools/aarch64/fixtures.mjs';
 import {runtimeConfigHeader} from '../../tools/aarch64/native-profile.mjs';
 
 test('standalone runtime configuration uses validated numeric profile fields', () => {
-  const limits = {max_live_nonroot_children: 2, max_inherited_handlers: 3,
+  const limits = {max_live_nonroot_children: 2, max_live_channels: 4, max_inherited_handlers: 3,
     managed_heap_slots: 32, task_stack_bytes: 131072};
   assert.equal(runtimeConfigHeader(limits), [
-    '#define FEN_CHILD_SLOTS 2', '#define FEN_HANDLER_SLOTS 3',
+    '#define FEN_CHILD_SLOTS 2', '#define FEN_CHANNEL_SLOTS 4', '#define FEN_HANDLER_SLOTS 3',
     '#define FEN_HEAP_SLOTS 32', '#define FEN_TASK_STACK_BYTES 131072', ''
   ].join('\n'));
   for (const value of [0, -1, 1.5, 2 ** 31, '1024', undefined]) {
+    assert.throws(() => runtimeConfigHeader({...limits, max_live_channels: value}), /FEN_CHANNEL_SLOTS/);
     assert.throws(() => runtimeConfigHeader({...limits, managed_heap_slots: value}), /FEN_HEAP_SLOTS/);
   }
   assert.throws(() => runtimeConfigHeader({...limits, task_stack_bytes: 131071}), /multiple of 16/);

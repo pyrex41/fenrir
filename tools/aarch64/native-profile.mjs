@@ -12,6 +12,7 @@ export class NativeProfileError extends Error {
 export function runtimeConfigHeader(limits) {
   const definitions = {
     FEN_CHILD_SLOTS: limits.max_live_nonroot_children,
+    FEN_CHANNEL_SLOTS: limits.max_live_channels,
     FEN_HANDLER_SLOTS: limits.max_inherited_handlers,
     FEN_HEAP_SLOTS: limits.managed_heap_slots,
     FEN_TASK_STACK_BYTES: limits.task_stack_bytes,

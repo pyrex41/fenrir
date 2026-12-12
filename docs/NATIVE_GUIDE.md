@@ -186,7 +186,11 @@ The default is FIFO. Both the Shen model and the native runtime check the
 spawn limits of 16 live children and 32 inherited handlers per child. The
 standalone compiler also fixes the native managed heap at 1,024 object slots
 and the stack for each scheduled task, including the root, at 262,144 bytes.
-Heap exhaustion and machine-stack consumption require a native run to observe.
+The standalone channel pool has 64 slots. Allocating a 65th simultaneously
+live channel traps with `HeapExhausted`. Closing a channel still leaves its handle
+usable for draining queued values. Its slot becomes reusable once its handle
+is reclaimed. Heap exhaustion (including channel slots) and machine-stack
+consumption require a native run to observe.
 The native runtime covers checked arithmetic, tuples,
 constructors, pattern matching, closures, handlers and structured tasks.
 
