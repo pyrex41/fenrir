@@ -32,9 +32,9 @@ refuse() {
     test ! -e "$work/refused.s"
 }
 refuse negative
-FENRIR_MEMORY=gc refuse small
-FENRIR_RC_CHECK=1 refuse small
-FENRIR_SCAN=ordinary refuse small
-FENRIR_REUSE=ordinary refuse small
+(FENRIR_MEMORY=gc refuse small)
+(FENRIR_RC_CHECK=1 refuse small)
+(FENRIR_SCAN=ordinary refuse small)
+(FENRIR_REUSE=ordinary refuse small)
 FENRIR_REGION=ordinary sh "$driver" solo5-arm64-spt "$work/small.json" "$work/base.s"
 cmp "$work/small/ordinary.s" "$work/base.s"

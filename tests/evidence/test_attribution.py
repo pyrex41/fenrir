@@ -26,12 +26,42 @@ class Counters(unittest.TestCase):
             with self.assertRaises(ValueError):
                 instrument("mov x2, "+reg+"\n", {})
 
+    def test_placement_uses_dispersion_only(self):
+        api=runpy.run_path(str(HERE/"placement.py"))
+        rows=[]
+        for i,cpu,lane in api["order"](8):
+            count=5000*api["CASES"][lane]
+            # The slowest CPU is stable. Other CPUs complete the reference
+            # faster but differ by a factor of two within each pair.
+            times=(100,100) if cpu==4 else (1,2)
+            if not i:
+                times=(10000,1)
+            rows.append(dict(block=i,cpu=cpu,lane=lane,
+                             pair=[dict(ns=t,work=count,peak_kib=840) for t in times]))
+        self.assertEqual(len(rows),104)
+        result=api["score"](8,rows)
+        self.assertEqual(result["chosen"],4)
+        self.assertEqual(result["dispersion"],{"0":[2,2],"1":[2,2],"4":[1,1],"7":[2,2]})
+        for invalid in [rows[:-1],rows[::-1],rows+[rows[-1]]]:
+            with self.assertRaises(ValueError):
+                api["score"](8,invalid)
+        rows[0]["pair"][0]["work"]-=1
+        with self.assertRaises(ValueError):
+            api["score"](8,rows)
+
     def test_measured_work(self):
         from itertools import permutations
         import random
         data = json.loads((ROOT/"verification/solo5-speed/prover.json").read_bytes())
         for path in (HERE/"blocks.py", HERE/"timed.c", HERE/"linux.sh", HERE/"prover.py"):
-            self.assertEqual(data["sources"][str(path.relative_to(ROOT))], hashlib.sha256(path.read_bytes()).hexdigest())
+            raw = path.read_bytes()
+            if path.name == "prover.py":
+                # The baseline predates region selection. Require the single
+                # explicit opt-out and authenticate every other byte at 8af510b.
+                current = b'FENRIR_NATIVE_BACKEND="shen", FENRIR_REGION="ordinary")'
+                self.assertEqual(raw.count(current), 1)
+                raw = raw.replace(current, b'FENRIR_NATIVE_BACKEND="shen")')
+            self.assertEqual(data["sources"][str(path.relative_to(ROOT))], hashlib.sha256(raw).hexdigest())
         modes = ("rc","gc","c")
         for lane, cases in (("search",10), ("check",6)):
             info = data["builds"][lane]

@@ -25,6 +25,7 @@ on:
       - 'tests/evidence/**'
       - 'benchmarks/**'
       - 'verification/extensions/**'
+      - 'verification/solo5-speed/**'
       - 'verification/contracts/**'
       - 'verification/decimal/**'
       - 'verification/preservation/**'
@@ -57,6 +58,7 @@ on:
       - 'tests/evidence/**'
       - 'benchmarks/**'
       - 'verification/extensions/**'
+      - 'verification/solo5-speed/**'
       - 'verification/contracts/**'
       - 'verification/decimal/**'
       - 'verification/preservation/**'
@@ -94,7 +96,16 @@ jobs:
       - name: Audit bounded synthesis and replay
         run: nix develop --no-update-lock-file -c node --test tests/synthesis/synthesis.test.mjs
       - name: Validate scan, reuse and byte sum proposals, corruption controls and fallback
-        run: nix develop --no-update-lock-file -c node --test --test-concurrency=1 tests/optimization/scan.test.mjs tests/optimization/reuse.test.mjs tests/optimization/sum.test.mjs
+        run: nix develop --no-update-lock-file -c node --test --test-concurrency=1 tests/optimization/scan.test.mjs tests/optimization/reuse.test.mjs tests/optimization/sum.test.mjs tests/optimization/bitset.test.mjs
+      - name: Check RC driver selection and replay optimization decisions
+        run: |
+          nix develop --no-update-lock-file -c sh tests/optimization/region-image.sh
+          nix develop --no-update-lock-file -c sh tests/optimization/prefix-image.sh
+          for lane in bits region fields stream prefix; do
+            nix develop --no-update-lock-file -c python3 "tests/optimization/replay-$lane.py"
+          done
+          nix develop --no-update-lock-file -c python3 verification/solo5-speed/kernels.py
+          nix develop --no-update-lock-file -c python3 tests/optimization/replay-installed-kernels.py
       - name: Check retained proof inputs and replay recorded scorecards
         run: |
           nix develop --no-update-lock-file -c python3 -m unittest discover -s tests/evidence
