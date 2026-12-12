@@ -143,12 +143,14 @@
 
 (define st.data? -> (or (st.handlers?) (= (value st.*schema*) "tc0-a-pure-call-demo/2")))
 (define st.handlers? -> (or (st.resumptions?) (= (value st.*schema*) "tc1-handler-demo/1")))
-(define st.resumptions? -> (or (st.tasks?) (st.durable?) (= (value st.*schema*) "tc1-handler-demo/2")))
+(define st.resumptions? -> (or (st.tasks?) (st.remote?) (st.durable?) (= (value st.*schema*) "tc1-handler-demo/2")))
 (define st.time? -> (= (value st.*schema*) "tc1-time-demo/1"))
 (define st.tasks? -> (or (st.time?) (= (value st.*schema*) "tc1-task-demo/1")))
+(define st.serving? -> (= (value st.*schema*) "tc1-handler-demo/4"))
+(define st.remote? -> (or (st.serving?) (= (value st.*schema*) "tc1-handler-demo/3")))
 (define st.durable? -> (= (value st.*schema*) "tc1-durable-demo/1"))
 
-\\ Do not try an H2 structure or typing rule on a remote, serving or
+\\ Do not try an H2 structure or typing rule on an
 \\ unknown schema. Use an explicit verdict distinct from invalid/limit.
 (define st.schema-check
   A -> (let Schema (st.text (fh.member "schema_version" A))
@@ -156,13 +158,16 @@
 
 (define st.artifact
   A -> (let Reset (do (set st.*ids* []) (set st.*locations* []) (set st.*nodes* 0) (set st.*values* 0))
-            Fields (st.object A ["contract_version" "datatypes" "effects" "entry" "functions" "input_schema" "module" "schema_version" "slice" "source_map"])
             Identity (st.identity A)
+            Fields (st.object A (if (st.serving?)
+                                   ["contract_version" "datatypes" "effects" "functions" "module" "schema_version" "serves" "slice" "source_map"]
+                                   ["contract_version" "datatypes" "effects" "entry" "functions" "input_schema" "module" "schema_version" "slice" "source_map"]))
             Module (st.text (tc.f "module" A))
             Datatypes (st.datatypes (st.array (tc.f "datatypes" A)))
             Effects (st.effects (st.array (tc.f "effects" A)))
             Functions (st.functions (st.array (tc.f "functions" A)))
-            Input (st.object (tc.f "input_schema" A) ["type"])
+            Input (if (st.serving?) (map (/. S (st.serve S)) (st.array (tc.f "serves" A)))
+                      (st.object (tc.f "input_schema" A) ["type"]))
             Bodies (map (/. F (st.expr (tc.f "body" F) 0)) (tc.f "functions" A))
             Map (st.source-map (st.array (tc.f "source_map" A)))
          [ok A]))
@@ -172,6 +177,12 @@
   A -> (if (tc.identity? A) (set st.*schema* (tc.schema A)) (st.fail "S-Identity" "Identity")))
 
 \\ S-Declarations: datatype, effect and function tables.
+(define st.serve
+  S -> (do (st.object S ["effect" "operations"]) (st.text (tc.f "effect" S))
+           (map (/. B (do (st.object B ["function" "name"])
+                          (st.text (tc.f "function" B)) (st.text (tc.f "name" B))))
+                (st.array (tc.f "operations" S)))))
+
 (define st.datatypes
   Ds -> (st.fail "S-Features" "Declarations unsupported") where (and (cons? Ds) (not (st.data?)))
   Ds -> (do (st.count 16 "S-Declarations" "Datatype count" Ds) (st.datatypes-in Ds [])))
@@ -182,6 +193,7 @@
     (let Fields (st.object D ["constructors" "name"])
          Name (st.identifier (tc.f "name" D))
          Unique (if (or (element? Name ["Unit" "Bool" "I64" "Bytes" "TrapCode"])
+                        (and (st.remote?) (= Name "RemoteResult"))
                         (and (st.tasks?) (element? Name ["Task" "Channel" "Outcome" "SendResult" "ReceiveResult"]))
                         (element? Name Seen))
                     (st.fail "S-Declarations" "Datatype name") true)
@@ -207,24 +219,26 @@
 (define st.effects-in
   [] _ -> true
   [E | Es] Seen ->
-    (let Fields (st.object E (if (st.durable?) ["class" "name" "operations"] ["name" "operations"]))
+    (let Fields (st.object E (if (or (st.durable?) (st.remote?)) ["class" "name" "operations"] ["name" "operations"]))
          Name (st.identifier (tc.f "name" E))
-         Class (if (and (st.durable?) (not (element? (tc.f "class" E) ["ordinary" "durable"])))
+         Class (if (or (and (st.durable?) (not (element? (tc.f "class" E) ["ordinary" "durable"])))
+                       (and (st.remote?) (not (element? (tc.f "class" E) ["ordinary" "remote"]))))
                    (st.fail "S-Declarations" "Effect class") true)
-         Unique (if (or (element? Name ["Emit" "Task" "Channel" "Time" "Resource"]) (element? Name Seen)) (st.fail "S-Declarations" "Effect name") true)
+         Unique (if (or (element? Name ["Emit" "Task" "Channel" "Time" "Resource"]) (and (st.serving?) (element? Name ["StoreRead" "StoreWrite"])) (element? Name Seen)) (st.fail "S-Declarations" "Effect name") true)
          Os (st.array (tc.f "operations" E))
          Count (if (or (= Os []) (> (length Os) 8)) (st.fail "S-Declarations" "Operation count") true)
-         Ops (st.operations Os [])
+         Ops (st.operations Os [] (and (st.remote?) (= (tc.f "class" E) "remote")))
       (st.effects-in Es [Name | Seen])))
 
 (define st.operations
-  [] _ -> true
-  [O | Os] Seen ->
-    (let Fields (st.object O ["argument_type" "name" "result_type"])
+  [] _ _ -> true
+  [O | Os] Seen Far ->
+    (let Fields (st.object O (if Far ["argument_type" "name" "read_only" "result_type"] ["argument_type" "name" "result_type"]))
+         Flag (if (and Far (not (boolean? (tc.f "read_only" O)))) (st.fail "S-Declarations" "Operation read_only") true)
          Name (st.identifier (tc.f "name" O))
          Unique (if (element? Name Seen) (st.fail "S-Declarations" "Duplicate operation") true)
          Depth (map (/. T (st.type-depth T 0)) [(tc.f "argument_type" O) (tc.f "result_type" O)])
-      (st.operations Os [Name | Seen])))
+      (st.operations Os [Name | Seen] Far)))
 
 (define st.functions
   Fs -> (st.fail "S-Declarations" "Function count") where (or (= Fs []) (> (length Fs) 32))
@@ -265,6 +279,7 @@
 \\ The caller supplies the value, not an AST. Count it together with literal
 \\ nodes already visited; tc.entry? then checks its type against the entry.
 (define st.with-input
+  [ok A] V -> (if (= V null) [ok A] [invalid "S-Input" "Serving artifact has no input"]) where (tc.serving? A)
   [ok A] V -> (trap-error (do (st.input-value V 0) [ok A]) (/. E (st.verdict (error-to-string E))))
   Verdict _ -> Verdict)
 

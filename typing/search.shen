@@ -105,11 +105,10 @@
   Name -> (ts.q (ts.find Name (value ts.*functions*))))
 
 (define ts.operations
-  Eff -> (ts.q (ts.find Eff (value ts.*effects*))))
+  Eff -> (if (tc.far? (value ts.*artifact*) Eff) none (ts.q (ts.find Eff (value ts.*effects*)))))
 
 (define ts.operation
-  Eff Op -> (let Ops (ts.find Eff (value ts.*effects*))
-              (if (= Ops none) none (ts.op Op (ts.q Ops)))))
+  Eff Op -> (ts.q (ts.find Op (map (/. Row [(hd Row) (tl Row)]) (tc.perform-operations (value ts.*artifact*) Eff)))))
 
 (define ts.op
   Op Ops -> (ts.q (ts.find Op (ts.uq Ops))))
@@ -117,7 +116,7 @@
 (define ts.table-of
   "TrapCode" -> (map (/. C [C []]) ["Overflow" "DivZero" "Bounds" "InvalidDuration" "TaskLimit" "ChildFailed"])
   ["Data" D] -> (ts.find D (value ts.*datatypes*))
-  T -> (let Table (tc.constructors (value ts.*artifact*) T) (if (= Table []) none Table)) where (ts.tasks?)
+  T -> (let Table (tc.constructors (value ts.*artifact*) T) (if (= Table []) none Table)) where (or (ts.tasks?) (tc.remote? (value ts.*artifact*)))
   _ -> none)
 
 (define ts.table
@@ -666,6 +665,8 @@
                                   (ts.f "effects" A)))
               OpPlains (map (/. P (ts.plain (hd P) (hd (tl P)))) Ops)
               Functions (map (/. F (ts.function-derivation F)) (ts.f "functions" A))
-              Entry (ts.entry (ts.f "entry" A) (ts.f "functions" A))
-              EntryPlains [(ts.plain (ts.f "argument_type" Entry) "the entry argument") (ts.plain (ts.f "result_type" Entry) "the entry result")]
-           ["Program" ["well-typed" A V] (append OpPlains Functions EntryPlains)]))
+           (if (tc.serving? A)
+               ["Program-Serve" ["well-typed" A V] (append OpPlains Functions)]
+               (let Entry (ts.entry (ts.f "entry" A) (ts.f "functions" A))
+                    EntryPlains [(ts.plain (ts.f "argument_type" Entry) "the entry argument") (ts.plain (ts.f "result_type" Entry) "the entry result")]
+                 ["Program" ["well-typed" A V] (append OpPlains Functions EntryPlains)]))))

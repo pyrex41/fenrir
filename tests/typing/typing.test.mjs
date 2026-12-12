@@ -1,3 +1,4 @@
+import {probes} from './probes.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
@@ -5,7 +6,7 @@ import {spawnSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import {encode} from '../../tools/tc0/canonical.mjs';
-import {validateFrontendArtifact,validatePureCallArtifact} from '../../tools/tc0/pure-call-artifact.mjs';
+import {PureCallValidationLimit,validateFrontendArtifact,validatePureCallArtifact} from '../../tools/tc0/pure-call-artifact.mjs';
 import {cases as calls} from '../../fixtures/tc0/pure-call-hand-cases.mjs';
 import {cases as data} from '../../fixtures/tc0/pure-data-hand-cases.mjs';
 import {cases as handlers,resumptionCases} from '../../fixtures/tc1/handler-hand-cases.mjs';
@@ -135,7 +136,7 @@ function fenrir(strict,...args){
 }
 function status(r,n){assert.equal(r.status,n,r.error??r.stdout+r.stderr);}
 
-test('strict frontend preserves the D1 artifact and refuses unsupported R1/P1 without output',t=>{
+test('strict frontend preserves D1, R1 and P1 bytes and rejects future schemas',t=>{
   const dir=mkdtempSync(join(tmpdir(),'fenrir-typing-'));
   t.after(()=>rmSync(dir,{recursive:true,force:true}));
   const out=join(dir,'out.json');
@@ -145,31 +146,27 @@ test('strict frontend preserves the D1 artifact and refuses unsupported R1/P1 wi
   status(fenrir(true,'check','tests/frontend/durable/request-after-resume.fen'),0);
   status(fenrir(true,'run-artifact','fixtures/tc0/pure-call-forward.json'),0);
   const cases=[];
-  for(const [source,schema] of [['examples/remote/ledger-caller.fen','tc1-handler-demo/3'],['examples/remote/ledger-peer.fen','tc1-handler-demo/4']]){
-    const blocked=join(dir,'blocked.json');
-    const strict=fenrir(true,'emit',source,blocked);
-    status(strict,2);
-    assert.match(strict.stderr,/Shen typing does not support schema/);
-    assert.ok(strict.stderr.includes(schema));
-    assert.equal(existsSync(blocked),false);
+  for(const family of ['ledger','rates'])for(const role of ['caller','peer']){
+    const source='examples/remote/'+family+'-'+role+'.fen';
     status(fenrir(false,'emit',source,out),0);
-    const artifact=JSON.parse(readFileSync(out,'utf8'));
-    assert.equal(artifact.schema_version,schema);
-    cases.push(caseOf(schema,artifact,'unsupported'));
+    const bytes=readFileSync(out);
+    const {artifact,input}=validateFrontendArtifact(bytes);
+    assert.equal(artifact.schema_version,'tc1-handler-demo/'+(role==='caller'?'3':'4'));
+    status(fenrir(true,'emit',source,out),0);
+    assert.deepEqual(readFileSync(out),bytes);
+    cases.push(caseOf(source,artifact,'accept',{input}));
     const run=fenrir(true,'run-artifact',out);
     status(run,2);
-    assert.match(run.stderr,/Shen typing does not support schema/);
+    assert.match(run.stderr,/cannot be run alone/);
     assert.equal(run.stdout,'');
   }
-  for(const [schema,slice] of [['tc1-handler-demo/3','TC1-R1'],['tc1-handler-demo/4','TC1-P1'],['future/1','Future']]){
-    const p={...program,schema_version:schema,slice,contract_version:'tc1-draft-1'};
-    cases.push(caseOf(schema+' with a relabelled proof',p,'reject',{direct:true,derivation:proof(p,sound)}));
-    cases.push(caseOf(schema+' with a legacy shape',p,'unsupported'));
-  }
+  const future={...program,schema_version:'future/1',slice:'Future',contract_version:'tc1-draft-1'};
+  cases.push(caseOf('relabelled proof',future,'reject',{direct:true,derivation:proof(future,sound)}));
+  cases.push(caseOf('future schema',future,'unsupported'));
   runCases(t,cases);
 });
 
-test('C1 frontend: opt-in checks exact bytes; explicit schedules fail closed',t=>{
+test('C1 frontend: strict mode checks exact bytes; explicit schedules fail closed',t=>{
   const dir=mkdtempSync(join(tmpdir(),'fenrir-c1-'));
   t.after(()=>rmSync(dir,{recursive:true,force:true}));
   const source='tests/frontend/programs/task-handler-inside-task.fen',artifact=join(dir,'task.json');
@@ -270,4 +267,77 @@ test('node budget follows the selected profile, independent of depth and byte ca
   }
   cases.push({name:'unknown profile',text:text(program),profile:'unregistered',expect:'reject'});
   for(const c of cases)runCases(t,[c]);
+});
+
+test('historical boundary probes against current contracts',t=>{
+  const cases=probes().map(({name,program,input=zero,contract,text:raw})=>{
+    const c={name,text:raw??text(program),expect:({valid:'accept',invalid:'reject',limit:'limit'})[contract],input};
+    let verdict='accept';
+    try {validatePureCallArtifact(Buffer.from(c.text),input);}
+    catch(e){verdict=e instanceof PureCallValidationLimit?'limit':'reject';}
+    assert.equal(verdict,c.expect,name);
+    return c;
+  });
+  runCases(t,cases);
+});
+
+test('R1 must-use and P1 read-only obligations survive checking a proposed tree',t=>{
+  const effect={name:'Lookup',class:'remote',operations:[{name:'get',read_only:true,argument_type:'I64',result_type:'I64'}]};
+  const perform=['perform','3','Lookup','get',['var','4','1']];
+  const arms=[['reply',['5'],['var','6','5']],['not_delivered',[],['int','7','-1']],['timed_out',[],['int','8','-2']]];
+  const caller=(body,ids)=>({...c1(body,['Lookup'],'I64',ids),effects:[effect],schema_version:'tc1-handler-demo/3',slice:'TC1-R1'});
+  const ok=caller(['match','2',perform,...arms],['2','3','4','6','7','8']);
+  const unused=caller(['let','2','5',perform,['int','6','1']],['2','3','4','6']);
+  const missing=caller(['match','2',perform,...arms.slice(0,2)],['2','3','4','6','7']);
+  const peer={...program,contract_version:'tc1-draft-1',schema_version:'tc1-handler-demo/4',slice:'TC1-P1',
+    effects:[effect],serves:[{effect:'Lookup',operations:[{name:'get',function:'main'}]}]};
+  delete peer.entry;
+  delete peer.input_schema;
+  const indirect={...peer,functions:[
+    {...program.functions[0],body:['call','2','write',['var','3','1']],effects:['StoreWrite']},
+    {...program.functions[0],name:'write',id:'4',parameter_id:'5',effects:['StoreWrite'],
+     body:['let','6','7',['perform','8','StoreWrite','put',['tuple','9',['var','10','5'],['int','11','0']]],['int','12','0']]}],
+    source_map:['0','2','3','4','6','8','9','10','11','12'].map(id=>({...program.source_map[0],id}))};
+  const cases=[];
+  function check(name,p,expect,reason){
+    const input=p.serves?null:zero;
+    const validate=()=>validatePureCallArtifact(encode(p),input);
+    if(expect==='accept')validate();
+    else assert.throws(validate,reason,name);
+    cases.push(caseOf(name,p,expect,{input}));
+  }
+  check('exhaustive',ok,'accept');
+  check('discard in let',unused,'reject',/must be matched/);
+  check('missing outcome',missing,'reject',/match/i);
+  check('key absent',{...ok,effects:[{...effect,operations:[{...effect.operations[0],read_only:false}]}]},'reject',/Perform argument/);
+  check('read-only',peer,'accept');
+  check('read-only via helper',indirect,'reject',/read-only operation/);
+  check('duplicate serving binding',{...peer,serves:[...peer.serves,...peer.serves]},'reject',/Served effect/);
+  check('wrong served operation',{...peer,serves:[{effect:'Lookup',operations:[]}]},'reject',/Served operations/);
+  check('wrong served signature',{...peer,effects:[{...effect,operations:[{...effect.operations[0],read_only:false}]}]},'reject',/Served function type/);
+  check('invalid class flag',{...peer,effects:[{...effect,operations:[{...effect.operations[0],read_only:'true'}]}]},'reject',/read_only/);
+  cases.push(caseOf('peer with stale input',peer,'reject'));
+  const discarded=['T-Let',['expr',g,unused.functions[0].body,'I64',['Lookup'],[]],[
+    ['T-Perform',['expr',g,perform,['Remote','I64'],['Lookup'],[]],[['T-Var',['expr',g,perform[4],'I64',[],[]],[]]]],
+    ['T-Int',['expr',[['5',['Remote','I64']],...g],['int','6','1'],'I64',[],[]],[]]]];
+  cases.push(caseOf('forged use',unused,'reject',{derivation:proof(unused,discarded,zero,opPremises)}));
+  runCases(t,cases);
+});
+
+test('malformed transport cannot enter the checker or execute',t=>{
+  const dir=mkdtempSync(join(tmpdir(),'fenrir-transport-'));
+  t.after(()=>rmSync(dir,{recursive:true,force:true}));
+  const bytes=text(program);
+  const cases=[bytes.slice(0,-1),bytes.replace('"0.2"','0.2'),bytes.replace('{','{"module":"extra",'),bytes+'{}'];
+  for(const bad of cases)assert.throws(()=>validatePureCallArtifact(Buffer.from(bad),zero));
+  runCases(t,cases.map((text,i)=>({name:'malformed '+i,text,expect:'reject'})));
+  const raw=Buffer.from(bytes);
+  raw[raw.indexOf('hand')]=255;
+  assert.throws(()=>validatePureCallArtifact(raw,zero));
+  const file=join(dir,'raw.json');
+  writeFileSync(file,raw);
+  const r=fenrir(true,'run-artifact',file);
+  assert.notEqual(r.status,null);
+  assert.ok([1,2].includes(r.status),r.stderr);
+  assert.equal(r.stdout,'');
 });

@@ -21,7 +21,12 @@
 \\ validation is typing/structure.shen and then this checker on a derivation.
 
 (define tc.check
-  A V D -> (trap-error (and (tc.identity? A) (tc.json? D) (= (tc.conclusion D) ["well-typed" A V]) (tc.node A D)) (/. E false)))
+  A V D -> (trap-error (and (tc.identity? A) (tc.proof-data? D) (= (tc.conclusion D) ["well-typed" A V]) (tc.node A D)) (/. E false)))
+
+\\ Null is the unique no-input marker, confined to the serving conclusion.
+(define tc.proof-data?
+  ["Program-Serve" ["well-typed" A null] Ps] -> (and (tc.json? A) (tc.json? Ps))
+  D -> (tc.json? D))
 
 (define tc.malformed
   -> (simple-error "tc: not a shape the rules have"))
@@ -42,8 +47,18 @@
   _ -> false)
 
 (define tc.node
-  A [R C Ps] -> (and (tc.nodes A Ps) (tc.rule A R C (map (/. P (tc.conclusion P)) Ps)))
+  A [R C Ps] -> (and (tc.nodes A Ps) (tc.step A R C (map (/. P (tc.conclusion P)) Ps)))
   _ _ -> false)
+
+\\ Only the first premise of T-Match may consume a remote outcome.
+(define tc.step
+  A R C Ps -> (and (tc.rule A R C Ps)
+                   (or (not (tc.remote? A))
+                       (tc.every? (/. P (tc.no-outcome? P)) (if (= R "T-Match") (tl Ps) Ps)))))
+
+(define tc.no-outcome?
+  ["expr" _ _ ["Remote" _] _ _] -> false
+  _ -> true)
 
 (define tc.nodes
   _ [] -> true
@@ -60,9 +75,13 @@
 
 (define tc.rule
   \\ Program and functions (TYPING.md §4)
+  A "Program-Serve" ["well-typed" A null] Ps ->
+    (and (tc.serving? A) (tc.declarations? A) (tc.serves? A (tc.f "serves" A))
+         (= Ps (append (tc.operation-premises (tc.f "effects" A))
+                       (map (/. F ["function" F]) (tc.f "functions" A)))))
   A "Program" ["well-typed" A V] Ps ->
     (let Entry (tc.function-named (tc.f "entry" A) (tc.f "functions" A))
-      (and (tc.declarations? A)
+      (and (not (tc.serving? A)) (tc.declarations? A)
            (tc.entry? A Entry V)
            (= Ps (append (tc.operation-premises (tc.f "effects" A))
                          (map (/. F ["function" F]) (tc.f "functions" A))
@@ -119,10 +138,10 @@
   A "T-Call" ["expr" G ["call" _ Name E] Tr F K] [["expr" G E Ta F1 K]] ->
     (tc.call? (tc.function-named Name (tc.f "functions" A)) Ta Tr F1 F)
   A "T-Perform" ["expr" G ["perform" _ Eff Op E] Tr F K] [["expr" G E Ta F1 K]] ->
-    (and (tc.handlers? A) (element? [Op Ta Tr] (tc.operations A Eff)) (= F (tc.union F1 [Eff])))
+    (and (tc.handlers? A) (element? [Op Ta Tr] (tc.perform-operations A Eff)) (= F (tc.union F1 [Eff])))
   A "T-Handle" ["expr" G ["handle" _ Eff Clauses B] T F K] [["expr" G B T F0 K] | Ps] ->
     (let Ops (tc.operations A Eff)
-      (and (tc.handlers? A) (cons? Ops) (= (length Clauses) (length Ops)) (tc.distinct? (map (/. C (hd C)) Clauses))
+      (and (tc.handlers? A) (not (tc.far? A Eff)) (cons? Ops) (= (length Clauses) (length Ops)) (tc.distinct? (map (/. C (hd C)) Clauses))
            (tc.clauses? A (tc.values G) T Ops Clauses Ps)
            (= F (tc.union (tc.remove Eff F0) (tc.effects-of Ps)))))
   A "T-Resume" ["expr" G ["resume" N Kv E] T F K] [["expr" G E Tb F K1]] ->
@@ -273,6 +292,8 @@
   "tc0-a-pure-call-demo/2" -> ["0.2" "TC0-A"]
   "tc1-handler-demo/1" -> ["tc1-draft-1" "TC1-H1"]
   "tc1-handler-demo/2" -> ["tc1-draft-1" "TC1-H2"]
+  "tc1-handler-demo/3" -> ["tc1-draft-1" "TC1-R1"]
+  "tc1-handler-demo/4" -> ["tc1-draft-1" "TC1-P1"]
   "tc1-durable-demo/1" -> ["tc1-draft-1" "TC1-D1"]
   "tc1-time-demo/1" -> ["tc1-draft-1" "TC1-T1"]
   "tc1-task-demo/1" -> ["tc1-draft-1" "TC1-C1"]
@@ -288,7 +309,13 @@
   A -> (or (tc.resumptions? A) (= (tc.schema A) "tc1-handler-demo/1")))
 
 (define tc.resumptions?
-  A -> (or (tc.tasks? A) (tc.durable? A) (= (tc.schema A) "tc1-handler-demo/2")))
+  A -> (or (tc.tasks? A) (tc.remote? A) (tc.durable? A) (= (tc.schema A) "tc1-handler-demo/2")))
+
+(define tc.serving?
+  A -> (= (tc.schema A) "tc1-handler-demo/4"))
+
+(define tc.remote?
+  A -> (or (tc.serving? A) (= (tc.schema A) "tc1-handler-demo/3")))
 
 (define tc.tasks?
   A -> (or (tc.time? A) (= (tc.schema A) "tc1-task-demo/1")))
@@ -310,6 +337,7 @@
 (define tc.constructors
   A "TrapCode" -> (map (/. C [C []]) ["Overflow" "DivZero" "Bounds" "InvalidDuration" "TaskLimit" "ChildFailed"])
   A ["Data" D] -> (tc.table D (tc.f "datatypes" A))
+  A ["Remote" T] -> [["reply" [T]] ["not_delivered" []] ["timed_out" []]] where (= (tc.schema A) "tc1-handler-demo/3")
   A "SendResult" -> [["Sent" []] ["Closed" []]] where (tc.tasks? A)
   A ["Outcome" T] -> [["Ok" [T]] ["Cancelled" []] ["Failed" ["TrapCode"]]] where (tc.tasks? A)
   A ["ReceiveResult" T] -> [["Item" [T]] ["End" []]] where (tc.tasks? A)
@@ -364,6 +392,41 @@
                       (tc.operations-in Eff Ds))
   _ _ -> [])
 
+(define tc.far?
+  A Eff -> (and (tc.remote? A) (element? Eff (tc.class-names "remote" (tc.f "effects" A)))))
+
+(define tc.request-type
+  O -> (if (tc.f "read_only" O) (tc.f "argument_type" O) ["Tuple" "I64" (tc.f "argument_type" O)]))
+
+(define tc.perform-operations
+  A "StoreRead" -> [["get" "I64" "I64"]] where (tc.serving? A)
+  A "StoreWrite" -> [["put" ["Tuple" "I64" "I64"] "Unit"]] where (tc.serving? A)
+  A Eff -> (if (tc.serving? A) []
+               (map (/. O [(tc.f "name" O) (tc.request-type O) ["Remote" (tc.f "result_type" O)]])
+                    (tc.f "operations" (tc.function-named Eff (tc.f "effects" A))))) where (tc.far? A Eff)
+  A Eff -> (tc.operations A Eff))
+
+\\ A peer declares each binding once. A function may implement only one operation.
+(define tc.serves?
+  A Ss -> (and (cons? Ss) (tc.distinct? (map (/. S (tc.f "effect" S)) Ss))
+               (tc.distinct? (tc.concat (map (/. S (map (/. O (tc.f "function" O)) (tc.f "operations" S))) Ss)))
+               (tc.every? (/. S (tc.binding? A (tc.f "effect" S) (tc.f "operations" S))) Ss)))
+
+(define tc.binding?
+  A E Bs -> (and (tc.far? A E)
+                 (tc.implementations? A Bs (tc.f "operations" (tc.function-named E (tc.f "effects" A))))))
+
+(define tc.implementations?
+  _ [] [] -> true
+  A [B | Bs] [O | Os] ->
+    (let F (tc.function-named (tc.f "function" B) (tc.f "functions" A))
+      (and (= (tc.f "name" B) (tc.f "name" O)) (not (= F none))
+           (= (tc.f "argument_type" F) (tc.request-type O))
+           (= (tc.f "result_type" F) (tc.f "result_type" O))
+           (tc.subset? (tc.f "effects" F) (if (tc.f "read_only" O) ["Emit" "StoreRead"] ["Emit" "StoreRead" "StoreWrite"]))
+           (tc.implementations? A Bs Os)))
+  _ _ _ -> false)
+
 (define tc.operation-premises
   Ds -> (tc.concat (map (/. D (tc.concat (map (/. O [["plain" [] (tc.f "argument_type" O)] ["plain" [] (tc.f "result_type" O)]])
                                               (tc.f "operations" D))))
@@ -373,15 +436,15 @@
 (define tc.declarations?
   A -> (let Fields (tc.concat (map (/. D (tc.all-fields A (tc.f "name" D))) (tc.f "datatypes" A)))
          (and (tc.types? A Fields)
-              (or (tc.tasks? A) (tc.durable? A) (tc.every? (/. T (tc.legacy-field? T)) Fields))
+              (or (tc.tasks? A) (tc.durable? A) (tc.every? (/. T (tc.legacy-field? A T)) Fields))
               (tc.types? A (tc.concat (map (/. D (tc.concat (map (/. O [(tc.f "argument_type" O) (tc.f "result_type" O)]) (tc.f "operations" D))))
                                            (tc.f "effects" A)))))))
 
 \\ Preserve PR10 validation: the early effect-name table was added only to D1.
 (define tc.legacy-field?
-  ["Arrow" A B Es] -> (and (tc.subset? Es ["Emit"]) (tc.legacy-field? A) (tc.legacy-field? B))
-  ["Tuple" | Ts] -> (tc.every? (/. T (tc.legacy-field? T)) Ts)
-  _ -> true)
+  P ["Arrow" A B Es] -> (and (tc.subset? Es ["Emit" | (tc.runtime-effects P)]) (tc.legacy-field? P A) (tc.legacy-field? P B))
+  A ["Tuple" | Ts] -> (tc.every? (/. T (tc.legacy-field? A T)) Ts)
+  _ _ -> true)
 
 \\ The entry function accepts its declared input; only Emit and (in D1) durable
 \\ effects may remain unhandled.
@@ -392,13 +455,14 @@
                 (tc.value? A V (tc.f "argument_type" F))))
 
 (define tc.entry-row
-  A -> ["Emit" | (tc.durable-names (tc.f "effects" A))] where (tc.durable? A)
+  A -> ["Emit" | (tc.class-names "durable" (tc.f "effects" A))] where (tc.durable? A)
+  A -> ["Emit" | (tc.class-names "remote" (tc.f "effects" A))] where (tc.remote? A)
   A -> ["Emit" | (tc.runtime-effects A)])
 
-(define tc.durable-names
-  [] -> []
-  [D | Ds] -> [(tc.f "name" D) | (tc.durable-names Ds)] where (= (tc.f "class" D) "durable")
-  [_ | Ds] -> (tc.durable-names Ds))
+(define tc.class-names
+  _ [] -> []
+  K [D | Ds] -> [(tc.f "name" D) | (tc.class-names K Ds)] where (= (tc.f "class" D) K)
+  K [_ | Ds] -> (tc.class-names K Ds))
 
 \\ ---------- types, effect sets and values (§3) ----------
 
@@ -425,6 +489,7 @@
 
 \\ The runtime effects an effect set may name besides Emit: Task and Channel in C1.
 (define tc.runtime-effects
+  A -> ["StoreRead" "StoreWrite"] where (tc.serving? A)
   A -> ["Task" "Channel" "Time"] where (tc.time? A)
   A -> (if (tc.tasks? A) ["Task" "Channel"] []))
 
