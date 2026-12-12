@@ -259,3 +259,14 @@ Use the [local checked-add workspace](../decimal/README.md#replay-from-the-check
 ```sh
 python3 verification/solo5-speed/prove-prefix.py build/checked-add build/prefix-proof --replay
 ```
+
+### Calibrated campaign
+
+The [C/C pairs](placement.json) on the ten-vCPU ARM64 VM gave 75th-percentile spreads of 1.976× on CPU 0, 1.312× on CPU 1, 1.552× on CPU 5 and 1.326× on CPU 9. [Replay](../../tests/optimization/replay-placement.py) verifies both guest hashes and reproduces CPU 1 from the schedule and observations. The large spread between executions of the same binary shows that the compiler cannot explain all of the within-pair variance. The experiment does not identify a physical core or the cause of host scheduling decisions.
+
+With `FENRIR_BENCH_CPU=1`, the [installed Solo5 campaign](kernels/929a883-3/solo5-arm64-spt/score.json) at 929a883 measured **1.171×** (0.998–1.319), starting load 38.95. Only search remained **undetermined**, at 1.437× (0.894–2.009583). The unrounded upper endpoint exceeds 2.0. The [Mac run](kernels/929a883-3/macos-arm64/score.json) passed at 0.600× (0.544–0.659). Keep CPU 1 fixed for subsequent measurements and investigate how to reduce the generated work further.
+
+```sh
+python3 benchmarks/attribution/placement.py "$work/solo5-arm64-spt/prover" build/placement.json
+python3 tests/optimization/replay-placement.py
+```
