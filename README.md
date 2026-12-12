@@ -8,6 +8,25 @@ The idea is to develop applications and their semantics together. Write down wha
 
 [Walk the repository](docs/WALKTHROUGH.md) · [Build a native program](#build-a-native-arm64-program) · [Walk through a service](docs/PREVIEW.md) · [Explore the models](models/tc1)
 
+## Can both raccoons get breakfast?
+
+[Bandit and Waffles](examples/raccoons) race for the last doughnut. The bakery closes the bag before they arrive. Closing a channel leaves its queued item available. Which raccoon gets it depends on the schedule.
+
+From a checkout with the [locked Shen/JIT](harness/jit.sh) available, try the three questions below. The native comparison requires an Apple Silicon Mac and the Apple Command Line Tools.
+
+```sh
+src=examples/raccoons/last-doughnut.fen
+bin/fenrir explain "$src"
+bin/fenrir explore "$src"
+bin/fenrir compare --target macos-arm64 "$src" --schedule examples/raccoons/bandit.json
+```
+
+- **Why is this legal?** `explain` shows the checked rules at each source location and a separate FIFO trace for task programs.
+- **What can happen?** `explore` found 15 production schedules and two endings. Each gives exactly one raccoon the doughnut.
+- **Did this executable follow the rules?** `compare` checks the observed events and result against permitted histories. A missed match with unfinished exploration stays UNKNOWN.
+
+What would Shen have to change to **feed both raccoons under every schedule**? Adding a second send can deadlock. [Starting Bandit earlier](examples/raccoons/seconds.fen) feeds both in all 110 explored schedules with the same one-slot bag. [Run the four-case experiment and see the proposed language design](docs/design/SHEN_EXTENSIONS.md). It connects library-defined constraints, program synthesis, opaque modules, checked optimizations and proofs about the executable rules.
+
 ## How Fenrir is built and checked
 
 The directories are stages of one pipeline. [Walk the repository](docs/WALKTHROUGH.md) is a reading order and a map of those stages. Open [the drawn map](docs/walkthrough.html) in a browser if you want the same path as a picture.
@@ -15,14 +34,15 @@ The directories are stages of one pipeline. [Walk the repository](docs/WALKTHROU
 ```mermaid
 flowchart TD
   fen[".fen"] --> frontend["frontend"]
-  frontend --> artifact["artifact JSON"]
+  frontend --> validation["JavaScript validation + fixed Shen proof check"]
+  validation --> artifact["validated artifact JSON"]
   artifact --> model["Shen model"]
   artifact --> native["ARM64 image"]
   model --> harness["harness compares them"]
   native --> harness
 ```
 
-1. **Read the source.** The frontend is written in Shen. It reads a `.fen` file, resolves names, checks types and effects, and emits a JSON representation of the program. Source locations travel with it so a trap can point back to the expression that caused it. [Frontend](frontend)
+1. **Read the source.** The frontend is written in Shen. It reads a `.fen` file, resolves names, checks types and effects, and emits a JSON representation of the program. By default the JavaScript validator checks the bytes and the [fixed Shen checker](typing/checker.shen) verifies a derivation from [proof search](typing/search.shen) for the same artifact and input. Source locations travel with the artifact. [Frontend](frontend)
 2. **Run the rules or build an executable.** Two independent Shen implementations read the validated program. The model executes its rules one step at a time. The compiler selects ARM64 instructions and emits assembly. The target toolchain assembles and links that code with the C runtime to produce a Mac executable or a Solo5 guest image. The standalone profile specifies the entry point and resource limits. [Models](models/tc1) · [Compiler](backends/arm64) · [Runtime](runtime/native) · [Execution profile](spec/native/standalone-v1.json)
 3. **Compare executions.** Gleipnir explores bounded sets of programs and schedules, checks observations against the model, and retains counterexamples for replay. The harness also runs deliberately broken implementations to check whether its tests can detect the difference. [Gleipnir harness](harness/README.md)
 
@@ -71,7 +91,9 @@ The developer preview has immutable algebraic data types, exhaustive pattern mat
 
 The core is monomorphic and shares declarations through textual includes. The standalone runtime supports 16 live child tasks. `fenrir profile` prints its limits, and `fenrir check --target TARGET SOURCE` checks whether a program can compile for that target. Durable services and remote peers use their own host runners.
 
-The installed Shen compiler built and ran all four applications on both targets with the older JavaScript emitters removed. All 46 programs in the source-model comparison suite agreed on both targets. Speed is still an open problem. On Solo5, the same certificate checker took 3.60× as long when compiled by Shen as when compiled by the previous backend. Independent clean-machine installation and whole-image correctness also remain open. [Backend measurements and checks](verification/backend-migration/README.md) · [Alpha plan and measurements](docs/WORK_FILE.md) · [Proof scope](verification/aarch64/README.md)
+The [Shen roadmap evidence](verification/shen-roadmap/README.md) records the channel fix, typing differential, proof replay and counterexample campaigns at their tested revisions. The next service test combines cancellation with a lost reply after commit. The combined service, generic queue, checked rewrites and Búri theorem remain open.
+
+In the earlier backend migration, the installed Shen compiler built and ran all four applications on both targets with the older JavaScript emitters removed. All 46 programs in the source-model comparison suite agreed on both targets. Speed is still an open problem. On Solo5, the same certificate checker took 3.60× as long when compiled by Shen as when compiled by the previous backend. Independent clean-machine installation and whole-image correctness also remain open. [Backend measurements and checks](verification/backend-migration/README.md) · [Alpha plan and measurements](docs/WORK_FILE.md) · [Proof scope](verification/aarch64/README.md)
 
 ## Build a native ARM64 program
 

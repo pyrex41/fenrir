@@ -4,6 +4,12 @@ Assessment and proposed work order, 11 December 2026, against `656c5c6199bca9ea5
 
 The [execution goal](../../GOAL.md) gives the launch command, milestone dependencies and completion criteria. The experiments below describe the starting point.
 
+## Implementation checkpoint
+
+P0–P3 now have [development results and replay instructions](../../verification/shen-roadmap/README.md). The channel example returns 22 in both native memory modes. Both validators run by default. The CLI supports `explain`, `explore` and `compare`. P4, P5 and the two research tracks remain open. [Programming with Shen](SHEN_EXTENSIONS.md) develops the next experiments and their failure tests.
+
+## Original assessment at `656c5c6`
+
 **Start with a wrong answer.** Two live channels contain different numbers. The program asks for the second. The Shen model returns 22, the default native runtime returns 11, and both finish successfully. A language that can explain this difference, reduce it to seven lines and keep it from coming back has a compelling reason to exist.
 
 The product I would aim for is a native functional language for services where the hard questions involve concurrency and failure. A developer should be able to ask three questions about the same source line.

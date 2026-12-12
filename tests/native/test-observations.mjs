@@ -35,3 +35,12 @@ test('two raccoons, two possible winners, exactly one doughnut',async()=>{
   assert.deepEqual(endings.sort(),['(tuple Crumbs Doughnut)','(tuple Doughnut Crumbs)']);
   assert.throws(()=>run('--paths','1'),e=>e.status===4&&e.stdout.startsWith('UNKNOWN'));
 });
+
+test('one slot feeds both raccoons when the first consumer starts early',async()=>{
+  const {execFileSync}=await import('node:child_process');
+  const result=execFileSync('bin/fenrir',['explore','examples/raccoons/seconds.fen','--paths','256','--budget','50000'],
+    {timeout:60000,encoding:'utf8',input:''});
+  assert.match(result,/^COMPLETE production .*completed 110 cutoffs 0/);
+  const endings=result.trim().split('\n').filter(line=>line.startsWith('{')).map(line=>JSON.parse(line).observation);
+  assert.deepEqual(endings,[obs('emit "Bandit": Doughnut (task 0)','emit "Waffles": Doughnut (task 0)','(tuple Doughnut Doughnut)')]);
+});

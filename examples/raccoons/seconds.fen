@@ -1,0 +1,20 @@
+(datatype Breakfast Doughnut Crumbs)
+
+(define grab {(Channel Breakfast) --> Breakfast}
+  bag -> (match (receive bag)
+           ((Item snack) -> snack)
+           (End -> Crumbs)))
+
+(define main {I64 --> (Tuple Breakfast Breakfast)}
+  n -> (let bag (channel Breakfast 1)
+            bandit (spawn (lambda (_ : Unit) (grab bag)))
+         (do (send bag Doughnut)
+             (send bag Doughnut)
+             (close bag)
+             (let waffles (grab bag)
+               (match (await bandit)
+                 ((Ok loot) -> (do (emit "Bandit" loot)
+                                   (emit "Waffles" waffles)
+                                   (tuple loot waffles)))
+                 (Cancelled -> (tuple Crumbs waffles))
+                 ((Failed code) -> (tuple Crumbs waffles)))))))

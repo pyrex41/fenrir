@@ -37,6 +37,8 @@ The receiver regression also exposed an ARM64 code generation defect. The RC bra
 
 At the same P0 revision, `sh tools/aarch64/check-memory-modes.sh macos-arm64` passed the 75 annotated expectations in each mode and all 84 required comparisons. This includes InvalidDuration and Overflow for the clock regressions.
 
+**P0 extended suite on Solo5.** At the pinned P0 revision both annotated passes completed with 75/75. The host ran out of space during the comparison, which correctly exited nonzero. After recovery the standalone retry `python3 tools/aarch64/compare-memory-modes.py solo5-arm64-spt --suite` completed with 84/84 agreements using the same Docker image. This is evidence from separate runs.
+
 ## P1 typing
 
 The [development matrix](p1-matrix.json) was recorded on 11 December 2026 at `d8776b7`, before enabling dual validation by default. All nine roadmap programs and two generated prover entry points passed with identical bytes. The native profile selects the structural limit for this test. There is no native code generation, target admission, execution or memory mode in these measurements. A typed D1 probe and the P1 no-input marker are recorded in full.
@@ -50,6 +52,8 @@ node --test tests/typing/typing.test.mjs
 
 All ten test groups passed with no skips. They include 3,600 C1 grammar programs, 18 C1 hand cases, 106 historical boundary probes, malformed transport, proof attacks and one-inference UNKNOWN controls. The large balanced expression first exhausted Shen's variable table at 1,999 nodes. A bounded workspace increase now passes the 1,999 and 2,000 cases and keeps 2,001 at LIMIT. The portable tests keep the boundary at 200. The generator and mutation machinery at `a924c5c` used earlier D1 input selection and schema coverage. The new runner uses current typed probes, the complete C1 enumerator, and the old boundary probes with the H1 field rule from TYPING §4. It makes no claim about the old campaign counts or a general soundness proof.
 
+**P1 frontend rerun.** The isolated checkout at `9508654` passed `sh frontend/test.sh` after space recovered. It reported 24 accepted, 137 rejected, 46 round trips, 3 schedules, 20 stable artifacts, 6 remote, 17 include and 8 durable cases. That script skipped the separate local Solo5 guest suite because the tender was available only inside Docker.
+
 ## P2 explanation
 
 The [cancellation bundle](cancellation.json) at `950635b` binds the native profile, artifact, checker, rules and input zero. On Darwin ARM64 under the local JIT identified in the P1 matrix, a fresh fixed checker accepted the tree without loading search. FIFO terminated at step 61 (zero-based), within 1,000 steps. The model observed removal of the waiting receiver at step 29, child termination at 36, abandoned scope exit at 37, the only emission `after` at 55 and result 42. This is a model run. It has no native memory mode.
@@ -59,11 +63,7 @@ bin/fenrir explain --replay verification/shen-roadmap/cancellation.json
 node --test tests/typing/explain.test.mjs
 ```
 
-The three groups passed after a disk-full interruption. They reject changes to the claim, proof and recorded execution, verify a source diagnostic without creating a proof, and replay typed D1 and P1 artifacts without an invented execution. See [the walkthrough](../../docs/WALKTHROUGH.md#inspect-a-checked-derivation) to regenerate. Next compare native observations against the set of production histories, retaining the schedules separately.
-
-**P0 extended suite on Solo5.** At the pinned P0 revision both annotated passes completed with 75/75. The host ran out of space during the comparison, which correctly exited nonzero. After recovery the standalone retry \`python3 tools/aarch64/compare-memory-modes.py solo5-arm64-spt --suite\` completed with 84/84 agreements using the same Docker image. This is evidence from separate runs.
-
-**P1 frontend rerun.** The isolated checkout at `9508654` passed `sh frontend/test.sh` after space recovered. It reported 24 accepted, 137 rejected, 46 round trips, 3 schedules, 20 stable artifacts, 6 remote, 17 include and 8 durable cases. That script skipped the separate local Solo5 guest suite because the tender was available only inside Docker.
+The three groups passed after a disk-full interruption. They reject changes to the claim, proof and recorded execution, verify a source diagnostic without creating a proof, and replay typed D1 and P1 artifacts without an invented execution. See [the walkthrough](../../docs/WALKTHROUGH.md#inspect-a-checked-derivation) to regenerate. P3 compares native observations against production histories and records the two kinds of schedules separately.
 
 ## P3 discovery and replay
 

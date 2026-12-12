@@ -4,6 +4,8 @@ Fenrir is not an application with a `src/` tree. A `.fen` file is elaborated int
 
 The same path is drawn in [walkthrough.html](walkthrough.html). Open that file in a browser from a checkout. This page is the version that renders on GitHub.
 
+To try the developer workflow, [race two raccoons](../examples/raccoons/README.md) or [replay a checked derivation](#inspect-a-checked-derivation). For a design exercise, [ask Shen to find a program that feeds them both](design/SHEN_EXTENSIONS.md).
+
 ## If you open five files
 
 | Order | File | What you are looking at |

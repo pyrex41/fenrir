@@ -30,3 +30,12 @@ bin/fenrir compare --replay breakfast-replay --image breakfast-replay/image
 ~~~
 
 Swap in `waffles.json` for the other ending and pick a fresh output directory.
+
+Want both raccoons to win? [Change the bag size and number of sends](../../docs/design/SHEN_EXTENSIONS.md). One of the four combinations strands the baker before the race starts.
+
+[Seconds](seconds.fen) lets Bandit run before the bakery closes. That small
+change lets two doughnuts pass through a one-slot bag. Check every ending.
+
+```sh
+bin/fenrir explore examples/raccoons/seconds.fen --paths 256 --budget 50000
+```
