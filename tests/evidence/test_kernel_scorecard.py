@@ -36,6 +36,25 @@ class KernelIntervals(unittest.TestCase):
         # at or below the fourth observation. By symmetry the upper rank is 12.
         self.assertEqual(SCORE["elapsed_comparison"](list(range(1, 16)))["bootstrap95"], [4, 12])
 
+    def test_archived_and_current_header_are_not_interchangeable(self):
+        for target, old, prefix in [("macos-arm64", "mac", ""), ("solo5-arm64-spt", "solo5", "results/")]:
+            with self.subTest(target=target):
+                cases = []
+                for path, folder in [
+                    (ARCHIVES / f"validated-package-{old}-kernels.tar.gz", prefix),
+                    (ROOT / "verification/extensions/kernels" / target / "reports.tar.gz", ""),
+                ]:
+                    with tarfile.open(path) as archive:
+                        pair = [json.load(archive.extractfile(folder + lane + "/report.json"))
+                                for lane in ("router", "stream")]
+                    self.assertEqual(SCORE["service_kernel_inputs"](*pair), "matched")
+                    cases.append(pair)
+                old_hash, new_hash = [router["sha256"]["corpus.h"] for router, _ in cases]
+                for (router, stream), swapped in zip(cases, [new_hash, old_hash]):
+                    router["sha256"]["corpus.h"] = swapped
+                    with self.assertRaisesRegex(ValueError, "different benchmark input for router corpus"):
+                        SCORE["service_kernel_inputs"](router, stream)
+
     def test_selected_reference_and_gate_share_interval(self):
         for target, prefix in [("mac", ""), ("solo5", "results/")]:
             with self.subTest(target=target):

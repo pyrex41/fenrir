@@ -199,6 +199,16 @@ def service_kernel_inputs(http, stream):
     directory = Path(__file__).parent
     cases = run_path(str(directory / "http/check-router.py"))["corpus"]()
     header = run_path(str(directory / "http/measure-router-spt.py"))["corpus_header"](cases)
+    # The November GC-only router used a 32-bit spelling for the leaf tag.
+    # Regenerate that exact header only for the archived heap and loop.
+    # Both formats must still match the current request and response corpus.
+    mac = http.get("target") == "darwin-arm64"
+    loop = (http.get("source_sha256", {}).get("benchmarks/http/router-loop.h") if mac
+            else http.get("sha256", {}).get("router-loop.h"))
+    heap = http.get("shared_build_inputs", {}).get("runtime/native/heap.h")
+    if (heap == "52904db93b2bb1cf8357b200525a677b3c42158080db82b6905270931a89de1c"
+            and loop == "edfe6978cc76b6be590cdd4620d9040ad6e48b3a1b6d5a9dca32e795a76469f2"):
+        header = header.replace(".tag=FEN_BYTE_LEAF_TAG,", ".tag=UINT32_MAX,")
     block, repeats, output = run_path(str(directory / "framed-log/measure.py"))["workload_blocks"](stream["profile"])
     digest = hashlib.sha256()
     for _ in range(repeats):
