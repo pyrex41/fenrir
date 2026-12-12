@@ -1,4 +1,5 @@
 """Rebuild with required selection and compare to a completed installed campaign."""
+import argparse
 import hashlib
 import io
 import json
@@ -6,7 +7,6 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
-import sys
 import tarfile
 
 
@@ -14,7 +14,7 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def main(campaign,out):
+def main(campaign,out,compact):
     package=Path((campaign/"package").read_text().strip())
     root=package/"libexec/fenrir"
     cli=package/"bin/fenrir"
@@ -61,6 +61,8 @@ def main(campaign,out):
             else:
                 opts=dict(FENRIR_REGION="required",FENRIR_REGION_EVIDENCE=str(evidence))
                 if spt:
+                    if compact:
+                        opts["FENRIR_COMPACT"]="required"
                     src=base/"prover"/lane
                     inputs=prover["lanes"][lane]["sha256"]
                     if sha(src/"artifact")!=inputs["artifact"]:
@@ -85,6 +87,9 @@ def main(campaign,out):
             decision=json.loads((evidence/"decision.json").read_bytes())
             if decision["target"]!=target or decision["verdict"]!="checked" or decision["mode"]!="required":
                 raise ValueError("wrong decision")
+            if compact and spt and mode=="region":
+                if decision["policy"]!="required" or decision["outcome"]!="checked":
+                    raise ValueError("SPT compaction unavailable")
             results[key]=dict(kind=kind,sha256=got,pass_name=mode,
                               files={p.name:sha(p) for p in evidence.iterdir()})
             print(key,kind,"matched",flush=True)
@@ -100,4 +105,9 @@ def main(campaign,out):
 
 
 if __name__=="__main__":
-    main(*(Path(arg).resolve() for arg in sys.argv[1:]))
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("campaign",type=Path)
+    parser.add_argument("out",type=Path)
+    parser.add_argument("--compact",action="store_true",help="require the SPT compaction pass")
+    args=parser.parse_args()
+    main(args.campaign.resolve(),args.out.resolve(),args.compact)

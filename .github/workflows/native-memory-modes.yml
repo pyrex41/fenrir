@@ -101,11 +101,11 @@ jobs:
         run: |
           nix develop --no-update-lock-file -c sh tests/optimization/region-image.sh
           nix develop --no-update-lock-file -c sh tests/optimization/prefix-image.sh
-          for lane in bits region fields stream prefix; do
+          for lane in bits region fields stream prefix placement compact; do
             nix develop --no-update-lock-file -c python3 "tests/optimization/replay-$lane.py"
           done
           nix develop --no-update-lock-file -c python3 verification/solo5-speed/kernels.py
-          nix develop --no-update-lock-file -c python3 tests/optimization/replay-installed-kernels.py
+          nix develop --no-update-lock-file -c python3 tests/optimization/replay-installed-kernels.py 369c9f7
       - name: Check retained proof inputs and replay recorded scorecards
         run: |
           nix develop --no-update-lock-file -c python3 -m unittest discover -s tests/evidence

@@ -19,7 +19,8 @@ def sha(path):
 
 
 def replay(campaign,work):
-    pinned=json.loads((HERE/"installed/report.json").read_bytes())
+    bundle=HERE/("installed-compact" if campaign.name=="369c9f7" else "installed")
+    pinned=json.loads((bundle/"report.json").read_bytes())
     if pinned["package"]!=json.loads((campaign/"build.json").read_bytes())["package"]:
         raise ValueError("different installation")
     bundles=pinned["kernels"]
@@ -32,7 +33,7 @@ def replay(campaign,work):
             if not name or name in (".","..") or Path(name).name!=name:
                 raise ValueError("invalid file name")
             names.append(key+"/"+name)
-    unpack(HERE/"installed/code.tar.gz",work,names)
+    unpack(bundle/"code.tar.gz",work,names)
     for target in API["API"]["TARGETS"]:
         d=work/target
         unpack(campaign/target/"reports.tar.gz",d/"reports",API["NAMES"])
@@ -46,6 +47,13 @@ def replay(campaign,work):
             result=json.loads((evidence/"decision.json").read_bytes())
             if [result[k] for k in ("mode","target","verdict")]!=["required",target,"checked"]:
                 raise ValueError("unverified selection")
+            if bundle.name=="installed-compact" and spt and mode=="region":
+                if result["policy"]!="required" or result["outcome"]!="checked":
+                    raise ValueError("missing mandatory compaction")
+                timed=json.loads((HERE/"compact/times.json").read_bytes())["rows"][target+"/"+lane]["files"]
+                for name,original in [("compact.s","selected.s"),("compact.json","compact.json")]:
+                    if sha(evidence/original)!=timed[name]:
+                        raise ValueError("different timed region")
             subprocess.run([ROOT/"bin/fenrir","verify-"+mode,evidence],check=True,timeout=90)
             kind="assembly"
             if lane=="router":
