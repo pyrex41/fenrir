@@ -1,0 +1,29 @@
+(define observed {(Tuple Bytes I64) --> I64}
+  b i -> (if (= i (bytes-length b)) -1
+    (let c (bytes-index b i)
+      (if (do (emit "read" c) (= c 44)) i (observed b (+ i 1))))))
+
+(define huge-step {(Tuple Bytes I64) --> I64}
+  b i -> (if (= i (bytes-length b)) -1
+    (let c (bytes-index b i)
+      (if (= c 44) i (huge-step b (+ i 9223372036854775807))))))
+
+(define main {I64 --> I64}
+  n -> (if (= n 0) (field-end "" 0)
+    (if (= n 1) (field-end "," 0)
+    (if (= n 2) (field-end "12345678901234," 0)
+    (if (= n 3) (field-end "123456789012345," 0)
+    (if (= n 4) (field-end "1234567890123456," 0)
+    (if (= n 5) (field-end "1234567890123456" 0)
+    (if (= n 6) (field-end "12345678901234567" 0)
+    (if (= n 7) (field-end "1234567890123456," 17)
+    (if (= n 8) (field-end "1234567890123456," 18)
+    (if (= n 9) (field-end "1234567890123456," -1)
+    (if (= n 10) (field-end "12345678x0123456," 0)
+    (if (= n 11) (field-end "x2345678901234567," 1)
+    (if (= n 12) (field-end (bytes-concat "12345678" "90123456,") 0)
+    (if (= n 13) (observed "12,3" 0)
+    (if (= n 14) (huge-step "12,3" 1)
+    (if (= n 15) (field-end (do (emit "buffer" n) "1,") (do (emit "start" n) 0))
+    (if (= n 16) (field-end "123" 9223372036854775807)
+    (field-end "123" -9223372036854775808)))))))))))))))))))
