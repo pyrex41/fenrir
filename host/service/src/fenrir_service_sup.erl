@@ -7,6 +7,7 @@
 %%     fenrir_store         the SQLite adapter (one connection, one port program)
 %%     fenrir_worker_sup    one_for_one over the workers w1..wN
 %%     fenrir_front         front API and the volatile outbox
+%%     fenrir_wait          volatile, monitored acceptance waiters
 %%     fenrir_runner        the job runner
 %%
 %% start_link(Config) refuses to start (returns {error, _}) when the capability manifest
@@ -60,6 +61,7 @@ init({top, Config}) ->
          #{id => fenrir_worker_sup, type => supervisor,
            start => {supervisor, start_link, [{local, fenrir_worker_sup}, ?MODULE, {workers, Workers, Config}]}},
          #{id => fenrir_front, start => {fenrir_front, start_link, [Workers, maps:get(submit_credentials, Config)]}},
+         #{id => fenrir_wait, start => {fenrir_wait, start_link, []}},
          #{id => fenrir_runner, start => {fenrir_runner, start_link, [maps:get(runner, Config, #{})]}}],
     {ok, {#{strategy => one_for_one, intensity => 1000, period => 10}, Children}};
 init({workers, Workers, Config}) -> worker_sup_init({Workers, Config}).

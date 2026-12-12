@@ -49,6 +49,11 @@ hit(Point, Ctx) ->
         [{Point, Action, N, Witness}] -> ets:insert(?T, {Point, Action, N - 1, Witness}), ok
     end.
 
+%% A bounded rendezvous for ordering cancellation on either side of SQLite
+%% COMMIT. Only the test controller receives the release reference.
+fire(Point, {hold,Controller}, _, Ref) when is_pid(Controller), is_reference(Ref) ->
+    Controller ! {held,Point,Ref,self()},
+    receive {release,Ref} -> ok after 15000 -> error({barrier_timeout,Point}) end;
 fire(Point, kill_node, _, Witness) ->
     Pid = os:getpid(),
     %% The shell survives the BEAM. Write the receipt only if it sent SIGKILL
