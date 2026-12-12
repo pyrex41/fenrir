@@ -44,3 +44,14 @@ def render(path):
 
 if __name__ == "__main__":
     print(render(Path(sys.argv[1])), end="")
+
+
+def assembly(folder):
+    # Pass the literal text into Rocq. No instruction decoding in the renderer.
+    out = ["From Coq Require Import String List.", "Import ListNotations.", "Open Scope string_scope."]
+    for name in ["standalone", "expression", "managed"]:
+        lines = (folder/(name+".s")).read_text().splitlines()
+        require(lines and all(re.fullmatch(r"[a-zA-Z0-9 :,#.]+", s) for s in lines), "invalid instruction")
+        out.append(f"Definition {name}_add : list string := [" +
+                   "; ".join('"'+s+'"' for s in lines) + "].")
+    return "\n".join(out)+"\n"
