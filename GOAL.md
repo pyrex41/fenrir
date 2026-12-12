@@ -4,7 +4,7 @@ Make Fenrir able to explain why a program typechecks, explore its permitted beha
 
 ## Checkpoint
 
-P0–P3 have [revision-specific development evidence](verification/shen-roadmap/README.md). Checkmarks below track those demonstrations. The final-tree rerun and release assessment are still due. P4 has [bounded host and native evidence](verification/extensions/README.md#durable-cancellation) under fenrir-wait/1. Keep mixed task and durable bodies outside that contract. [P5](verification/extensions/README.md#module-campaign) exercises two sealed queue implementations. The [extension proposal](docs/design/SHEN_EXTENSIONS.md) describes the continuing research tracks.
+P0–P3 have [revision-specific development evidence](verification/shen-roadmap/README.md). Checkmarks below track those demonstrations. The final-tree rerun and release assessment are still due. P4 has [bounded host and native evidence](verification/extensions/README.md#durable-cancellation) under fenrir-wait/1. Keep mixed task and durable bodies outside that contract. [P5](verification/extensions/README.md#module-campaign) exercises two sealed queue implementations. The [extension matrix](verification/extensions/README.md) tracks the five research areas. The [checked-add theorem](verification/decimal/README.md) covers the captured KLambda program. Its capture boundary and native preservation remain open. [Checked optimizations](examples/optimization/README.md) cover byte scans and a restricted RC reuse fragment.
 
 ## Launch
 

@@ -13,8 +13,8 @@ Each row stays open until its exit tests have recorded evidence. A search engine
 | Library rules | Check private builder operations against fixed primitive transitions. Use sequents for library constraints, affine use, fresh identities and source spans. Reject blanket rules, missing premises, lying wrappers, capture and stale evidence. | Private channel protocol below. Broader use open |
 | Durable cancellation P4 | [Versioned wait contract](../../spec/service/CANCELLATION.md) written. Compare Shen and Maude histories. Inject death, loss, retries, cancellation, digest and tenant changes in OTP and SQLite with both native workers. Inspect restart state and kill three mutants. | Bounded model and host campaign below |
 | Libraries P5 | Qualify names, check interfaces, seal private representations and instantiate reachable generics under profile budgets. Swap two persistent FIFOs beneath unchanged prover and dispatcher clients. Infer traversal effects and test handlers, escape and purity failures. | Bounded results below |
-| Checked optimization | Independently validate scanner control flow, byte actions and layouts. Corrupt the table, range and guard. Check reuse ledgers including aliases and trap exits. Observe fallback separately. Pair ordinary and specialized runs on both targets. | Scanner below. Ownership open |
-| Formal reasoning | Capture actual KLambda under the pin. Replay Búri's map example, prove measured decimal carry and then signed parsing, subtraction, normalization and checked addition including termination. Check changed terms, threshold and decrease. Track every semantic obligation separately from certificate acceptance. Then extend toward one-shot, ownership and compiler preservation. | OPEN |
+| Checked optimization | Independently validate scanner control flow, byte actions and layouts. Corrupt the table, range and guard. Check reuse ledgers including aliases and trap exits. Observe fallback separately. Pair ordinary and specialized runs on both targets. | Scanner and restricted RC reconstruction below |
+| Formal reasoning | Capture actual KLambda under the pin. Replay Búri's map example, prove measured decimal carry and then signed parsing, subtraction, normalization and checked addition including termination. Check changed terms, threshold and decrease. Track every semantic obligation separately from certificate acceptance. Then extend toward one-shot, ownership and compiler preservation. | Checked addition on captured KLambda below. Expansion, native preservation and broader theorems open |
 | Integration | Exercise CLI and examples across macOS ARM64 and Solo5 SPT, RC and GC where applicable. Refresh affected P0–P5 checks on final source. Publish matched benchmarks and separate proof, functional and performance assessments. | OPEN |
 
 ## Evidence matrix
@@ -35,7 +35,9 @@ Record source and tool identities, bounds, exact command, expected and observed 
 | `e51488e` | [Durable cancellation](../../host/service/README.md#cancelling-a-wait) | Both targets and layouts. Ten normal cases, three faulty variants and an abrupt restart per configuration. | [Report](cancellation.json) |
 | `16a2cd6` | [Generic modules](../../examples/modules/README.md) | Two libraries, unchanged prover, dispatcher and FIFO laws. 104 native observations and replays. | [Modules](modules) and [controls](modules/tests.tap) |
 | `d19f5d3` and `d4b9b2d` | [Byte scans](../../examples/optimization/README.md) | Four control groups, eight checked builds, 144 native boundary observations, 12 timed pairs per configuration | [Reports](scans) |
-
+| `aab0177`, `7bf9f34`, `20146f0` | [RC reuse](../../examples/optimization/README.md#checked-constructor-reuse) | Four ownership control groups, 36 native observations and replays, 12 timed pairs per target. | [Decisions and receipts](reuse) |
+| `19955b6` and `9e784bf` | [Installed carry](../contracts/README.md) | Búri Total application contract and executable run theorem, 59 upstream assumption checks, independent kernel recheck, four negative controls. Signed addition needs the second stage. | [Proof inputs and verdicts](carry/report.json) |
+| `b423f06` through `19a90f8` | [Checked I64 addition](../decimal/README.md) | Sixteen closed assumption audits and independent kernel check of `CheckedAdd`. Captured entry point, linked store, no stack bound. | [Theorem report](checked-add/checked-add.json) |
 ## Recheck the development cases
 
 From the root, with the local toolchain above and Node 22.23.3, run the commands below. Search records include every assignment, the exact domain order, checked pruning premises, model bounds and witnesses. Limits are per candidate and input, with at most 64 validations. All recorded cases used the native standalone profile, up to 256 paths, 1,000 steps per path and 50,000 model transitions. Replay runs core typing again and skips the synthesis or protocol proof generator. An exhausted solver is UNKNOWN. The command requires the matching sketch or library, source and checker.
@@ -184,6 +186,48 @@ The second run reproduced all non-timing results and both witness files byte for
 node tests/synthesis/task-comparison.mjs build/task-replay verification/extensions/synthesis/tasks
 ```
 
+## Checked constructor reuse
+
+On 12 December 2026, [four control groups](reuse/tests.tap) and the [combined scanner and reuse suite](reuse/combined.tap) passed. All eight published scanner plans still passed reconstruction. Changing the child's separate dynamic guard, the shared-field mask, the allocation fallback, a trap edge, a trap drop or code in another function caused the ownership checker to refuse the rewrite. Optional mode returned identical ordinary bytes, and required mode failed. A second use of a token and a forged unwind ledger also failed their controls.
+
+For the [shared child](reuse/macos-arm64/updated/decision.json) the first parent's token can hold the new cell and the old child's token can hold the new parent. Both are in the 24-byte size class. The shared child requires a separate uniqueness guard. Input 0 produced `(tuple true false)` on both targets. In the [counter](reuse/solo5-arm64-spt/bump/decision.json) the overflow trap must still drop the unspent token. The [model](reuse/bump.json) expects an Overflow trap at the maximum I64 input.
+
+The initial Solo5 GC campaign was interrupted when the Docker daemon stopped. The fresh run completed all 36 [native observations](reuse/receipts.jsonl) and replays. These include both programs with three inputs, both targets and ordinary RC, checked RC and GC. RC leak checks were enabled and comparisons included trap locations. Rebuild to get runnable images. The four stored code bundles can be checked without a native toolchain.
+
+```sh
+for target in macos-arm64 solo5-arm64-spt; do
+  for name in updated bump; do
+    bin/fenrir verify-reuse verification/extensions/reuse/$target/$name || exit
+  done
+done
+node --test --test-concurrency=1 tests/optimization/scan.test.mjs tests/optimization/reuse.test.mjs
+node tests/optimization/reuse-native.mjs build/reuse-native
+python3 benchmarks/optimization/reuse.py build/reuse-timing
+```
+
+The [paired timing report](reuse/report.json) measures two million checked increments per process with result and status checks, and a final live object count. One warmup pair precedes 12 measured pairs with alternating order. Intervals resample the paired ratios 10,000 times. Peak RSS includes the Solo5 tender. The host had concurrent load. Lowering is one observation per variant. Required mode pays for two emissions, while the check column measures just validation.
+
+| Target | Checked / ordinary time | Bootstrap 95% interval | Peak RSS ratio | Check ms | Ordinary / required lowering ms |
+|---|---:|---:|---:|---:|---:|
+| macOS ARM64 RC | 0.792 | 0.736–0.935 | 1.005 | 6.37 | 479 / 629 |
+| Solo5 SPT RC | 0.822 | 0.548–0.876 | 1.000 | 5.54 | 207 / 1,239 |
+
+The measurement applies to this counter and the checked subset. Default legacy Perceus, general register or instruction correctness and application performance still need separate evaluation.
+
+## Carry proof
+
+On 12 December 2026 the [capture](carry/real.json) read 37 definitions from the locked JIT. Búri's adapted Shen checker passed 19 upstream checks. Both checkers rejected the raw shape and accepted the lowered proposal with five decrease obligations, an unreachable branch and a host hypothesis. The [concrete program and verdicts](carry/CarryTerm.v) remain separate from the direct proof. [Carry.v](../contracts/Carry.v) proves correctness and termination on the unlowered term with unbounded continuation stack. It uses the actual machine and evaluator. Replacing 9 by 10 produces [an invalid digit](carry/mutant/real.json) despite structural acceptance. The [threshold](carry/mutant/threshold.log) and [rank](carry/rank/decrease.log) controls both prevented proof completion.
+
+The first combined kernel audit lost the Docker daemon. After restarting OrbStack, both separate kernel audits succeeded against the freshly compiled proof objects. The [runner and prerequisites](../contracts/README.md) give the exact replay procedure. This is conditional on the capture and translation boundary. This stage stops at the arithmetic lemmas. The structural derivation, JIT correspondence and native preservation remain open.
+
+## Checked signed addition
+
+On 12 December 2026 the [carry stage](carry/report.json) including borrowing and bounds rebuilt from the pinned archive and passed both kernel audits. The [second stage](checked-add/checked-add.json) closed the comparison and printing premises with 22 linked Fenrir definitions and 16 kernel helpers. The independent `coqchk` run succeeded on `CheckedAdd` and its dependencies. All 16 printed assumption checks in that stage were closed under the global context. The [proof chain](../decimal/README.md) includes a treatment of the higher-order map closure and exact ASCII decimal spelling.
+
+The [conclusion](../decimal/CheckedAdd.v) gives a Total application contract and finite-fuel existence in Búri's evaluator for every pair of canonical signed I64 texts, with overflow if and only if the mathematical sum lies outside the signed interval. The successful spelling is unique. The positive-bound mutant returned `9223372036854775808` for maximum plus one on the JIT and [failed the literal bound proof](checked-add/limit/failure.log).
+
+The result is conditional on capture and translation. It includes neither JIT execution fidelity nor native code generation. A skeleton checked by Búri does not settle these questions. The raw structural certificate still fails at the unsupported forms. The semantic argument uses Búri's machine directly. See [replay instructions](../decimal/README.md#replay-from-the-checkout-root).
+
 ## Next steps
 
-Extend the cancellation grammar, ownership rewrite and proof through Búri. Rerun affected milestones after compiler changes.
+Extend cancellation search coverage. Prove a side condition of the one-shot rule on captured code, then follow ownership and compiler preservation. Rerun affected milestones after compiler changes.

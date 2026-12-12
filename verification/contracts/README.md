@@ -1,6 +1,6 @@
 # A total carry contract on installed KLambda
 
-The [checked-add goal](../../docs/design/SHEN_EXTENSIONS.md#5-prove-a-property-of-the-shen-code-that-actually-runs) starts inside the actual [I64 implementation](../../models/tc0/i64.shen). A carry theorem is one obligation. Signed checked addition remains **OPEN**.
+The [checked-add goal](../../docs/design/SHEN_EXTENSIONS.md#5-prove-a-property-of-the-shen-code-that-actually-runs) starts inside the actual [I64 implementation](../../models/tc0/i64.shen). This command covers the carry stage. The [full checked-add proof](../decimal/README.md) builds on this audit.
 
 ## Replay
 
@@ -31,4 +31,4 @@ The runner checks the kernel archive digest, extracts six packages after matchin
 - Applying the proposed certificate to the raw term yields `stale-program`. Omitting its measure yields `missing-measure`.
 - Removing the padding component from the actual rank prevents a proof of strict decrease for the left padding call.
 - Changing the threshold from 9 to 10 **before capture** regenerates the program identity and produces an accepted skeleton in both checkers. On 9 + 1 the JIT now returns a single invalid digit 10. The original high-carry proof fails at the comparison. The runner requires those particular failures.
-- Two signed overflow witnesses exercise the real entry point. Full checked addition still requires parsing canonical inputs, signed magnitude comparison and subtraction, normalization, canonical rendering and asymmetric I64 limits. Further obligations include Shen expansion and kernel correspondence, one-shot resumptions, ownership and compiled-code preservation. No universal native claim follows from this result.
+- Two signed overflow witnesses exercise the real entry point. The follow-on signed proof handles parsing canonical inputs, signed magnitude comparison and subtraction, normalization, canonical rendering and asymmetric I64 limits. Further obligations include Shen expansion and kernel correspondence, one-shot resumptions, ownership and compiled-code preservation. No universal native claim follows from this result.
