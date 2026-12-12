@@ -13,7 +13,7 @@ Each row stays open until its exit tests have recorded evidence. A search engine
 | Library rules | Check private builder operations against fixed primitive transitions. Use sequents for library constraints, affine use, fresh identities and source spans. Reject blanket rules, missing premises, lying wrappers, capture and stale evidence. | Private channel protocol below. Broader use open |
 | Durable cancellation P4 | [Versioned wait contract](../../spec/service/CANCELLATION.md) written. Compare Shen and Maude histories. Inject death, loss, retries, cancellation, digest and tenant changes in OTP and SQLite with both native workers. Inspect restart state and kill three mutants. | Bounded model and host campaign below |
 | Libraries P5 | Qualify names, check interfaces, seal private representations and instantiate reachable generics under profile budgets. Swap two persistent FIFOs beneath unchanged prover and dispatcher clients. Infer traversal effects and test handlers, escape and purity failures. | Bounded results below |
-| Checked optimization | Independently validate scanner control flow, byte actions and layouts. Corrupt the table, range and guard. Check reuse ledgers including aliases and trap exits. Observe fallback separately. Pair ordinary and specialized runs on both targets. | OPEN |
+| Checked optimization | Independently validate scanner control flow, byte actions and layouts. Corrupt the table, range and guard. Check reuse ledgers including aliases and trap exits. Observe fallback separately. Pair ordinary and specialized runs on both targets. | Scanner below. Ownership open |
 | Formal reasoning | Capture actual KLambda under the pin. Replay Búri's map example, prove measured decimal carry and then signed parsing, subtraction, normalization and checked addition including termination. Check changed terms, threshold and decrease. Track every semantic obligation separately from certificate acceptance. Then extend toward one-shot, ownership and compiler preservation. | OPEN |
 | Integration | Exercise CLI and examples across macOS ARM64 and Solo5 SPT, RC and GC where applicable. Refresh affected P0–P5 checks on final source. Publish matched benchmarks and separate proof, functional and performance assessments. | OPEN |
 
@@ -33,6 +33,7 @@ Record source and tool identities, bounds, exact command, expected and observed 
 | `c05794a` | [Wait contract](../../spec/service/CANCELLATION.md) | 500 states across three graphs, 1,497 labeled transitions. Three mutants detected. | [Replay and witnesses](wait.json) |
 | `e51488e` | [Durable cancellation](../../host/service/README.md#cancelling-a-wait) | Both targets and layouts. Ten normal cases, three faulty variants and an abrupt restart per configuration. | [Report](cancellation.json) |
 | `16a2cd6` | [Generic modules](../../examples/modules/README.md) | Two libraries, unchanged prover, dispatcher and FIFO laws. 104 native observations and replays. | [Modules](modules) and [controls](modules/tests.tap) |
+| `d19f5d3` and `d4b9b2d` | [Byte scans](../../examples/optimization/README.md) | Four control groups, eight checked builds, 144 native boundary observations, 12 timed pairs per configuration | [Reports](scans) |
 
 ## Recheck the development cases
 
@@ -137,6 +138,32 @@ python3 tests/modules/native.py build/queue
 
 Use a fresh output directory for the native run. It retains images locally. The committed records include the generated source, elaboration, model observations and receipts. Native receipt replay requires the matching image and environment.
 
+## Checked byte scans
+
+On 12 December 2026 the scanner implementation at `d19f5d3` passed [four control groups](scans/tests.tap). Corrupting a table action, vector range, end-test ordering, vector length, unsigned comparison, block extent, operand identity or layout prevented specialization. In every case optional mode emitted byte-identical ordinary code and required mode failed. The tests also rejected a changed helper, certificate and output. An emitting helper and an overflowing increment stayed ordinary.
+
+The [18 model observations](scans/model.json) include lengths 0, 1, 15, 16 and 17, the two signed I64 extremes, nonzero starts, dynamic bytes, invalid bytes, explicit effects, operand evaluation order and a trapping increment. Both targets, both layouts and both lowering modes yielded [144 matching receipts](scans/receipts.jsonl). Outputs including trap positions matched within each pair. The runner replayed each image before recording success. Only the receipts are committed. The [native runner](../../tests/optimization/scan-native.mjs) and [timing script](../../benchmarks/optimization/scan.py) are at `d4b9b2d`. The two complete macOS RC bundles can be checked directly. [Replaying all eight](../../tests/optimization/replay-scans.py) regenerates ordinary code for both layouts and targets and compares every saved decision.
+
+```sh
+bin/fenrir verify-scan verification/extensions/scans/macos-arm64/rc/http
+bin/fenrir verify-scan verification/extensions/scans/macos-arm64/rc/fields
+python3 tests/optimization/replay-scans.py
+node --test tests/optimization/scan.test.mjs
+node tests/optimization/scan-native.mjs build/scan-cases
+python3 benchmarks/optimization/scan.py build/scan-times
+```
+
+The [paired router measurements](scans/report.json) use the original 27 HTTP heads, 500 rounds per timed process, four checked response fields, one warm-up pair and 12 alternating measured pairs. Timings exclude startup. The point estimate is the median of per-pair ratios and the interval resamples those pairs 10,000 times. Validation time is one build observation inside lowering. Peak RSS includes the tender for Solo5. The Apple Silicon host was busy with unrelated work and a proof check.
+
+| Target | Layout | Checked / ordinary time | Bootstrap 95% interval | Peak RSS ratio | Check ms |
+|---|---|---:|---:|---:|---:|
+| macOS ARM64 | RC | 0.203 | 0.171–0.241 | 1.000 | 21.471 |
+| macOS ARM64 | GC | 0.158 | 0.137–0.218 | 1.009 | 16.138 |
+| Solo5 SPT | RC | 0.214 | 0.176–0.256 | 1.002 | 19.294 |
+| Solo5 SPT | GC | 0.197 | 0.185–0.205 | 1.000 | 20.003 |
+
+This measures two verified scan insertions relative to the same compiler with the pass disabled. It leaves instruction semantics, other lowering and the full application scorecard open.
+
 ## Next steps
 
-Continue the task-aware forward-generator comparison, checked scanner and ownership rewrites, and the proof through Búri. Rerun affected milestones after compiler changes.
+Continue the task-aware forward-generator comparison, ownership rewrite and proof through Búri. Rerun affected milestones after compiler changes.
