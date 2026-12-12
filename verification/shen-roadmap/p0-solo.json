@@ -1,0 +1,207 @@
+{
+  "revision": "d7b6b6cb4e0eede0fe17c22a36f2a3e0ef229f77",
+  "dirty": false,
+  "profile": "45801a5a720975fc14075ca3bf76f66ffa43855c7613b3e361cd185bc23dc815",
+  "jit": "b3ba966c117636709fe5ed96a8f20cb8db3fa700f80264c803387969e149d96b",
+  "adapter": "3e45c4edeb453b96b36582167ce939d6143a29548c950cefa92bd9aac4a479ba",
+  "lock": "e08fc17c063fe6af2d9612db9a2a4278c1a5858740060d28616b37c731e3a97b",
+  "node": "v22.23.3",
+  "cases": [
+    {
+      "source": "tests/native/channel-isolation.fen",
+      "sha256": "289691a4876292bf73180ca872ff57bf494871cbf678497669559cf7c2ba092d",
+      "target": "solo5-arm64-spt",
+      "memory": "rc",
+      "artifact": "dd3c6a8b4eacf4168e7762c8a18cb93ca44a21fa433e092b5a6e1ae2ed21be6a",
+      "image": "8a455dced8ad5ef3ae1ada60a8993a8474d5c00e30b64ec668234356453bb2e3",
+      "runs": [
+        {
+          "input": "0",
+          "expected": "22",
+          "exit": 0,
+          "output": "22\n",
+          "verdict": "PASS"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "source": "tests/native/channel-isolation.fen",
+      "sha256": "289691a4876292bf73180ca872ff57bf494871cbf678497669559cf7c2ba092d",
+      "target": "solo5-arm64-spt",
+      "memory": "gc",
+      "artifact": "dd3c6a8b4eacf4168e7762c8a18cb93ca44a21fa433e092b5a6e1ae2ed21be6a",
+      "image": "ffca759c66a6f38151048d9b00b600eb769fc6ed231d919a79963d65fdffdbdf",
+      "runs": [
+        {
+          "input": "0",
+          "expected": "22",
+          "exit": 0,
+          "output": "22\n",
+          "verdict": "PASS"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "source": "tests/native/channel-reuse.fen",
+      "sha256": "56b1d9aef9f27a641794c8a473b9081131b054dba1c2bd3417ace68834540360",
+      "target": "solo5-arm64-spt",
+      "memory": "rc",
+      "artifact": "eaf053b864a659db619769c0529e861b957d7e5cf8fb1378c1db9c5eb6136c3c",
+      "image": "8497e5f83449b6057b9f86486b2e394128357df8dd337cdc8e93f5bc102f3b84",
+      "runs": [
+        {
+          "input": "0",
+          "expected": "#x6b65657021",
+          "exit": 0,
+          "output": "#x6b65657021\n",
+          "verdict": "PASS"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "source": "tests/native/channel-reuse.fen",
+      "sha256": "56b1d9aef9f27a641794c8a473b9081131b054dba1c2bd3417ace68834540360",
+      "target": "solo5-arm64-spt",
+      "memory": "gc",
+      "artifact": "eaf053b864a659db619769c0529e861b957d7e5cf8fb1378c1db9c5eb6136c3c",
+      "image": "421e7af20cffa2912686a5951ce7c576aa69270632bf453372070b0498f467a2",
+      "runs": [
+        {
+          "input": "0",
+          "expected": "#x6b65657021",
+          "exit": 0,
+          "output": "#x6b65657021\n",
+          "verdict": "PASS"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "source": "tests/native/channel-waiter-isolation.fen",
+      "sha256": "a93c8984572004b34e3bbeb98f04bfaee0a45c117b84a3ba143a854de7b47caa",
+      "target": "solo5-arm64-spt",
+      "memory": "rc",
+      "artifact": "a1836712ab39a8e91c88443b99037bb4ae659679d15c916e681b75bdb0bc8360",
+      "image": "8ab264dfd7bdee9be664c0c5f4a21bd905878b70eca5c215f586f4309d374ecf",
+      "runs": [
+        {
+          "input": "0",
+          "expected": "73",
+          "exit": 0,
+          "output": "73\n",
+          "verdict": "PASS"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "source": "tests/native/channel-waiter-isolation.fen",
+      "sha256": "a93c8984572004b34e3bbeb98f04bfaee0a45c117b84a3ba143a854de7b47caa",
+      "target": "solo5-arm64-spt",
+      "memory": "gc",
+      "artifact": "a1836712ab39a8e91c88443b99037bb4ae659679d15c916e681b75bdb0bc8360",
+      "image": "9c3259fbc5bc2314627e72e0b9d9ffe221475aa33018337ef8365da1c50e9890",
+      "runs": [
+        {
+          "input": "0",
+          "expected": "73",
+          "exit": 0,
+          "output": "73\n",
+          "verdict": "PASS"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "source": "tests/native/clock-close-full.fen",
+      "sha256": "40aa6eb390de3dbbb87d34d57671a0fa72d31acd863101d266e4c27caefa8d31",
+      "target": "solo5-arm64-spt",
+      "memory": "rc",
+      "artifact": "1fc3436a38efe39d3ea06d27c593cd10c8dd0c9e41a079e5b3793b4c25319d82",
+      "image": "cbdf3ca460da3a505d07f8b42069111a2d390298b87487afeaca81d41543160f",
+      "runs": [
+        {
+          "input": "0",
+          "expected": "7",
+          "exit": 0,
+          "output": "7\n",
+          "verdict": "PASS"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "source": "tests/native/clock-close-full.fen",
+      "sha256": "40aa6eb390de3dbbb87d34d57671a0fa72d31acd863101d266e4c27caefa8d31",
+      "target": "solo5-arm64-spt",
+      "memory": "gc",
+      "artifact": "1fc3436a38efe39d3ea06d27c593cd10c8dd0c9e41a079e5b3793b4c25319d82",
+      "image": "4bf0360c477308981fa0c24d9aaa72bd71bdf7a91cf24c7e2f25288367aedc37",
+      "runs": [
+        {
+          "input": "0",
+          "expected": "7",
+          "exit": 0,
+          "output": "7\n",
+          "verdict": "PASS"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "source": "tests/native/channel-capacity.fen",
+      "sha256": "3274d1367334efd48a126765f2f4a977ab162112da9551f2cca9fe371830a900",
+      "target": "solo5-arm64-spt",
+      "memory": "rc",
+      "artifact": "fbb9aef05a8babacf68e64c2ef4e0908210a9ff918c727354e5af22c0960acd5",
+      "image": "4295784d3143c86d2bb74411b505d1f10645901df0b1ea5d5c2a968ee82e7edf",
+      "runs": [
+        {
+          "input": "0",
+          "expected": "64",
+          "exit": 0,
+          "output": "64\n",
+          "verdict": "PASS"
+        },
+        {
+          "input": "1",
+          "expected": "HeapExhausted at the channel allocation",
+          "exit": 1,
+          "output": "trap: HeapExhausted\ntrap at: tests/native/channel-capacity.fen:5:17\n",
+          "verdict": "PASS"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "source": "tests/native/channel-capacity.fen",
+      "sha256": "3274d1367334efd48a126765f2f4a977ab162112da9551f2cca9fe371830a900",
+      "target": "solo5-arm64-spt",
+      "memory": "gc",
+      "artifact": "fbb9aef05a8babacf68e64c2ef4e0908210a9ff918c727354e5af22c0960acd5",
+      "image": "553939dafecaa177398714dc56f003f6516fc9666240efc2c3e3a8c3a0fb2d64",
+      "runs": [
+        {
+          "input": "0",
+          "expected": "64",
+          "exit": 0,
+          "output": "64\n",
+          "verdict": "PASS"
+        },
+        {
+          "input": "1",
+          "expected": "HeapExhausted at the channel allocation",
+          "exit": 1,
+          "output": "trap: HeapExhausted\ntrap at: tests/native/channel-capacity.fen:5:17\n",
+          "verdict": "PASS"
+        }
+      ],
+      "verdict": "PASS"
+    }
+  ],
+  "solo5": "sha256:2973c75c0af0a7a3d9d960cd66031bbb994089a46b3741b9ce6ca08427902409",
+  "verdict": "PASS"
+}
