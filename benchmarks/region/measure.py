@@ -37,6 +37,8 @@ def emit(d,entry):
             d/"artifact",d/"bits.json")
     command(JIT,"script",HERE/"lower.shen",JIT.parents[1]/"lib",ROOT/"backends/arm64",
             d/"artifact",d/"part.s",entry,d/"bits.json")
+    target="macos-arm64" if entry.startswith("_") else "solo5-arm64-spt"
+    command("node",HERE/"check.mjs","select",d,target,"required")
     elapsed=time.monotonic_ns()-start
     code=(d/"part.s").read_text().replace("Lstatic","LregionStatic").replace("Lbytes","LregionBytes")
     base=(d/"ordinary.s").read_text()
@@ -50,6 +52,8 @@ def emit(d,entry):
         ("fallback",code.replace("mov x27, sp\n","mov x27, x28\n")),
     ]:
         text=base.replace(label,label+part+"\n.text\nLregionOrdinary:\n")
+        if name=="region" and text.encode()!=(d/"selected.s").read_bytes():
+            raise ValueError("region checker disagreed")
         (d/(name+".s")).write_text(text)
     return elapsed
 
@@ -123,7 +127,7 @@ def measure(d,image,target,lane,rounds):
 
 
 def identity():
-    return {**sources(),**{str(p.relative_to(ROOT)):sha(p) for p in (ROOT/"backends/arm64/bitset.shen",HERE/"lower.shen",Path(__file__).resolve())}}
+    return {**sources(),**{str(p.relative_to(ROOT)):sha(p) for p in (ROOT/"backends/arm64/bitset.shen",HERE/"lower.shen",HERE/"check.mjs",ROOT/"tools/aarch64/check-bitset.mjs",Path(__file__).resolve())}}
 
 
 def main():

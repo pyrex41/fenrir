@@ -81,3 +81,20 @@ set -e
 "$d/bin/fenrir-toolchain" python3 benchmarks/attribution/bitset.py prepare build/prover-profile build/bits
 "$d/bin/fenrir-toolchain" python3 benchmarks/attribution/bitset.py time build/prover-profile build/bits
 ```
+
+## Register passing and temporary storage
+
+On 12 December 2026 the [region experiment](../../benchmarks/region/README.md) moved pure temporary data into a bounded arena and kept live values in registers. The [first trial](region1/times-20000.json) at `2e7ce7c` cut RC search and checking to 0.374× and 0.391× ordinary on SPT. At 2.319× and 2.005× C it still missed both limits. [Build identities](region1/builds.json) include 8,743 and 6,168 generated instructions per round.
+
+The [second trial](region2/times-20000.json) at `2c018eb` inlined guarded bit primitives and reduced the fixed short byte copies. These two changes were tested together. The [builds](region2/builds.json) executed 6,767 and 5,059 generated instructions per round on Linux, excluding native helpers. Each timing cell used one warmup triple followed by four repetitions of each of six orders, shuffled with a fixed seed. Each invocation processed 20,000 rounds. Intervals resample the 24 paired ratios 10,000 times.
+
+| Target | Kernel | Region / ordinary RC (95%) | Region / compact C (95%) |
+|---|---|---:|---:|
+| SPT | Search | 0.291 (0.274–0.305) | 1.565 (1.442–1.701) |
+| SPT | Check | 0.288 (0.245–0.356) | 1.338 (0.975–1.835) |
+| macOS | Search | 0.278 (0.256–0.300) | 1.720 (1.485–1.942) |
+| macOS | Check | 0.301 (0.280–0.359) | 1.368 (1.197–1.565) |
+
+[Replay](../../tests/optimization/replay-region.py) binds the [retained proposals](region2/code.tar.gz) to the original artifact and ordinary assembly in the cross-platform report. Independent checking **followed** timing for this run. Reconstructed assemblies matched the timed inputs byte for byte. New runs check before linking. All 44 [mutations](../../tests/optimization/region-controls.mjs) were rejected. Controls include changed register cycles, stack and arena guards, byte bounds, parity, static and dynamic headers, dependencies and arithmetic overflow. Required refusal, stale selection and exact optional fallback also passed.
+
+**Decision.** Advance the RC experiment to native differential testing. Restrict it to a pure scalar boundary. The stock guest timings clear both individual limits here. Installed qualification, aggregate and memory results remain open.
