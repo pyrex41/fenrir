@@ -53,12 +53,15 @@
 
 \\ [Prog InitialState] for a decoded tc1-task-demo/1 artifact, input ["int","0"].
 (define fh.task-program
-  Artifact -> (error "harness: TC1-C1 artifact required") where (not (element? (fh.field "schema_version" Artifact) ["tc1-task-demo/1" "tc1-time-demo/1"]))
-  Artifact ->
+  Artifact -> (fh.task-program-input Artifact [int "0"]))
+
+(define fh.task-program-input
+  Artifact _ -> (error "harness: TC1-C1 artifact required") where (not (element? (fh.field "schema_version" Artifact) ["tc1-task-demo/1" "tc1-time-demo/1"]))
+  Artifact Input ->
     (let Rows (map (/. F (fh.task-function F)) (fh.field "functions" Artifact))
          Names (map (/. R [(fh.function-name (hd (tl R))) (hd R)]) Rows)
          Entry (fh.entry-row (fh.field "entry" Artifact) Rows)
-         Initial (tm.initial (hd Entry) (hd (tl Entry)) [int "0"])
+         Initial (tm.initial (hd Entry) (hd (tl Entry)) Input)
       [[(fh.function-codes Rows) Names] (if (= (fh.field "schema_version" Artifact) "tc1-time-demo/1") (tm.with-clock Initial "0") Initial)]))
 
 \\ ---------- JSON shapes (CONCURRENCY.md section 10) ----------

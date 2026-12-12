@@ -116,3 +116,18 @@ flowchart LR
 - `campaigns/` is qualification receipts.
 - `verification/performance/` and `verification/backend-migration/` are recorded runs. The migration readme is the place to check the Shen-versus-JavaScript numbers, after the pipeline makes sense.
 - `docs/design/01_FULL_VISION.md` and `03_PHASED_EXECUTION_PLAN.md` are the older direction. Use 04 when they disagree.
+
+## Inspect a checked derivation
+
+From the checkout with the locked JIT, choose a fresh output file. Omit `-o` to print the explanation alone.
+
+```sh
+bin/fenrir explain tests/native/discontinue-joins-child.fen -o cancellation.json
+bin/fenrir explain --replay cancellation.json
+```
+
+The first section gives the checked expression at each file, line and column, including its rule, type, effects and one-shot uses. At line 7 the handler consumes resumption 27 with `discontinue`. The checker requires exactly one use on each path of that clause. The scope at line 8 has a plain result obligation.
+
+The separate FIFO trace for C1 and T1 records what happened in one run. Here the suspended scope is abandoned. The model removes the child's receive waiter, cancels the child and joins the scope before emitting `after`. The join rule in [the task machine](../models/tc1/task-machine.shen) requires every child to be terminal. A typing derivation alone cannot establish this order. Other schemas receive the typing explanation only, including the exact typed host probe for D1 and null for P1.
+
+Replay validates the embedded canonical artifact, input, profile and rule identities. A fresh Shen process loads structure and the fixed checker without search. The model trace, when present, must also reproduce. The bundle identifies a checked artifact. It makes no claim that the files on disk are unchanged or that a compiler preserves the rules. Regenerate after source or rule changes. The profile defaults to `fenrir-native-standalone/1`, with `--profile portable` also available. The default trace bound is 1,000 steps. Use `--fuel 1` to see a valid derivation with an UNKNOWN execution. The upper bound is 10,000 steps and 48 MiB per bundle.

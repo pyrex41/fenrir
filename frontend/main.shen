@@ -90,8 +90,11 @@
          Input (fh.field "input" Report)
       (fe.typing-verdict Source (tv.validate-profile Text Input 2000000 (value fe.*typing-profile*)))))
 
+(set fe.*proof-path* [])
+
 (define fe.typing-verdict
-  _ [valid _] -> true
+  _ [valid D] -> (if (= (value fe.*proof-path*) []) true
+                     (write-to-file (value fe.*proof-path*) (json.stringify D [[byte-limit 33554432] [depth-limit 256]])))
   Source [unsupported Schema] ->
     (fe.finish 2 (make-string "~A: Shen typing does not support schema ~A~%" Source Schema))
   Source [unknown Why] ->
@@ -253,6 +256,8 @@
         (let Checked (fe.checked Source (fe.artifact Source Module))
           (fe.execute (hd Checked) (fe.natural Fuel 0) Schedule Profile))
         (fe.finish 2 (make-string "unknown execution profile ~A~%" Profile)))
+  ["emit-proof" Source Module Out Proof] ->
+    (do (set fe.*proof-path* Proof) (fe.command ["emit" Source Module Out])) where (value fe.*require-shen-typing*)
   ["emit" Source Module Out] ->
     (let Checked (fe.checked Source (fe.artifact Source Module))
          Manifest (write-to-file (cn (value fe.*work*) "inputs.json")

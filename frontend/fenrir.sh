@@ -35,6 +35,10 @@ case $command in
   check) [ $# -eq 2 ] || usage; set -- check "$file" "$module" ;;
   run)
     case $# in 2) set -- run "$file" "$module" "$fuel" ;; 3) set -- run "$file" "$module" "$fuel" "$3" ;; 4) set -- run "$file" "$module" "$fuel" "$3" "$4" ;; *) usage ;; esac ;;
+  emit-proof)
+    [ $# -eq 4 ] || usage
+    FENRIR_REQUIRE_SHEN_TYPING=1
+    set -- emit-proof "$file" "$module" "$3" "$4" ;;
   emit) [ $# -eq 3 ] || usage; set -- emit "$file" "$module" "$3" ;;
   run-artifact)
     case $# in 2) set -- run-artifact "$file" "$fuel" ;; 3) set -- run-artifact "$file" "$fuel" "$3" ;; 4) set -- run-artifact "$file" "$fuel" "$3" "$4" ;; *) usage ;; esac ;;

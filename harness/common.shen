@@ -138,11 +138,14 @@
   State -> (tc0.pc.site State))
 
 (define fh.state
-  Artifact ->
+  Artifact -> (fh.state-input Artifact [int "0"]))
+
+(define fh.state-input
+  Artifact Input ->
     (let Rows (map (/. F (fh.function-row F)) (fh.field "functions" Artifact))
          Names (map (/. R [(fh.function-name (hd (tl R))) (hd R)]) Rows)
          Entry (fh.entry-row (fh.field "entry" Artifact) Rows)
-      [(fh.state-tag (fh.field "schema_version" Artifact)) [evaluate (hd (tl Entry)) true] [[(hd Entry) [int "0"]]] [] (fh.function-codes Rows) Names]))
+      [(fh.state-tag (fh.field "schema_version" Artifact)) [evaluate (hd (tl Entry)) true] [[(hd Entry) Input]] [] (fh.function-codes Rows) Names]))
 
 \\ ---------- model observations in the guest's JSON shape ----------
 
