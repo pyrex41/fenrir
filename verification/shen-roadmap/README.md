@@ -62,3 +62,22 @@ node --test tests/typing/explain.test.mjs
 The three groups passed after a disk-full interruption. They reject changes to the claim, proof and recorded execution, verify a source diagnostic without creating a proof, and replay typed D1 and P1 artifacts without an invented execution. See [the walkthrough](../../docs/WALKTHROUGH.md#inspect-a-checked-derivation) to regenerate. Next compare native observations against the set of production histories, retaining the schedules separately.
 
 **P0 extended suite on Solo5.** At the pinned P0 revision both annotated passes completed with 75/75. The host ran out of space during the comparison, which correctly exited nonzero. After recovery the standalone retry \`python3 tools/aarch64/compare-memory-modes.py solo5-arm64-spt --suite\` completed with 84/84 agreements using the same Docker image. This is evidence from separate runs.
+
+**P1 frontend rerun.** The isolated checkout at `9508654` passed `sh frontend/test.sh` after space recovered. It reported 24 accepted, 137 rejected, 46 round trips, 3 schedules, 20 stable artifacts, 6 remote, 17 include and 8 durable cases. That script skipped the separate local Solo5 guest suite because the tender was available only inside Docker.
+
+## P3 discovery and replay
+
+At `6dc6ff3` [macOS ARM64](p3-macos-arm64/report.json) and [Solo5 SPT](p3-solo5-arm64-spt/report.json) each ran 31 RC trials with input zero. The 16 channel combinations and two blocked cases matched the model. Both controls reproduced on both targets. Each red and repaired run was replayed against its own executable. The report directories retain the source, trace witnesses, proof, image digest and receipt for each reduced case. Regenerate executables from the checkout with the original runtime revision available in Git.
+
+```sh
+python3 tests/native/discover.py macos-arm64 build/identify-mac --family
+python3 tests/native/discover.py solo5-arm64-spt build/identify-spt --family
+```
+
+- With the C runtime from `656c5c6` the first observation was 11 instead of 22. Reduction from 31 to 20 nodes preserved this difference. A smaller capacity changed the failure to deadlock and was rejected.
+- Removing cancellation from scope abort produced deadlock before the first expected emission. The 23-node seed shrank to 17 nodes with a witnessed blocked receive removed on abandonment. Repaired runs emitted `after` and returned 42.
+- The inverse rules construct a pending receiver from a waiter-removal obligation. Under a 64-proposal, 40-node, two-second generation cap, 47 of 64 earlier forward programs fit the size bound. Those programs are H2 and cannot exercise C1. The inverse search produced two candidates at depth five. This demonstrates new coverage against that generator only. Timing below one millisecond rounds to zero. No speed advantage over a task-aware generator is established.
+
+`bin/fenrir explore` uses the Shen model to branch at production scheduling points and blocked or terminated tasks. Default limits are 1,000 steps per path, 128 paths and 20,000 transitions. Set `--fuel`, `--paths` or `--budget` to change them. A counterexample needs a completed search. A match needs a witnessed execution. An unmatched incomplete search returns UNKNOWN (exit 4). The comparator checks ordered visible emissions, language trap codes, results, deadlock graphs and exit status. It preserves source locations in native receipts. An optional `--schedule` is a list of native dispatches. It selects the candidate execution while the model still explores all production choices. A supplied `--image` selects an external implementation. The comparison alone does not attest its source.
+
+See [the raccoons](../../examples/raccoons/README.md) for a two-ending replay. Next apply the model and replay infrastructure to durable cancellation. P4–P5, both research tracks, final-tree refresh and release qualification remain open.
