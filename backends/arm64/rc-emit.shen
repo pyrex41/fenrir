@@ -1411,7 +1411,7 @@
          RawBody (if (= Shape none) (arm.field "body" F) (mg.nth 1 Shape))
          SunkBody (if IsLambda (hp.sink (arm.field "body" F))
                       (mg.optional Name (value hp.*opt-bodies*) (hp.sink RawBody)))
-         RcBody (pc.rewrite-borrowed SunkBody BorrowedVars)
+         RcBody (pc.lower F SunkBody BorrowedVars (and (= Shape none) (not IsLambda)))
          UseTrmc (and (not IsLambda) (and (not (= Shape none)) (and (not (value mg.*tasks*))
                       (and (not (value rc.*unbox2*)) (and (= Key none) (rc.has-trmc? Name RcBody))))))
          TrmcFn (set rc.*fn-name* Name)

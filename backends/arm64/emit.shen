@@ -20,7 +20,11 @@
   [Input Output Entry Exports Operations Profile Kind Memory] ->
     (arm.compile-file [Input Output Entry Exports Operations Profile Kind Memory ""])
   [Input Output Entry Exports Operations Profile Kind Memory Proposals] ->
-    (let ScanPath (set scan.*output* Proposals)
+    (arm.compile-file [Input Output Entry Exports Operations Profile Kind Memory Proposals "legacy"])
+  [Input Output Entry Exports Operations Profile Kind Memory Proposals Reuse] ->
+    (let Pairing (set pc.*reuse-path* Reuse)
+         Records (set pc.*records* [])
+         ScanPath (set scan.*output* Proposals)
          Artifact (json.parse (read-file-as-string Input) [[byte-limit 16777216]])
          Descriptor (json.parse (read-file-as-string Profile) [])
          Limits (set arm.*limits* (arm.field "limits" Descriptor))
@@ -35,5 +39,8 @@
          Symbol (set arm.*entry* Entry)
          Stream (set arm.*out* (open Output out))
       (do (set arm.*buffer* none)
-          (if (and (not Tasks) (and (= Bindings []) (arm.scalar-program? Artifact))) (arm.scalar Artifact) (mg.compile Artifact)) (close Stream))))
+          (if (and (not Tasks) (and (= Bindings []) (arm.scalar-program? Artifact))) (arm.scalar Artifact) (mg.compile Artifact))
+          (close Stream)
+          (if (element? Reuse ["legacy" "ordinary"]) skip
+              (write-to-file Reuse (json.stringify (reverse (value pc.*records*)) [[byte-limit 1048576]]))))))
 (arm.compile-file (tl (tl (value arm.*args*))))

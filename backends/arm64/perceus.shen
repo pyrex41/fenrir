@@ -196,7 +196,7 @@
          RestB (set pc.*borrowed* PrevB)
          DeadInArm (and Consumed (or (= S "") (not (pc.live? S Body1))))
          Tok (make-string "__tok~A_~A" Id Name)
-         Paired (if (and DeadInArm (> (length Vs) 0))
+         Paired (if (and (value pc.*pair*) (and DeadInArm (> (length Vs) 0)))
                     (pc.pair-reuse Tok (pc.size-class (length Vs)) Body1)
                     [false Body1])
          Arm (if (hd Paired)
@@ -462,3 +462,33 @@
          Res (pc.rewrite-with E Borrowed)
          Clr (set pc.*borrowed* [])
       Res))
+
+\\ Opt-in translation validation. Limit the experiment to unboxed-free
+\\ functions with an owned argument, consumed through a chain of matches.
+\\ Keep legacy lowering separate. No other reuse is enabled in either arm
+\\ of the paired experiment.
+(define pc.chain?
+  ["match" _ ["var" _ _] [_ _ Body]] -> (pc.chain? Body)
+  ["construct" | _] -> true
+  _ -> false)
+
+(define pc.wire
+  [] -> []
+  [X | Xs] -> [(pc.wire X) | (map (function pc.wire) Xs)]
+  S -> S where (string? S)
+  X -> (str X))
+
+(define pc.lower
+  F Raw Borrowed Simple ->
+    (let Path (value pc.*reuse-path*)
+         Candidate (and Simple
+                        (and (= Borrowed [])
+                             (and (not (element? Path ["legacy" "ordinary"]))
+                                  (and (= (arm.field "body" F) Raw)
+                                       (and (= (hd Raw) "match") (pc.chain? Raw))))))
+         Allow (set pc.*pair* (or Candidate (= Path "legacy")))
+         Body (pc.rewrite-borrowed Raw Borrowed)
+         Record (if Candidate
+                    (set pc.*records* [[(arm.field "id" F) (pc.wire Body)] | (value pc.*records*)])
+                    skip)
+      Body))

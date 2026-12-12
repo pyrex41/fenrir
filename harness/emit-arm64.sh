@@ -25,12 +25,32 @@ stage=$(mktemp -d "$output.scan.XXXXXX")
 trap 'rm -rf "$stage"' EXIT
 proposal=$stage/plan.json
 if [ "$mode" = ordinary ]; then proposal=; fi
+operations=${6:-[]}
+emit_variant() {
 "$jit/bin/shen-jit" script "$root/backends/arm64/emit.shen" "$jit/lib/" \
-    "$root/backends/arm64" "$artifact" "$stage/base.s" "$entry" "$exports" "${6:-[]}" \
-    "$root/spec/native/standalone-v1.json" "$kind" "${FENRIR_MEMORY:-rc}" "$proposal" > "$output.log" 2>&1 || {
-    if [ -s "$stage/base.s.error" ]; then cat "$stage/base.s.error" >&2; else tail -8 "$output.log" >&2; fi
+    "$root/backends/arm64" "$artifact" "$1" "$entry" "$exports" "$operations" \
+    "$root/spec/native/standalone-v1.json" "$kind" "${FENRIR_MEMORY:-rc}" "$2" "$3" > "$output.log" 2>&1 || {
+    if [ -s "$1.error" ]; then cat "$1.error" >&2; else tail -8 "$output.log" >&2; fi
     exit 1
 }
+}
+reuse=${FENRIR_REUSE:-legacy}
+case "$reuse" in
+    legacy|ordinary) emit_variant "$stage/base.s" "$proposal" "$reuse" ;;
+    checked|required)
+        if [ "${FENRIR_MEMORY:-rc}" != rc ]; then
+            echo 'constructor reuse requires RC' >&2
+            exit 2
+        fi
+        emit_variant "$stage/plain.s" "$proposal" ordinary
+        alternate=
+        if [ -n "$proposal" ]; then alternate=$stage/alternate.json; fi
+        emit_variant "$stage/reuse.s" "$alternate" "$stage/reuse.json"
+        node "$root/tools/aarch64/check-reuse.mjs" select "$artifact" "$stage/plain.s" \
+            "$stage/reuse.s" "$stage/reuse.json" "$stage/base.s" "$target" "$reuse" "${FENRIR_REUSE_EVIDENCE:-}"
+        if cmp -s "$stage/base.s" "$stage/reuse.s"; then proposal=$alternate; fi ;;
+    *) echo 'FENRIR_REUSE must be legacy, ordinary, checked or required' >&2; exit 2 ;;
+esac
 if [ ! -e "$proposal" ]; then proposal=; fi
 if [ -n "$proposal" ] || [ "$mode" = required ] || [ -n "${FENRIR_SCAN_EVIDENCE:-}" ]; then
     node "$root/tools/aarch64/check-scan.mjs" select "$artifact" "$stage/base.s" "$proposal" \
