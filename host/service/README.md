@@ -42,6 +42,47 @@ separate TC1 OTP pin without building either toolchain:
 nix eval --offline --impure --json --file tests/host/pinned-tools.nix
 ```
 
+## Cancelling a wait
+
+The optional [fenrir-wait/1](../../spec/service/CANCELLATION.md) API is local to
+trusted OTP callers. The synchronous API is unchanged. A caller creates one
+handle per attempt and can cancel before dispatch. An example after dispatch is
+
+```erlang
+H = fenrir_wait:open(),
+ok = fenrir_wait:dispatch(H, Credential, Key, Digest, Payload),
+case fenrir_wait:await(H, 1000) of
+    timeout ->
+        case fenrir_wait:cancel(H) of
+            cancelled -> wait_cancelled;
+            settled -> fenrir_wait:await(H, 0);
+            indeterminate -> retry_same_request
+        end;
+    Reply -> Reply
+end.
+```
+
+Only the opening process may dispatch or cancel. A dispatch acknowledgement
+means the submitter may proceed. Authentication still happens in
+`fenrir_front`. Wait for the result and stats, including possible refusal.
+A second dispatch on the handle is refused. A timeout leaves the route active.
+After an acknowledged cancellation, owner death or loss of the waiting server,
+work already dispatched may commit. If the server dies the owner can see
+`{indeterminate,#{}}`. On uncertainty retry with a new handle and the same
+authenticated tenant, key, digest and payload. No job completion or external
+delivery guarantee follows from acceptance.
+
+On Apple Silicon with locked Shen/JIT, Maude 3.5.1, Node, Python, Docker,
+the Solo5 arm64 image, OTP and SQLite headers available, replay the
+[four configurations](../../verification/extensions/README.md#durable-cancellation)
+from a fresh output directory. Set `FENRIR_SQLITE_PREFIX` for a non-default
+SQLite installation. The runner builds the recovery image or accepts its
+local ID via `FENRIR_RECOVERY_IMAGE`.
+
+```sh
+python3 host/service/check-cancellation.py build/cancellation
+```
+
 ## Architecture as built
 
 The campaign driver is privileged and is not a client transport.
@@ -57,6 +98,7 @@ service node (BEAM OS process)                       -- killed and restarted by 
      fenrir_worker_sup    one_for_one
        fenrir_worker wN   one solo5-spt per request --> priv/spt-launch --> solo5-spt
      fenrir_front         authenticated submit / internal delivery / volatile outbox
+     fenrir_wait          optional monitored result routes for local submitters
      fenrir_runner        delivers pending jobs (at least once)
 ```
 

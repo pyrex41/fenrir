@@ -11,7 +11,7 @@ Each row stays open until its exit tests have recorded evidence. A search engine
 | Synthesis | Start with typed finite grammar holes, inverse constraints, cost order, learned failing inputs and schedules. Audit the four fixed-order breakfast cases and discover a one-slot concurrent solution. Check each cheaper candidate. Replay without synthesis search. | Bounded cases below |
 | Wider synthesis | Generalize to cancellation with a real removed waiter, compare against task-aware generation under equal budgets, solve another application, then search retry histories. | Cancellation and temperature cases below. Retry model below. Generator comparison open |
 | Library rules | Check private builder operations against fixed primitive transitions. Use sequents for library constraints, affine use, fresh identities and source spans. Reject blanket rules, missing premises, lying wrappers, capture and stale evidence. | Private channel protocol below. Broader use open |
-| Durable cancellation P4 | [Versioned wait contract](../../spec/service/CANCELLATION.md) written. Compare Shen and Maude histories. Inject death, loss, retries, cancellation, digest and tenant changes in OTP and SQLite with both native workers. Inspect restart state and kill three mutants. | Model cross-check below. Real service open |
+| Durable cancellation P4 | [Versioned wait contract](../../spec/service/CANCELLATION.md) written. Compare Shen and Maude histories. Inject death, loss, retries, cancellation, digest and tenant changes in OTP and SQLite with both native workers. Inspect restart state and kill three mutants. | Bounded model and host campaign below |
 | Libraries P5 | Qualify names, check interfaces, seal private representations and instantiate reachable generics under profile budgets. Swap two persistent FIFOs beneath unchanged prover and dispatcher clients. Infer traversal effects and test handlers, escape and purity failures. | OPEN |
 | Checked optimization | Independently validate scanner control flow, byte actions and layouts. Corrupt the table, range and guard. Check reuse ledgers including aliases and trap exits. Observe fallback separately. Pair ordinary and specialized runs on both targets. | OPEN |
 | Formal reasoning | Capture actual KLambda under the pin. Replay Búri's map example, prove measured decimal carry and then signed parsing, subtraction, normalization and checked addition including termination. Check changed terms, threshold and decrease. Track every semantic obligation separately from certificate acceptance. Then extend toward one-shot, ownership and compiler preservation. | OPEN |
@@ -31,6 +31,7 @@ Record source and tool identities, bounds, exact command, expected and observed 
 | `f3e547f` | [Private builder](../../examples/protocols/README.md) | Four transitions, occupancy 0 → 1 → 2, then publish. Model input 0 returned two doughnuts in 112 transitions. All six protocol groups passed. | [Certificate](protocol/bakery.json) and [TAP](protocol/tests.tap) |
 | `f3e547f` | Private builder native runs | macOS and Solo5, RC and GC. All four images returned two doughnuts. | [Receipts](protocol) |
 | `c05794a` | [Wait contract](../../spec/service/CANCELLATION.md) | 500 states across three graphs, 1,497 labeled transitions. Three mutants detected. | [Replay and witnesses](wait.json) |
+| `e51488e` | [Durable cancellation](../../host/service/README.md#cancelling-a-wait) | Both targets and layouts. Ten normal cases, three faulty variants and an abrupt restart per configuration. | [Report](cancellation.json) |
 
 ## Recheck the development cases
 
@@ -99,4 +100,22 @@ mkdir -p build
 python3 verification/maude/check-wait.py > build/wait.json && cmp verification/extensions/wait.json build/wait.json
 ```
 
-Next execute these orderings through monitored host waiters, worker fault injection, real restart and independent persisted state inspection. Continue P5, the forward-generator comparison and the optimization and proof tracks independently.
+## Durable cancellation
+
+On 11 December 2026 the [campaign](../../host/service/check-cancellation.py) checked the graphs above, regenerated the accepted-job artifact and compared the bytes to the committed handler. It ran that handler via the native port under the supervised OTP service. Each of macOS ARM64 with OTP 29 and Solo5 SPT ARM64 under Linux with OTP 28 ran in RC and GC. The [report](cancellation.json) includes worker, adapter, source, image and tool identities. The macOS port also checked 338 transaction outcomes and 13 protocol refusals per layout. The separate OTP 28 host suite passed 145 tests during development.
+
+Replay from the repository root using the [host prerequisites](../../host/service/README.md#cancelling-a-wait) and a fresh output path.
+
+```sh
+python3 host/service/check-cancellation.py build/cancellation
+```
+
+Each run uses two tenants, one key, digests 0 and 1, one worker and a fresh database per case. The [driver](../../host/service/test/cancellation.escript) orders events at SQLite barriers. It checks authorization of the waiting owner, refusal of duplicate dispatch, timeout, mailbox and route cleanup. Cancelling before dispatch left all three record counts at zero. Cancelling or losing the owner before commit left zero visible rows at the barrier and one set after release. Cancellation after commit, an overlapping retry, delivery winning, worker death and waiting server death all converged to the original receipt. A stale notification could not complete a fresh attempt. Retry with a changed digest conflicted. The other tenant committed its own job. Restart checks compare snapshots, exact retry responses and read-only SQLite rows against the corresponding model observations.
+
+In a separate run per configuration the BEAM halted with exit 86 at the post-commit fault point. An independent reader inspected the abandoned database. A fresh BEAM reopened it and retried. Reports, pending jobs, keys, receipts and counters stayed identical. Removing deduplication created two jobs, early response exposed a receipt without records, and an isolated build omitting route removal failed the leak assertion.
+
+These are selected orderings under [fenrir-wait/1](../../spec/service/CANCELLATION.md). They assume an eventually scheduled retry, a working worker and available storage. They do not cover power loss, arbitrary scheduler interleavings, network delivery or external job side effects. The service exposes local waiting around a durable request. The frontend still refuses mixed task and transaction bodies.
+
+## Next steps
+
+For P5, check the module interface separately, instantiate the prover and dispatcher against both implementations, and derive traversal effects with the existing Shen fixed point. Continue the forward-generator comparison and the optimization and proof tracks independently.

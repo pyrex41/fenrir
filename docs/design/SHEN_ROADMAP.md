@@ -6,7 +6,7 @@ The [execution goal](../../GOAL.md) gives the launch command, milestone dependen
 
 ## Implementation checkpoint
 
-P0–P3 now have [development results and replay instructions](../../verification/shen-roadmap/README.md). The channel example returns 22 in both native memory modes. Both validators run by default. The CLI supports `explain`, `explore` and `compare`. P4, P5 and the two research tracks remain open. [Programming with Shen](SHEN_EXTENSIONS.md) develops the next experiments and their failure tests.
+P0–P3 now have [development results and replay instructions](../../verification/shen-roadmap/README.md). The channel example returns 22 in both native memory modes. Both validators run by default. The CLI supports `explain`, `explore` and `compare`. [P4](../../verification/extensions/README.md#durable-cancellation) has bounded development results for cancellable host waits. P5 and the two research tracks remain open. [Programming with Shen](SHEN_EXTENSIONS.md) develops the next experiments and their failure tests.
 
 ## Original assessment at `656c5c6`
 
