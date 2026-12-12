@@ -128,3 +128,16 @@ The first generator used a negative literal outside the emitter's direct range. 
 \`\`\`sh
 "$d/bin/fenrir-toolchain" python3 benchmarks/region/differential.py build/region-differential
 \`\`\`
+
+## Checked leaf updates
+
+On 12 December 2026 [a guarded owned-record update](../../benchmarks/optimization/fields/README.md) eliminated the frame and redundant field movement in the stream's scalar leaf updater on uniquely owned pairs. The parent still has to select the child, transfer ownership and rebuild itself. The decoder and summation loop are unchanged.
+
+The [measurements](fields/report.json) use one warmup and 24 alternating mixed-stream pairs. All native probes passed 120 cases per variant per target, including shared records and late overflow. Both targets passed 14 rejection controls and exact fallback. [Replay](../../tests/optimization/replay-fields.py) rechecks the [assemblies](fields/code.tar.gz), reruns rejection controls and recalculates intervals. It does not rerun native workloads.
+
+| Target | Selected / ordinary RC | Bootstrap 95% |
+|---|---:|---:|
+| Solo5 SPT | 0.975 | 0.810–1.068 |
+| macOS ARM64 | 0.914 | 0.761–0.957 |
+
+**Decision.** The SPT gain is UNKNOWN. Keep this rewrite out of the installed compiler. Next measure a guarded fast path spanning the parent and child, and remove repeated byte helper calls on flat spans. Maintain separate controls for each change. Mac timing here includes process startup.
