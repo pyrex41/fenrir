@@ -1,0 +1,160 @@
+{
+  "kernel_verdict": "meets-threshold",
+  "host_identity": "matched",
+  "prover_input_identity": "matched",
+  "prover_completed_work": "matched",
+  "prover_work_rates": "matched",
+  "router_and_stream_input_identity": "matched",
+  "shared_source_identity": "matched",
+  "target": "solo5-arm64-spt",
+  "stream_profile": "mixed",
+  "rows": {
+    "search": {
+      "reference": "c",
+      "pairs": 12,
+      "median": 1.5148620057034323,
+      "rss_ratio": 1.0,
+      "memory": {
+        "pairs": 12,
+        "ratio": 1.0,
+        "bootstrap95": [
+          1.0,
+          1.0095238095238095
+        ],
+        "verdict": "meets-threshold"
+      },
+      "memory_scope": "Linux maximum resident set size of the Solo5 tender process including the guest",
+      "eligible_references": {
+        "c": {
+          "pairs": 12,
+          "median": 1.5148620057034323,
+          "bootstrap95": [
+            1.3546872505813914,
+            1.975766273741683
+          ]
+        }
+      },
+      "elapsed_bootstrap95": [
+        1.3546872505813914,
+        1.975766273741683
+      ],
+      "elapsed_verdict": "meets-threshold"
+    },
+    "check": {
+      "reference": "c",
+      "pairs": 12,
+      "median": 1.4240612990669765,
+      "rss_ratio": 1.0,
+      "memory": {
+        "pairs": 12,
+        "ratio": 1.0,
+        "bootstrap95": [
+          1.0,
+          1.0
+        ],
+        "verdict": "meets-threshold"
+      },
+      "memory_scope": "Linux maximum resident set size of the Solo5 tender process including the guest",
+      "eligible_references": {
+        "c": {
+          "pairs": 12,
+          "median": 1.4240612990669765,
+          "bootstrap95": [
+            0.905540084326073,
+            1.7775211109655709
+          ]
+        }
+      },
+      "elapsed_bootstrap95": [
+        0.905540084326073,
+        1.7775211109655709
+      ],
+      "elapsed_verdict": "meets-threshold"
+    },
+    "router": {
+      "reference": "c",
+      "pairs": 12,
+      "median": 0.9486969176303964,
+      "rss_ratio": 1.0,
+      "memory": {
+        "pairs": 12,
+        "ratio": 1.0,
+        "bootstrap95": [
+          1.0,
+          1.0047619047619047
+        ],
+        "verdict": "meets-threshold"
+      },
+      "memory_scope": "Linux maximum resident set size of the Solo5 tender process including the guest",
+      "eligible_references": {
+        "c": {
+          "pairs": 12,
+          "median": 0.9486969176303964,
+          "bootstrap95": [
+            0.9051356903044345,
+            0.9802174620839034
+          ]
+        }
+      },
+      "elapsed_bootstrap95": [
+        0.9051356903044345,
+        0.9802174620839034
+      ],
+      "elapsed_verdict": "meets-threshold"
+    },
+    "stream": {
+      "reference": "c",
+      "pairs": 12,
+      "median": 0.8662221147986805,
+      "rss_ratio": 1.0,
+      "memory": {
+        "pairs": 12,
+        "ratio": 1.0,
+        "bootstrap95": [
+          0.9882075471698113,
+          1.1042654028436019
+        ],
+        "verdict": "meets-threshold"
+      },
+      "memory_scope": "Linux maximum resident set size of the Solo5 tender process including the guest",
+      "eligible_references": {
+        "c": {
+          "pairs": 12,
+          "median": 0.8662221147986805,
+          "bootstrap95": [
+            0.6053911156822447,
+            1.0900780804767578
+          ]
+        }
+      },
+      "elapsed_bootstrap95": [
+        0.6053911156822447,
+        1.0900780804767578
+      ],
+      "elapsed_verdict": "meets-threshold"
+    }
+  },
+  "elapsed_ratio_geomean": 1.1538905814498397,
+  "bootstrap95": [
+    0.9956755876179386,
+    1.2828644603965431
+  ],
+  "bootstrap_seed": 1147,
+  "geomean_verdict": "meets-threshold",
+  "elapsed_verdict": "meets-threshold",
+  "elapsed_point_estimates_within_gates": true,
+  "reports": {
+    "prover": {
+      "path": "prover/report.json",
+      "sha256": "61149eb412e6885332dbb4e253b73c156157319745bd790c6f62f9a04229d6d7"
+    },
+    "router": {
+      "path": "router/report.json",
+      "sha256": "5c525b31091fb61d70d2cf536ea27887c1f2cc08f71cc0e8b0c06ca0a70aafa8"
+    },
+    "stream": {
+      "path": "stream/report.json",
+      "sha256": "9bc48342b3c84910cdfba76209660b917060e09c9fdbe3302fe925f6da4e039b"
+    }
+  }
+}

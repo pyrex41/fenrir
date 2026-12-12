@@ -37,6 +37,28 @@ def replay(work):
     for lane,reference in expected.items():
         if measured[0]["lanes"][lane]["sha256"]["reference.spt"]!=reference:
             raise ValueError("changed C reference")
+    final=inputs("369c9f7",work/"final")
+    before=HERE.parent/"extensions/kernels/solo5-arm64-spt/reports.tar.gz"
+    api["API"]["unpack"](before,work/"before",api["NAMES"])
+    baseline=[json.loads((work/"before"/n).read_bytes()) for n in api["NAMES"]]
+    if any(r["guest_cpu"]!=str(recomputed["chosen"]) for r in final):
+        raise ValueError("changed final placement")
+    def references(reports):
+        prover,http,stream=reports
+        return [prover["lanes"][k]["sha256"]["reference.spt"] for k in ("search","check")]+[
+            http["sha256"]["c.spt"],stream["guest_sha256"]["c"]]
+    for reports in (baseline,measured,final):
+        if any(r["container"]!=control["image"] for r in reports) or references(reports)!=references(baseline):
+            raise ValueError("changed image or C guest")
+    if (measured[1]["sha256"]["fenrir.spt"]!=final[1]["sha256"]["fenrir.spt"] or
+            measured[2]["guest_sha256"]["fenrir"]!=final[2]["guest_sha256"]["fenrir"]):
+        raise ValueError("application changed during compaction experiment")
+    trial=json.loads((HERE/"compact/times.json").read_bytes())
+    for lane in ("search","check"):
+        timed=trial["rows"]["solo5-arm64-spt/"+lane]["files"]
+        for campaign,name in [(measured,"selected.spt"),(final,"compact.spt")]:
+            if campaign[0]["lanes"][lane]["sha256"]["program.spt"]!=timed[name]:
+                raise ValueError("different timed prover guest")
     print(recomputed)
 
 
