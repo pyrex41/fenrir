@@ -1,0 +1,11 @@
+{
+  "buri": "47491e21b0747f6d62623aa9fc445c229838aa8c",
+  "closed": 4,
+  "coqchk": "Prefix",
+  "failure": "e98a2ba4d10f7abd3c2d02444988737fb9a5cf72575bb5d7315d95dcfa22049b",
+  "image": "ubuntu@sha256:78d4744ead1f5b19b04d0df558ab182a5300903900755e515b2ca4d10eb2044d",
+  "launcher": "bee31190ab7bae968abc20ff98e1f8176fd15719b4c653034dc493e4dcded907",
+  "lock": "aea2c03806eabb1576fe031dda189747ed632f831a430877f16173544b62b8d8",
+  "negative": "07ddc81ba05e3efc9fccbc1e63c29bd8c893cae4334bf0f427bf634d527c8158",
+  "proof": "0fb25fed5ce31b77884c3d1d1f32ed202a10e3b69b055134df00afd9afbdf3e5"
+}

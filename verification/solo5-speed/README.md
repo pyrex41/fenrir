@@ -247,3 +247,15 @@ The [installed HTTP smoke test](../../tests/optimization/installed-http.sh) pass
 sh tests/optimization/installed-http.sh "$package" build/wire
 "$package/bin/fenrir-toolchain" python3 tests/optimization/replay-installed-kernels.py
 ```
+
+## Local proof for guarded comparisons
+
+On 12 December 2026 the [proof runner](prove-prefix.py) rebuilt [Prefix.v](prefix/Prefix.v) with the locked packages from the checked-add lane. Four assumption checks reported closed terms. The independent object check `coqchk -silent Prefix` passed. [Changing the comparison bound](prefix/bad.log) from 25 to 24 made the last uppercase letter fail to fold as expected. The [receipt](prefix/proof.json) binds the positive and negative inputs, launcher, lock file, container and failure log.
+
+The index theorem equates an unsigned comparison with the signed interval for every signed I64 index and representable nonnegative length. The increment theorem bounds the checked addition and proves that remaining length decreases. The scalar theorem proves ASCII folding on every signed I64 input. The prefix theorem proves short-buffer rejection and 32-bit folding against the structurally recursive comparison for arbitrary lists of bytes. It assumes that the two valid remaining slices have already been obtained. The link from these mathematical definitions to the selected instructions, object layout, addresses and executable Shen semantics still rests on review, validation and differential tests.
+
+Use the [local checked-add workspace](../decimal/README.md#replay-from-the-checkout-root) for its pinned package cache. The runner extracts a fresh toolchain and requires an unused output directory.
+
+```sh
+python3 verification/solo5-speed/prove-prefix.py build/checked-add build/prefix-proof --replay
+```
