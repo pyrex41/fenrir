@@ -1,0 +1,57 @@
+{
+  "format": "fenrir-reuse-v1",
+  "profile": "fenrir-native-standalone/1",
+  "profile_sha256": "45801a5a720975fc14075ca3bf76f66ffa43855c7613b3e361cd185bc23dc815",
+  "target": "solo5-arm64-spt",
+  "memory": "rc",
+  "checker": "7c01d52900a22c673ec62eaba2bd8c1b0044a32ae09c77e52534f0267e3257ef",
+  "artifact": "9604ca1377d24d15ba944e18229233e7e0799add488d217fbb38a295ff1f0995",
+  "proposal": "a911e6c537fed45feb5c1e35aecfe622e5c7a1bff539e0426674be3c5d75eb23",
+  "ordinary": "fc299a2acdd9c0f7c624a13ea2eb3c041258985a450ab452f9e5e8dbb3285095",
+  "selected": "a6946172f11bb583c73c4b1ef98cf952e26232fd47ec087c9222f11c3f3a0ec2",
+  "functions": [
+    {
+      "name": "bump",
+      "id": "0",
+      "arms": [
+        {
+          "id": "2",
+          "subject": "1",
+          "token": "__tok2_Count",
+          "register": "x27",
+          "guard": "own rc == 1",
+          "mask": 0,
+          "fields": [],
+          "unique": "clear mask and retain hollow cell",
+          "shared": "release subject and return null",
+          "static": "null"
+        }
+      ],
+      "fills": [
+        {
+          "id": "5",
+          "token": "__tok2_Count",
+          "mask": 0
+        }
+      ],
+      "traps": [
+        {
+          "id": "6",
+          "reason": "overflow",
+          "drop": [
+            "__tok2_Count"
+          ]
+        },
+        {
+          "id": "5",
+          "reason": "allocation on null token",
+          "drop": []
+        }
+      ],
+      "normal": "return owned result",
+      "registers": {
+        "__tok2_Count": "x27"
+      }
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "format": "fenrir-reuse-v1",
+  "profile": "fenrir-native-standalone/1",
+  "profile_sha256": "45801a5a720975fc14075ca3bf76f66ffa43855c7613b3e361cd185bc23dc815",
+  "target": "solo5-arm64-spt",
+  "memory": "rc",
+  "checker": "7c01d52900a22c673ec62eaba2bd8c1b0044a32ae09c77e52534f0267e3257ef",
+  "artifact": "a3de23827dfed84a492113e82edd85223a0973ac46ab2c788e5831754927819f",
+  "proposal": "300c2c485c544afc07bca990b559ccbf0c9f4ab1726ae1fdfe0110a1ecb6072d",
+  "ordinary": "facd754b9dd5d23dc88522104daea05ed1c7c5bdbb0fe664a0ebd2aebdff3fd5",
+  "selected": "2c875f30fecde42ff934be9092bea31662232396e06119ad6cd6fc2101e11b02",
+  "functions": [
+    {
+      "name": "updated",
+      "id": "0",
+      "arms": [
+        {
+          "id": "2",
+          "subject": "1",
+          "token": "__tok2_Branch",
+          "register": "x26",
+          "guard": "own rc == 1",
+          "mask": 1,
+          "fields": [
+            {
+              "field": "4",
+              "slot": 0,
+              "unique": "move",
+              "shared": "dup",
+              "static": "immortal"
+            }
+          ],
+          "unique": "clear mask and retain hollow cell",
+          "shared": "release subject and return null",
+          "static": "null"
+        },
+        {
+          "id": "6",
+          "subject": "4",
+          "token": "__tok6_Pair",
+          "register": "x25",
+          "guard": "own rc == 1",
+          "mask": 0,
+          "fields": [],
+          "unique": "clear mask and retain hollow cell",
+          "shared": "release subject and return null",
+          "static": "null"
+        }
+      ],
+      "fills": [
+        {
+          "id": "10",
+          "token": "__tok2_Branch",
+          "mask": 0
+        },
+        {
+          "id": "9",
+          "token": "__tok6_Pair",
+          "mask": 1
+        }
+      ],
+      "traps": [
+        {
+          "id": "10",
+          "reason": "allocation on null token",
+          "drop": [
+            "__tok6_Pair"
+          ]
+        },
+        {
+          "id": "9",
+          "reason": "allocation on null token",
+          "drop": [
+            "result10"
+          ]
+        }
+      ],
+      "normal": "return owned result",
+      "registers": {
+        "4": "x27",
+        "__tok2_Branch": "x26",
+        "__tok6_Pair": "x25",
+        "result10": "x24"
+      }
+    }
+  ]
+}

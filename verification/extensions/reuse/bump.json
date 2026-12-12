@@ -1,0 +1,53 @@
+{
+  "source": "examples/optimization/rebuild.fen",
+  "claim": {
+    "format": "fenrir-derivation/1",
+    "rules": "TC1-TYPING/2",
+    "profile": "fenrir-native-standalone/1",
+    "profile_sha256": "45801a5a720975fc14075ca3bf76f66ffa43855c7613b3e361cd185bc23dc815",
+    "checker_sha256": "9ce4f6e879278dbfe1fba61e68e059e5840608be71a901e974ef763f88678a99",
+    "artifact_sha256": "9604ca1377d24d15ba944e18229233e7e0799add488d217fbb38a295ff1f0995",
+    "input": [
+      "int",
+      "0"
+    ],
+    "claim_sha256": "239b0ed1c199f48e5cc66cfb03d2e86458ade1a3014d83b5ea22a5610c49f168"
+  },
+  "observations": [
+    {
+      "input": "0",
+      "actual": {
+        "exit": "0",
+        "lines": [
+          "1"
+        ]
+      },
+      "steps": "26",
+      "model": "8b854c18c46565fa6f3a29206574533f7af1bc24dcbb96848838b6a94b39f50b"
+    },
+    {
+      "input": "9223372036854775806",
+      "actual": {
+        "exit": "0",
+        "lines": [
+          "9223372036854775807"
+        ]
+      },
+      "steps": "26",
+      "model": "8b854c18c46565fa6f3a29206574533f7af1bc24dcbb96848838b6a94b39f50b"
+    },
+    {
+      "input": "9223372036854775807",
+      "actual": {
+        "exit": "1",
+        "lines": [
+          "trap: Overflow"
+        ]
+      },
+      "steps": "24",
+      "model": "8b854c18c46565fa6f3a29206574533f7af1bc24dcbb96848838b6a94b39f50b"
+    }
+  ],
+  "jit": "b3ba966c117636709fe5ed96a8f20cb8db3fa700f80264c803387969e149d96b",
+  "runner": "f4f51ecdf3cd108685490b45a1c9658c808850403e4ddeee422ef1c41912c43c"
+}

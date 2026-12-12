@@ -1,0 +1,53 @@
+{
+  "source": "models/compiler/shared-child.fen",
+  "claim": {
+    "format": "fenrir-derivation/1",
+    "rules": "TC1-TYPING/2",
+    "profile": "fenrir-native-standalone/1",
+    "profile_sha256": "45801a5a720975fc14075ca3bf76f66ffa43855c7613b3e361cd185bc23dc815",
+    "checker_sha256": "9ce4f6e879278dbfe1fba61e68e059e5840608be71a901e974ef763f88678a99",
+    "artifact_sha256": "a3de23827dfed84a492113e82edd85223a0973ac46ab2c788e5831754927819f",
+    "input": [
+      "int",
+      "0"
+    ],
+    "claim_sha256": "bf6e5b64f1aeca82301647befbed4b224dc8dd5f22c1bac6a34d2480d4e90773"
+  },
+  "observations": [
+    {
+      "input": "0",
+      "actual": {
+        "exit": "0",
+        "lines": [
+          "(tuple true false)"
+        ]
+      },
+      "steps": "88",
+      "model": "8b854c18c46565fa6f3a29206574533f7af1bc24dcbb96848838b6a94b39f50b"
+    },
+    {
+      "input": "-1",
+      "actual": {
+        "exit": "0",
+        "lines": [
+          "(tuple false true)"
+        ]
+      },
+      "steps": "88",
+      "model": "8b854c18c46565fa6f3a29206574533f7af1bc24dcbb96848838b6a94b39f50b"
+    },
+    {
+      "input": "9223372036854775807",
+      "actual": {
+        "exit": "1",
+        "lines": [
+          "trap: Overflow"
+        ]
+      },
+      "steps": "34",
+      "model": "8b854c18c46565fa6f3a29206574533f7af1bc24dcbb96848838b6a94b39f50b"
+    }
+  ],
+  "jit": "b3ba966c117636709fe5ed96a8f20cb8db3fa700f80264c803387969e149d96b",
+  "runner": "258bb8c3b92abe9d7fc8075b6835784e852ca25fdc73138dcfcf65a86053be89"
+}
