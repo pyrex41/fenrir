@@ -1,0 +1,987 @@
+{
+  "builds": {
+    "mac/check": {
+      "controls": [
+        {
+          "name": "ordinary",
+          "ns": 5167,
+          "result": 18,
+          "rounds": 0
+        },
+        {
+          "name": "ordinary",
+          "ns": 6583,
+          "result": 6,
+          "rounds": 1
+        },
+        {
+          "name": "ordinary",
+          "ns": 3444625,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "region",
+          "ns": 12250,
+          "result": 18,
+          "rounds": 0
+        },
+        {
+          "name": "region",
+          "ns": 3541,
+          "result": 6,
+          "rounds": 1
+        },
+        {
+          "name": "region",
+          "ns": 1945125,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "reference",
+          "ns": 1584,
+          "result": 18,
+          "rounds": 0
+        },
+        {
+          "name": "reference",
+          "ns": 833,
+          "result": 6,
+          "rounds": 1
+        },
+        {
+          "name": "reference",
+          "ns": 686333,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "required",
+          "ns": 15166,
+          "result": 18,
+          "rounds": 0
+        },
+        {
+          "name": "required",
+          "ns": 2541,
+          "result": 6,
+          "rounds": 1
+        },
+        {
+          "name": "required",
+          "ns": 2100042,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "fallback",
+          "ns": 20416,
+          "result": 18,
+          "rounds": 0
+        },
+        {
+          "name": "fallback",
+          "ns": 5500,
+          "result": 6,
+          "rounds": 1
+        },
+        {
+          "name": "fallback",
+          "ns": 3363667,
+          "result": 30000,
+          "rounds": 5000
+        }
+      ],
+      "counts": {},
+      "emission_ns": 329649167,
+      "files": {
+        "artifact": [
+          "5e2afb65e43a89a17b3e3ecb29f81be3fa4fe0d5c5f3e1d0763b35381df1d8c9",
+          81911
+        ],
+        "bits.json": [
+          "7df56d12d1e6f8c67d801a742a2dd4def3dfd1298871521e0b3824c3508e141c",
+          467
+        ],
+        "fallback.mac": [
+          "26548559ac84571b867261836e54e5a2ab743681e472a2bc6dc7a0fae0867372",
+          86624
+        ],
+        "fallback.s": [
+          "a7cc1e42a71c1f25f09eeaf1321ba9d94d40101d9228ea07277265d6357f7d2c",
+          136572
+        ],
+        "ordinary.mac": [
+          "6b6062f8b84f1af4afab49b52b14ef9c570f7d52add2bd0758b0c479e4b75aed",
+          70104
+        ],
+        "ordinary.s": [
+          "74f5224fc2b7bc47ade48b2c96911fbf3f74f73db0968aca79c935833e5d2c42",
+          108199
+        ],
+        "part.s": [
+          "d2022ac75eb15ded34255a6cc8a071d9df4883de15809930ce36fa2dd8edac48",
+          27178
+        ],
+        "reference.mac": [
+          "de8746d560ca623c89a3b7698f24e50e450878cc4d9dd067868680015bf1cf59",
+          52712
+        ],
+        "region.mac": [
+          "92f502e1dd934be6fece22bb28ff500fa05e8e05bb4878f520ee3ef1206a2259",
+          86616
+        ],
+        "region.s": [
+          "42c2c02d7ee9bf289e46b5de2de3035b68c67123de994582d61cb69caf778b76",
+          136571
+        ],
+        "required.mac": [
+          "4ac8758b75374b2bf4061481b2b1a345dd0907d9421407998cd6a0ccc2b3e9cb",
+          86624
+        ],
+        "required.s": [
+          "c864f598a7de7b486d7afc4ac7cda81e93f83b6b5e7175aa450a193dc518c846",
+          136560
+        ]
+      }
+    },
+    "mac/search": {
+      "controls": [
+        {
+          "name": "ordinary",
+          "ns": 41,
+          "result": 0,
+          "rounds": 0
+        },
+        {
+          "name": "ordinary",
+          "ns": 15417,
+          "result": 10,
+          "rounds": 1
+        },
+        {
+          "name": "ordinary",
+          "ns": 6284833,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "region",
+          "ns": 8916,
+          "result": 0,
+          "rounds": 0
+        },
+        {
+          "name": "region",
+          "ns": 3708,
+          "result": 10,
+          "rounds": 1
+        },
+        {
+          "name": "region",
+          "ns": 1767542,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "reference",
+          "ns": 41,
+          "result": 0,
+          "rounds": 0
+        },
+        {
+          "name": "reference",
+          "ns": 1041,
+          "result": 10,
+          "rounds": 1
+        },
+        {
+          "name": "reference",
+          "ns": 1010250,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "required",
+          "ns": 8792,
+          "result": 0,
+          "rounds": 0
+        },
+        {
+          "name": "required",
+          "ns": 3334,
+          "result": 10,
+          "rounds": 1
+        },
+        {
+          "name": "required",
+          "ns": 1751166,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "fallback",
+          "ns": 8708,
+          "result": 0,
+          "rounds": 0
+        },
+        {
+          "name": "fallback",
+          "ns": 12209,
+          "result": 10,
+          "rounds": 1
+        },
+        {
+          "name": "fallback",
+          "ns": 9697875,
+          "result": 50000,
+          "rounds": 5000
+        }
+      ],
+      "counts": {},
+      "emission_ns": 427342375,
+      "files": {
+        "artifact": [
+          "367f07d927179b49a0b6fbde235ad20579d2d0926e3fc57a1930e0b6bf1d1ebd",
+          74798
+        ],
+        "bits.json": [
+          "7df56d12d1e6f8c67d801a742a2dd4def3dfd1298871521e0b3824c3508e141c",
+          467
+        ],
+        "fallback.mac": [
+          "e7fdec6a8ff144140c5c675e4b9dcc54cee0ff810f089b9ebf3cc4be907f0e55",
+          86624
+        ],
+        "fallback.s": [
+          "6499c7722ccc703d13cfb00cc0ea8f785feca8e9ff46987594ede2ee1e7f9d40",
+          155813
+        ],
+        "ordinary.mac": [
+          "99b57e6ab41272dc4cb520d4934352078db82975cf461f7a4e4930e0bb9afc88",
+          86616
+        ],
+        "ordinary.s": [
+          "d9358fe878b2268ad0934a826d70d7e5dabfbbafac1de1bcd5653602f2a792b0",
+          124210
+        ],
+        "part.s": [
+          "e04339c879f5daf83048c481dc9df1841da9fb4a6e806ef3016628ab77107976",
+          30096
+        ],
+        "reference.mac": [
+          "d39349a5a90c4da8b202e0d2553b2b071713ff3e6d868e894f45fe06ee543dbe",
+          52712
+        ],
+        "region.mac": [
+          "c09537eb60899b77601e4e2aab32574e1b2f74f948c952a86547f1c19e02ee4e",
+          86616
+        ],
+        "region.s": [
+          "138b74f780c74a1f3264a03999432a138e1097b38319758984d2ed5b1da8129c",
+          155812
+        ],
+        "required.mac": [
+          "a981c45acfdd6a5bbc8fd017f98b36200c0e7afe70172590b0397dfb106253f9",
+          86624
+        ],
+        "required.s": [
+          "a84798457e00beff7c75923e8ad86b7f4596349902512c0c4d4df440a15c1f90",
+          155801
+        ]
+      }
+    },
+    "spt/check": {
+      "controls": [
+        {
+          "name": "ordinary",
+          "ns": 5334,
+          "result": 18,
+          "rounds": 0
+        },
+        {
+          "name": "ordinary",
+          "ns": 2417,
+          "result": 6,
+          "rounds": 1
+        },
+        {
+          "name": "ordinary",
+          "ns": 3680316,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "region",
+          "ns": 2000,
+          "result": 18,
+          "rounds": 0
+        },
+        {
+          "name": "region",
+          "ns": 1208,
+          "result": 6,
+          "rounds": 1
+        },
+        {
+          "name": "region",
+          "ns": 985048,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "reference",
+          "ns": 2125,
+          "result": 18,
+          "rounds": 0
+        },
+        {
+          "name": "reference",
+          "ns": 1791,
+          "result": 6,
+          "rounds": 1
+        },
+        {
+          "name": "reference",
+          "ns": 1442092,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "required",
+          "ns": 2208,
+          "result": 18,
+          "rounds": 0
+        },
+        {
+          "name": "required",
+          "ns": 2083,
+          "result": 6,
+          "rounds": 1
+        },
+        {
+          "name": "required",
+          "ns": 2000804,
+          "result": 30000,
+          "rounds": 5000
+        },
+        {
+          "name": "fallback",
+          "ns": 5542,
+          "result": 18,
+          "rounds": 0
+        },
+        {
+          "name": "fallback",
+          "ns": 2250,
+          "result": 6,
+          "rounds": 1
+        },
+        {
+          "name": "fallback",
+          "ns": 5517995,
+          "result": 30000,
+          "rounds": 5000
+        }
+      ],
+      "counts": {
+        "blocks": 280,
+        "calls": {
+          "Lfn0": 5,
+          "Lfn111": 18,
+          "Lfn35": 8,
+          "Lfn377": 6,
+          "Lfn401": 1,
+          "Lfn415": 1,
+          "Lfn430": 1,
+          "Lfn452": 1,
+          "Lfn486": 1,
+          "Lfn516": 1,
+          "Lfn538": 1,
+          "Lfn583": 1
+        },
+        "executed": 1442,
+        "functions": {
+          "append-queue": {
+            "calls": 2,
+            "instructions": 211,
+            "memory": 87,
+            "sp": 12
+          },
+          "case-0": {
+            "calls": 1,
+            "instructions": 12,
+            "memory": 2,
+            "sp": 2
+          },
+          "case-1": {
+            "calls": 1,
+            "instructions": 12,
+            "memory": 2,
+            "sp": 2
+          },
+          "case-2": {
+            "calls": 1,
+            "instructions": 12,
+            "memory": 2,
+            "sp": 2
+          },
+          "case-3": {
+            "calls": 1,
+            "instructions": 12,
+            "memory": 2,
+            "sp": 2
+          },
+          "case-4": {
+            "calls": 1,
+            "instructions": 12,
+            "memory": 2,
+            "sp": 2
+          },
+          "case-5": {
+            "calls": 1,
+            "instructions": 12,
+            "memory": 2,
+            "sp": 2
+          },
+          "enqueue": {
+            "instructions": 112,
+            "memory": 32
+          },
+          "fenrir_entry": {
+            "calls": 1,
+            "instructions": 20,
+            "memory": 12,
+            "sp": 12
+          },
+          "main": {
+            "instructions": 3
+          },
+          "repeat-round": {
+            "calls": 1,
+            "instructions": 20,
+            "memory": 4,
+            "sp": 4
+          },
+          "round-ok": {
+            "calls": 6,
+            "instructions": 61,
+            "memory": 24,
+            "sp": 24
+          },
+          "verify-proof": {
+            "calls": 6,
+            "instructions": 210,
+            "memory": 54,
+            "sp": 24
+          },
+          "verify-step": {
+            "calls": 23,
+            "instructions": 4350,
+            "memory": 1115,
+            "sp": 202
+          }
+        },
+        "instructions": 5059,
+        "opcodes": {
+          "add": 211,
+          "adds": 77,
+          "adrp": 78,
+          "b": 214,
+          "b.ge": 70,
+          "b.gt": 2,
+          "b.hi": 63,
+          "b.hs": 70,
+          "b.le": 72,
+          "b.lo": 44,
+          "b.lt": 70,
+          "b.ne": 445,
+          "b.vs": 78,
+          "bl": 45,
+          "cbnz": 1,
+          "cbz": 150,
+          "cmp": 794,
+          "cset": 75,
+          "eor": 13,
+          "ldp": 120,
+          "ldr": 523,
+          "ldrb": 70,
+          "ldrh": 230,
+          "mov": 684,
+          "movk": 63,
+          "movz": 63,
+          "orr": 27,
+          "ret": 46,
+          "stp": 183,
+          "str": 214,
+          "sub": 74,
+          "subs": 1,
+          "tbnz": 72,
+          "tst": 117
+        }
+      },
+      "emission_ns": 1151944167,
+      "files": {
+        "artifact": [
+          "5e2afb65e43a89a17b3e3ecb29f81be3fa4fe0d5c5f3e1d0763b35381df1d8c9",
+          81911
+        ],
+        "bits.json": [
+          "7df56d12d1e6f8c67d801a742a2dd4def3dfd1298871521e0b3824c3508e141c",
+          467
+        ],
+        "count": [
+          "8e457571ef6b205233449829b6dafe1c55afd6a0167b6bb1a225b549d69e916e",
+          81760
+        ],
+        "count.s": [
+          "95deb23f28f752a95fc780deb58da6b8c59f4f1599515b7748f108a05334e84d",
+          54178
+        ],
+        "fallback.s": [
+          "7de6a551a74f36a38b29ca4e99b7866212065295273ac422f40289a60c4eb21c",
+          133951
+        ],
+        "fallback.spt": [
+          "6e2be989db071c4b5581c30fedc6a0697b4c4e764a49b633c59eaa1988ddb730",
+          147672
+        ],
+        "hits": [
+          "537bc320545bdf39c32c3480ae0045cf11702cb777c86e42680f11b28125dd66",
+          609
+        ],
+        "ordinary.s": [
+          "56f22803ae120bba8c6f0a8836cb56cb604b60313fb176cfe0e7813f03c56fdf",
+          106211
+        ],
+        "ordinary.spt": [
+          "883a3abe09f027de44a488941b3db954a34163e094bdaa8fd722ed94c60f0863",
+          133392
+        ],
+        "part.s": [
+          "2faec21aaa77f2d10adb409ea5d6225ce0c4e384896a2ffcd6c57753d3890375",
+          26545
+        ],
+        "reference.spt": [
+          "aebd258ed3f488e006dcbb7b68a5207c6a1911a9a3568f4506bbe1c178a0d056",
+          100272
+        ],
+        "region.dis": [
+          "baa2f85253bba1610c8573fac9ae89fa70f99df7ac9eb5cf18d7b62eb6d97128",
+          469919
+        ],
+        "region.s": [
+          "d4a4b2ac1f88eb5b57b3b0f8414548dda2e9495eaa3508fb5740fe943dea76eb",
+          133950
+        ],
+        "region.spt": [
+          "bbd38dcf0ffa2febe468fde3dc3ab4bff7a376f666f497fbf9a4588feff30965",
+          147672
+        ],
+        "required.s": [
+          "ca284e66a19c6203894a1353ab04178b0d7159cc970a77b47597d301e5a8ca89",
+          133939
+        ],
+        "required.spt": [
+          "a5a95e2f92dd9141495f2bb24cfc2a2233ce79df96a683059a0e3bead15062d6",
+          147672
+        ]
+      }
+    },
+    "spt/search": {
+      "controls": [
+        {
+          "name": "ordinary",
+          "ns": 500,
+          "result": 0,
+          "rounds": 0
+        },
+        {
+          "name": "ordinary",
+          "ns": 8167,
+          "result": 10,
+          "rounds": 1
+        },
+        {
+          "name": "ordinary",
+          "ns": 6768461,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "region",
+          "ns": 917,
+          "result": 0,
+          "rounds": 0
+        },
+        {
+          "name": "region",
+          "ns": 2917,
+          "result": 10,
+          "rounds": 1
+        },
+        {
+          "name": "region",
+          "ns": 3112145,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "reference",
+          "ns": 375,
+          "result": 0,
+          "rounds": 0
+        },
+        {
+          "name": "reference",
+          "ns": 1875,
+          "result": 10,
+          "rounds": 1
+        },
+        {
+          "name": "reference",
+          "ns": 2284307,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "required",
+          "ns": 875,
+          "result": 0,
+          "rounds": 0
+        },
+        {
+          "name": "required",
+          "ns": 3125,
+          "result": 10,
+          "rounds": 1
+        },
+        {
+          "name": "required",
+          "ns": 2197556,
+          "result": 50000,
+          "rounds": 5000
+        },
+        {
+          "name": "fallback",
+          "ns": 792,
+          "result": 0,
+          "rounds": 0
+        },
+        {
+          "name": "fallback",
+          "ns": 8333,
+          "result": 10,
+          "rounds": 1
+        },
+        {
+          "name": "fallback",
+          "ns": 10830279,
+          "result": 50000,
+          "rounds": 5000
+        }
+      ],
+      "counts": {
+        "blocks": 294,
+        "calls": {
+          "Lfn0": 6,
+          "Lfn171": 18,
+          "Lfn219": 12,
+          "Lfn267": 26,
+          "Lfn35": 9,
+          "Lfn538": 10,
+          "Lfn564": 1,
+          "Lfn587": 1,
+          "Lfn611": 1,
+          "Lfn642": 1,
+          "Lfn685": 1,
+          "Lfn724": 1,
+          "Lfn755": 1,
+          "Lfn778": 1,
+          "Lfn809": 1,
+          "Lfn850": 1,
+          "Lfn867": 1,
+          "Lfn924": 1,
+          "fen_equal": 10
+        },
+        "executed": 1905,
+        "functions": {
+          "append-queue": {
+            "calls": 2,
+            "instructions": 221,
+            "memory": 89,
+            "sp": 12
+          },
+          "branch-rules": {
+            "instructions": 132
+          },
+          "case-0": {
+            "calls": 2,
+            "instructions": 20,
+            "memory": 4,
+            "sp": 4
+          },
+          "case-1": {
+            "calls": 2,
+            "instructions": 20,
+            "memory": 4,
+            "sp": 4
+          },
+          "case-2": {
+            "calls": 2,
+            "instructions": 20,
+            "memory": 4,
+            "sp": 4
+          },
+          "case-3": {
+            "calls": 2,
+            "instructions": 20,
+            "memory": 4,
+            "sp": 4
+          },
+          "case-4": {
+            "calls": 2,
+            "instructions": 20,
+            "memory": 4,
+            "sp": 4
+          },
+          "case-5": {
+            "calls": 2,
+            "instructions": 20,
+            "memory": 4,
+            "sp": 4
+          },
+          "case-6": {
+            "calls": 2,
+            "instructions": 20,
+            "memory": 4,
+            "sp": 4
+          },
+          "case-7": {
+            "calls": 2,
+            "instructions": 20,
+            "memory": 4,
+            "sp": 4
+          },
+          "case-8": {
+            "calls": 2,
+            "instructions": 20,
+            "memory": 4,
+            "sp": 4
+          },
+          "case-9": {
+            "calls": 2,
+            "instructions": 20,
+            "memory": 4,
+            "sp": 4
+          },
+          "closing-rules": {
+            "instructions": 198
+          },
+          "enqueue": {
+            "instructions": 126,
+            "memory": 36
+          },
+          "fenrir_entry": {
+            "calls": 1,
+            "instructions": 20,
+            "memory": 12,
+            "sp": 12
+          },
+          "main": {
+            "instructions": 2
+          },
+          "repeat-round": {
+            "calls": 1,
+            "instructions": 20,
+            "memory": 4,
+            "sp": 4
+          },
+          "round-ok": {
+            "calls": 10,
+            "instructions": 101,
+            "memory": 40,
+            "sp": 40
+          },
+          "search": {
+            "instructions": 90
+          },
+          "search-steps": {
+            "calls": 69,
+            "instructions": 5657,
+            "memory": 1598,
+            "sp": 350
+          }
+        },
+        "instructions": 6767,
+        "opcodes": {
+          "add": 324,
+          "adds": 60,
+          "adrp": 127,
+          "b": 259,
+          "b.ge": 90,
+          "b.gt": 2,
+          "b.hi": 149,
+          "b.le": 80,
+          "b.lo": 102,
+          "b.lt": 30,
+          "b.ne": 475,
+          "b.vs": 165,
+          "bl": 103,
+          "cbnz": 106,
+          "cbz": 170,
+          "cmp": 879,
+          "cset": 80,
+          "eor": 17,
+          "ldp": 291,
+          "ldr": 540,
+          "ldrh": 299,
+          "mov": 959,
+          "movk": 125,
+          "movz": 125,
+          "orr": 31,
+          "ret": 94,
+          "stp": 416,
+          "str": 273,
+          "sub": 82,
+          "subs": 105,
+          "tbnz": 80,
+          "tst": 129
+        }
+      },
+      "emission_ns": 417586083,
+      "files": {
+        "artifact": [
+          "367f07d927179b49a0b6fbde235ad20579d2d0926e3fc57a1930e0b6bf1d1ebd",
+          74798
+        ],
+        "bits.json": [
+          "7df56d12d1e6f8c67d801a742a2dd4def3dfd1298871521e0b3824c3508e141c",
+          467
+        ],
+        "count": [
+          "2dc4f0f89f38f3201291f512ff4b964fd0513bcbd9955df1c52b66860390a4c8",
+          82856
+        ],
+        "count.s": [
+          "87c7c088f0997c2d892346d7e9f791266464e997c263ffefc4ffdec398322031",
+          58281
+        ],
+        "fallback.s": [
+          "5313d498a39b0666b6bdd0184b8092d9d3c8fd3f52b10eace66f9f6a45f7f5ae",
+          152569
+        ],
+        "fallback.spt": [
+          "6fdacc40b9fc68b6c82753a226de90f28a34e59eaf5d2d7c5bfc84c7f35604cb",
+          155368
+        ],
+        "hits": [
+          "09ec6cb39d07e12d129b1241b26d91e6411730fae4dab9e85f757b1f79ed6ba1",
+          660
+        ],
+        "ordinary.s": [
+          "9b15b7edb28f61f99f870872bc6547e7c941d9f7bb364f731021a2db56e671db",
+          121816
+        ],
+        "ordinary.spt": [
+          "ebe4488c1f8374debce0e1d80e64705c783ddb563f763812bf62c37e45aad98b",
+          139784
+        ],
+        "part.s": [
+          "87a08b51b07119608c0beb549b5b9a4a73139455e6e9e7a98ef0ff73724b0911",
+          29246
+        ],
+        "reference.spt": [
+          "0ffd3fa49b803c8e5be7a64c179c095f27bd9753bf9dddc194ee7233195c4d2e",
+          101648
+        ],
+        "region.dis": [
+          "9befe36c99236776131c689462a408cd61df25732432b3d7289ed50a3330af08",
+          509632
+        ],
+        "region.s": [
+          "aaf9c5167b559ea2510045fbfb65c0dea2939494458e95fba370385636a37dff",
+          152568
+        ],
+        "region.spt": [
+          "7a7ec2d4f9baa5f8ddd78968c94960f6e48d7476b68e8923d9f6e660b6df568f",
+          155368
+        ],
+        "required.s": [
+          "d73c53b36af0fa9d9efafd4948cb7f6a1be711f6a005c880cca7d71f032f8593",
+          152557
+        ],
+        "required.spt": [
+          "f7a1dcbfd1873851ca0c1160c664a639c25cb1c629dc97a9011babd03b8014ad",
+          155368
+        ]
+      }
+    }
+  },
+  "stamp": {
+    "base": "186d84cf9815407d88f26f265785ec6ca6b2ea59ade2538297d2f99b702ec562",
+    "compiler": "clang version 21.1.8",
+    "sources": {
+      "backends/arm64/arguments.shen": "395427a375e4a10158b18fc05e3bedc01ff829bbcfaa9c711cc79c846a76dfab",
+      "backends/arm64/bitset.shen": "391495716732c3d751df065d93a509a9e274a9fe8c157da48c6ee1a4d5d0455d",
+      "backends/arm64/byte-scan.shen": "8bfce10d98f443dff18f7491b95fd121a1553f4887504c0c9dfdcc0319726b3a",
+      "backends/arm64/constants.shen": "1b38eca1cc083d76a4ec51c244f8aa52865e1430a3aeb8dc5ae48c41657c204f",
+      "backends/arm64/emit.shen": "88f40bfe1db81e99f79f09e834909e2afc6da9ecf197c34cca3f5388c8da71ca",
+      "backends/arm64/handler-context.shen": "6892b5e9939cfd65fd4e5bd848eecb8ba5a04387b5b5d703e5e04b556ad7d82c",
+      "backends/arm64/handlers.shen": "088772fcab2ca15a60a21088cf75691e2b2ba3ef83fbedaca8bea706a3c3764b",
+      "backends/arm64/hotpath.shen": "70165134fa94b93d877cd6c6b48b5ee23dc94cdf1855f88cff526ba032fb0ab8",
+      "backends/arm64/managed.shen": "576074d805698e113b4b032616fded65a565936986bba8eeb0fa5cfcbfa20861",
+      "backends/arm64/perceus.shen": "49386f7bb48369e8c792944f1d9ac38281e50060deb386f459cf6be9eb9b0156",
+      "backends/arm64/printer.shen": "fa69da7807b33e0a12b4ae12359932bc2bd735744339f5601ee49ef37ca6206e",
+      "backends/arm64/rc-emit.shen": "ebd4e7c5c637b2cab87f61b440e6763844e08cf4aad7f3a6753d9a998de11efd",
+      "backends/arm64/scalar.shen": "682164ab2f596a1a5046f640eebc408bb1a4d9f865ba3f47e1c785731ac1ddfe",
+      "backends/arm64/tasks.shen": "2d11d75421c5becae6bfb03d998c92c043bf4d04004684a113f739ace63fa7eb",
+      "benchmarks/attribution/bitset.py": "e6431097f9d2613ff54641c5630d757a296b5e7ef5a9f055063f6e0dd823d191",
+      "benchmarks/attribution/blocks.py": "a053584a1a0530b6425eea3b5dfaa49ee6e17e81894c235458fb51c378de225b",
+      "benchmarks/attribution/linux.sh": "22b0603a923c2ac50221d438d2883a410a9356c901dc63084a3b61ce290d1ad4",
+      "benchmarks/attribution/prover.py": "660c763e71dc35cbbb598ee860551f387354851ec3baa43d1917f25ea77eee82",
+      "benchmarks/attribution/timed.c": "dc286e923e4e533e48dbeb8203d77dc6b3b1fbfd989cd98f50b52133eb85b20f",
+      "benchmarks/prover/certificate.fen": "4638db757d3db0e3e492f94a6c0d11074f96d37b11931fe7d99de174d888b67a",
+      "benchmarks/prover/certificates-v1.txt": "a5dc05608b3d9c301d1600a98c08331e05693b22c82ff96d7928a50cad123c40",
+      "benchmarks/prover/corpus-v1.txt": "2f83ba048b706245c5f66770020a39ba83dfcda387f843a6116ccd95f20a2d2c",
+      "benchmarks/prover/fenrir_driver.py": "2357c67a0dc805a0612592cf99d95ea54167ea634dddc9cc72172a46bc8ed1b7",
+      "benchmarks/prover/formula.fen": "a707332f9921c12528e67df79bca878538e5bf87331349466bcea45b62c3c19b",
+      "benchmarks/prover/measure-spt.py": "f311ebb7ede88f552d36ff25aa2b2b16cdd8ea0db79da283047d9820e0eb6e57",
+      "benchmarks/prover/reference.c": "737de5c899321344b4ceb9c6c2788ba205d4ed21aadfa3fa46b942a65eea62dd",
+      "benchmarks/prover/reference.rs": "53eb0b21e7696e27cbe1f1a6725522b39fb1667025e6914a279c98103f67927b",
+      "benchmarks/prover/search.fen": "0c3b5d9e6b0a727b71117378fe5d672a53407231df702ddd6e4b7fb6dd93aca3",
+      "benchmarks/prover/timed-spt.c": "630e8ab888b471a37a5f731f78e5b209cc7023cd207c6c18eca053e030928ba2",
+      "benchmarks/prover/verify.py": "64542d71c9637bf9fe67c55413ee48a2cc1372801d8c789f5e1a030ba68068ab",
+      "benchmarks/region/lower.shen": "99d107042c5e1bbb3fdafc1effe950b268d94add8ac322fdccbe51ec155a7d8c",
+      "benchmarks/region/measure.py": "b415e6240d2c942aac15035196a693c824621af46bed540e14d15a8eea512de8",
+      "benchmarks/solo5-build-inputs.py": "c624f08b4aa9e42fc5b767a46c94c13772514eccd9c8fdbfc6452221640eddd5",
+      "frontend/elaborate.shen": "9c4ce70da3cb9289ed7a18d72acee8d78caa98eb7e33a9b4649efc95dded7d27",
+      "frontend/fenrir.sh": "268c15bd1f6f1903805581cb0904b0eb39d9a99f76d5b9c6f97e036c797897fe",
+      "frontend/main.shen": "b0d061dad75d982dc4d2117146832c74436fbe65aab4c6498f0782fae65a32d8",
+      "frontend/reader.shen": "b9da175b9c972ebfd8de2d22cc2c7cf50fc352fde49e6206e634fefe71d7e175",
+      "frontend/validate.mjs": "b03c9fbe6cdfa6c8ac260756241b72fc056f51f867890f7ab10d28f532101f73",
+      "harness/common.shen": "e0052bf16eb9273b652f221592cdeefc6c2054f9bb0be084bf3d882ac240bdca",
+      "harness/emit-arm64.sh": "d661eafd53727ae155ae2c096ec1bdb1d312e8e7b4915c6dd77b579f45760801",
+      "harness/jit.sh": "afee66fdc803519d929dbe91fa1093a64bb0ff14e3b317503b9a815c9d5d211a",
+      "models/tc0/i64.shen": "e8d2bda7edaeb29c20b1f9d01ef54d39bbaa5a36cab6bf9605e7de9f5d933641",
+      "models/tc0/pure-call-machine.shen": "c9a400a03e4f7f24ccd01dba4ab52919be461b11724a0b18e604ebc516be45dc",
+      "models/tc1/handler-machine.shen": "ca52add8cb01872f143254d794e0fbb66f7cfdee87893fbc8f47169ec3f1b807",
+      "runtime/native/heap.c": "65e41ec4d84b81f5e43b5ac3ef3e067eeade8b290f67d08c86cd197442a5f259",
+      "runtime/native/heap.h": "bc9a48ac69a811592299388e0864cd63cb40b39f417888a6275bbe7ea0f9f676",
+      "runtime/native/managed.c": "0b03c7ffaa53beed3f811d5f22ba86bddf37c0989998a20f9b6765ee368a9db0",
+      "runtime/native/task-state.h": "c961cf0188b6030472daf75fde94cce0f6a6fff19d38b0a79e59de4b9aafc832",
+      "spec/native/standalone-v1.json": "45801a5a720975fc14075ca3bf76f66ffa43855c7613b3e361cd185bc23dc815",
+      "tools/aarch64/application-image.mjs": "ba43b5998ef977c416cf23e7e780f43251b3a14ebb89022574bb3261a1920c9b",
+      "tools/aarch64/check-reuse.mjs": "7c01d52900a22c673ec62eaba2bd8c1b0044a32ae09c77e52534f0267e3257ef",
+      "tools/aarch64/check-scan.mjs": "15ca28ff4c71e5e29abdacb5da7193c615d3fbb777f1a1e7fbaad9c6c1479299",
+      "tools/aarch64/link-spt.sh": "6af7fa1b00a0ce4adb395373ef6a7c971bbdd8de6d83cef04e6a5c31d1228482",
+      "tools/aarch64/native-image.sh": "c9008cc7d8f1ea9e100e1d280e972b857f2218e49e85df7b570f8ec732633331",
+      "tools/aarch64/native-profile.mjs": "dc6e9a7d23e19d2e440f18bab8cbf3a042c6ee6d268c49ece4edb8cec4ba8316",
+      "tools/aarch64/shen-profile.mjs": "9193845559813a33179e737c93851eac51aff7ee4d517e711c82c9c6ef0b1fb2",
+      "tools/tc0/canonical.mjs": "b6dd007121efa752f52bd89042e491c2dc0ba40751c7c2b195bc1aa5342b73e2",
+      "tools/tc0/pure-call-artifact.mjs": "e5c132dc4792739552e5f80ff65be076bb9c3341eaac4ccccd633e1510998578",
+      "tools/tc1/native-profile.mjs": "f5474e8475b03a5fba2cd1647f151a282ba8aa26c1fcc5ea2a6116db87b7d4ba"
+    }
+  }
+}

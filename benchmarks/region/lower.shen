@@ -92,7 +92,22 @@
   Name Arg Env K Tail ->
     (let F (arm.lookup Name (value mg.*functions*))
          Args (ar.actuals (ar.arguments Name Arg) Env K)
-      (ar.call (cn "LregionFn" (arm.field "id" F)) Args (arm.field "result_type" F) K Tail)))
+         Id (arm.field "id" F) Bits (mg.optional Id (value ar.*bits*) none)
+      (if (= Bits none)
+          (ar.call (cn "LregionFn" Id) Args (arm.field "result_type" F) K Tail)
+          (let S (ar.bit Bits Args (ar.new K))
+            (if Tail (ar.finish S tail) S)))))
+
+(define ar.bit
+  Kind [["I64" X] ["I64" Y]] D ->
+    (do (arm.lines [(make-string "tbnz ~A, #63, LregionExit" X)
+                    (make-string "cmp ~A, #0" Y) "b.le LregionExit"
+                    (make-string "sub x25, ~A, #1" Y) (make-string "tst x25, ~A" Y)
+                    "b.ne LregionExit"])
+        (if (= Kind "test")
+            (do (arm.lines [(make-string "tst ~A, ~A" X Y)
+                            (make-string "cset ~A, ne" D)]) ["Bool" D])
+            (do (arm.line (make-string "orr ~A, ~A, ~A" D X Y)) ["I64" D]))))
 
 (define ar.address
   D L -> (if (= "_fenrir_entry" (value arm.*entry*))
@@ -131,23 +146,26 @@
           (ar.allocate T (hd (mg.variant Variant T)) (ar.actuals Es Env K) D)
           (do (ar.address D (ar.reg Literal)) [T D]))))
 
-\\ Short byte values use the runtime's inline format. Both inputs are
-\\ padded to 56 readable bytes. Copy the second at the first's exact end.
+\\ Short byte values have 32 readable and initialized bytes from offset 16.
+\\ The second copy starts exactly at the first length, so it can end at
+\\ offset 80. Only the first combined-length bytes can be observed.
+(define ar.copy32
+  X Base ->
+    (arm.lines [(make-string "ldp x25, x26, [~A, #16]" X)
+                (make-string "stp x25, x26, [~A, #16]" Base)
+                (make-string "ldp x25, x26, [~A, #32]" X)
+                (make-string "stp x25, x26, [~A, #32]" Base)]))
+
 (define ar.concat
   A B D ->
     (do (arm.lines [(make-string "ldr x14, [~A, #8]" A)
                     (make-string "ldr x15, [~A, #8]" B)
-                    "add x15, x14, x15" "cmp x15, #56" "b.hi LregionExit"
-                    "add x25, x27, #72" "cmp x25, x28" "b.hi LregionExit"
+                    "add x15, x14, x15" "cmp x15, #32" "b.hi LregionExit"
+                    "add x25, x27, #80" "cmp x25, x28" "b.hi LregionExit"
                     "movz x26, #65533, lsl #32" "movk x26, #2816, lsl #48"
-                    "stp x26, x15, [x27]"
-                    "add x26, x27, #16" (make-string "add x25, ~A, #16" A)
-                    "cbz x14, 2f" "1:" "ldrb w15, [x25], #1" "strb w15, [x26], #1"
-                    "subs x14, x14, #1" "b.ne 1b" "2:"
-                    (make-string "ldr x14, [~A, #8]" B) (make-string "add x25, ~A, #16" B)
-                    "cbz x14, 2f" "1:" "ldrb w15, [x25], #1" "strb w15, [x26], #1"
-                    "subs x14, x14, #1" "b.ne 1b" "2:"])
-        (ar.move D "x27") (arm.line "add x27, x27, #72") ["Bytes" D]))
+                    "stp x26, x15, [x27]" "add x14, x27, x14"])
+        (ar.copy32 A "x27") (ar.copy32 B "x14")
+        (ar.move D "x27") (arm.line "add x27, x27, #80") ["Bytes" D]))
 
 (define ar.checked
   Op X Y D -> (do (arm.line (make-string "~A ~A, ~A, ~A" Op D X Y))
@@ -336,6 +354,8 @@
 
 (let Args (value *argv*)
      A (json.parse (read-file-as-string (nth 4 Args)) [[depth-limit 256] [byte-limit 16777216]])
+     Plans (json.parse (read-file-as-string (nth 7 Args)) [])
+     Bits (set ar.*bits* (map (/. P [(arm.field "id" P) (arm.field "kind" P)]) Plans))
      Out (set arm.*out* (open (nth 5 Args) out))
      Init (set arm.*buffer* none)
   (do (ar.compile A (nth 6 Args)) (close Out)))
