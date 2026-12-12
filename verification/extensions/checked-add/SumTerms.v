@@ -1,0 +1,16 @@
+Require Import Machine.
+Definition drop_name := (t "tc0.i64.drop-zeros").
+Definition drop_params : list name := [(t "V1283")].
+Definition drop_body := (ECond [((EAnd (ECall (t "cons?") [(EVar (t "V1283"))]) (ECall (t "=") [(ENum (NInt (0)%Z)); (ECall (t "hd") [(EVar (t "V1283"))])])), (ECall (t "tc0.i64.drop-zeros") [(ECall (t "tl") [(EVar (t "V1283"))])])); ((EBool true), (EVar (t "V1283")))]).
+Definition strip_name := (t "tc0.i64.strip").
+Definition strip_params : list name := [(t "V1284")].
+Definition strip_body := (ECall (t "reverse") [(ECall (t "tc0.i64.drop-zeros") [(ECall (t "reverse") [(EVar (t "V1284"))])])]).
+Definition plus_mag_name := (t "tc0.i64.add-mag").
+Definition plus_mag_params : list name := [(t "V1335"); (t "V1336")].
+Definition plus_mag_body := (ECall (t "tc0.i64.strip") [(ECall (t "tc0.i64.add-carry") [(EVar (t "V1335")); (EVar (t "V1336")); (ENum (NInt (0)%Z))])]).
+Definition minus_mag_name := (t "tc0.i64.sub-mag").
+Definition minus_mag_params : list name := [(t "V1344"); (t "V1345")].
+Definition minus_mag_body := (ECall (t "tc0.i64.strip") [(ECall (t "tc0.i64.sub-borrow") [(EVar (t "V1344")); (EVar (t "V1345")); (ENum (NInt (0)%Z))])]).
+Definition add_name := (t "tc0.i64.add").
+Definition add_params : list name := [(t "V1380"); (t "V1381")].
+Definition add_body := (ECond [((EAnd (ECall (t "cons?") [(EVar (t "V1380"))]) (EAnd (ECall (t "cons?") [(ECall (t "tl") [(EVar (t "V1380"))])]) (EAnd (ECall (t "=") [ENil; (ECall (t "tl") [(ECall (t "tl") [(EVar (t "V1380"))])])]) (EAnd (ECall (t "cons?") [(EVar (t "V1381"))]) (EAnd (ECall (t "cons?") [(ECall (t "tl") [(EVar (t "V1381"))])]) (EAnd (ECall (t "=") [ENil; (ECall (t "tl") [(ECall (t "tl") [(EVar (t "V1381"))])])]) (ECall (t "=") [(ECall (t "hd") [(EVar (t "V1380"))]); (ECall (t "hd") [(EVar (t "V1381"))])]))))))), (ECall (t "cons") [(ECall (t "hd") [(EVar (t "V1381"))]); (ECall (t "cons") [(ECall (t "tc0.i64.add-mag") [(ECall (t "hd") [(ECall (t "tl") [(EVar (t "V1380"))])]); (ECall (t "hd") [(ECall (t "tl") [(EVar (t "V1381"))])])]); ENil])])); ((EAnd (ECall (t "cons?") [(EVar (t "V1380"))]) (EAnd (ECall (t "cons?") [(ECall (t "tl") [(EVar (t "V1380"))])]) (EAnd (ECall (t "=") [ENil; (ECall (t "tl") [(ECall (t "tl") [(EVar (t "V1380"))])])]) (EAnd (ECall (t "cons?") [(EVar (t "V1381"))]) (EAnd (ECall (t "cons?") [(ECall (t "tl") [(EVar (t "V1381"))])]) (ECall (t "=") [ENil; (ECall (t "tl") [(ECall (t "tl") [(EVar (t "V1381"))])])])))))), (ELet (t "W1382") (ECall (t "tc0.i64.cmp") [(ECall (t "hd") [(ECall (t "tl") [(EVar (t "V1380"))])]); (ECall (t "hd") [(ECall (t "tl") [(EVar (t "V1381"))])])]) (EIf (ECall (t "=") [(EVar (t "W1382")); (ENum (NInt (0)%Z))]) (ECall (t "cons") [(ENum (NInt (1)%Z)); (ECall (t "cons") [ENil; ENil])]) (EIf (ECall (t ">") [(EVar (t "W1382")); (ENum (NInt (0)%Z))]) (ECall (t "cons") [(ECall (t "hd") [(EVar (t "V1380"))]); (ECall (t "cons") [(ECall (t "tc0.i64.sub-mag") [(ECall (t "hd") [(ECall (t "tl") [(EVar (t "V1380"))])]); (ECall (t "hd") [(ECall (t "tl") [(EVar (t "V1381"))])])]); ENil])]) (ECall (t "cons") [(ECall (t "hd") [(EVar (t "V1381"))]); (ECall (t "cons") [(ECall (t "tc0.i64.sub-mag") [(ECall (t "hd") [(ECall (t "tl") [(EVar (t "V1381"))])]); (ECall (t "hd") [(ECall (t "tl") [(EVar (t "V1380"))])])]); ENil])]))))); ((EBool true), (ECall (t "shen.f-error") [(ESym (t "tc0.i64.add"))]))]).

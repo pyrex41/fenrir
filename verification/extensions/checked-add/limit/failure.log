@@ -1,0 +1,10 @@
+File "./Bounds.v", line 45, characters 72-84:
+Error:
+In environment
+P : profile
+s : store
+stack : stack_limit P = None
+prim : forall p : KLSyntax.prim, installed s p
+upper_def : user s upper_name upper_params upper_body
+lower_def : user s lower_name lower_params lower_body
+Unable to unify "int 7" with "VNum (NInt 8)".

@@ -1,0 +1,40 @@
+{
+  "assumptionsClosed": 16,
+  "baseReport": "c2f0c7c6847a65efaf8efe8391961c3f75b7ba1e025b8e7857d3f9abb918e87b",
+  "coqchk": "CheckedAdd",
+  "entry": "tc0.arithmetic add",
+  "format": "fenrir-checked-add-v1",
+  "nativePreservation": "OPEN",
+  "outputs": {
+    "CompareTerms.v": "8b03a5256be804b92a43754d24469c52fb7a56ff29853f734d3ea1374118ea13",
+    "KernelTerms.v": "f5b56948569493849487f85d8f5317070a6b192f6a7c7409659c332cff6736f5",
+    "Link.v": "a1a490c04aef595ea05b36fa8c641333255542659bf8c2b531fc90f927a29287",
+    "SumTerms.v": "54f31d180cb7153cbed847026959093fc3632f913f11e0edfea97f2e8c14e387",
+    "TextTerms.v": "ac5ca124cd389a59c4d849582dcd4b3a1f14d48f8a33a0dbbbc3fb4d6e62071a",
+    "limit/Terms.v": "7579ad9ea8fc078adb51631877a204641fae0383d7c56e0bba9375453f6b2a6a",
+    "limit/failure.log": "bb43b0a1410dcadb938d44feabd2d3ccf28ee537da58a4c464e7b335a0774aed",
+    "limit/real.json": "2141ab768e4b1c151716162dd025e4b603fe490c6affd1ea52c4ed019eca75a1"
+  },
+  "scope": "captured KLambda, linked store, unbounded stack, canonical signed I64 text",
+  "sourceCorrespondence": "OPEN",
+  "sources": {
+    "CheckedAdd.v": "7270a908cccc2e78f4ef511f72d9719bc0d5b7f247bf7719f86b33683471d488",
+    "Compare.v": "86cb67a5ac04b120a8c58733fae064fc6d47a001f20194d3c0e6c551d8212f8f",
+    "DigitMap.v": "4daa08eeaab658e493240cc854b32affe4c466c3868af1b5c273b75ac30ff00c",
+    "Lists.v": "999030aaaeb469ba22fa851e36a43ee3d841a7a261e870c886582ce2e179b663",
+    "Magnitudes.v": "315954d60f8e5e22107ec72ef8b786870efbc54460e710a7e610d3f2e49b13ae",
+    "Order.v": "ce6adb1c233d3a92b0df715d732d7ece8297a6258d44747761a323b445a15164",
+    "Signed.v": "31e8acf6e239f3e4cef5ea463d58996b7d3de0e00163e016a12e965a0d524e9a",
+    "Strings.v": "809ff59741eb083aac3a054719a7ebfdca3be39b40c4b10fa2f63cbfd895f956",
+    "TextIO.v": "f7346b136e58a0a3c0f9d17ec2da591f0588397174d879083af982491c8806fa",
+    "check_add.py": "bf06a39c2b783298d01ef1883102be5c750dd7f6c9284f064af1622176b4284a",
+    "link.py": "a0e25fecb1c557c7fe2f2af81cf8249d0be78dd2fe1874df406c14aa94708678",
+    "terms.py": "53ec7e1c961fd470e17a3f35f788e5dc2823a290b488bdcb84c4345225b10f52"
+  },
+  "theorems": [
+    "checked_add_total",
+    "checked_add_run",
+    "unique_spelling",
+    "overflow_iff"
+  ]
+}
