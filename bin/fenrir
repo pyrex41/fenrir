@@ -7,6 +7,9 @@ usage() {
 fenrir profile
 fenrir explain SOURCE [-o BUNDLE] [--profile PROFILE] [--fuel STEPS]
 fenrir explain --replay BUNDLE
+fenrir explore SOURCE [--input I64] [--profile PROFILE] [--fuel N] [--paths N] [--budget N] [-o FILE]
+fenrir compare --target TARGET SOURCE [--image IMAGE] [--input I64] [--schedule DISPATCHES.json] [-o DIR]
+fenrir compare --replay DIR --image IMAGE
 fenrir check [--target TARGET] SOURCE
 fenrir model --profile PROFILE SOURCE [SCHEDULE]
 fenrir build --target TARGET SOURCE -o OUTPUT
@@ -22,6 +25,10 @@ HELP
 invalid_usage() { usage >&2; exit 2; }
 case ${1:-} in
     --help|-h) usage; exit 0 ;;
+    explore|compare)
+        . "$root/harness/jit.sh"
+        export FENRIR_SHEN_JIT="$jit"
+        exec node "$root/frontend/compare.mjs" "$@" ;;
     explain)
         . "$root/harness/jit.sh"
         export FENRIR_SHEN_JIT="$jit"

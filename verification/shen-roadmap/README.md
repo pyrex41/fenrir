@@ -60,3 +60,5 @@ node --test tests/typing/explain.test.mjs
 ```
 
 The three groups passed after a disk-full interruption. They reject changes to the claim, proof and recorded execution, verify a source diagnostic without creating a proof, and replay typed D1 and P1 artifacts without an invented execution. See [the walkthrough](../../docs/WALKTHROUGH.md#inspect-a-checked-derivation) to regenerate. Next compare native observations against the set of production histories, retaining the schedules separately.
+
+**P0 extended suite on Solo5.** At the pinned P0 revision both annotated passes completed with 75/75. The host ran out of space during the comparison, which correctly exited nonzero. After recovery the standalone retry \`python3 tools/aarch64/compare-memory-modes.py solo5-arm64-spt --suite\` completed with 84/84 agreements using the same Docker image. This is evidence from separate runs.

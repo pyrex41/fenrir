@@ -6,7 +6,7 @@ import {spawnSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import {decode,encode} from '../tools/tc0/canonical.mjs';
-import {validateFrontendArtifact} from '../tools/tc0/pure-call-artifact.mjs';
+import {validateFrontendArtifact,validatePureCallArtifact} from '../tools/tc0/pure-call-artifact.mjs';
 import {NATIVE_PROFILE,nativeLimits,profileBytes} from '../tools/tc1/native-profile.mjs';
 import {scheduleFor} from '../tools/tc1/task-schedule.mjs';
 
@@ -15,7 +15,7 @@ export const native=NATIVE_PROFILE;
 const jit=process.env.FENRIR_SHEN_JIT;
 const bounds={maxBytes:48*1024*1024,maxDepth:270,maxValues:2000000};
 export const digest=b=>createHash('sha256').update(b).digest('hex');
-const identity=files=>digest(encode(files.map(f=>digest(readFileSync(join(root,f))))));
+export const identity=files=>digest(encode(files.map(f=>digest(readFileSync(join(root,f))))));
 export const bytes=data=>encode(data,bounds);
 export function read(path){
   if(statSync(path).size>bounds.maxBytes)throw Error('evidence size limit');
@@ -25,13 +25,13 @@ export function scratch(fn){
   const dir=mkdtempSync(join(tmpdir(),'fenrir-evidence-'));
   try{return fn(dir);}finally{rmSync(dir,{force:true,recursive:true});}
 }
-function run(cmd,args,env=process.env){
+export function run(cmd,args,env=process.env){
   const r=spawnSync(cmd,args,{encoding:'utf8',input:'',timeout:120000,maxBuffer:4194304,env});
   if(r.error)throw r.error;
   if(r.status!==0)throw Error((r.stderr||r.stdout||String(r.signal)).trim().slice(-900));
   return r.stdout.trim();
 }
-function shen(name,dir,profile){
+export function shen(name,dir,profile){
   return run(join(jit,'bin/shen-jit'),['script',join(root,'frontend',name+'.shen'),join(jit,'lib'),root,dir,profile]);
 }
 export function profileLimits(profile){
@@ -73,10 +73,18 @@ export function derive(dir,source,profile){
   assert.ok(encode(artifact).equals(raw),'artifact is not canonical');
   return {claim:binding(artifact,input,profile),artifact,proof:read(proof)};
 }
-export function recheck(dir,{claim,artifact,proof}){
+export function forInteger(bundle,integer){
+  const {artifact,claim:{profile}}=bundle;
+  const {input}=validatePureCallArtifact(encode(artifact),['int',integer],profileLimits(profile));
+  if(input?.[0]!=='int')throw Error('expected standalone I64 entry');
+  const [rule,[tag,a],ps]=bundle.proof;
+  return {artifact,claim:binding(artifact,input,profile),proof:[rule,[tag,a,input],ps]};
+}
+export function recheck(dir,{claim,artifact,proof},integer=false){
   const {profile}=claim;
   const raw=encode(artifact);
-  const {input}=validateFrontendArtifact(raw,profileLimits(profile));
+  const {input}=integer?validatePureCallArtifact(raw,claim.input,profileLimits(profile))
+                       :validateFrontendArtifact(raw,profileLimits(profile));
   assert.ok(bytes(claim).equals(bytes(binding(artifact,input,profile))),'stale checker, profile, artifact or input');
   writeFileSync(join(dir,'input.json'),encode(input));
   writeFileSync(join(dir,'artifact.json'),raw);

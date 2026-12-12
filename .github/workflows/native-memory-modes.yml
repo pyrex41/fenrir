@@ -72,6 +72,6 @@ jobs:
           test "$(uname -sm)" = 'Darwin arm64'
           nix build --no-update-lock-file --no-link --print-out-paths -L .#shen-jit
       - name: Check Shen derivations and the complete typing differential
-        run: nix develop --no-update-lock-file -c node --test tests/typing/typing.test.mjs tests/typing/explain.test.mjs
+        run: nix develop --no-update-lock-file -c node --test tests/typing/typing.test.mjs tests/typing/explain.test.mjs tests/native/test-observations.mjs
       - name: Annotated programs in both modes, then reference counting against tracing GC
         run: nix develop --no-update-lock-file -c sh tools/aarch64/check-memory-modes.sh macos-arm64
