@@ -84,8 +84,9 @@ def finish(out, inputs, count, deps, replay):
     print("Checking the compiled Búri and Fenrir proof objects", flush=True)
     container(out, """
 cd /proof
-/proof/buri/scripts/rocq coqchk -silent -Q /proof/buri/rocq Buri Buri.Audit_Contracts NarrowHash Carry
-""", "check.log")
+/proof/buri/scripts/rocq coqchk -silent -Q /proof/buri/rocq Buri NarrowHash Carry
+""", "check-fenrir.log")
+    container(out, "scripts/rocq coqchk -silent -Q rocq Buri Buri.Audit_Contracts", "check-buri.log")
     files = ["real.json", "real.json.carry", "CarryTerm.v", "mutant/real.json",
              "mutant/real.json.carry", "mutant/CarryTerm.v", "mutant/threshold.log", "rank/decrease.log"]
     report = dict(
