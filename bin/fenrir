@@ -7,6 +7,7 @@ usage() {
 fenrir profile
 fenrir verify-scan DIR
 fenrir verify-reuse DIR
+fenrir prove-sides --from DIR -o DIR/NAME [--replay DIR]
 fenrir prove-add --kernel ARCHIVE [--buri REPO] [--debs CACHE | --fetch] -o DIR [--replay DIR]
 fenrir prove-carry --kernel ARCHIVE [--buri REPO] [--debs CACHE | --fetch] -o DIR [--replay DIR]
 fenrir elaborate INTERFACE IMPLEMENTATION CLIENT (-o DIR | --replay DIR)
@@ -33,12 +34,13 @@ HELP
 invalid_usage() { usage >&2; exit 2; }
 case ${1:-} in
     --help|-h) usage; exit 0 ;;
-    prove-carry|prove-add)
+    prove-carry|prove-add|prove-sides)
         . "$root/harness/jit.sh"
         FENRIR_SHEN_JIT=$(cd "$jit" && pwd)
         export FENRIR_SHEN_JIT
         proof=contracts/check.py
         if [ "$1" = prove-add ]; then proof=decimal/check_add.py; fi
+        if [ "$1" = prove-sides ]; then proof=preservation/verify.py; fi
         shift
         exec python3 "$root/verification/$proof" "$@" ;;
     verify-reuse)
