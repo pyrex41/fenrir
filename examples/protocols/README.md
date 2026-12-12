@@ -18,3 +18,16 @@ A `fenrir-protocol/1` library names three wrappers in order of fresh allocation,
 A rule names a reusable guard. Earlier definitions are available via `["use", name]`. Combine guards with binary `and`. The natural indices `capacity`, `used` and `next` denote initial capacity, occupancy before and occupancy after this operation. Use decimal constants 0 through 99, `lt`, `eq` and `succ`. The latter checks that the second operand is one greater. `member` and `subset` refer to literal finite effect sets or the wrapper's checked `effects`. The declaration language admits no executable Shen or new axioms. [Sequent search](../../typing/protocol-search.shen) produces an explicit derivation for each instantiated rule. The fixed checker reconstructs the steps from the dual-validated artifact and checks each proof against the original library. Replay skips library search. The ordinary core typing pipeline runs on both commands.
 
 This check is opt-in. A successful ordinary build carries no private occupancy claim. Version 1 supports exactly the three wrappers and main, a straight-line prefix, closed literal payloads, multiple live builders and only receive access to published handles. Unsupported forms fail. This proves no general liveness property and makes no assertion that allocations or task creation cannot trap. The command returns 4 on inference exhaustion and writes no certificate. Exercise it with `--inferences 1`.
+
+## Choosing a witness
+
+[ReservedSlots](slack.json) uses the same wrappers and client. Each put must leave fewer than three free slots and publication admits one or two items.
+
+```sh
+bin/fenrir protocol examples/protocols/slack.json examples/protocols/bakery.fen \
+  --replay verification/extensions/protocol/slack.json
+```
+
+The guard `["exists", "$remaining", ["0","1","2","3"], body]` asks the sequent engine to supply a natural index. The sum premise `["plus","next","$remaining","capacity"]` and the strict bound on the same index yield 1 after the first put and 0 after the second. An `or` proof names the chosen branch with `Left` or `Right`. The fixed checker validates both alternatives as declarations, verifies each witness belongs to its domain, substitutes it into the original body and checks every premise on the selected path. The primitive free-slot test still runs independently.
+
+An index starts with `$` and a lowercase letter. Domains contain one to sixteen distinct literal naturals from 0 to 99. Quantifiers may nest without shadowing. Rules are closed, so an index cannot escape into another declaration. Inference exhaustion remains UNKNOWN.

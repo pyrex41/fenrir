@@ -3,7 +3,35 @@
 \\ independently reconstructs every ground premise and checks each proof.
 (set pr.*rules* [])
 
+\\ The goal is already quoted. A binder begins with $, never overlaps a
+\\ rule name and never shadows another index in scope.
+(define pr.bind
+  X V X -> V
+  X V [A | B] -> [(pr.bind X V A) | (pr.bind X V B)]
+  _ _ Y -> Y)
+
 (datatype fenrir-protocol
+  let Goal (pr.bind X N Body)
+  Goal : (pr.j D);
+  ______________________________________________
+  ["exists" X [N | Ns] Body] : (pr.j ["Witness" N D]);
+
+  ["exists" X Ns Body] : (pr.j D);
+  ______________________________________________
+  ["exists" X [N | Ns] Body] : (pr.j D);
+
+  A : (pr.j D);
+  ______________________________________________
+  ["or" A B] : (pr.j ["Left" D]);
+
+  B : (pr.j D);
+  ______________________________________________
+  ["or" A B] : (pr.j ["Right" D]);
+
+  if (= (+ (tc0.i64.small X) (tc0.i64.small Y)) (tc0.i64.small Z))
+  ______________________________________________
+  ["plus" X Y Z] : (pr.j ["Plus" X Y Z]);
+
   if (< (tc0.i64.small X) (tc0.i64.small Y))
   ______________________________________________
   ["lt" X Y] : (pr.j ["Lt" X Y]);

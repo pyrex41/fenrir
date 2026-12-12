@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: library definitions can strengthen transitions but cannot add axioms or cycles
+ok 1 - library definitions can strengthen transitions but cannot add axioms or cycles
+  ---
+  duration_ms: 1.077292
+  type: 'test'
+  ...
+# Subtest: recheck every binder, proof node, transition and header from the original source
+ok 2 - recheck every binder, proof node, transition and header from the original source
+  ---
+  duration_ms: 10434.430125
+  type: 'test'
+  ...
+# Subtest: ordinary typechecking admits both sends but the second has no private slot
+ok 3 - ordinary typechecking admits both sends but the second has no private slot
+  ---
+  duration_ms: 3248.212125
+  type: 'test'
+  ...
+# Subtest: reject aliases, stale binders, capture, duplicate sends and missing publication
+ok 4 - reject aliases, stale binders, capture, duplicate sends and missing publication
+  ---
+  duration_ms: 8853.039417
+  type: 'test'
+  ...
+# Subtest: disjoint live resources and a second state machine share primitive rules
+ok 5 - disjoint live resources and a second state machine share primitive rules
+  ---
+  duration_ms: 1903.840083
+  type: 'test'
+  ...
+# Subtest: search exhaustion never writes evidence
+ok 6 - search exhaustion never writes evidence
+  ---
+  duration_ms: 1705.477666
+  type: 'test'
+  ...
+# Subtest: existential slot counts and alternatives require a valid scoped witness
+ok 7 - existential slot counts and alternatives require a valid scoped witness
+  ---
+  duration_ms: 6217.141416
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 32426.983375

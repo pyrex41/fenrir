@@ -1,0 +1,16 @@
+{
+  "format": "fenrir-protocol/1",
+  "name": "ReservedSlots",
+  "wrappers": ["new", "put", "publish"],
+  "rules": [
+    ["channel", ["subset", "effects", ["Channel"]]],
+    ["space", ["exists", "$remaining", ["0","1","2","3"],
+      ["and", ["plus", "next", "$remaining", "capacity"], ["lt", "$remaining", "3"]]]],
+    ["ready", ["or", ["eq", "used", "1"], ["eq", "used", "2"]]]
+  ],
+  "steps": [
+    ["new", "Fresh", "Filling", ["use", "channel"]],
+    ["put", "Filling", "Filling", ["use", "space"]],
+    ["publish", "Filling", "Shared", ["use", "ready"]]
+  ]
+}

@@ -101,3 +101,40 @@ test('search exhaustion never writes evidence',t=>{
   assert.match(command(4,lib,src,'--inferences','1','-o',path),/UNKNOWN/);
   assert(!existsSync(path));
 });
+
+test('existential slot counts and alternatives require a valid scoped witness',t=>{
+  const spec = 'examples/protocols/slack.json', path = workspace(t);
+  const output = command(0,spec,src,'-o',path);
+  assert.equal(command(0,spec,src,'--replay',path),output);
+  const saved = JSON.parse(readFileSync(path));
+  const [first,second,last] = saved.derivation.slice(1);
+  const witness = first.proof[2][2];
+  assert.deepEqual(witness,['Witness','1',['And',['Plus','1','1','2'],['Lt','1','3']]]);
+  assert.equal(second.proof[2][2][1],'0');
+  assert.deepEqual(last.proof,['Use','ready',['Right',['Eq','2']]]);
+  for (const edit of [
+    w=>w[1]='7', w=>w[1]='0', w=>w[2][1][3]='3', w=>w[2].pop(),
+    w=>{ w[1]='0'; w[2]=['And',['Plus','1','0','2'],['Lt','0','3']]; }
+  ]) {
+    const proof = structuredClone(first.proof);
+    edit(proof[2][2]);
+    assert.throws(()=>checkStep(first.step,proof),/bakery.fen:14:19/);
+  }
+  assert.throws(()=>checkStep(last.step,['Use','ready',['Left',['Eq','2']]]));
+  const q = JSON.parse(readFileSync(spec));
+  for (const invalid of [
+    ['eq','$free','1'],
+    ['exists','$x',['1','1'],['eq','$x','1']],
+    ['exists','$x',['0'],['exists','$x',['1'],['eq','$x','1']]],
+    ['exists','capacity',['1'],['eq','capacity','1']],
+    ['or',['eq','1','1'],['axiom','1','2']]
+  ]) assert.throws(()=>library({...q,rules:[...q.rules,['invalid',invalid]]}));
+  const alt = join(path,'..','nested.json');
+  q.rules[1][1] = ['exists','$a',['0','1'],['exists','$b',['1','2'],
+    ['and',['eq','$b','next'],['plus','$a','$b','capacity']]]];
+  writeFileSync(alt,JSON.stringify(q));
+  assert.match(command(0,alt,src),/"Witness","1",\["Witness","1"/);
+  q.rules[1][1][2] = ['0'];
+  writeFileSync(alt,JSON.stringify(q));
+  assert.match(command(1,alt,src),/bakery.fen:14:19/);
+});

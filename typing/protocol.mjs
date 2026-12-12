@@ -10,14 +10,25 @@ const effects = s => s === 'effects' || (Array.isArray(s) &&
   new Set(s).size === s.length && s.every(x=>effectNames.includes(x)));
 const valid = (ok,msg) => { if (!ok) throw Error(msg); };
 
-function checkGoal(g,known,depth=0) {
+function checkGoal(g,known,depth=0,bound=new Set()) {
   valid(Array.isArray(g) && depth <= 8, 'invalid guard or guard depth');
   const [op,l,r] = g;
-  valid(g.length === (op === 'use' ? 2 : 3), 'wrong guard arity');
+  const index = n => nat(n) || bound.has(n);
+  const arity = op === 'use' ? 2 : op === 'exists' || op === 'plus' ? 4 : 3;
+  valid(g.length === arity, 'wrong guard arity');
   switch (op) {
     case 'use': return valid(known.has(l),'undefined or recursive library rule');
-    case 'and': checkGoal(l,known,depth+1); return checkGoal(r,known,depth+1);
-    case 'lt': case 'eq': case 'succ': return valid(nat(l) && nat(r),'expected natural indices');
+    case 'exists':
+      valid(typeof l === 'string' && /^\$[a-z][A-Za-z0-9]{0,30}$/.test(l) && !bound.has(l),
+        'invalid or shadowed index binder');
+      valid(Array.isArray(r) && r.length > 0 && r.length <= 16 && new Set(r).size === r.length &&
+        r.every(n=>nat(n) && /^[0-9]+$/.test(n)), 'expected finite literal domain');
+      return checkGoal(g[3],known,depth+1,new Set([...bound,l]));
+    case 'or': case 'and':
+      checkGoal(l,known,depth+1,bound);
+      return checkGoal(r,known,depth+1,bound);
+    case 'plus': return valid(index(l) && index(r) && index(g[3]),'expected three natural indices');
+    case 'lt': case 'eq': case 'succ': return valid(index(l) && index(r),'expected natural indices');
     case 'member': return valid(effectNames.includes(l) && effects(r),'invalid membership');
     case 'subset': return valid(effects(l) && effects(r),'invalid effect sets');
     default: throw Error('untrusted rule form');
@@ -138,7 +149,7 @@ export function obligations(a,lib) {
   return steps;
 }
 
-function evidence([op,l,r],rules,d) {
+function evidence([op,l,r,body],rules,d) {
   const prove = (g,p) => evidence(g,rules,p);
   const node = (tag,n) => valid(Array.isArray(d) && d[0] === tag && d.length === n,'invalid proof of '+op);
   switch (op) {
@@ -146,6 +157,15 @@ function evidence([op,l,r],rules,d) {
       node('Use',3);
       assert.equal(d[1],l);
       return prove(rules.get(l),d[2]);
+    case 'exists':
+      node('Witness',3);
+      valid(r.includes(d[1]),'witness outside declared domain');
+      return prove(ground(body,new Map([[l,d[1]]])),d[2]);
+    case 'or':
+      if (d?.[0] === 'Left') { node('Left',2); return prove(l,d[1]); }
+      node('Right',2); return prove(r,d[1]);
+    case 'plus':
+      return valid(Number(l)+Number(r)===Number(body) && same(d,['Plus',l,r,body]),'sum failed');
     case 'and':
       node('And',3);
       prove(l,d[1]); return prove(r,d[2]);
