@@ -59,7 +59,7 @@ def replay(d):
         result=json.loads((work/"decision.json").read_bytes())
         if [result[k] for k in ("target","memory","mode","verdict")]!=[targets[arch],"rc","required","checked"]:
             raise ValueError("unexpected decision")
-        subprocess.run(["node",ROOT/"benchmarks/region/check.mjs","replay",work],timeout=30,check=True)
+        subprocess.run(["node",ROOT/"tools/aarch64/check-region.mjs","replay",work],timeout=30,check=True)
         samples(record["controls"],lane,itertools.product((*MODES,"required","fallback"),(0,1,5000)))
         row=times["measurements"][key]
         rows=row["samples"]

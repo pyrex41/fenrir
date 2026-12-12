@@ -6,6 +6,7 @@ usage() {
     cat <<'HELP'
 fenrir profile
 fenrir verify-scan DIR
+fenrir verify-region DIR
 fenrir verify-reuse DIR
 fenrir prove-sides --from DIR -o DIR/NAME [--replay DIR]
 fenrir prove-add --kernel ARCHIVE [--buri REPO] [--debs CACHE | --fetch] -o DIR [--replay DIR]
@@ -43,6 +44,9 @@ case ${1:-} in
         if [ "$1" = prove-sides ]; then proof=preservation/verify.py; fi
         shift
         exec python3 "$root/verification/$proof" "$@" ;;
+    verify-region)
+        [ "$#" -eq 2 ] || invalid_usage
+        exec node "$root/tools/aarch64/check-region.mjs" replay "$2" ;;
     verify-reuse)
         [ "$#" -eq 2 ] || invalid_usage
         exec node "$root/tools/aarch64/check-reuse.mjs" replay "$2" ;;
@@ -166,7 +170,11 @@ with open(sys.argv[1]) as manifest:
             sys.exit(f"build output would overwrite source file {source}")
 PYTHON
 fi
-sh "$root/tools/aarch64/native-image.sh" "$target" "$work/artifact" "$work/program.s" "$work/profile.h"
+image_driver=native-image.sh
+if [ -n "${FENRIR_REGION:-}" ] || [ -n "${FENRIR_REGION_EVIDENCE:-}" ]; then
+    image_driver=region-image.sh
+fi
+sh "$root/tools/aarch64/$image_driver" "$target" "$work/artifact" "$work/program.s" "$work/profile.h"
 if [ "$1" = model ]; then
     FENRIR_NATIVE_BUILD=1 sh "$root/frontend/fenrir.sh" run-artifact "$work/artifact" "$schedule" "$profile"
     exit "$?"

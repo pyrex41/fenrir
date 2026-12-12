@@ -5,9 +5,9 @@ import {createHash} from 'node:crypto';
 import {readFileSync,statSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {validateFrontendArtifact} from '../../tools/tc0/pure-call-artifact.mjs';
-import {nativeProfile,profileBytes} from '../../tools/tc1/native-profile.mjs';
-import {select as checkBits} from '../../tools/aarch64/check-bitset.mjs';
+import {validateFrontendArtifact} from '../tc0/pure-call-artifact.mjs';
+import {nativeProfile,profileBytes} from '../tc1/native-profile.mjs';
+import {select as checkBits} from './check-bitset.mjs';
 
 const regs=Array.from({length:24},(_,i)=>'x'+i).filter((_,i)=>i<=13||i>=19);
 const isPtr=t=>!['Bool','I64','Unit'].includes(t);
@@ -80,6 +80,9 @@ export function verify(raw,base,fragment,plans,target) {
   const text=fragment.toString('utf8');
   assert(Buffer.from(text).equals(fragment));
   const lines=text.split('\n');
+  // TB(N)Z has a signed 14-bit instruction displacement. All guards
+  // precede data. Bound the text even if the fragment grows after inlining.
+  assert(lines.length<=8000,'region branch reach');
   let i=0;
   function expect(...instructions) {
     for (const expected of instructions)
@@ -441,8 +444,8 @@ function main([op,dir,target,mode,...extra]) {
   }
   const decision=Buffer.from(JSON.stringify({format:'fenrir-region/1',target,memory:'rc',mode,verdict,
     input:digest(raw),ordinary:digest(base),proposal:digest(part),bits:digest(bits),selected:digest(selected),
-    checker:digest(readFileSync(import.meta.filename)),producer:digest(readFileSync(new URL('lower.shen',import.meta.url))),
-    bit_checker:digest(readFileSync(new URL('../../tools/aarch64/check-bitset.mjs',import.meta.url))),
+    checker:digest(readFileSync(import.meta.filename)),producer:digest(readFileSync(new URL('../../backends/arm64/region.shen',import.meta.url))),
+    bit_checker:digest(readFileSync(new URL('./check-bitset.mjs',import.meta.url))),
     profile:digest(profileBytes)},null,2)+'\n');
   if(op==='replay') {
     assert(get('decision.json').equals(decision) && get('selected.s').equals(selected),'stale region evidence');

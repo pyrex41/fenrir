@@ -1,4 +1,4 @@
-\\ Experimental pure region. Never selected by the installed compiler.
+\\ Pure RC scalar boundary. Every proposal requires independent validation.
 (module.set-path [(cn (nth 2 (value *argv*)) "/")])
 (module.use [json])
 (set ar.*dir* (cn (nth 3 (value *argv*)) "/"))

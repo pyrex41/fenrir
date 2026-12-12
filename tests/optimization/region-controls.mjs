@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,rmSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {verify} from '../../benchmarks/region/check.mjs';
+import {verify} from '../../tools/aarch64/check-region.mjs';
 
 const root=process.argv[2], target='solo5-arm64-spt';
 let count=0;
@@ -52,7 +52,7 @@ for (const lane of ['search','check']) {
   }
   if(lane!=='search') continue;
   const cli=(success,...args)=>{
-    const result=spawnSync(process.execPath,[join(import.meta.dirname,'../../benchmarks/region/check.mjs'),
+    const result=spawnSync(process.execPath,[join(import.meta.dirname,'../../tools/aarch64/check-region.mjs'),
       args[0],dir,...args.slice(1)],{timeout:30000,encoding:'utf8'});
     assert.ifError(result.error);
     assert.equal(result.status,success?0:1,result.stderr);
