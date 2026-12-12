@@ -13,24 +13,41 @@ sys.path.insert(0,str(STREAM))
 write_workload=runpy.run_path(str(STREAM/"measure.py"))["write_workload"]
 
 
-def main(out):
+def main(out,comparison=None):
     out.mkdir(parents=True)
     image=command("docker","image","inspect","--format","{{.Id}}",os.environ["FENRIR_SOLO5_IMAGE"]).strip()
     expected=write_workload(out/"corpus","mixed")
     env=dict(os.environ,FENRIR_NATIVE_BUILD="1",FENRIR_NATIVE_BACKEND="shen",
              FENRIR_SCAN="checked",FENRIR_REUSE="legacy",FENRIR_RC_CHECK="0")
-    command("sh",ROOT/"frontend/fenrir.sh","emit","stream.fen",out/"artifact",cwd=STREAM,env=env)
+    modes=("rc","gc","c")
+    if comparison:
+        modes=("ordinary","combined","c")
+        report=json.loads((comparison/"report.json").read_bytes())
+        if image!=report["image"] or sha(out/"corpus")!=report["files"]["mixed.input"]:
+            raise ValueError("mismatched comparison")
+        for name in ("fold/artifact.json","ordinary.s","selected.s"):
+            if sha(comparison/name)!=report["files"][name]:
+                raise ValueError("different timed input "+name)
+        (out/"artifact").write_bytes((comparison/"fold/artifact.json").read_bytes())
+    else:
+        command("sh",ROOT/"frontend/fenrir.sh","emit","stream.fen",out/"artifact",cwd=STREAM,env=env)
     names={f["id"]:f["name"] for f in json.loads((out/"artifact").read_bytes())["functions"]}
     inputs=[STREAM/n for n in ("stream.fen","processor.fen","stream-main.c","stream-darwin.c",
                               "stream-io.h","reference.c","build-stream.mjs","measure.py")]
     inputs.extend([Path(__file__).resolve(),ROOT/"benchmarks/attribution/blocks.py",ROOT/"benchmarks/region/measure.py"])
     report=dict(image=image,jit=sha(JIT),cpu=SHARED["benchmark_cpu"](),builds={},
                 sources={**SHARED["shared_inputs"](),**{str(p.relative_to(ROOT)):sha(p) for p in inputs}})
-    for mode in ("rc","gc","c"):
+    if comparison:
+        report["comparison"]=sha(comparison/"report.json")
+    for mode in modes:
+        layout="rc" if mode in ("ordinary","combined") else mode
         d=out/mode
         d.mkdir()
         (d/"corpus").write_bytes((out/"corpus").read_bytes())
-        if mode!="c":
+        if comparison and mode!="c":
+            name="selected.s" if mode=="combined" else "ordinary.s"
+            (d/"program.s").write_bytes((comparison/name).read_bytes())
+        elif mode!="c":
             command("node",STREAM/"build-stream.mjs",out/"artifact",d/"program.s","solo5-arm64-spt",
                     env=dict(env,FENRIR_MEMORY=mode))
         linux(d,image,'''
@@ -63,7 +80,7 @@ fi
 cc -no-pie -O2 -I"$r" -DBLOCKS="$n" count.s counters.c "$b/stream-darwin.c" "$@" -o count
 ./count 8192 <corpus >summary 2>hits
 objdump -d count >count.dis
-''',mode,str(len(blocks)))
+''',layout,str(len(blocks)))
         if (d/"summary").read_bytes()!=expected:
             raise ValueError("output mismatch")
         # The RC emitter uses FL... for labels inside a function's fast path.
@@ -82,4 +99,4 @@ objdump -d count >count.dis
 
 
 if __name__=="__main__":
-    main(Path(sys.argv[1]).resolve())
+    main(*(Path(arg).resolve() for arg in sys.argv[1:]))

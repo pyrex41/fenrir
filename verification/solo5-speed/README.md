@@ -176,3 +176,5 @@ On 12 December 2026 the [combined driver](../../benchmarks/optimization/path/com
 | Combined / C | 2.707 | 2.487–3.227 |
 
 [Replay](../../tests/optimization/replay-stream.py) chains the parent's selected bytes to the [sum decision](path/sum.tar.gz), checks the final assembly digest, and reconstructs the timing intervals. This is a diagnostic build with an extra probe export. The C comparison still misses the target. Next isolate the remaining decoder loop's frame, flat-input reads and division of work between the decoder, reducer and tree update. The default compiler is unchanged.
+
+[Recounting the timed assembly](path/counts.json) on ARM64 Linux cut the mixed run from 90,130,659 to 33,253,695 generated instructions. C remained at 9,328,484. The decoder still executed 21,115,910 instructions and made 393,216 index helper calls. The reducer executed 7,602,176 instructions, and the combined tree update used 4,330,093. This puts the decoder at 63.5% of the remaining generated work. Helper interiors are separate. Reproduce with `python3 benchmarks/region/stream.py build/recount build/combined` in the locked environment.

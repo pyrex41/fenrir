@@ -1,0 +1,479 @@
+{
+  "artifact": "d9bd8d5c82970aa9048c8dc8a7da6291e1fef16caea46edddced302f9ad9fb05",
+  "builds": {
+    "c": {
+      "blocks": 66,
+      "calls": {
+        "number": 256,
+        "stream_read": 129,
+        "stream_write": 64
+      },
+      "executed": 2100651,
+      "files": {
+        "cc.txt": "a2fc71447e026c64de2ca91a6bfc5aee9f091403d964e4907dd4f60b64c7696b",
+        "corpus": "b130de978596d0ca5f6ed95f6dbd625ee82258d30df3038e08ce8dce1d881b66",
+        "count": "67e782db1d49b6ecb1b7010f0740ec00b0e9def6b91345e1fa7253216ee4b480",
+        "count.dis": "52b7492b53802f4e62c3d707210ae1b38dbda00cc2c2740db2774985f65debeb",
+        "count.s": "75683c60c304d6dd9af14103f08f96070b0d227ab1f33bebc2df7b641ab6c592",
+        "counters.c": "d8330577956fd99d9d86bba4a28fbb5dcdd70a38ee3c6d7b776853ef0ae71b28",
+        "hits": "100abea807e53544843388470838bbc730f91d6a16492a9a84cca6f07133105d",
+        "program.s": "28cbec97032a5f10ac786fa211c1fa340778e2aef5f96c4f3222d5f411762f91",
+        "summary": "8f24e1a4ade355dfdd2a074ec07dc3209dad54f7ea5d8ee64b2168c89cccd038"
+      },
+      "functions": {
+        "number": {
+          "instructions": 18734,
+          "memory": 3086
+        },
+        "stream_process": {
+          "calls": 449,
+          "instructions": 9309750,
+          "memory": 1704402,
+          "sp": 14
+        }
+      },
+      "instructions": 9328484,
+      "opcodes": {
+        "add": 2625950,
+        "adds": 131072,
+        "adrp": 131077,
+        "b": 1,
+        "bcc": 131072,
+        "bcs": 393216,
+        "beq": 131138,
+        "bgt": 128,
+        "bhi": 132150,
+        "bl": 449,
+        "ble": 1,
+        "bne": 918134,
+        "cbnz": 2,
+        "cbz": 131456,
+        "cmp": 1443694,
+        "csel": 131072,
+        "ins": 131072,
+        "ldp": 6,
+        "ldr": 393413,
+        "ldrb": 1049580,
+        "lsl": 262144,
+        "lsr": 1334,
+        "mov": 267301,
+        "movk": 256,
+        "ret": 257,
+        "stp": 6,
+        "str": 262145,
+        "strb": 2338,
+        "sub": 263725,
+        "subs": 262145,
+        "umulh": 1078,
+        "uxtw": 131072
+      }
+    },
+    "combined": {
+      "blocks": 2650,
+      "calls": {
+        "Ldirect0": 28,
+        "Ldirect100": 131072,
+        "Ldirect1248": 64,
+        "Ldirect535": 32,
+        "Ldirect631": 131072,
+        "Lfn1178": 822,
+        "Lfn1226": 1078,
+        "fen_bytes_concat": 1270,
+        "fen_bytes_index": 393216,
+        "fen_drop_slow": 1,
+        "fen_split_drop": 256
+      },
+      "executed": 8685035,
+      "files": {
+        "cc.txt": "a2fc71447e026c64de2ca91a6bfc5aee9f091403d964e4907dd4f60b64c7696b",
+        "corpus": "b130de978596d0ca5f6ed95f6dbd625ee82258d30df3038e08ce8dce1d881b66",
+        "count": "bb1a0bc1954e89ef94dbb95d7b6e28535b33d0c32e75fef82f498da19f1bbfff",
+        "count.dis": "69077507d50ad10c3dc04e31f0a0592e2d9167a08aba1ed85ef33c81a16bfd14",
+        "count.s": "554ae789f97ba88169f2c236a4fbfb26bae32f11292184da7e1da0c1004d296e",
+        "counters.c": "d8330577956fd99d9d86bba4a28fbb5dcdd70a38ee3c6d7b776853ef0ae71b28",
+        "hits": "9f961854b8fc3084b2780cee52990a4abf9f0e4f16dc224b0741e309eb945f8a",
+        "program.s": "f7a936414862dbe1e3ecff66bf8a7602487e05c9c111c441067384ee42524ed1",
+        "summary": "8f24e1a4ade355dfdd2a074ec07dc3209dad54f7ea5d8ee64b2168c89cccd038"
+      },
+      "functions": {
+        "decimal": {
+          "calls": 2466,
+          "instructions": 82080,
+          "memory": 19252,
+          "sp": 12424
+        },
+        "digit": {
+          "instructions": 50671,
+          "memory": 14500,
+          "sp": 12936
+        },
+        "feed": {
+          "calls": 128,
+          "instructions": 4864,
+          "memory": 2816,
+          "sp": 2560
+        },
+        "feed-from": {
+          "instructions": 10224,
+          "memory": 3449,
+          "sp": 1536
+        },
+        "feed-ready": {
+          "instructions": 9201,
+          "memory": 2933,
+          "sp": 1280
+        },
+        "final-offset": {
+          "instructions": 37,
+          "memory": 13,
+          "sp": 10
+        },
+        "finish": {
+          "calls": 2,
+          "instructions": 80,
+          "memory": 23,
+          "sp": 12
+        },
+        "flatten": {
+          "calls": 31,
+          "instructions": 4507,
+          "memory": 2212,
+          "sp": 384
+        },
+        "invalid-offset": {
+          "instructions": 4736,
+          "memory": 1664,
+          "sp": 1280
+        },
+        "line-bytes": {
+          "calls": 64,
+          "instructions": 2401,
+          "memory": 844,
+          "sp": 650
+        },
+        "main": {
+          "instructions": 22,
+          "memory": 10,
+          "sp": 10
+        },
+        "next-line": {
+          "calls": 64,
+          "instructions": 6051,
+          "memory": 2188,
+          "sp": 650
+        },
+        "remaining-keys": {
+          "calls": 64,
+          "instructions": 2368,
+          "memory": 832,
+          "sp": 640
+        },
+        "sum-range": {
+          "instructions": 7602176,
+          "memory": 1048576
+        },
+        "summary-keys": {
+          "instructions": 48,
+          "memory": 20,
+          "sp": 10
+        },
+        "summary-line": {
+          "calls": 704,
+          "instructions": 24898,
+          "memory": 8934,
+          "sp": 1664
+        },
+        "update-group": {
+          "calls": 28,
+          "instructions": 4330093,
+          "memory": 1443882,
+          "sp": 384
+        },
+        "update-pair": {
+          "instructions": 3328,
+          "memory": 1184,
+          "sp": 384
+        },
+        "walk": {
+          "calls": 655360,
+          "instructions": 21115910,
+          "memory": 9180930,
+          "sp": 1536
+        }
+      },
+      "instructions": 33253695,
+      "opcodes": {
+        "add": 925278,
+        "adds": 1966016,
+        "adrp": 3319,
+        "and": 3019,
+        "asr": 1022,
+        "b": 922529,
+        "b.eq": 919661,
+        "b.ge": 396546,
+        "b.gt": 131072,
+        "b.hi": 131072,
+        "b.hs": 131072,
+        "b.le": 131072,
+        "b.lo": 131072,
+        "b.ls": 102,
+        "b.ne": 921075,
+        "b.vc": 1311606,
+        "b.vs": 1048480,
+        "bl": 658911,
+        "cbnz": 399243,
+        "cbz": 268850,
+        "cmp": 2891408,
+        "ldp": 17904,
+        "ldr": 6436741,
+        "ldrb": 658092,
+        "ldrh": 393866,
+        "mov": 5979617,
+        "movk": 2853,
+        "movz": 264241,
+        "mul": 131962,
+        "ret": 264622,
+        "smulh": 132784,
+        "stp": 18448,
+        "str": 4208284,
+        "strb": 58,
+        "strh": 869,
+        "sub": 138067,
+        "subs": 395406,
+        "tbnz": 393176,
+        "tbz": 393216,
+        "ubfx": 131064
+      }
+    },
+    "ordinary": {
+      "blocks": 2623,
+      "calls": {
+        "Ldirect0": 131068,
+        "Ldirect100": 131072,
+        "Ldirect1248": 64,
+        "Ldirect535": 32,
+        "Ldirect631": 131072,
+        "Lfn1178": 822,
+        "Lfn1226": 1078,
+        "fen_bytes_concat": 1270,
+        "fen_bytes_index": 1048576,
+        "fen_drop_slow": 1,
+        "fen_split_drop": 256
+      },
+      "executed": 16024351,
+      "files": {
+        "cc.txt": "a2fc71447e026c64de2ca91a6bfc5aee9f091403d964e4907dd4f60b64c7696b",
+        "corpus": "b130de978596d0ca5f6ed95f6dbd625ee82258d30df3038e08ce8dce1d881b66",
+        "count": "022391d90d3de3d3897c5bc88ea7d9997705b2092a7c7371b8207764c68f91ea",
+        "count.dis": "9ddba1b9d0cc31bf7ae5b3de3273a9151c1fed884f51ecd1cedb42de04c8cf13",
+        "count.s": "955c463733cf6a6ab45c063766380874ccc608926e98affa30cc3c553377e802",
+        "counters.c": "d8330577956fd99d9d86bba4a28fbb5dcdd70a38ee3c6d7b776853ef0ae71b28",
+        "hits": "0284caed3a7e48f1ab6ea261b627afa2416bd39e99ef08fd33cfdd1b534c08aa",
+        "program.s": "6a744365f4175c7985fe540ebec882dfd0b9aec7d771236554c1013bb9f6a7fa",
+        "summary": "8f24e1a4ade355dfdd2a074ec07dc3209dad54f7ea5d8ee64b2168c89cccd038"
+      },
+      "functions": {
+        "decimal": {
+          "calls": 2466,
+          "instructions": 82080,
+          "memory": 19252,
+          "sp": 12424
+        },
+        "digit": {
+          "instructions": 50671,
+          "memory": 14500,
+          "sp": 12936
+        },
+        "feed": {
+          "calls": 128,
+          "instructions": 4864,
+          "memory": 2816,
+          "sp": 2560
+        },
+        "feed-from": {
+          "instructions": 10224,
+          "memory": 3449,
+          "sp": 1536
+        },
+        "feed-ready": {
+          "instructions": 9201,
+          "memory": 2933,
+          "sp": 1280
+        },
+        "final-offset": {
+          "instructions": 37,
+          "memory": 13,
+          "sp": 10
+        },
+        "finish": {
+          "calls": 2,
+          "instructions": 80,
+          "memory": 23,
+          "sp": 12
+        },
+        "flatten": {
+          "calls": 31,
+          "instructions": 4507,
+          "memory": 2212,
+          "sp": 384
+        },
+        "invalid-offset": {
+          "instructions": 4736,
+          "memory": 1664,
+          "sp": 1280
+        },
+        "line-bytes": {
+          "calls": 64,
+          "instructions": 2401,
+          "memory": 844,
+          "sp": 650
+        },
+        "main": {
+          "instructions": 22,
+          "memory": 10,
+          "sp": 10
+        },
+        "next-line": {
+          "calls": 64,
+          "instructions": 6051,
+          "memory": 2188,
+          "sp": 650
+        },
+        "remaining-keys": {
+          "calls": 64,
+          "instructions": 2368,
+          "memory": 832,
+          "sp": 640
+        },
+        "sum-range": {
+          "calls": 655360,
+          "instructions": 32243712,
+          "memory": 4063232,
+          "sp": 2621440
+        },
+        "summary-keys": {
+          "instructions": 48,
+          "memory": 20,
+          "sp": 10
+        },
+        "summary-line": {
+          "calls": 704,
+          "instructions": 24898,
+          "memory": 8934,
+          "sp": 1664
+        },
+        "update-group": {
+          "calls": 131068,
+          "instructions": 20840721,
+          "memory": 9437214,
+          "sp": 1572864
+        },
+        "update-pair": {
+          "instructions": 15728128,
+          "memory": 6946304,
+          "sp": 1572864
+        },
+        "walk": {
+          "calls": 655360,
+          "instructions": 21115910,
+          "memory": 9180930,
+          "sp": 1536
+        }
+      },
+      "instructions": 90130659,
+      "opcodes": {
+        "add": 662982,
+        "adds": 2621376,
+        "adrp": 3319,
+        "and": 265099,
+        "asr": 787262,
+        "b": 2102081,
+        "b.eq": 1181549,
+        "b.ge": 789666,
+        "b.gt": 131072,
+        "b.le": 131072,
+        "b.ls": 102,
+        "b.ne": 1445311,
+        "b.vc": 3146486,
+        "bl": 1445311,
+        "cbnz": 530251,
+        "cbz": 3283474,
+        "cmp": 3677436,
+        "ldp": 2245744,
+        "ldr": 12333909,
+        "ldrb": 2732,
+        "ldrh": 262766,
+        "mov": 34288449,
+        "movk": 2853,
+        "movz": 526321,
+        "mul": 394042,
+        "ret": 395662,
+        "smulh": 394864,
+        "stp": 3032528,
+        "str": 11022524,
+        "strb": 524218,
+        "strh": 262949,
+        "sub": 662227,
+        "subs": 526446,
+        "tbz": 1048576
+      }
+    }
+  },
+  "comparison": "3713615028ed9801662244b915a77b7992a2a89e8175690db2ede6bc971640cf",
+  "compiler": "cc (Alpine 14.2.0) 14.2.0",
+  "corpus": "b130de978596d0ca5f6ed95f6dbd625ee82258d30df3038e08ce8dce1d881b66",
+  "cpu": "0",
+  "image": "sha256:2973c75c0af0a7a3d9d960cd66031bbb994089a46b3741b9ce6ca08427902409",
+  "jit": "7cefe322dd52be290864e0b24bee8ff867b68a847878e160d44f8ac2d67f4508",
+  "sources": {
+    "backends/arm64/arguments.shen": "395427a375e4a10158b18fc05e3bedc01ff829bbcfaa9c711cc79c846a76dfab",
+    "backends/arm64/byte-scan.shen": "8bfce10d98f443dff18f7491b95fd121a1553f4887504c0c9dfdcc0319726b3a",
+    "backends/arm64/constants.shen": "1b38eca1cc083d76a4ec51c244f8aa52865e1430a3aeb8dc5ae48c41657c204f",
+    "backends/arm64/emit.shen": "88f40bfe1db81e99f79f09e834909e2afc6da9ecf197c34cca3f5388c8da71ca",
+    "backends/arm64/handler-context.shen": "6892b5e9939cfd65fd4e5bd848eecb8ba5a04387b5b5d703e5e04b556ad7d82c",
+    "backends/arm64/handlers.shen": "088772fcab2ca15a60a21088cf75691e2b2ba3ef83fbedaca8bea706a3c3764b",
+    "backends/arm64/hotpath.shen": "70165134fa94b93d877cd6c6b48b5ee23dc94cdf1855f88cff526ba032fb0ab8",
+    "backends/arm64/managed.shen": "576074d805698e113b4b032616fded65a565936986bba8eeb0fa5cfcbfa20861",
+    "backends/arm64/perceus.shen": "49386f7bb48369e8c792944f1d9ac38281e50060deb386f459cf6be9eb9b0156",
+    "backends/arm64/printer.shen": "fa69da7807b33e0a12b4ae12359932bc2bd735744339f5601ee49ef37ca6206e",
+    "backends/arm64/rc-emit.shen": "ebd4e7c5c637b2cab87f61b440e6763844e08cf4aad7f3a6753d9a998de11efd",
+    "backends/arm64/scalar.shen": "682164ab2f596a1a5046f640eebc408bb1a4d9f865ba3f47e1c785731ac1ddfe",
+    "backends/arm64/tasks.shen": "2d11d75421c5becae6bfb03d998c92c043bf4d04004684a113f739ace63fa7eb",
+    "benchmarks/attribution/blocks.py": "a053584a1a0530b6425eea3b5dfaa49ee6e17e81894c235458fb51c378de225b",
+    "benchmarks/framed-log/build-stream.mjs": "9c896188d9ee8fce593c65b1d463d2218795a3192273964e01521a7b6f09a476",
+    "benchmarks/framed-log/measure.py": "5f4cbeade183552dd643514a09a362c62ad25a36becf7e3b6e48ce32788f1a41",
+    "benchmarks/framed-log/processor.fen": "0ba2f8d3bf77f51d1ea5d4d450c265b0f42b836b9e103767e2e9be3253bd802d",
+    "benchmarks/framed-log/reference.c": "1cacaf37e8704dcfd118355538100bdcb4af6c49fc4e9233ddbd58db60b9e47e",
+    "benchmarks/framed-log/stream-darwin.c": "990fc936ec1cd128dd9dad868be7407a87273d5fc6f7934b7670480b07475875",
+    "benchmarks/framed-log/stream-io.h": "701488010bbe4f7fdb078e7eaafbc761bbd5712ef844a894279c14e7f00bb87c",
+    "benchmarks/framed-log/stream-main.c": "af9351041b865cf9aa7bae260037f0e00a9243a8f50de0f4b89031f6cc6dde4d",
+    "benchmarks/framed-log/stream.fen": "b24e9e605bb78fee1f13256f2a4a7145624e13b4481c43f687f24240cb47cbe7",
+    "benchmarks/region/measure.py": "0633e4fdfd56afdaca03a284bb8665def2b2636724e1de7fd6847d1bfd159312",
+    "benchmarks/region/stream.py": "9f586f85c5e490bc9288d59acac1335598e6b4d7c07b762ca4aca8c9c3856dbd",
+    "frontend/elaborate.shen": "9c4ce70da3cb9289ed7a18d72acee8d78caa98eb7e33a9b4649efc95dded7d27",
+    "frontend/fenrir.sh": "268c15bd1f6f1903805581cb0904b0eb39d9a99f76d5b9c6f97e036c797897fe",
+    "frontend/main.shen": "b0d061dad75d982dc4d2117146832c74436fbe65aab4c6498f0782fae65a32d8",
+    "frontend/reader.shen": "b9da175b9c972ebfd8de2d22cc2c7cf50fc352fde49e6206e634fefe71d7e175",
+    "frontend/validate.mjs": "b03c9fbe6cdfa6c8ac260756241b72fc056f51f867890f7ab10d28f532101f73",
+    "harness/common.shen": "e0052bf16eb9273b652f221592cdeefc6c2054f9bb0be084bf3d882ac240bdca",
+    "harness/emit-arm64.sh": "d661eafd53727ae155ae2c096ec1bdb1d312e8e7b4915c6dd77b579f45760801",
+    "harness/jit.sh": "afee66fdc803519d929dbe91fa1093a64bb0ff14e3b317503b9a815c9d5d211a",
+    "models/tc0/i64.shen": "e8d2bda7edaeb29c20b1f9d01ef54d39bbaa5a36cab6bf9605e7de9f5d933641",
+    "models/tc0/pure-call-machine.shen": "c9a400a03e4f7f24ccd01dba4ab52919be461b11724a0b18e604ebc516be45dc",
+    "models/tc1/handler-machine.shen": "ca52add8cb01872f143254d794e0fbb66f7cfdee87893fbc8f47169ec3f1b807",
+    "runtime/native/heap.c": "65e41ec4d84b81f5e43b5ac3ef3e067eeade8b290f67d08c86cd197442a5f259",
+    "runtime/native/heap.h": "bc9a48ac69a811592299388e0864cd63cb40b39f417888a6275bbe7ea0f9f676",
+    "runtime/native/managed.c": "0b03c7ffaa53beed3f811d5f22ba86bddf37c0989998a20f9b6765ee368a9db0",
+    "runtime/native/task-state.h": "c961cf0188b6030472daf75fde94cce0f6a6fff19d38b0a79e59de4b9aafc832",
+    "spec/native/standalone-v1.json": "45801a5a720975fc14075ca3bf76f66ffa43855c7613b3e361cd185bc23dc815",
+    "tools/aarch64/application-image.mjs": "ba43b5998ef977c416cf23e7e780f43251b3a14ebb89022574bb3261a1920c9b",
+    "tools/aarch64/check-reuse.mjs": "7c01d52900a22c673ec62eaba2bd8c1b0044a32ae09c77e52534f0267e3257ef",
+    "tools/aarch64/check-scan.mjs": "15ca28ff4c71e5e29abdacb5da7193c615d3fbb777f1a1e7fbaad9c6c1479299",
+    "tools/aarch64/native-image.sh": "c9008cc7d8f1ea9e100e1d280e972b857f2218e49e85df7b570f8ec732633331",
+    "tools/aarch64/native-profile.mjs": "dc6e9a7d23e19d2e440f18bab8cbf3a042c6ee6d268c49ece4edb8cec4ba8316",
+    "tools/aarch64/shen-profile.mjs": "9193845559813a33179e737c93851eac51aff7ee4d517e711c82c9c6ef0b1fb2",
+    "tools/tc0/canonical.mjs": "b6dd007121efa752f52bd89042e491c2dc0ba40751c7c2b195bc1aa5342b73e2",
+    "tools/tc0/pure-call-artifact.mjs": "e5c132dc4792739552e5f80ff65be076bb9c3341eaac4ccccd633e1510998578",
+    "tools/tc1/native-profile.mjs": "f5474e8475b03a5fba2cd1647f151a282ba8aa26c1fcc5ea2a6116db87b7d4ba"
+  }
+}
