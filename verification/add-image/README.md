@@ -607,7 +607,7 @@ and the two individual addresses on this adjusted input.
    [parameter proof](SailParameters.v) reaches the request for
    `AArch64_S1TTWParamsEL10` and checks that returning parameters leads
    to a write of `false` to `InGuardedPage`. That write preserves the
-   56-bit width. The parameter computation itself remains open.
+   56-bit width. The [lower range result](#which-address-range-does-the-stack-use) below checks the granule under additional hypotheses.
 
 [The two word paths](SailSaveStage.v) start at the same marked state.
 The complete decoded save still requires an admissible translation
@@ -623,10 +623,26 @@ the first upper byte. Physical width 56 alone cannot supply this premise.
 The request lemma inherits the existing real-choice assumption from
 `get_params`. The range proofs and boundary example are closed.
 
-This is a development check pending independent replay. After building
-`first_save`, copy the module into that directory and compile it there
-with the same Rocq load paths as `sail/join.sh`. The launch bound and
-evaluation of the selected parameter function remain open.
+[The lower range calculation](SailWalkFull.v) follows the generated
+`AArch64_S1TTWParamsEL10` through its return. Retaining the zero D128
+bit alongside the decoded granule matters because later field updates
+inspect both. [The two requests](SailWalkRequest.v) use this calculation
+for both frame addresses and any security state argument. Each parameter
+lookup is read-only and returns a 4 KiB granule for every permitted choice.
+The result inherits the real-choice assumption from the undefined fields.
+
+This development proof requires the bounded spill above, the user and
+translation profiles, the label fields and equality of the feature vector
+with the constructed core. Proving those premises together at the save
+remains open. A granule is a parameter, not a successful translation.
+
+To replay in the pinned proof container, create a fresh `/proof/walk`
+directory. Copy the `.vo` files from `/proof/first_save`, the three linked
+Rocq sources above and `sail/join.sh` there. From that directory run
+
+```sh
+sh join.sh SailRange SailWalkFull SailWalkRequest
+```
 
 ### Next gates
 
