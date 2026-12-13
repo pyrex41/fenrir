@@ -289,6 +289,23 @@
     },
     "LocationPath": {
       "after_delivery": "b2"
+    },
+    "ScanStart": {
+      "start_count_iff": "b2",
+      "begin_count": "b2"
+    },
+    "ScanEntry": {
+      "advance_source": "b2",
+      "enter_from_slot": "b2"
+    },
+    "ScanPath": {
+      "scan_after_delivery": "b2"
+    },
+    "ScanTotal": {
+      "scan_total": "b1",
+      "diagnostic_scan": "b1",
+      "reject_stuck": "b1",
+      "reject_extra_iteration": "b1"
     }
   }
 }

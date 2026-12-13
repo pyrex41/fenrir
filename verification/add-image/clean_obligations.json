@@ -178,7 +178,7 @@
       "id": "sample_request",
       "source": "PrefixRequest.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "all overflowing signed pairs in the sample, first console request through fetch of write boundary, ordinary RAM and initial string agreement",
       "next": "host_reply"
     },
@@ -186,7 +186,7 @@
       "id": "host_reply",
       "source": "HostReply.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "modeled console reply preserves RAM, returns the signed count and distinguishes partial delivery from full delivery",
       "next": "sample_delivery"
     },
@@ -220,7 +220,32 @@
       "status": "compiled",
       "kernel": "pending",
       "scope": "after_delivery derives the instruction 39 read from the earlier reporter store and preserved RAM, under sample delivery conditions",
-      "next": "advance the program counter, initialize the length and execute the indexed byte loop"
+      "next": "scan_entry"
+    },
+    {
+      "id": "scan_entry",
+      "source": "ScanPath.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "under through_delivery, clear the branch flag before word 39, advance after the pointer load and reach word 41 with counter zero",
+      "next": "scan_iteration"
+    },
+    {
+      "id": "scan_total",
+      "source": "ScanTotal.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "all paths read site bytes including the terminator given initial invariant, string agreement and iteration_correct",
+      "next": "scan_iteration"
+    },
+    {
+      "id": "scan_iteration",
+      "status": "OPEN",
+      "requires": [
+        "instantiate the scan invariant and exit predicate on register states",
+        "derive progress and all outcomes of wrapper words 41 through 43 from the executable model",
+        "connect the final count to word 44, the second write and process exit"
+      ]
     },
     {
       "id": "execution",

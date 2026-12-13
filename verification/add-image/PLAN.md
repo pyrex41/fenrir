@@ -612,7 +612,7 @@ count and preserved state, then follow the continuation to index 38.
 Check short writes separately from successful writes.
 
 Compilation and 56 module audits passed, including 224 rejected audit
-mutations. The independent replay is pending. The ordered replay now
+mutations. Independent request replay passed. The ordered replay now
 allows one hour for the larger proof set. No proof or audit is skipped.
 
 ## How many bytes did the host accept?
@@ -625,7 +625,7 @@ delivers exactly the requested bytes. The host implementation and
 the wrapper's subsequent return still require separate reasoning.
 
 The assumption gate covers 57 modules and rejects 228 mutations.
-Independent replay of this extension is pending.
+Independent host reply replay passed.
 
 ## Back from the first console call
 
@@ -679,3 +679,26 @@ Advancing to word 40 and executing the byte loop remain open.
 
 Compilation and 68 module audits passed with 272 mutations rejected.
 Independent replay is pending.
+
+## Start the counter and bound every scan
+
+[ScanPath](ScanPath.v) derives entry from the first delivery using the
+reporter store. [ScanEntry](ScanEntry.v) explicitly clears BranchTaken
+before the pointer load, advances the PC after the read and composes with
+[ScanStart](ScanStart.v). Word 40 is identical to the already checked
+zeroing instruction in the addition body. The resulting state fetches
+word 41 with R0 holding the source pointer and R1 zero.
+
+[ScanTotal](ScanTotal.v) separates the termination argument from the
+instruction proof. For each remaining byte the step relation must be
+inhabited and every result must read that byte and either advance the
+invariant or exit at zero. The resulting finite trace includes the zero.
+A stuck relation and an extra iteration at the end are ruled out.
+All four statements are closed under the global context. The concrete
+step relation, its progress and branch behavior, and the exit register
+values still require proof for words 41 through 43. The second write
+must exclude the zero.
+
+Compilation and 72 assumption audits passed with 288 mutations rejected.
+Independent scan replay is running. Earlier request and reply replays
+passed with 188 and 195 inherited objects matched respectively.
