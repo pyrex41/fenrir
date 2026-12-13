@@ -34,6 +34,7 @@ run request_controls
 run word_memory
 run translation_setup
 run first_save
+run save_parameters
 run word_controls
 python3 -B "$base/audit.py" --from "$out"
 python3 -B "$base/controls.py" "$out"

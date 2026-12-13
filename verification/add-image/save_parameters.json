@@ -1,0 +1,72 @@
+{
+  "assumptions": {
+    "SailRange": [
+      [],
+      [],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      []
+    ],
+    "SailWalkFull": [
+      [],
+      [],
+      [],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ]
+    ],
+    "SailWalkGuard": [
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ]
+    ],
+    "SailWalkRequest": [
+      [],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ]
+    ],
+    "SailWalkSave": [
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ]
+    ]
+  },
+  "coqchk": [
+    "SailRange",
+    "SailWalkFull",
+    "SailWalkRequest",
+    "SailWalkSave",
+    "SailWalkGuard",
+    "Capture"
+  ],
+  "files": {
+    "SailRange": "de2d71b79cdeb5bad807c0cb51cbbe2f0db1178ef3816eb53e9e8f4b89151e66",
+    "SailWalkFull": "3626c6b7ae9728c2bc4aad87d8740fa387d11154ff54349fe8f0cb980a4aa3f9",
+    "SailWalkGuard": "ebb0926de2e276dbf75156af500ea3ce84648a70944aa645c495ef8d6d131a80",
+    "SailWalkRequest": "1017342389419e0355e21ddcb0e44adbd648264642daed474d4e108450860850",
+    "SailWalkSave": "097c581c20f8bf510a3bf311bf3c68378c6c0eff8b60c4e926c051eb36a493e7"
+  },
+  "format": "fenrir-save-parameters/1",
+  "prior": {
+    "first_save": "b15cadbbd62303ace19d9e69d3c26f8ee80903090a8e3dcc20e0b10e6e248f60"
+  },
+  "scope": "Two lookups and guard writes from one constructed snapshot. Translation and boot open.",
+  "tools": {
+    "sail/join.sh": "a4e0bc2e467ad4f3d5121c58b5160c112ee6b0754b50850156fb4a0aba604e78",
+    "save_parameters.py": "5dd6fd22cd1e030586edabcc478f1b944ef8f92bc3cd25d56979d70b1a7d15ec"
+  }
+}

@@ -24,6 +24,7 @@ STAGES = {
     "word_memory": ("word_memory",),
     "translation_setup": ("translation_setup",),
     "first_save": ("first_save",),
+    "save_parameters": ("save_parameters",),
     "word_controls": ("word_controls",),
 }
 
@@ -32,7 +33,7 @@ STAGES = {
 # legitimately lack a matching source in the checkout.
 MODULE_STAGES = {
     "joined", "branch", "architecture", "cycle", "normal", "paths", "transfer",
-    "reporter", "access", "transfer_requests", "word_memory", "translation_setup", "first_save",
+    "reporter", "access", "transfer_requests", "word_memory", "translation_setup", "first_save", "save_parameters",
 }
 GENERATED = {("cycle", "Packed"), ("cycle", "StepSource"), ("paths", "StepSource")}
 
