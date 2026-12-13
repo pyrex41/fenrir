@@ -18,8 +18,12 @@ call state. It covers the in-range return
 and reaches the first spill on overflow. The rest of the overflow path uses
 [three explicit memory summaries](SailReporter.v). We can now check
 [what each instruction asks memory to do](#what-does-the-reporter-ask-for)
-from those states. The [joint result](SailSourceRequests.v) connects the
-three requests to the same source observation. See the [remaining obligations](#next-gates).
+from those states. The [joint result](SailJointMemory.v) connects the
+source observation to five word operations. **Completion depends on
+translation.** The [first save](#the-one-bit-bakery) exposed a bad
+default in our constructed state. We kept that case and checked a separate
+candidate up to the model's request for translation parameters.
+See the [remaining obligations](#next-gates).
 
 ## Plan and evidence matrix
 
@@ -33,8 +37,11 @@ three requests to the same source observation. See the [remaining obligations](#
 | Overflow reporter | Recover caller state and update exactly the location cell and spill bytes | [Register fragments with three memory summaries](reporter.json). Replacement of the summaries by architectural effects is open |
 | Access preparation | Prove the model selects the intended stack, endian and alignment behavior | [Idle sampling and five access prefixes](access.json). Single-access completion remains open |
 | Reporter instructions | Connect the three decoded instructions to their first single-word operations | [Three separate prefixes](transfer_requests.json) for every overflowing pair. The first spill still needs to finish before the helper runs |
+| Memory data | Check physical word events, replies, readback and unchanged bytes | [Five access contracts and three conditional decoder runs](word_memory.json). Successful translation for each access remains a premise |
+| Address size | Check the width and translation regime at the first save | [Raw and adjusted calls](translation_setup.json). The raw width fails the model helper. Boot reachability remains open |
+| First stack save | Follow both word paths with the descriptor fields used by the model | [Parameter lookup request](first_save.json) for the 56-bit candidate. The lookup, translation result and complete save remain open |
 | Loaded application | Bind ELF segments, launch, input, runtime, console writes and exit to the observation relation, prove progress and exhibit a valid launch | [ELF layout](Loaded.v), [application summaries](Application.v) and [quiet exit](Process.v) checked locally. Architectural execution and host acceptance remain open |
-| Replay | Rebuild independently and reject changed source, projection, opcode, target and location | [Call](call.json), [application](application.json), [source](program.json), [joint result](joined.json) and [reporter controls](request_controls.json) checked for this program. Full source-to-image replay remains open |
+| Replay | Rebuild independently and reject changed source, projection, opcode, target and location | [Call](call.json), [application](application.json), [source](program.json), [joint result](joined.json), [reporter controls](request_controls.json) and [word controls](word_controls.json) checked for this program. Full source-to-image replay remains open |
 
 The standalone CLI accepts a single I64. Two independent operands require a
 different input contract. Use the existing TC1-D1 tuple request interface with
@@ -181,6 +188,10 @@ assumption logs. One log loses a statement. The other gains an axiom. Each
 modified copy must be rejected for the intended reason. Four additional
 tests reject an unchanged control statement, an unrelated proof line,
 a different diagnostic and a substituted log from the same proof line.
+The memory tests change a write value, remove a proof source from a
+temporary checkout, substitute a width audit, reorder the results of a
+save audit and forge a countervalue in a rejection log. Each test first
+checks its unmodified input.
 
 ### The quiet SPT path
 
@@ -238,6 +249,20 @@ generated model's real-number definitions. They are
 `FunctionalExtensionality.functional_extensionality_dep`.
 The assumption audit distinguishes these statements from closed proofs.
 The Arm-to-Sail model and Sail-to-Coq generation are trust boundaries.
+
+The three memory stages record 115 ordered `Print Assumptions` reports.
+Of those, 60 are closed, 40 depend only on `sig_forall_dec` and 15 use
+all three assumptions above. The counts describe dependency audits.
+A closed implication can still require an unproved translation premise.
+
+| Stage | Inputs | Modules | Reports |
+|---|---|---:|---:|
+| [Word data](word_memory.py) | Transfer requests | 16 | 60 |
+| [Translation setup](translation_setup.py) | Transfer requests | 7 | 24 |
+| [First save](first_save.py) | Word data and translation setup | 7 | 31 |
+
+Each stage invokes [the same checker](sail/join.sh) on its modules and
+`Capture`. A fresh full replay rebuilds the shared dependencies first.
 
 ### Instruction boundaries and the retry register
 
@@ -496,34 +521,116 @@ substitute 2 for the overflow marker, and claim sampling starts idle.
 requires the type error at the intended proof line and rejects unrelated
 failures. A timeout leaves that control open.
 
+### Which shelf got the doughnuts?
+
+The reporter stores 1 and the caller's return address on the stack, stores
+the source pointer at the location slot, then loads both stack words. A
+guest address alone cannot tell us which physical bytes to read.
+
+[The mapping contract](SailBacking.v) covers an aligned, consecutive
+eight-byte physical word within 56 bits. No guest byte outside the word
+may alias those bytes. This is a local restriction on the mapping. It
+does not grant access to the word. [The store proof](SailRam.v) shows
+that the three physical stores, read through the same map, give exactly
+the earlier guest byte summary. The two saved words and the source pointer
+read back correctly. All guest bytes outside the 16-byte spill and the
+8-byte slot are unchanged.
+
+Three checks keep the address assumptions honest.
+
+- [Two views](SailBoundaries.v) satisfy the mapping contract on one sample
+  layout, an identity map and a shift by 4096. With initially zero RAM,
+  [reading the wrong shelf](SailMapControls.v) gives 0 instead of the saved
+  1. The contract also forbids overlaps with the second word and the slot.
+- In [`identity_limit`](SailJointMemory.v) the local layout permits a stack
+  at `2^56 + 640`. For every overflowing pair the overflow prefix exists,
+  yet the three transfers cannot satisfy the identity mapping obligations.
+  A launch contract needs an explicit physical backing condition.
+- [Two failing proofs](word_controls.json) claim an unmapped read returns
+  1 and the raw width is 56. [The checker](word_controls.py) requires the
+  changed statement, proof line and computed countervalue in each case.
+
+[Word operations](SailWordStep.v) stop at the exact
+`AArch64_TranslateAddress p d true 8` call and retain its continuation.
+For each admissible result, the [store](SailPosted.v) and
+[load](SailReceive.v) proofs inspect the model's actual event fields
+and both reply branches. The [write policy](SailCommit.v) accepts a
+successful ordinary data event at an authorized word. The
+[read proof](SailReply.v) supplies bytes from physical RAM. These proofs
+preserve the model's error continuations. We still have to justify a
+successful reply for each access in a loaded guest.
+
+[`source_and_memory`](SailJointMemory.v) retains the captured execution,
+call and local application premises of `source_and_requests`. The overflow
+case gives word contracts on the original sampling-idle snapshots for
+any mapping. [Three decoded runs](SailExecution.v) additionally require
+successful, register-preserving translations for the same map. Under
+those hypotheses STP updates SP, STR finishes and LDP restores X1, X30
+and SP in **separate runs**. The byte theorem describes the successful
+RAM policy. Sail's `sexec` admits arbitrary external replies, so those
+runs alone give neither a continuous memory trace nor a proof that all
+executions are safe.
+
+### The one-bit bakery
+
+The first constructed call inherited a physical address width of **1**.
+[SailWidth.v](SailWidth.v) proves that the model's `AArch64_PAMax`
+helper has no successful execution at that width. This diagnoses the
+constructed record. It says nothing about the width of a live Solo5 guest.
+
+[SailInitWidth.v](SailInitWidth.v) inspects the pinned `sail_model_init`
+computation. After 303 consecutive register writes, the next one sets
+`__supported_pa_size` to **56**. [The comparison](SailWidthCase.v)
+changes just that field on the sampling-idle input. For every valid
+layout and overflowing signed pair, both inputs reach the first save.
+There the original helper still fails and the adjusted helper returns
+56. The initializer prefix establishes neither completion of boot nor
+preservation of the field through startup.
+
+The [candidate theorem](SailCandidate.v) checks the fetched STP word
+and the two individual addresses on this adjusted input.
+
+1. [The generated descriptor](SailIssued.v) rules out Realm. The older
+   `descriptor_ok` admits a Realm descriptor. Demanding a translation for
+   every such descriptor obscures a condition checked by the model when
+   EL2 is off. The new save uses the stronger predicate. The earlier
+   conditional three-instruction theorem remains on its original premises.
+2. [The prefix](SailBeginTranslation.v) selects the EL1/EL0 regime and
+   builds the [translation context](SailContext.v). The pinned coq-sail
+   backend implements `start_translation` as a pure return. Its notification
+   supplies no translation result.
+3. [FullTranslate](SailFirstStage.v) starts with a clean fault record.
+   If stage one returns without a fault in a state satisfying
+   `route_ready`, the remainder of this inner function returns the same
+   descriptor. The outer `AArch64_TranslateAddress` still has checks to run.
+4. [Stage one](SailStageOne.v) takes the disabled branch. The
+   [parameter proof](SailParameters.v) reaches the request for
+   `AArch64_S1TTWParamsEL10` and checks that returning parameters leads
+   to a write of `false` to `InGuardedPage`. That write preserves the
+   56-bit width. The parameter computation itself remains open.
+
+[The two word paths](SailSaveStage.v) start at the same marked state.
+The complete decoded save still requires an admissible translation
+for both words of each descriptor satisfying `issued`. No translation
+witness or loaded entry state is assumed to exist.
+
 ### Next gates
 
 1. Prove the guest reaches the constructed call state. Refine the input
    loop and the prologue. Include instruction fetch, interrupts, the
    intervening effects of `__InstructionExecute` and `__CycleEnd`. Show
    the cycle reset reaches decode and the choice provider meets its contract.
-2. Start with the first STP word in [`save_rest`](SailFirst.v). Follow
-   `AArch64_MemSingle_set__1` through the alignment and tag checks. Show
-   that address translation and permissions allow the intended write,
-   that the access completes without a fault, and that the resulting state
-   satisfies the next word’s premises. Cover STP/LDP, the reporter store, return
-   target and all wrapper loads and stores. Prove unchanged memory outside
-   the allowed footprint.
+2. Evaluate `AArch64_S1TTWParamsEL10` for the actual address range.
+   Account for the guard write, address size, alignment, permissions and
+   remaining model checks. Establish admissible translations for both
+   spill words. Prove register preservation where required or thread the
+   updated state through the continuations. Derive actual replies from
+   one loaded memory and carry the post-state into the next instruction.
+   Extend the result to STR, LDP, the return and all wrapper accesses.
+   Preserve the frame condition outside the authorized writes.
 3. Refine startup, console and exit against executable steps. Connect the
    SPT loader, stack, command line and full-write assumptions to a reachable
    state. Stop at a stated host boundary with a checked termination rule.
 4. Discharge or explicitly retain the capture, model-generation and host
    trust assumptions. Require a clean independent replay of the final
    composed theorem before marking the source-to-image milestone complete.
-
-### Work plan for the first eight bytes
-
-For the compiled addition example, keep the two sides of address
-translation separate. First inspect the decoder's call to translation,
-including its address, descriptor, size and alignment. Then inspect the
-actual data event and its reply for each admissible translation result.
-Relate that event to the existing byte store, preserving all bytes outside
-the word. Keep the obligation to produce such a translation result open
-until the model proves it. A successful reply in isolation cannot discharge
-that obligation. Carry the same obligations to the second word, location
-cell and two reloads before replacing the three summaries.
