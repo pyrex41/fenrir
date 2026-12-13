@@ -139,6 +139,13 @@
     },
     "ReloadPair": {
       "finish_reload": "b1"
+    },
+    "SampleReload": {
+      "prepared_read": "b0",
+      "sample_reload": "b0"
+    },
+    "DecodedReload": {
+      "decoded_reload": "b2"
     }
   }
 }

@@ -22,7 +22,7 @@ MODULES = ("DerivedPair", "PlainSave", "TagIdentity", "CheckedOutput",
            "TotalSample", "TraceBytes", "ReporterFrame", "SaveToSite",
            "SiteWalk", "SiteWrite", "SiteDecode", "SiteReady", "SiteExecution",
            "HelperReturn", "HelperBytes", "ReadStep", "PlainLoad",
-           "ReadWord", "Reload", "ReloadPair")
+           "ReadWord", "Reload", "ReloadPair", "SampleReload", "DecodedReload")
 
 
 def replay(root):

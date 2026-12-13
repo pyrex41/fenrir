@@ -122,9 +122,9 @@
       "id": "reload_entry",
       "source": "PlainLoad.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed before operation generalization",
       "scope": "decoded reload prefix from ready reporter state at the saved stack pointer",
-      "next": "derive translation for the selected load descriptor"
+      "next": "decoded_reload"
     },
     {
       "id": "finish_reload",
@@ -132,7 +132,15 @@
       "status": "compiled",
       "kernel": "pending",
       "scope": "ordered reads and register restoration conditional on both individual reads",
-      "next": "instantiate read_word twice from the returned state and saved bytes"
+      "next": "decoded_reload"
+    },
+    {
+      "id": "decoded_reload",
+      "source": "DecodedReload.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "sample layout, all overflowing signed pairs under successful RAM policy through decoded reload",
+      "next": "reporter return and diagnostic output"
     },
     {
       "id": "execution",
