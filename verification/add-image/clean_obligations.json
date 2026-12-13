@@ -119,6 +119,14 @@
       "next": "prove both decoded reload translations and compose their continuations"
     },
     {
+      "id": "reload_entry",
+      "source": "PlainLoad.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "decoded reload prefix from ready reporter state at the saved stack pointer",
+      "next": "derive translation for the selected load descriptor"
+    },
+    {
       "id": "execution",
       "status": "OPEN",
       "requires": [

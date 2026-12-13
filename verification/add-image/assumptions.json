@@ -120,6 +120,10 @@
       "read_continue": "b1",
       "read_inhabited": "b1",
       "read_after_translation": "b1"
+    },
+    "PlainLoad": {
+      "decoded_plain_load": "b2",
+      "reload_entry": "b2"
     }
   }
 }
