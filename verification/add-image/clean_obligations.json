@@ -212,7 +212,15 @@
       "status": "compiled",
       "kernel": "pending",
       "scope": "aligned read of the saved source pointer under ordinary RAM and slot agreement, with a register update",
-      "next": "connect to instruction 39 and derive slot agreement from reporter execution"
+      "next": "location_path"
+    },
+    {
+      "id": "location_path",
+      "source": "LocationPath.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "after_delivery derives the instruction 39 read from the earlier reporter store and preserved RAM, under sample delivery conditions",
+      "next": "advance the program counter, initialize the length and execute the indexed byte loop"
     },
     {
       "id": "execution",

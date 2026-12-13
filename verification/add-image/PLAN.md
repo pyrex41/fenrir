@@ -666,3 +666,16 @@ through the update of R0. These lemmas require the slot to contain the
 source pointer. Connect that premise to the reporter's store and check
 the instruction against the pinned decoder. Compilation and 65 audits
 passed with 260 mutations rejected. Independent replay is pending.
+
+## The pointer survives the first console call
+
+[LocationWord](LocationWord.v) checks wrapper word 39. The model rejected
+the store's tag 648 when used for this load. The decoded load has tag
+630. [LocationDecode](LocationDecode.v) connects it to the read proof.
+[LocationPath](LocationPath.v) obtains the slot contents from the earlier
+reporter store and transports them across the first console reply.
+The result depends on the delivery contract, including successful RAM.
+Advancing to word 40 and executing the byte loop remain open.
+
+Compilation and 68 module audits passed with 272 mutations rejected.
+Independent replay is pending.

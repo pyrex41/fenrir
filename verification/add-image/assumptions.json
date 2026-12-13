@@ -279,6 +279,16 @@
     },
     "LocationFinish": {
       "finish_source": "b0"
+    },
+    "LocationWord": {
+      "load_location": "b5"
+    },
+    "LocationDecode": {
+      "source_transfer": "b2",
+      "decode_source": "b2"
+    },
+    "LocationPath": {
+      "after_delivery": "b2"
     }
   }
 }
