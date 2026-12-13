@@ -375,7 +375,10 @@ select_worker("fenrir") -> ok;
 select_worker("fenrir-native-mac") -> replace_worker(fenrir_port_reference);
 select_worker("c-native-spt") -> replace_worker(fenrir_port_reference);
 select_worker("fenrir-native-spt") -> replace_worker(fenrir_port_reference);
-select_worker("fenrir-fast-spt") -> ok;
+select_worker("fenrir-fast-spt") ->
+    undefined = whereis(fenrir_batch),
+    {_, false} = sys:get_state(w1),
+    ok;
 select_worker("nim") -> replace_worker(fenrir_port_reference);
 select_worker("rust") -> replace_worker(fenrir_port_reference);
 select_worker("erlang") -> replace_worker(fenrir_erlang_reference);

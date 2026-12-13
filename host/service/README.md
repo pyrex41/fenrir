@@ -45,7 +45,9 @@ it with `sh benchmarks/durable/native/build-spt.sh FILE fenrir binary`.
 The persistent worker uses the bounded packet protocol instead of interpreter
 step records. This option requires normal A3, two tenants and 1–64 workers.
 
-`batch` defaults to false. With multiple workers, enabling it groups up to
+`batch` defaults to false. A single worker commits directly even when
+batching is requested, since it can have only one outstanding transaction.
+With multiple workers, enabling it groups up to
 ten consecutive same-tenant calls already queued for the batcher, without
 a timer. They share one commit and one failure outcome. A missing group
 acknowledgment is indeterminate. Single calls still use `commit/2`.

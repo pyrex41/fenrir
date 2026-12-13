@@ -32,7 +32,11 @@ start_checked(#{native := #{image := Guest, tender := Tender, image_sha256 := G,
          is_boolean(maps:get(batch, Native, false)) andalso
          maps:get(mutant, Config, normal) =:= normal andalso
          native_manifest(Config) andalso pinned(Guest, G) andalso pinned(Tender, T) of
-        true -> supervisor:start_link({local, ?MODULE}, ?MODULE, {top, Config});
+        true ->
+            %% Each worker has at most one outstanding transaction. A sole
+            %% worker cannot form a batch, even with many clients queued.
+            Effective = Native#{batch => Count > 1 andalso maps:get(batch, Native, false)},
+            supervisor:start_link({local, ?MODULE}, ?MODULE, {top, Config#{native := Effective}});
         false -> {error, invalid_native_config}
     end;
 start_checked(#{native := _}) -> {error, invalid_native_config};
