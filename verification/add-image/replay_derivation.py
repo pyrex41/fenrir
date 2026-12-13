@@ -8,6 +8,7 @@ import sys
 import time
 
 from check_derivation import digest
+from assumption_check import check
 from derive import HERE, require
 
 sys.path.insert(0, str(HERE.parent / "contracts"))
@@ -19,7 +20,7 @@ MODULES = ("DerivedPair", "PlainSave", "TagIdentity", "CheckedOutput",
            "CleanCover", "CleanModel", "RunningFields", "RunningCheck", "RunningProfile",
            "ReachedPair", "DecodedPair", "TotalEffects", "TotalWord", "TotalPair",
            "TotalSample", "TraceBytes", "ReporterFrame", "SaveToSite",
-           "SiteWalk", "SiteWrite", "SiteDecode")
+           "SiteWalk", "SiteWrite", "SiteDecode", "SiteReady", "SiteExecution")
 
 
 def replay(root):
@@ -62,7 +63,9 @@ grep -F 'translates_to mapping t (high_at (down (sp rs))) d t' negative.log
     container(root, "cd /proof/reporter_frame_replay; sh reject.sh; sh join.sh " + " ".join(MODULES),
               "reporter_frame_replay/proof.log", 1800)
     receipt.update(image=IMAGE, inputs=inputs, replay_seconds=time.monotonic() - start,
-                   audits={p.name: p.read_text() for p in out.glob("*.audit")},
+                   audits={n + ".audit": check(n, (out / (n + ".v")).read_text(),
+                                             (out / (n + ".audit")).read_text())
+                           for n in MODULES},
                    status="incremental kernel replay", application="OPEN")
     (out / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
     print(out / "receipt.json")

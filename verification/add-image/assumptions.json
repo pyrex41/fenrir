@@ -1,0 +1,114 @@
+{
+  "blocks": {
+    "b0": "Axioms:\nClassicalDedekindReals.sig_forall_dec\n  : forall P : nat -> Prop,\n    (forall n : nat, {P n} + {~ P n}) ->\n    {n : nat | ~ P n} + {forall n : nat, P n}",
+    "b1": "Closed under the global context",
+    "b2": "Axioms:\nClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}\nClassicalDedekindReals.sig_forall_dec\n  : forall P : nat -> Prop,\n    (forall n : nat, {P n} + {~ P n}) ->\n    {n : nat | ~ P n} + {forall n : nat, P n}\nFunctionalExtensionality.functional_extensionality_dep\n  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),\n    (forall x : A, f x = g x) -> f = g",
+    "b3": "Axioms:\nClassicalDedekindReals.sig_forall_dec\n  : \u2200 P : nat \u2192 Prop,\n      (\u2200 n : nat, {P n} + {\u00ac P n}) \u2192 {n : nat | \u00ac P n} + {\u2200 n : nat, P n}",
+    "b4": "Axioms:\nClassicalDedekindReals.sig_forall_dec\n  : forall P : nat -> Prop,\n    (forall n : nat, {P n} + {~ P n}) ->\n    {n : nat | ~ P n} + {forall n : nat, P n}\nFunctionalExtensionality.functional_extensionality_dep\n  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),\n    (forall x : A, f x = g x) -> f = g"
+  },
+  "modules": {
+    "CheckedOutput": {
+      "created": "b0",
+      "any_mecid": "b1",
+      "checked_prefix": "b0"
+    },
+    "CheckedWitness": {
+      "sample_identity": "b1",
+      "checked_witness": "b0"
+    },
+    "CleanCover": {
+      "cover_exact": "b1"
+    },
+    "CleanModel": {
+      "clean_for_all_addresses": "b0",
+      "profile_checks": "b0",
+      "profile_pair": "b2"
+    },
+    "DecodedPair": {
+      "decoded_sample": "b2"
+    },
+    "DerivedPair": {
+      "derived_pair": "b0"
+    },
+    "FullAddressProof": {
+      "full_address": "b0"
+    },
+    "PlainSave": {
+      "decoded_plain": "b2"
+    },
+    "ReachedPair": {
+      "reached_profile": "b2",
+      "reached_pair": "b2"
+    },
+    "RunningCheck": {
+      "no_halt": "b0"
+    },
+    "RunningFields": {
+      "running_fields_start": "b1",
+      "current_label": "b3",
+      "running_status": "b1"
+    },
+    "RunningProfile": {
+      "running_profile": "b3"
+    },
+    "SamplePair": {
+      "sample_translations": "b2",
+      "sample_pair": "b2"
+    },
+    "SampleWalks": {
+      "sample_walks": "b2",
+      "sample_full": "b2"
+    },
+    "TagIdentity": {
+      "sample_stable": "b1",
+      "processed_size": "b1"
+    },
+    "TranslateChecked": {
+      "translate_checked": "b0"
+    },
+    "TotalEffects": {
+      "total_bind": "b1",
+      "total_run": "b1",
+      "total_post": "b1",
+      "total_stage": "b1",
+      "total_resume3": "b1"
+    },
+    "TotalPair": {
+      "all_words": "b4"
+    },
+    "TotalSample": {
+      "all_sample": "b2"
+    },
+    "TotalWord": {
+      "total_word": "b0"
+    },
+    "TraceBytes": {
+      "total_bytes": "b1",
+      "untouched": "b1",
+      "total_frame": "b1",
+      "reject_changed_byte": "b1"
+    },
+    "ReporterFrame": {
+      "reporter_frame": "b2"
+    },
+    "SaveToSite": {
+      "sample_to_site": "b2"
+    },
+    "SiteDecode": {
+      "store_location": "b2"
+    },
+    "SiteWalk": {
+      "slot_facts": "b1",
+      "slot_walk": "b0"
+    },
+    "SiteWrite": {
+      "total_site": "b0"
+    },
+    "SiteReady": {
+      "before_location": "b2"
+    },
+    "SiteExecution": {
+      "sample_site_execution": "b2"
+    }
+  }
+}

@@ -484,3 +484,30 @@ must yield the same bytes.
 | slot_facts | Compiled closed | Replay |
 | store_location | Compiled with sig_not_dec, sig_forall_dec and dependent functional extensionality | Prove ready_at on the materialized state |
 | Reporter output | OPEN | Continue through return, reload and runtime |
+
+### Through the location store
+
+[SiteReady](SiteReady.v) derives and reuses preservation lemmas for
+individual register updates. The first monolithic trial exceeded 120
+seconds. [SiteExecution](SiteExecution.v) applies the resulting state
+facts to every materialized target and threads the bytes from the save
+through the decoded location store. This reaches the message pointer
+write under the existing RAM policy. Printing the diagnostic remains open.
+
+One trial reported three local preservation lemmas as axioms. Discard
+that result. Recompilation of all five site modules in order in a new
+directory using the retained dependencies removed those assumptions.
+The [assumption gate](assumption_check.py) now requires the reviewed
+[statement list and exact assumption blocks](assumptions.json) before
+writing a replay receipt. Review any formatting changes after toolchain
+upgrades. The gate supplements kernel replay.
+
+| Result | Evidence | Next gate |
+|---|---|---|
+| Sixteen modules through DecodedPair | [Incremental replay](decoded_replay.json) passed in 882.65 seconds | Clean rebuild |
+| TotalEffects through TotalSample and TraceBytes | Incremental kernel replay passed | Launch justification |
+| sample_site_execution | Ordered compilation passed, existing three dependencies | Kernel replay, helper return and reload |
+| Assumption gate | 28 module audits accepted, 84 mutations and original suspect trial rejected | Maintain reviewed policy for additions |
+
+After running replay_derivation.py, exercise the controls from the root
+with `python3 -B verification/add-image/test_assumptions.py build/add-image/build/final/reporter_frame_replay`.

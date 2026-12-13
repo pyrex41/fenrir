@@ -1,0 +1,78 @@
+{
+  "application": "OPEN",
+  "audits": {
+    "CheckedOutput.audit": "Axioms:\nClassicalDedekindReals.sig_forall_dec\n  : forall P : nat -> Prop,\n    (forall n : nat, {P n} + {~ P n}) ->\n    {n : nat | ~ P n} + {forall n : nat, P n}\nClosed under the global context\nAxioms:\nClassicalDedekindReals.sig_forall_dec\n  : forall P : nat -> Prop,\n    (forall n : nat, {P n} + {~ P n}) ->\n    {n : nat | ~ P n} + {forall n : nat, P n}\n",
+    "CheckedWitness.audit": "Closed under the global context\nAxioms:\nClassicalDedekindReals.sig_forall_dec\n  : forall P : nat -> Prop,\n    (forall n : nat, {P n} + {~ P n}) ->\n    {n : nat | ~ P n} + {forall n : nat, P n}\n",
+    "CleanCover.audit": "Closed under the global context\n",
+    "CleanModel.audit": "Axioms:\nClassicalDedekindReals.sig_forall_dec\n  : forall P : nat -> Prop,\n    (forall n : nat, {P n} + {~ P n}) ->\n    {n : nat | ~ P n} + {forall n : nat, P n}\nAxioms:\nClassicalDedekindReals.sig_forall_dec\n  : forall P : nat -> Prop,\n    (forall n : nat, {P n} + {~ P n}) ->\n    {n : nat | ~ P n} + {forall n : nat, P n}\nAxioms:\nClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}\nClassicalDedekindReals.sig_forall_dec\n  : forall P : nat -> Prop,\n    (forall n : nat, {P n} + {~ P n}) ->\n    {n : nat | ~ P n} + {forall n : nat, P n}\nFunctionalExtensionality.functional_extensionality_dep\n  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),\n    (forall x : A, f x = g x) -> f = g\n",
+    "DecodedPair.audit": "Axioms:\nClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}\nClassicalDedekindReals.sig_forall_dec\n  : forall P : nat -> Prop,\n    (forall n : nat, {P n} + {~ P n}) ->\n    {n : nat | ~ P n} + {forall n : nat, P n}\nFunctionalExtensionality.functional_extensionality_dep\n  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),\n    (forall x : A, f x = g x) -> f = g\n",
+    "DerivedPair.audit": "Axioms:\nClassicalDedekindReals.sig_forall_dec\n  : forall P : nat -> Prop,\n    (forall n : nat, {P n} + {~ P n}) ->\n    {n : nat | ~ P n} + {forall n : nat, P n}\n",
+    "FullAddressProof.audit": "Axioms:\nClassicalDedekindReals.sig_forall_dec\n  : forall P : nat -> Prop,\n    (forall n : nat, {P n} + {~ P n}) ->\n    {n : nat | ~ P n} + {forall n : nat, P n}\n",
+    "PlainSave.audit": "Axioms:\nClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}\nClassicalDedekindReals.sig_forall_dec\n  : forall P : nat -> Prop,\n    (forall n : nat, {P n} + {~ P n}) ->\n    {n : nat | ~ P n} + {forall n : nat, P n}\nFunctionalExtensionality.functional_extensionality_dep\n  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),\n    (forall x : A, f x = g x) -> f = g\n",
+    "ReachedPair.audit": "Axioms:\nClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}\nClassicalDedekindReals.sig_forall_dec\n  : forall P : nat -> Prop,\n    (forall n : nat, {P n} + {~ P n}) ->\n    {n : nat | ~ P n} + {forall n : nat, P n}\nFunctionalExtensionality.functional_extensionality_dep\n  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),\n    (forall x : A, f x = g x) -> f = g\nAxioms:\nClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}\nClassicalDedekindReals.sig_forall_dec\n  : forall P : nat -> Prop,\n    (forall n : nat, {P n} + {~ P n}) ->\n    {n : nat | ~ P n} + {forall n : nat, P n}\nFunctionalExtensionality.functional_extensionality_dep\n  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),\n    (forall x : A, f x = g x) -> f = g\n",
+    "RunningCheck.audit": "Axioms:\nClassicalDedekindReals.sig_forall_dec\n  : forall P : nat -> Prop,\n    (forall n : nat, {P n} + {~ P n}) ->\n    {n : nat | ~ P n} + {forall n : nat, P n}\n",
+    "RunningFields.audit": "Closed under the global context\nAxioms:\nClassicalDedekindReals.sig_forall_dec\n  : \u2200 P : nat \u2192 Prop,\n      (\u2200 n : nat, {P n} + {\u00ac P n}) \u2192 {n : nat | \u00ac P n} + {\u2200 n : nat, P n}\nClosed under the global context\n",
+    "RunningProfile.audit": "Axioms:\nClassicalDedekindReals.sig_forall_dec\n  : \u2200 P : nat \u2192 Prop,\n      (\u2200 n : nat, {P n} + {\u00ac P n}) \u2192 {n : nat | \u00ac P n} + {\u2200 n : nat, P n}\n",
+    "SamplePair.audit": "Axioms:\nClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}\nClassicalDedekindReals.sig_forall_dec\n  : forall P : nat -> Prop,\n    (forall n : nat, {P n} + {~ P n}) ->\n    {n : nat | ~ P n} + {forall n : nat, P n}\nFunctionalExtensionality.functional_extensionality_dep\n  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),\n    (forall x : A, f x = g x) -> f = g\nAxioms:\nClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}\nClassicalDedekindReals.sig_forall_dec\n  : forall P : nat -> Prop,\n    (forall n : nat, {P n} + {~ P n}) ->\n    {n : nat | ~ P n} + {forall n : nat, P n}\nFunctionalExtensionality.functional_extensionality_dep\n  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),\n    (forall x : A, f x = g x) -> f = g\n",
+    "SampleWalks.audit": "Axioms:\nClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}\nClassicalDedekindReals.sig_forall_dec\n  : forall P : nat -> Prop,\n    (forall n : nat, {P n} + {~ P n}) ->\n    {n : nat | ~ P n} + {forall n : nat, P n}\nFunctionalExtensionality.functional_extensionality_dep\n  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),\n    (forall x : A, f x = g x) -> f = g\nAxioms:\nClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}\nClassicalDedekindReals.sig_forall_dec\n  : forall P : nat -> Prop,\n    (forall n : nat, {P n} + {~ P n}) ->\n    {n : nat | ~ P n} + {forall n : nat, P n}\nFunctionalExtensionality.functional_extensionality_dep\n  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),\n    (forall x : A, f x = g x) -> f = g\n",
+    "TagIdentity.audit": "Closed under the global context\nClosed under the global context\n",
+    "TranslateChecked.audit": "Axioms:\nClassicalDedekindReals.sig_forall_dec\n  : forall P : nat -> Prop,\n    (forall n : nat, {P n} + {~ P n}) ->\n    {n : nat | ~ P n} + {forall n : nat, P n}\n"
+  },
+  "bare": "UNKNOWN",
+  "controls": 7,
+  "image": "ubuntu@sha256:78d4744ead1f5b19b04d0df558ab182a5300903900755e515b2ca4d10eb2044d",
+  "inputs": {
+    "CheckedOutput.v": "e3d4b248dbb2712cf3f44a1c6312f86c64845bd2dea6d6180d2a993de0f796fa",
+    "CheckedWitness.v": "b7743f93e81387e9dfda42efac558bd72fdd120028a493db5037cbd4ab40bab5",
+    "CleanCover.v": "18a98b7eb7866e4facd6fecaa6f31811f9a4b83490c6ae6df9d2346b668794aa",
+    "CleanModel.v": "5357035fc181d35cbf1091cd893c36484004a395de34e0ddf30f225b4cde088a",
+    "DecodedPair.v": "5067f3fb115da8ee3c562caf63f81c76153621afa0aef03d91e51381d19c0ce5",
+    "DerivedPair.v": "9cb2a8fcfe6f5d752580c9a4f802de415294d4af380a16579ec98cb1a24a8479",
+    "FullAddressProof.v": "89ee43764873beec9162c20e6ef05b772c868ee650d1c892f97cf9066e4edfc4",
+    "PlainSave.v": "737f10556e1fb38313d23da399d5b20d44856478ba164631a35b0e843a274558",
+    "ReachedPair.v": "7b95849d1a3a7cb678d85d58f11f34c14b4ce57aaf6da1be83e09fddd7b4682c",
+    "RunningCheck.v": "eb8b1d08915fe3999f333842b7e50109a154dd879e2f15fbae7c2ffc2c8945b3",
+    "RunningFields.v": "ffd9730b22bea6b02c171f2770e97e26964a933c3e6a9eb62397dc0655dc693a",
+    "RunningProfile.v": "ab244dbb9e3224ca617709611730229c84605823c382ce581e244d71831db327",
+    "SamplePair.v": "637f7e6703a1e4a043880b4de3c3d168c14cb79f61596025ba3a34ad14a569ab",
+    "SampleWalks.v": "e2703186f6f866172f1457679a0917642f89921b6ef4651aa6c6da05be89e6e7",
+    "TagIdentity.v": "c0dd748e39df1514e24bac8662424447ef80fe768d82106ae139bfc95f058713",
+    "TranslateChecked.v": "3a61138a5b1d2fec9105a568cb3ba92269eadb6ea88dea464547bf6ecb8e79c0",
+    "WrongTranslation.v": "0b8f93e093655559e9ca6d5a2067e0041c5373c270948959f70bb270576df55a"
+  },
+  "open": [
+    [
+      "open",
+      "initial",
+      [
+        "low",
+        "p"
+      ],
+      "cleared"
+    ],
+    [
+      "open",
+      "cleared",
+      [
+        "high",
+        "p"
+      ],
+      "cleared"
+    ]
+  ],
+  "replay_seconds": 882.6494240829925,
+  "scope": "incremental replay, source and audit excerpt, retained dependencies",
+  "seconds": 0.8335067909938516,
+  "sha256": {
+    "DerivedPair.v": "9cb2a8fcfe6f5d752580c9a4f802de415294d4af380a16579ec98cb1a24a8479",
+    "THORN20.shen": "ddc357841491be70ecea12739d96b4156c4573881ae4955616653e83663f9e3a",
+    "check_derivation.py": "9c9aff08a498e7f8eebf24bac14e85a76552e4e0b56cefc818d71c534e6184d9",
+    "derive.py": "ea3bb13b4eee4df0d397a6967e6dd398a143fd1c92181d1fb81c8ef0c1a2b6e1",
+    "derive.shen": "12427e6ed479b7dea528e63ac59157525074d1eb1ea85bc634bad8aa8bbd6b5a",
+    "pair_goal.v.in": "2e83dc23f099076bb791dcdc515212ca20b74712cef7234ef13c329703ebb486",
+    "pair_trace.json": "605125dd93fe7bd326840c4ba0a9cb4b9649df81988bce69f4cbfdb0e4b3b9af",
+    "sequence.shen": "0e9c333f5610ad59a6bb39c1729bf026cbd06ced131dd9a46399c0ff47c6877a",
+    "shen-jit": "7cefe322dd52be290864e0b24bee8ff867b68a847878e160d44f8ac2d67f4508"
+  },
+  "status": "incremental kernel replay"
+}

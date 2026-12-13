@@ -31,7 +31,8 @@
         "I64 operands",
         "overflow",
         "candidate prefix"
-      ]
+      ],
+      "kernel": "incremental replay passed"
     },
     {
       "id": "reached_pair",
@@ -42,7 +43,7 @@
         "overflow",
         "plain_gpr"
       ],
-      "kernel": "pending"
+      "kernel": "incremental replay passed"
     },
     {
       "id": "decoded_sample",
@@ -53,13 +54,13 @@
         "overflow"
       ],
       "scope": "sample layout, candidate prefix, existential instruction run",
-      "kernel": "pending"
+      "kernel": "incremental replay passed"
     },
     {
       "id": "all_sample",
       "source": "TotalSample.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "requires": [
         "I64 overflow",
         "sample layout",
@@ -72,7 +73,7 @@
       "source": "TraceBytes.v",
       "status": "compiled",
       "assumptions": [],
-      "kernel": "pending"
+      "kernel": "incremental replay passed"
     },
     {
       "id": "sample_to_site",
@@ -92,6 +93,14 @@
         "destination is slot",
         "value is message"
       ]
+    },
+    {
+      "id": "sample_site_execution",
+      "source": "SiteExecution.v",
+      "status": "ordered compilation and assumption check passed",
+      "kernel": "pending",
+      "scope": "all overflow pairs, sample layout, ordinary successful RAM policy",
+      "next": "return to reporter with updated bytes"
     },
     {
       "id": "execution",
