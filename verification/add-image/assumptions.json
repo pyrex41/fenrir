@@ -436,6 +436,31 @@
     },
     "OverflowStatus": {
       "select_status_exact": "b5"
+    },
+    "CallerWord": {
+      "load_caller": "b5",
+      "wrapper_return_word": "b1"
+    },
+    "CallerStage": {
+      "serve_caller": "b0"
+    },
+    "CallerRead": {
+      "caller_facts": "b1",
+      "caller_read_walk": "b0",
+      "caller_readable": "b1",
+      "read_caller_slot": "b0"
+    },
+    "CallerFinish": {
+      "finish_caller": "b0"
+    },
+    "CallerBytes": {
+      "load_preserved_range": "b1",
+      "caller_preserved": "b1",
+      "after_output_saved": "b2"
+    },
+    "CallerDecode": {
+      "caller_transfer": "b2",
+      "decode_caller": "b2"
     }
   }
 }

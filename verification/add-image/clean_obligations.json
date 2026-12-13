@@ -274,7 +274,7 @@
       "id": "scan_inputs",
       "source": "ScanInputs.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "derive reads at all source string indices through the terminator in post-delivery RAM under the sample delivery contract",
       "next": "scan_iteration"
     },
@@ -282,7 +282,7 @@
       "id": "scan_stage",
       "source": "ScanStage.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "decode the indexed byte load and select its executable continuation under the alignment and register profile premises",
       "next": "scan_iteration"
     },
@@ -290,7 +290,7 @@
       "id": "scan_decode",
       "source": "ScanDecode.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "word 41 computes the exact indexed address and reaches the image-byte read under the scan invariant and scan_inputs",
       "next": "scan_iteration"
     },
@@ -298,7 +298,7 @@
       "id": "scan_result",
       "source": "ScanResult.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "word 41 has an execution and all legal choices with successful ordinary byte reads yield the same register state",
       "next": "scan_iteration"
     },
@@ -335,10 +335,18 @@
       "next": "overflow_exit"
     },
     {
+      "id": "caller_load",
+      "source": "CallerDecode.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "decoded word 47 reloads any saved link at the sample stack slot under ready_at and successful ordinary RAM. CallerBytes proves reporter preservation.",
+      "next": "overflow_exit"
+    },
+    {
       "id": "overflow_exit",
       "status": "OPEN",
       "requires": [
-        "restore the saved return address and return through words 47 and 48",
+        "derive saved link at entry, compose word 47 with status and both writes, and return through word 48",
         "derive process exit and the complete observable trace"
       ]
     },

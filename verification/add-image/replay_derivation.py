@@ -41,7 +41,8 @@ MODULES = ("DerivedPair", "PlainSave", "TagIdentity", "CheckedOutput",
            "ScanFinish", "ScanRun", "ScanResult",
            "ScanFetch", "ScanFields", "ScanIteration", "ScanLoop", "ScanTrace", "ScanTrim", "ScanLength",
            "ScanComplete",
-           "SiteConsole", "SiteDelivery", "SiteOutput", "OverflowStatus")
+           "SiteConsole", "SiteDelivery", "SiteOutput", "OverflowStatus",
+           "CallerWord", "CallerStage", "CallerRead", "CallerFinish", "CallerBytes", "CallerDecode")
 
 
 def replay(root):

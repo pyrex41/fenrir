@@ -842,3 +842,18 @@ remain separate obligations.
 
 Rocq compiled all four modules. The assumption checks covered 102 modules
 and rejected 408 mutations. Independent replay of these four is pending.
+
+### Where did the wrapper leave its return address?
+
+[CallerBytes](CallerBytes.v) proves a general range lemma for little-endian
+loads. Applying it to the reporter frame shows that all eight saved bytes
+survive the reporter in the sample layout. [CallerWord](CallerWord.v)
+decodes word 47 and identifies word 48 with the existing return instruction.
+[CallerDecode](CallerDecode.v) combines the stack check, read and register
+updates under the ready-state, stack and ordinary RAM premises. The loaded
+link is arbitrary. We must still derive its value from entry, carry it
+through both host replies and follow word 48 to the runtime.
+
+The scan input, stage, decoder and byte result replays passed. Rocq compiled
+the six caller modules. All 108 assumption audits passed and 432 mutations
+were rejected. Independent replay of the caller modules is pending.
