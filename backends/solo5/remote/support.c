@@ -103,6 +103,9 @@ int mailbox_send(struct mailbox *m,struct frw_record *r) {
     return outbox_header(m);
 }
 int mailbox_receive(struct mailbox *m,struct frw_record *r) {
+    /* A reply often triggers another grant immediately. Bound the extra
+     * reads per receive so idle peers return to the normal sleep interval. */
+    unsigned retries=512;
     for(;;){
         struct frw_header h;int e;
         if((e=inbox_header(m,&h))!=1)return e;
@@ -119,7 +122,8 @@ int mailbox_receive(struct mailbox *m,struct frw_record *r) {
         }
         solo5_time_t now=solo5_clock_monotonic();
         if(now>=m->deadline)return -EXIT_LIFETIME;
-        pause_until(now+1000000u);
+        if(retries)retries--;
+        else pause_until(now+1000000u);
     }
 }
 int mailbox_held(const struct mailbox *m,uint32_t seq,uint32_t where) {return m->hold && m->hold==seq && m->where==where;}

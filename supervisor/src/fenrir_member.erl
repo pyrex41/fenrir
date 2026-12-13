@@ -9,6 +9,7 @@
 
 -define(BLOCKS, 64).
 -define(POLL_MS, 1).
+-define(FAST_READS, 128).
 
 start_link(Spec) -> gen_server:start_link(?MODULE, Spec, []).
 
@@ -196,9 +197,9 @@ announced(S, Deadline) ->
             end
     end.
 
-take_record(S, Deadline) -> take_record(S, Deadline, 0).
+take_record(S, Deadline) -> take_record(S, Deadline, 0, ?FAST_READS).
 
-take_record(S0, Deadline, Torn) ->
+take_record(S0, Deadline, Torn, Retries) ->
     S = drain(S0),
     Taken = maps:get(taken, S),
     case outbox_header(S) of
@@ -210,19 +211,20 @@ take_record(S0, Deadline, Torn) ->
                 {ok, Record = #{seq := Seq, incarnation := Inc}} -> {{ok, Record}, S#{taken := Seq}};
                 _ -> {{malformed, outbox_record}, S}
             end;
-        {ok, Count} when Count =:= Taken -> waiting(S, Deadline, 0);
+        {ok, Count} when Count =:= Taken -> waiting(S, Deadline, Retries);
         {ok, _} -> {{malformed, outbox_count}, S};
         wrong -> {{malformed, outbox_header}, S};
         empty -> {{malformed, outbox_header}, S};
         torn when Torn >= 50 -> {{malformed, outbox_header}, S};
-        torn -> timer:sleep(?POLL_MS), take_record(S, Deadline, Torn + 1)
+        torn -> timer:sleep(?POLL_MS), take_record(S, Deadline, Torn + 1, 0)
     end.
 
-waiting(S, Deadline, Torn) ->
+waiting(S, Deadline, Retries) ->
     case {maps:get(port, S), expired(Deadline)} of
         {none, _} -> {{exited, maps:get(exit, S)}, S};
         {_, true} -> {timeout, S};
-        _ -> timer:sleep(?POLL_MS), take_record(S, Deadline, Torn)
+        _ when Retries > 0 -> take_record(S, Deadline, 0, Retries - 1);
+        _ -> timer:sleep(?POLL_MS), take_record(S, Deadline, 0, 0)
     end.
 
 %% ---- the durable store, read from its file ----
