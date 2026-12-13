@@ -23,10 +23,17 @@ def run(dirs):
                 except ValueError:
                     continue
                 raise AssertionError(f"unexpected acceptance in {name}")
+            try:
+                check(name, "Goal False. Admitted.\n" + source, output)
+            except ValueError as err:
+                if str(err) != f"{name}: stale proof source":
+                    raise
+            else:
+                raise AssertionError(f"stale proof accepted in {name}")
             seen.add(name)
     if seen != set(MODULES):
         raise ValueError(f"missing modules: {set(MODULES) - seen}")
-    print(f"{len(seen)} module audits verified, three mutations rejected per module")
+    print(f"{len(seen)} module audits verified, four mutations rejected per module")
 
 
 if __name__ == "__main__":

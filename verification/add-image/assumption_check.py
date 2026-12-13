@@ -1,4 +1,5 @@
 """Check each Rocq Print Assumptions response against its reviewed statement."""
+from hashlib import sha256
 import json
 from pathlib import Path
 import re
@@ -18,4 +19,11 @@ def check(module, source, output):
     for name, block in zip(statements, actual[1:], strict=True):
         if block.strip() != policy["blocks"][expected[name]]:
             raise ValueError(f"{module}.{name}: unexpected assumptions")
+    # A matching list of assumption names cannot identify the theorem body.
+    if module == "DerivedPair":
+        expected_digest = json.loads((HERE / "pair_evidence.json").read_text())["sha256"]["DerivedPair.v"]
+    else:
+        expected_digest = sha256((HERE / (module + ".v")).read_bytes()).hexdigest()
+    if sha256(source.encode()).hexdigest() != expected_digest:
+        raise ValueError(f"{module}: stale proof source")
     return output
