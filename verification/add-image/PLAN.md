@@ -506,8 +506,37 @@ upgrades. The gate supplements kernel replay.
 |---|---|---|
 | Sixteen modules through DecodedPair | [Incremental replay](decoded_replay.json) passed in 882.65 seconds | Clean rebuild |
 | TotalEffects through TotalSample and TraceBytes | Incremental kernel replay passed | Launch justification |
-| sample_site_execution | Ordered compilation passed, existing three dependencies | Kernel replay, helper return and reload |
-| Assumption gate | 28 module audits accepted, 84 mutations and original suspect trial rejected | Maintain reviewed policy for additions |
+| sample_site_execution | Five-module incremental kernel replay passed before operation generalization | Recheck shared translation dependencies |
+| Assumption gate | Proof source identity, declaration list and assumption blocks checked | Maintain reviewed policy for additions |
 
 After running replay_derivation.py, exercise the controls from the root
 with `python3 -B verification/add-image/test_assumptions.py build/add-image/build/final/reporter_frame_replay`.
+
+## The sandwich comes back
+
+The [ownership experiment](../ownership/README.md) reused the Boolean
+cover search on a second problem. Five closed results passed kernel replay
+for the finite join and a two-location move. The emitter correspondence
+remains open.
+
+For checked addition, the shared operation parameter in
+[FullAddressProof](FullAddressProof.v) allows the same translation proof
+to serve a save and a reload. [ReadWord](ReadWord.v) checks both sample
+addresses. [ReloadPair](ReloadPair.v) composes the reads using the state
+left by the first and restores three registers in order.
+[DecodedReload](DecodedReload.v) instantiates both reads using exactly the
+bytes left by the location store. [ReporterReturn](ReporterReturn.v)
+establishes the existing exit_state postcondition for every related final
+fragment and proves the fragment has a result. This is the return to the
+caller inside the image. The process has yet to print or exit.
+
+| Evidence | Checked scope | Remaining work |
+|---|---|---|
+| HelperReturn, HelperBytes, ReadStep, PlainLoad | Incremental kernel replays passed before generalizing operation parameters | Replay changed dependencies |
+| ReadWord through ReporterReturn | Rocq compilation and assumption audit | Independent kernel replay |
+| 38 module audits | Four mutations per module including stale source | Replay all dependencies from retained inputs |
+
+Next connect the message pointer and stored location to the diagnostic
+writer. Account for each fetch and cycle transition at the boundaries
+between fragments. Derive successful replies from launch and the loaded
+memory. Preserve the counterexample for unrestricted layouts.

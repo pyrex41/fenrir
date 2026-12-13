@@ -146,6 +146,11 @@
     },
     "DecodedReload": {
       "decoded_reload": "b2"
+    },
+    "ReporterReturn": {
+      "final_return": "b2",
+      "message_after_helper": "b2",
+      "sample_report": "b2"
     }
   }
 }

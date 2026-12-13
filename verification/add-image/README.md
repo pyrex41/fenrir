@@ -661,20 +661,27 @@ either address top. Both files have development compilation evidence.
 Connecting these checks to the address after tag processing and replaying
 them independently remain open.
 
+### Reporter proof update
+
+The [living plan](PLAN.md) and [obligation register](clean_obligations.json)
+track the later proofs beyond the historical checkpoints above.
+[DecodedReload](DecodedReload.v) connects the two saves, the location
+store, the helper return and the two reads for the sample layout.
+The proof starts at a constructed call state. Each read gets its value
+from the memory left by the writes. Every permitted successful reply
+must produce the same register result. The proof does not establish
+that the host provides those replies or that the guest reaches this state.
+
 ### Next gates
 
 1. Prove the guest reaches the constructed call state. Refine the input
    loop and the prologue. Include instruction fetch, interrupts, the
    intervening effects of `__InstructionExecute` and `__CycleEnd`. Show
    the cycle reset reaches decode and the choice provider meets its contract.
-2. Carry the guard update into address construction.
-   Account for tag processing, address size, alignment, permissions and
-   remaining model checks. Establish admissible translations for both
-   spill words. Prove register preservation where required or thread the
-   updated state through the continuations. Derive actual replies from
-   one loaded memory and carry the post-state into the next instruction.
-   Extend the result to STR, LDP, the return and all wrapper accesses.
-   Preserve the frame condition outside the authorized writes.
+2. Justify the ordinary RAM policy for the reachable launch state.
+   Bind every decoded fragment to the intervening fetch and cycle steps,
+   preserve the frame condition and extend the proof to wrapper accesses.
+   The sample layout and the successful reply policy remain explicit.
 3. Refine startup, console and exit against executable steps. Connect the
    SPT loader, stack, command line and full-write assumptions to a reachable
    state. Stop at a stated host boundary with a checked termination rule.

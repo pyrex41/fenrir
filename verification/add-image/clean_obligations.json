@@ -140,7 +140,15 @@
       "status": "compiled",
       "kernel": "pending",
       "scope": "sample layout, all overflowing signed pairs under successful RAM policy through decoded reload",
-      "next": "reporter return and diagnostic output"
+      "next": "sample_report"
+    },
+    {
+      "id": "sample_report",
+      "source": "ReporterReturn.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "all overflowing I64 pairs at constructed call, sample layout and successful RAM replies, through reporter return",
+      "next": "connect returned state and location bytes to executable diagnostic output"
     },
     {
       "id": "execution",
