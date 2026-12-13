@@ -1,0 +1,3 @@
+(effect Inputs durable (fetch Unit --> I64))
+(define main {(Tuple I64 I64) --> I64}
+  a b -> (+ a b))
