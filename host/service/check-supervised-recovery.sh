@@ -6,7 +6,7 @@ cd "$root"
 worker=${1:-fenrir}
 workload=${2:-recovery}
 case "$workload" in recovery|timeout-after-commit|rollback|backlog|wide-backlog|fresh-commits|paced-commits) ;; *) exit 2 ;; esac
-case "$worker" in fenrir|fenrir-native-spt|c-native-spt|erlang|elixir|rust|nim) ;; *) exit 2 ;; esac
+case "$worker" in fenrir|fenrir-fast-spt|fenrir-native-spt|c-native-spt|erlang|elixir|rust|nim) ;; *) exit 2 ;; esac
 mkdir -p build/host/service
 out=$(mktemp -d build/host/service/supervised-XXXXXXXX)
 echo "Recovery evidence: $root/$out" >&2
@@ -18,10 +18,12 @@ if [ "$worker" = elixir ]; then
 fi
 sh frontend/fenrir.sh emit examples/service/accepted-job.fen "$out/accepted-job.json"
 cmp "$out/accepted-job.json" host/service/artifacts/accepted-job.json
-if [ "$worker" = fenrir-native-spt ] || [ "$worker" = c-native-spt ]; then
+if [ "$worker" = fenrir-native-spt ] || [ "$worker" = c-native-spt ] || [ "$worker" = fenrir-fast-spt ]; then
     handler=fenrir
     if [ "$worker" = c-native-spt ]; then handler=c; fi
-    sh benchmarks/durable/native/build-spt.sh "$out/native.spt" "$handler"
+    format=json
+    if [ "$worker" = fenrir-fast-spt ]; then format=binary; fi
+    sh benchmarks/durable/native/build-spt.sh "$out/native.spt" "$handler" "$format"
     shasum -a 256 "$out/native.spt" "$out/accepted-job.json" > "$out/native.sha256"
 fi
 if [ -n "${FENRIR_RECOVERY_IMAGE:-}" ]; then
@@ -64,7 +66,7 @@ docker run --rm --platform linux/arm64 --network none "$@" --user "$(id -u):$(id
         export ERL_LIBS="$OUT/elixir/lib"
         "$OUT/elixir/bin/elixirc" --warnings-as-errors -pa "$OUT/ebin" -o "$OUT/ebin" benchmarks/durable/elixir_reference.ex
     fi
-    if [ "$WORKER" = fenrir-native-spt ] || [ "$WORKER" = c-native-spt ]; then
+    if [ "$WORKER" = fenrir-native-spt ] || [ "$WORKER" = c-native-spt ] || [ "$WORKER" = fenrir-fast-spt ]; then
         export FENRIR_NATIVE_SERVICE_IMAGE="$OUT/native.spt"
         export FENRIR_REFERENCE_PORT=/src/benchmarks/durable/native/launch-spt.sh
     fi

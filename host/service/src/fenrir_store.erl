@@ -301,7 +301,10 @@ hit(Point, S) ->
 %% Statement helper: any port death or error ends the attempt with a classified outcome.
 -define(Q(Sql, Params, Phase), q(Port, Sql, Params, Phase)).
 q(Port, Sql, Params, Phase) ->
-    case fenrir_sqlite:exec(Port, Sql, Params) of
+    statement_result(fenrir_sqlite:exec(Port, Sql, Params), Phase).
+
+statement_result(Result, Phase) ->
+    case Result of
         {rows, Rows} -> Rows;
         {sqlite_error, busy, _, _} -> throw({busy, Phase});
         {sqlite_error, locked, _, _} -> throw({busy, Phase});
@@ -799,6 +802,14 @@ apply_writes(equivalent_control, T, N, Writes, S) ->
     [one_write(equivalent_control, T, N, W, S) || W <- lists:reverse(Writes)],
     hit(s2_mid_writes, S),
     {Allocated, Receipt};
+apply_writes(normal, T, N, [stage_job, {put_report, D, Payload}, {record_key, K, Digest}],
+             S = #{port := Port, a4 := false}) ->
+    none = one_write(normal, T, N, stage_job, S),
+    hit(s2_mid_writes, S),
+    case fenrir_sqlite:submit_writes(Port, T, N, {D, Payload}, {K, Digest}) of
+        ok -> {true, receipt(T, K, Digest, N, N)};
+        Error -> statement_result(Error, submit_writes)
+    end;
 apply_writes(Mutant, T, N, Writes, S) ->
     Port = maps:get(port, S),
     {Allocated, Receipt, _} =

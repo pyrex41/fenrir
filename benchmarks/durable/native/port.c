@@ -29,6 +29,39 @@ static void put(uint8_t c) {
     if (used == sizeof output) failed = 1;
     else output[used++] = c;
 }
+#ifdef FENRIR_BINARY_VALUES
+static void label(const char *s) {
+    unsigned n = 0;
+    while (s[n]) ++n;
+    if (!n || n > 64) { failed = 1; return; }
+    put(n);
+    for (unsigned i = 0; i < n; ++i) put(s[i]);
+}
+static void encode(const fen_object *obj, unsigned depth) {
+    if (!obj || depth > 32 || obj->tag >= sizeof descriptions / sizeof descriptions[0]) { failed = 1; return; }
+    const struct description *d = &descriptions[obj->tag];
+    if (!d->name) { failed = 1; return; }
+    put('d'); label(d->type); label(d->name); put(d->size);
+    for (unsigned i = 0; i < d->size && !failed; ++i) {
+        uintptr_t field = obj->fields[i];
+        switch (d->fields[i]) {
+        case FIELD_INT:
+            put('i');
+            for (unsigned j = 8; j; --j) put(field >> (8*(j-1)));
+            break;
+        case FIELD_BOOL: put(field ? 't' : 'f'); break;
+        case FIELD_BYTES: {
+            const fen_object *b = (const fen_object *)field;
+            if (b->fields[0] > 255) { failed = 1; return; }
+            put('b'); put(b->fields[0]);
+            for (size_t j = 0; j < b->fields[0]; ++j) put(fen_bytes_index(b, j));
+            break;
+        }
+        default: encode((const fen_object *)field, depth+1);
+        }
+    }
+}
+#else
 static void text(const char *s) { while (*s) put((uint8_t)*s++); }
 static void integer(uintptr_t n) {
     uint8_t digits[20];
@@ -64,8 +97,12 @@ static void encode(const fen_object *obj, unsigned depth) {
     }
     put(']');
 }
+#endif
 static int send_value(const fen_object *obj) {
     used = 2;
+#ifdef FENRIR_BINARY_VALUES
+    put('F'); put('V'); put('1');
+#endif
     encode(obj, 0);
     output[0] = (used - 2) >> 8;
     output[1] = (uint8_t)(used - 2);

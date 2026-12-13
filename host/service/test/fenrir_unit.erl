@@ -286,6 +286,39 @@ store(C) ->
          {stage_job_of_does_not_allocate, [{0, tx(0, always(), [w(<<"StageJobOf">>, [i(3)])])}, {0, sub(0, 0, 0)}], committed(receipt(0, 0, 0, 0, 0))},
          {malformed_tx_aborted, [{0, d(<<"Tx">>, <<"Tx">>, [])}], {aborted, malformed_tx}}],
     [t(store_fixture_teardown, fun() -> store_fixture_teardown(C) end),
+     t(group_write_failure, fun() ->
+         with_store(C, "group-failure", normal, fun(_) ->
+             {reply, _} = commit(0, sub(0, 1, 1)),
+             Before = fenrir_store:snapshot(),
+             Duplicate = tx(0, always(), [w(<<"StageJob">>, []),
+                 w(<<"PutReport">>, [i(0), {bytes, <<0>>}]), w(<<"RecordKey">>, [i(1), i(0)])]),
+             {aborted, {sql_error, submit_writes, constraint, _, _}} = commit(0, Duplicate),
+             Before = fenrir_store:snapshot(),
+             commit(0, sub(0, 2, 0)) =:= committed(receipt(0, 2, 0, 1, 1))
+         end)
+     end),
+     t(queued_batches, fun() ->
+         with_store(C, "queued-batches", normal, fun(_) ->
+             {ok, P} = fenrir_batch:start_link(),
+             try
+                 ok = sys:suspend(P),
+                 {_, Syncs} = fenrir_store:io_counters(),
+                 Calls = [{T,K,gen_server:send_request(P, {{tenant,T},sub(T,K,1)})}
+                          || {T,K} <- [{0,J} || J <- lists:seq(0,10)] ++ [{1,0},{1,1}]],
+                 ok = sys:resume(P),
+                 [begin
+                      Expected = committed(receipt(T,K,1,K,K)),
+                      {reply, Expected} = gen_server:wait_response(Id, 5000)
+                  end || {T,K,Id} <- Calls],
+                 {_, After} = fenrir_store:io_counters(),
+                 13 = length(fenrir_store:pending_jobs()),
+                 After - Syncs < 13
+             after
+                 catch sys:resume(P),
+                 gen_server:stop(P)
+             end
+         end)
+     end),
      t(atomic_batch, fun() ->
          with_store(C, "batch", normal, fun(Db) ->
              Batch = fun(Txs) -> fenrir_store:commit_batch({tenant, 0}, Txs) end,

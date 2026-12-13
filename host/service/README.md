@@ -22,6 +22,44 @@ group. An `indeterminate` outcome requires reconciliation before retrying;
 only replay operations whose guards make that safe. A4 and mutant stores
 reject this API.
 
+### Optional fast paths
+
+`sh host/service/check-supervised-recovery.sh fenrir-fast-spt` builds and
+checks the persistent two-tenant A3 worker. `rollback` and `wide-backlog`
+are additional scenarios. For the concurrent smoke test, use the printed
+evidence directory relative to the repository root as `OUT`:
+
+```sh
+docker run --rm --network none -v "$PWD:/src:ro" -w /tmp \
+  "$(cat "$OUT/container.id")" escript /src/host/service/test/fast-paths.escript "/src/$OUT"
+```
+
+For `fenrir_service_sup:start_link/1`, retain the accepted-job v1 `image`
+descriptor and supply `native => #{image => Guest, tender => Tender,
+image_sha256 => GuestDigest, tender_sha256 => TenderDigest, batch => true}`.
+Use absolute, host-controlled immutable paths and trusted 32-byte SHA-256
+digests for the native build and tender. The host checks both on worker
+start and restart. The descriptor verifies the source artifact; the operator
+is responsible for associating the native binary with that artifact. Build
+it with `sh benchmarks/durable/native/build-spt.sh FILE fenrir binary`.
+The persistent worker uses the bounded packet protocol instead of interpreter
+step records. This option requires normal A3, two tenants and 1–64 workers.
+
+`batch` defaults to false. With multiple workers, enabling it groups up to
+ten consecutive same-tenant calls already queued for the batcher, without
+a timer. They share one commit and one failure outcome. A missing group
+acknowledgment is indeterminate. Single calls still use `commit/2`.
+In normal A3 the standard submission groups the three SQL statements
+after the mid-write fault point in one port exchange. The store retains
+control of the guard, rollback and COMMIT.
+
+For A4, `reuse_launch => true` inside the `a4` map stages the admitted
+handler once per worker in the trusted launch directory. Workers keep
+using that generation until restart, even if the source paths change.
+The durable phase checks still run per request. A monitor removes staged
+files on worker exit; node loss can leave files for operator cleanup.
+Migration sessions and the default per-request staging remain separate.
+
 **A3 development evidence only.** Host-only checks run without a guest; the
 Solo5 campaign requires Linux and the pinned or explicit tools. See
 [INTEGRATION.md](INTEGRATION.md) for integration and provenance. The intended campaign's

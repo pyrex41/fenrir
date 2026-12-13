@@ -7,6 +7,11 @@ case ${2:-fenrir} in
     *) exit 2 ;;
 esac
 . "$root/benchmarks/durable/native/memory.sh"
+case ${3:-json} in
+    json) ;;
+    binary) mem_flag="$mem_flag -DFENRIR_BINARY_VALUES" ;;
+    *) exit 2 ;;
+esac
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 (cd "$root" && sh frontend/fenrir.sh emit examples/service/accepted-job.fen "$work/handler.json")
