@@ -10,6 +10,8 @@ The [original kernel campaign](verification/extensions/kernels/README.md) failed
 
 ## Next proof milestone
 
+Track the [checked-add application proofs and remaining obligations](verification/add-image/README.md). The complete source-to-image theorem remains open.
+
 Prove one complete checked-I64-add program from its exact Fenrir source to the loaded Solo5 ARM64 image. For every signed operand pair under an explicit launch contract, execution must terminate with the mathematical sum when representable or report overflow at the source location otherwise. Exclude unexpected faults, writes and effects. Demonstrate a valid launch state and retain rejected variants.
 
 1. Close the [capture and translation gap](verification/decimal/README.md#remaining-trust-and-proof-obligations) between the source artifact, executable Shen and Búri's checked terms. Bind the result to the program being compiled.
