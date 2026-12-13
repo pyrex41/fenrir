@@ -16,7 +16,8 @@ from toolchain import container, IMAGE
 
 MODULES = ("DerivedPair", "PlainSave", "TagIdentity", "CheckedOutput",
            "FullAddressProof", "SampleWalks", "TranslateChecked", "CheckedWitness", "SamplePair",
-           "CleanCover", "CleanModel")
+           "CleanCover", "CleanModel", "RunningFields", "RunningCheck", "RunningProfile",
+           "ReachedPair", "DecodedPair")
 
 
 def replay(root):

@@ -3,12 +3,90 @@
   "goal": "checked addition source to observation",
   "status": "OPEN",
   "obligations": [
-    {"id":"cover_exact","source":"CleanCover.v","status":"compiled","assumptions":[]},
-    {"id":"profile_pair","source":"CleanModel.v","status":"conditional","requires":["clean_profile","plain_gpr","overflow","sample_layout"]},
-    {"id":"clean_profile","status":"OPEN","requires":["read judgments for both Boolean computations","cover for every permitted result"]},
-    {"id":"execution","status":"OPEN","requires":["inhabited launch","all permitted paths","exact observations"]},
-    {"id":"checker","status":"OPEN","requires":["live correspondence","primitive semantics","checker refinement"]},
-    {"id":"transfer","status":"OPEN","requires":["ownership proof","duplication control"]},
-    {"id":"learning","status":"OPEN","requires":["held-out improvement","incremental invalidation","cache baseline"]}
+    {
+      "id": "cover_exact",
+      "source": "CleanCover.v",
+      "status": "compiled",
+      "assumptions": []
+    },
+    {
+      "id": "profile_pair",
+      "source": "CleanModel.v",
+      "status": "conditional",
+      "requires": [
+        "clean_profile",
+        "plain_gpr",
+        "overflow",
+        "sample_layout"
+      ]
+    },
+    {
+      "id": "clean_profile",
+      "source": "ReachedPair.v",
+      "status": "compiled for candidate overflow prefix",
+      "requires": [
+        "valid layout",
+        "I64 operands",
+        "overflow",
+        "candidate prefix"
+      ]
+    },
+    {
+      "id": "reached_pair",
+      "source": "ReachedPair.v",
+      "status": "compiled",
+      "requires": [
+        "sample layout",
+        "overflow",
+        "plain_gpr"
+      ],
+      "kernel": "pending"
+    },
+    {
+      "id": "decoded_sample",
+      "source": "DecodedPair.v",
+      "status": "compiled",
+      "requires": [
+        "I64 operands",
+        "overflow"
+      ],
+      "scope": "sample layout, candidate prefix, existential instruction run",
+      "kernel": "pending"
+    },
+    {
+      "id": "execution",
+      "status": "OPEN",
+      "requires": [
+        "inhabited launch",
+        "all permitted paths",
+        "exact observations"
+      ]
+    },
+    {
+      "id": "checker",
+      "status": "OPEN",
+      "requires": [
+        "live correspondence",
+        "primitive semantics",
+        "checker refinement"
+      ]
+    },
+    {
+      "id": "transfer",
+      "status": "OPEN",
+      "requires": [
+        "ownership proof",
+        "duplication control"
+      ]
+    },
+    {
+      "id": "learning",
+      "status": "OPEN",
+      "requires": [
+        "held-out improvement",
+        "incremental invalidation",
+        "cache baseline"
+      ]
+    }
   ]
 }

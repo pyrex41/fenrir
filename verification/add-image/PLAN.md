@@ -410,3 +410,21 @@ It uses sig_forall_dec. This removes a need to predict that input.
 |---|---|---|
 | Initialized fields to clean_profile | Compiled | Prove field preservation along overflow_prefix |
 | Running launch | OPEN | Establish that the loader reaches the constructed state |
+
+### One decoded save from the candidate prefix
+
+[ReachedPair](ReachedPair.v) preserves the initialized fields across the
+overflow prefix and uses the discovered cover. [DecodedPair](DecodedPair.v)
+uses decoded_plain and stage_run to derive execution of the fetched save
+instruction. Neither clean_checks nor descriptor selection is a hypothesis
+of decoded_sample. The proof quantifies over both signed operands and
+initial RAM, assumes overflow and fixes sample_layout and identity mapping.
+It gives a successful run from reset and a separate linked_steps property
+for each plain descriptor. These statements do not establish a unique trace
+or unconditional execution from the loader.
+
+| Obligation | Evidence | Next gate |
+|---|---|---|
+| reached_profile, reached_pair, decoded_sample | Compiled with sig_not_dec, sig_forall_dec and dependent functional extensionality | Combined incremental replay pending in clean_pair_replay |
+| Every permitted reporter execution | OPEN | Relate the same chosen writes to every allowed reply and the reporter continuation |
+| Launch and final result | OPEN | Link source, initialization and both exits |
