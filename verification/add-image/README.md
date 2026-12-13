@@ -12,11 +12,14 @@ illustrative. The input is two signed words. Neither raccoon is an axiom.
 
 **The full source-to-image theorem is open.** Rocq checks the executable
 Búri semantics of the captured Shen driver, a local process model, and
-selected instruction fragments of the linked Solo5 binary. The [joint theorem](SailPair.v) starts the
-instruction proof at a constructed call state. It covers the in-range return
+selected instruction fragments of the linked Solo5 binary. The
+[call theorem](SailPair.v) starts the instruction proof at a constructed
+call state. It covers the in-range return
 and reaches the first spill on overflow. The rest of the overflow path uses
-[three explicit memory summaries](SailReporter.v). See the
-[remaining obligations](#next-gates).
+[three explicit memory summaries](SailReporter.v). We can now check
+[what each instruction asks memory to do](#what-does-the-reporter-ask-for)
+from those states. The [joint result](SailSourceRequests.v) connects the
+three requests to the same source observation. See the [remaining obligations](#next-gates).
 
 ## Plan and evidence matrix
 
@@ -29,8 +32,9 @@ and reaches the first spill on overflow. The rest of the overflow path uses
 | Architecture | Check instruction effects against Búri's pinned Armv9.4 Sail model and audit dependencies | [Decoder equations and selected effect proofs](architecture.json). [Initial ELF reads](cycle.json), [normal return](normal.json) and [overflow up to STP](paths.json). [Transfer equations and byte layout](transfer.json) checked. Full cycles and memory remain open |
 | Overflow reporter | Recover caller state and update exactly the location cell and spill bytes | [Register fragments with three memory summaries](reporter.json). Replacement of the summaries by architectural effects is open |
 | Access preparation | Prove the model selects the intended stack, endian and alignment behavior | [Idle sampling and five access prefixes](access.json). Single-access completion remains open |
+| Reporter instructions | Connect the three decoded instructions to their first single-word operations | [Three separate prefixes](transfer_requests.json) for every overflowing pair. The first spill still needs to finish before the helper runs |
 | Loaded application | Bind ELF segments, launch, input, runtime, console writes and exit to the observation relation, prove progress and exhibit a valid launch | [ELF layout](Loaded.v), [application summaries](Application.v) and [quiet exit](Process.v) checked locally. Architectural execution and host acceptance remain open |
-| Replay | Rebuild independently and reject changed source, projection, opcode, target and location | [Call](call.json), [application](application.json), [source](program.json) and [joint result](joined.json) checked for this program. Full source-to-image replay remains open |
+| Replay | Rebuild independently and reject changed source, projection, opcode, target and location | [Call](call.json), [application](application.json), [source](program.json), [joint result](joined.json) and [reporter controls](request_controls.json) checked for this program. Full source-to-image replay remains open |
 
 The standalone CLI accepts a single I64. Two independent operands require a
 different input contract. Use the existing TC1-D1 tuple request interface with
@@ -174,7 +178,9 @@ python3 -B verification/add-image/controls.py "$out"
 
 The controls alter temporary copies of a receipt, a proof input and two
 assumption logs. One log loses a statement. The other gains an axiom. Each
-modified copy must be rejected for the intended reason.
+modified copy must be rejected for the intended reason. Four additional
+tests reject an unchanged control statement, an unrelated proof line,
+a different diagnostic and a substituted log from the same proof line.
 
 ### The quiet SPT path
 
@@ -421,14 +427,74 @@ specializes these facts to all five addresses in the specified states.
 Each access is considered individually. The second access still needs
 the first to finish and preserve its premises.
 
-[The joint result](SailInputs.v) keeps the earlier byte-summary theorem
+[The access theorem](SailInputs.v) keeps the earlier byte-summary theorem
 on its original state. On the state with sampling idle it proves operand
-placement, both branch outcomes, the in-range return, and the above
-conditions at the reporter. Both states are tied to the same source,
+placement, both branch outcomes, the in-range return, and the
+conditions above at the reporter. Both states are tied to the same source,
 operands and captured Búri observation. [The access receipt](access.json)
 records the exact assumption list for each statement. This leaves the
 single-access memory implementation, the intervening effects and real
 launch reachability open.
+
+### What does the reporter ask for?
+
+Waffles has a receipt for the doughnuts. We still need to check that the
+bakery actually delivered them.
+
+[SailSourceRequests.v](SailSourceRequests.v) checks two statements.
+
+- `local_launch` exhibits a layout and a host that accepts full writes for
+  each signed pair. It proves the constructed call is ready and supplies
+  the requests whenever the mathematical sum is out of range.
+- `source_and_requests` works for **every** valid layout and full-write
+  host with the inherited Búri stack-limit premise. It relates the
+  captured driver execution, the byte-summary call, the constructed call
+  with sampling idle and the local application result. The overflow
+  branch includes the exact site, the location cell and all three
+  instruction prefixes for that same layout and pair.
+
+For each valid input layout and overflowing signed pair,
+[`reporter_requests`](SailThree.v) exhibits a path from the constructed
+call with profiling idle to the first spill. For **every** result of that
+path, Rocq checks the three instruction words against the initial loaded
+image and follows each decoded Sail computation from its specified
+register state. Each decode starts after the explicit `SEE` reset.
+
+| Instruction | First 8-byte operation | Work still in the computation |
+|---|---|---|
+| STP | Store X1, the overflow marker 1, at the address 16 bytes below SP | Store X30, the caller return address, at the next word and update SP |
+| STR | Store X0, the pointer to `pair.fen:3:10`, at the location slot | Finish the write and check profiling |
+| LDP | Request the first word at the saved stack pointer | Read the next word, restore X1 and X30 and update SP |
+
+[The descriptor proof](SailDescriptor.v) checks the access class, EL0,
+direction, tag checking, temporal and transactional flags for all legal
+choices. [SailLabels.v](SailLabels.v) discharges the relevant feature
+and register premises on the constructed state. [SailGpr.v](SailGpr.v)
+applies the result to all five word accesses individually.
+
+[The prefix judgment](SailStage.v) records the ordered register writes,
+requires an inhabited domain for every choice and follows all permitted
+replies. From decode to the first single-word operation the only register
+written is `SEE`. The proofs retain the exact remaining computations
+for the [location store](SailIssue.v) and [both stack instructions](SailFirst.v).
+[The store](SailStore.v) and [stack decoders](SailStackRequests.v)
+use the original instruction equations. The [receipt](transfer_requests.json)
+records dependencies per theorem, including the model's classical choices
+and functional extensionality where used.
+
+These are three separate prefixes. The helper state assumes a successful
+spill. The reload state also assumes a successful location write. The
+second word of a pair still depends on what the first access does.
+`stage_permitted` composes register-only effects. It cannot authorize a
+memory event. `stage_progress` needs a successful continuation and
+`sexec` alone does not constrain the bytes returned by memory.
+
+[Five controls](request_controls.json) change the pointer by one byte,
+claim X1 holds the source pointer, change the descriptor to a load,
+substitute 2 for the overflow marker, and claim sampling starts idle.
+[The checker](request_controls.py) reconstructs each changed statement,
+requires the type error at the intended proof line and rejects unrelated
+failures. A timeout leaves that control open.
 
 ### Next gates
 
@@ -436,8 +502,11 @@ launch reachability open.
    loop and the prologue. Include instruction fetch, interrupts, the
    intervening effects of `__InstructionExecute` and `__CycleEnd`. Show
    the cycle reset reaches decode and the choice provider meets its contract.
-2. Interpret the real memory tree with page permissions, byte values,
-   frames, alignment and faults. Cover STP/LDP, the reporter store, return
+2. Start with the first STP word in [`save_rest`](SailFirst.v). Follow
+   `AArch64_MemSingle_set__1` through the alignment and tag checks. Show
+   that address translation and permissions allow the intended write,
+   that the access completes without a fault, and that the resulting state
+   satisfies the next word’s premises. Cover STP/LDP, the reporter store, return
    target and all wrapper loads and stores. Prove unchanged memory outside
    the allowed footprint.
 3. Refine startup, console and exit against executable steps. Connect the

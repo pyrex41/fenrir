@@ -19,6 +19,8 @@ STAGES = {
     "reporter": ("reporter",),
     "negative": ("negative",),
     "access": ("access",),
+    "transfer_requests": ("transfer_requests",),
+    "request_controls": ("request_controls",),
 }
 
 
@@ -74,7 +76,7 @@ def stage(d, name):
                 check(HERE/path, digest)
             else:
                 if name in ("joined", "branch", "architecture", "cycle", "normal",
-                            "paths", "transfer", "reporter", "access"):
+                            "paths", "transfer", "reporter", "access", "transfer_requests"):
                     path += ".v"
                 check(d/path, digest)
                 # Some files (e.g. the packed executable) are generated.
@@ -82,8 +84,12 @@ def stage(d, name):
                     check(HERE/path, digest)
                 if name == "sail" and path.endswith(".sh"):
                     check(HERE/"sail"/path, digest)
-    if name == "negative":
-        from negative import check_failure
+    if name in ("negative", "request_controls"):
+        if name == "negative":
+            from negative import check_failure
+        else:
+            from request_controls import CASES, check_failure
+            require(data["controls"].keys() == CASES.keys(), "incomplete request controls")
         for tag, record in data["controls"].items():
             require(check_failure(d, tag) == record, "changed negative control "+tag)
     for module, expected in data.get("assumptions", {}).items():

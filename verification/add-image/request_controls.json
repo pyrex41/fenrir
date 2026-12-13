@@ -1,0 +1,48 @@
+{
+  "controls": {
+    "direction": {
+      "expected": "\"descriptor_ok MemOp_LOAD d\".",
+      "input": "0c2c418f10e6417e72679e67841e939fe9775c6d58f3bc9e726be93c533c36f7",
+      "kind": "while it is expected to have type",
+      "line": 49,
+      "proof": "serve"
+    },
+    "marker": {
+      "expected": "(HexString.Raw.to_N \"0000000000000002\" 0)\".",
+      "input": "bfac14378ca31313886d76ba6a1b9da6ed5ff24da61249f750aff6417edcbc56",
+      "kind": "while it is expected to have type",
+      "line": 51,
+      "proof": "reporter_requests"
+    },
+    "pointer": {
+      "expected": "\"uint (register_lookup R0 (target rs)) = message + 1\".",
+      "input": "0fd8a2b47d2207cdc9d13acba6a38da78e602fc2f849abfebcccae08c70a9d46",
+      "kind": "while it is expected to have type",
+      "line": 60,
+      "proof": "issue_from_spill"
+    },
+    "sample": {
+      "expected": "\"false\" with \"true\".",
+      "input": "f8e104ea6ec0c58f726947079308da3ba9cf44e9c274fff51076816fc6b29285",
+      "kind": "Unable to unify",
+      "line": 15,
+      "proof": "initial_sample"
+    },
+    "value": {
+      "expected": "\"uint (register_lookup R1 (target rs)) = message\".",
+      "input": "d3024697e16f610d47edfc6ed062347c0d122e736ea26bd023c43f5db9f90bc3",
+      "kind": "while it is expected to have type",
+      "line": 60,
+      "proof": "issue_from_spill"
+    }
+  },
+  "format": "fenrir-request-controls/1",
+  "prior": {
+    "access": "70c0f5ed9eb3934573acba74e8cb4b5776dfd2cc03eac7cdd16c4345badc5f94",
+    "transfer_requests": "f2c638cfbf3538626ba8c1831bbc747b2a6d112577ad8277f8add8c69bfc2e29"
+  },
+  "tools": {
+    "request_controls.py": "286463d9c07fdb31c86818d32f66758c2a1d569185030f9608ad42714ad9a003",
+    "sail/join.sh": "a4e0bc2e467ad4f3d5121c58b5160c112ee6b0754b50850156fb4a0aba604e78"
+  }
+}
