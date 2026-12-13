@@ -114,6 +114,22 @@ The core is monomorphic and shares declarations through textual includes. The st
 
 [Replay the evidence](verification/extensions/README.md#combined-replay) from the checkout. The [cancellation campaign](verification/extensions/README.md#durable-cancellation) also checks what happens when a caller stops waiting after a durable commit. It leaves the accepted job intact.
 
+## Other development checks
+
+- [Frame ownership](backends/arm64/ownership.shen) checks reference-counted
+  register and frame slots during emission. The check covers location use
+  and cleanup on normal exits. Heap aliasing and unwind cleanup still need
+  separate evidence.
+- [Scalar equivalence](verification/smt/README.md) compares emitted ARM64
+  assembly with a Python interpretation of the artifact using Z3. The
+  [Linux ARM64 benchmark](tools/aarch64/BENCHMARK.md) exercises the
+  restricted call compiler.
+- [Remote effects](verification/tc1/README.md) covers same-key replay
+  and signature mismatch refusal. Losing the entire supervisor VM can
+  make a committed request appear undelivered. A peer can also change
+  behavior without changing its signature. Both cases have reproducible
+  counterexamples.
+
 ## Release status
 
 The [installed rehearsal](verification/extensions/refresh/README.md#installed-cli-and-applications) ran all four applications on both targets with the JavaScript emitters removed.
