@@ -173,3 +173,25 @@ returning the original register state. Establish that equality after
 the guard write or thread the changed registers through the next step.
 A universal execution theorem also needs to constrain every external
 reply and exclude divergent paths.
+
+### The first guard write changes the register file
+
+[SailGuardDelta.v](SailGuardDelta.v) checks the actual default of
+`InGuardedPage` in the constructed core. It is true and survives every
+overflow prefix to the marked save. Clearing it changes the snapshot.
+Repeating the clear is idempotent. [SailGuardHigh.v](SailGuardHigh.v)
+re-establishes the translation profile and evaluates the high word's
+parameter and guard prefix from that updated snapshot for every bounded
+valid layout and overflowing pair.
+
+These development results use the existing Sail assumptions, including
+functional extensionality for register equality. For independent replay
+use the compiled `save_parameters` dependencies and the pinned runner
+with `sh join.sh SailGuardDelta SailGuardHigh`.
+
+The prefix result leaves open whether later steps restore the guard.
+Carry the actual post-state through the rest of translation and the RAM
+event. Extend the sequential transfer judgment to take input and output
+register files as well as RAM, retaining the old equal-state theorem as
+a special case. The first write still needs to establish the precise
+input state used by the high-word theorem. Boot reachability remains open.
