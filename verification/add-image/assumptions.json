@@ -366,6 +366,10 @@
     "ScanStage": {
       "serve_octet": "b0",
       "indexed_transfer": "b2"
+    },
+    "ScanDecode": {
+      "indexed_exact": "b1",
+      "decode_byte": "b5"
     }
   }
 }

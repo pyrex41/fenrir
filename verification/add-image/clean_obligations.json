@@ -226,7 +226,7 @@
       "id": "scan_entry",
       "source": "ScanPath.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "under through_delivery, clear the branch flag before word 39, advance after the pointer load and reach word 41 with counter zero",
       "next": "scan_iteration"
     },
@@ -234,7 +234,7 @@
       "id": "scan_total",
       "source": "ScanTotal.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "all paths read site bytes including the terminator given initial invariant, string agreement and iteration_correct",
       "next": "scan_iteration"
     },
@@ -284,6 +284,14 @@
       "status": "compiled",
       "kernel": "pending",
       "scope": "decode the indexed byte load and select its executable continuation under the alignment and register profile premises",
+      "next": "scan_iteration"
+    },
+    {
+      "id": "scan_decode",
+      "source": "ScanDecode.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "word 41 computes the exact indexed address and reaches the image-byte read under the scan invariant and scan_inputs",
       "next": "scan_iteration"
     },
     {

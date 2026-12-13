@@ -703,7 +703,7 @@ values still require proof for words 41 through 43. The second write
 must exclude the zero.
 
 Compilation and 72 assumption audits passed with 288 mutations rejected.
-Independent scan replay is running. Earlier request and reply replays
+Independent scan replay passed with 207 inherited objects matched. Earlier request and reply replays
 passed with 188 and 195 inherited objects matched respectively.
 
 ## The three loop instructions
@@ -770,3 +770,15 @@ that the loop completes.
 
 All five modules compiled. The assumption gate verified 86 modules
 and rejected 344 mutations. Independent replay is pending.
+
+## From registers to the chosen byte
+
+[ScanDecode](ScanDecode.v) proves the pointer plus register offset equals
+the address at the mathematical index. This equality is closed under the
+global context. Given the entry register facts and scan inputs, each
+descriptor selected by the decoded instruction reaches the corresponding
+single-byte read. The theorem retains the continuation that writes the
+register. Executing it and composing with words 42 and 43 remain open.
+
+Rocq compiled the module. The 87 audits rejected 348 mutations.
+Independent replay is pending.
