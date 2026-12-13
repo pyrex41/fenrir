@@ -258,7 +258,7 @@
       "id": "scan_decision",
       "source": "ScanDecision.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "both outcomes of word 43 and agreement of its 32-bit test with zero comparison for unsigned byte values",
       "next": "scan_iteration"
     },
@@ -266,7 +266,7 @@
       "id": "scan_read",
       "source": "ScanRead.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "single-byte read under explicit walk, ordinary RAM, value and profile premises, including every successful response",
       "next": "scan_iteration"
     },
@@ -320,10 +320,25 @@
     },
     {
       "id": "second_write",
+      "status": "compiled",
+      "source": "SiteOutput.v",
+      "kernel": "pending",
+      "scope": "ordered prefix and 46 source bytes through word 45 under sample layout, strings and full_write",
+      "next": "overflow_status"
+    },
+    {
+      "id": "overflow_status",
+      "source": "OverflowStatus.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "word 46 selects one from the second resume state and reaches word 47",
+      "next": "overflow_exit"
+    },
+    {
+      "id": "overflow_exit",
       "status": "OPEN",
       "requires": [
-        "execute the call at word 45 with the 46 source-location bytes",
-        "compose the second reply and resume at word 46",
+        "restore the saved return address and return through words 47 and 48",
         "derive process exit and the complete observable trace"
       ]
     },

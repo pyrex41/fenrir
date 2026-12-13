@@ -419,6 +419,23 @@
       "scan_to_call": "b5",
       "scan_observation": "b5",
       "scan_from_entry": "b5"
+    },
+    "SiteConsole": {
+      "site_call_word": "b5",
+      "site_console_safe": "b5",
+      "site_console_step": "b5",
+      "second_console_iff": "b5"
+    },
+    "SiteDelivery": {
+      "site_arguments": "b5",
+      "site_delivery": "b5"
+    },
+    "SiteOutput": {
+      "finish_output": "b5",
+      "sample_output_chunks": "b5"
+    },
+    "OverflowStatus": {
+      "select_status_exact": "b5"
     }
   }
 }

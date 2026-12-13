@@ -821,3 +821,24 @@ the entry stages. Under the sample delivery contract, use
 and every completed trace reaches the same payload length. Compilation
 and 98 audits passed with 392 mutations rejected. Independent kernel
 replay of these eight modules is pending.
+
+### The raccoons print the location
+
+[SiteConsole](SiteConsole.v) checks the compiled call at word 45.
+[SiteDelivery](SiteDelivery.v) takes the length from the completed scan,
+identifies the requested bytes in the same RAM and proves that a full
+write resumes at word 46. [SiteOutput](SiteOutput.v) ties both calls to
+the overflow path. The first reply supplies the 15-byte prefix and the
+second supplies the 46-byte source location. The zero byte ends the scan
+and stays out of the output.
+
+This theorem starts from the sample layout for overflowing I64 operands.
+It requires the initial strings and the full-write host contract.
+[OverflowStatus](OverflowStatus.v) separately proves that the resumed
+wrapper sets the return value to one and reaches word 47. We still need
+the saved return address, the return to the runtime and an observed
+process exit. Launch, host behavior and the successful addition path
+remain separate obligations.
+
+Rocq compiled all four modules. The assumption checks covered 102 modules
+and rejected 408 mutations. Independent replay of these four is pending.
