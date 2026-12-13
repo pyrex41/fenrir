@@ -233,3 +233,37 @@ same application execution.
 
 See the [compiler checker workplan](WORKPLAN.md) for the next derivation,
 execution dependencies and full theorem acceptance criteria.
+
+### Conditional save rediscovery
+
+Replayed prooflab/composition and prooflab/logic-search at meta-spec
+71724cb3 using the locked JIT. The shared sequent variables and backward
+relation queries now drive [derive.shen](derive.shen). THORN searches
+for both step proofs and the final run premises with depth 30 and a
+15-second deadline. The human supplies the goal, field rules, conjunction
+and existential skeleton, and correspondence between rule IDs and Rocq
+lemmas. Image, arguments, mapping and descriptor are fixed parameters of
+this instance. Cross-image substitution remains untested.
+
+From the repo root with the retained proof workspace and locked JIT root:
+
+```sh
+d=build/add-image/build/final
+python3 -B verification/add-image/check_derivation.py "$FENRIR_SHEN_JIT" \
+  "$d/pair/ShenOSKernel-43.7" "$d/derive_pair_test"
+```
+
+[Trace](pair_trace.json) and [producer receipt](pair_evidence.json)
+cover generation only. The checker compares against the reference statement
+and rejects seven structural mutations. Rocq compiled DerivedPair.v with
+SailGuardPair.vo excluded from its proof directory. Assumption audit lists
+ClassicalDedekindReals.sig_forall_dec. Substituting T1 for T2 was rejected
+at the required high-word translation from the cleared state. Independent
+kernel replay pending. The Python renderer is unverified.
+
+| Obligation | Status | Next evidence |
+|---|---|---|
+| Conditional derived_pair | Rocq compiled | Independent replay |
+| Translation search without witnesses | UNKNOWN | Prove both open leaves in the diagnostic trace |
+| Diagnostic open leaves | OPEN | Low from initial, high from cleared, both finish cleared |
+| Application theorem | OPEN | All permitted executions through both exits |

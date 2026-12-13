@@ -1,0 +1,41 @@
+(* The actual stack instructions in the compiled checked-add reporter.
+   Stop at the first single-word access, retaining the second word
+   and the architectural writeback as executable continuations. *)
+Require Import Link CheckedAdd AddFlag Image Application.
+Require Import SailStdpp.Base.
+Require Import armv9_types armv9 BuriArm.BuriArmPC.
+Require Import SailStep SailTarget SailNext SailRetry SailOpening SailFetch
+  SailReturnPath SailSuccess SailInvoke SailTrap SailRoute SailOverflow SailSite
+  SailConfig SailSpill SailLocation SailLinkReturn SailResume SailJoin SailProgram
+  SailReporter SailWitness SailReadOnly SailStack SailAlign SailProfile SailHandler.
+Import Defs.
+Open Scope Z.
+Require Import BuriArm.BuriArmDecode SailCall SailTransfer SailStackPath SailAccess SailLabels SailGpr SailStage SailIssue.
+Require Import BuriArm.BuriArmSeq BuriArm.BuriArmAdds SailSingle SailDescriptor SailPrefix.
+Require Import SailFirst SailStackRequests SailIssued SailFirstStage SailBeginTranslation SailWordStep
+  SailActions SailFinish SailReply SailCommit SailFields SailLayout SailTranslate.
+Require Import SailRegime SailWidth SailInitWidth SailEntryWidth SailWidthCase
+  SailSaveStage SailArithmetic FrameBytes.
+Require Import SailCandidate SailWalkRequest.
+Require Import SailWalkSave SailBoundaries SailRam SailParameters SailStageOne SailBlankAddress.
+Require Import SailSequential SailPostState SailBacking.
+
+Lemma cleared_fields rs : fields rs -> fields (clear_guard rs).
+Proof.
+  intro F. unfold fields,direct,user_branch,setup,fixed_fields,sp0,labels,mte_off,
+    clear_guard. simplify_regs. exact F.
+Qed.
+
+Definition guard_translations mapping rs d :=
+  let t := clear_guard rs in let p := down (sp rs) in
+  translates_to mapping rs (low_at p) d t /\
+  translates_to mapping t (high_at p) d t.
+
+Theorem derived_pair l mapping rs ram d :
+  fields rs -> AccessDescriptor_acctype d = AccessType_GPR ->
+  word_ok l (uint (low_at (down (sp rs)))) (uint (register_lookup R1 rs)) ->
+  word_ok l (uint (high_at (down (sp rs)))) (uint (register_lookup R30 rs)) ->
+  guard_translations mapping rs d ->
+  let t := clear_guard rs in
+  linked_steps l mapping rs ram d t t (saved_ram mapping rs ram) /\
+  sexec rs (save_rest rs d) (register_set SP_EL0 (down (sp rs)) t) tt.

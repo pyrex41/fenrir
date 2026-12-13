@@ -1,0 +1,37 @@
+{
+  "seconds": 0.3418255420110654,
+  "sha256": {
+    "shen-jit": "7cefe322dd52be290864e0b24bee8ff867b68a847878e160d44f8ac2d67f4508",
+    "THORN20.shen": "ddc357841491be70ecea12739d96b4156c4573881ae4955616653e83663f9e3a",
+    "DerivedPair.v": "9cb2a8fcfe6f5d752580c9a4f802de415294d4af380a16579ec98cb1a24a8479",
+    "derive.shen": "12427e6ed479b7dea528e63ac59157525074d1eb1ea85bc634bad8aa8bbd6b5a",
+    "sequence.shen": "0e9c333f5610ad59a6bb39c1729bf026cbd06ced131dd9a46399c0ff47c6877a",
+    "derive.py": "ea3bb13b4eee4df0d397a6967e6dd398a143fd1c92181d1fb81c8ef0c1a2b6e1",
+    "check_derivation.py": "9c9aff08a498e7f8eebf24bac14e85a76552e4e0b56cefc818d71c534e6184d9",
+    "pair_goal.v.in": "2e83dc23f099076bb791dcdc515212ca20b74712cef7234ef13c329703ebb486",
+    "pair_trace.json": "605125dd93fe7bd326840c4ba0a9cb4b9649df81988bce69f4cbfdb0e4b3b9af"
+  },
+  "status": "generated",
+  "bare": "UNKNOWN",
+  "controls": 7,
+  "open": [
+    [
+      "open",
+      "initial",
+      [
+        "low",
+        "p"
+      ],
+      "cleared"
+    ],
+    [
+      "open",
+      "cleared",
+      [
+        "high",
+        "p"
+      ],
+      "cleared"
+    ]
+  ]
+}
