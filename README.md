@@ -155,6 +155,21 @@ Nix puts the CLI at `./result/bin/fenrir`. Use it to compile the example into an
 ./sum 10
 ```
 
+On macOS ARM64, compile a set of programs into a new directory with one
+toolchain lookup and shared runtime objects. Each source still goes through
+the frontend and checked lowering. Output names must be distinct.
+
+```sh
+bin/fenrir build-many --target macos-arm64 -o build/examples examples/*.fen
+build/examples/recursive-sum --batch 3 5 10
+```
+
+This prints `6`, `15`, and `55` on separate lines. `--batch` runs signed
+integer inputs in order in one process, including each program's normal
+emits. It stops on the first invalid input or trap. It is available for
+non-task reference-counted Mac executables from `build` or `build-many`.
+Task schedules and live-clock suffixes require individual runs.
+
 To reproduce the cancellation check above, run the same file through the model and the Mac runtime. Both emit only `after` and finish with `42`.
 
 ```sh

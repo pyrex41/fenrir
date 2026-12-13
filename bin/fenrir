@@ -25,6 +25,7 @@ fenrir compare --replay DIR --image IMAGE
 fenrir check [--target TARGET] SOURCE
 fenrir model --profile PROFILE SOURCE [SCHEDULE]
 fenrir build --target TARGET SOURCE -o OUTPUT
+fenrir build-many --target macos-arm64 -o NEW_DIRECTORY SOURCE...
 fenrir run --target TARGET [--clock virtual|monotonic] SOURCE [I64]
 fenrir test --target TARGET SOURCE...
 fenrir record TARGET IMAGE I64 RECEIPT
@@ -145,13 +146,20 @@ case ${1:-} in
         "$root/bin/fenrir" build --target "$target" "$4" -o "$run_dir/image" >&2
         sh "$root/tools/aarch64/run-image.sh" "$target" "$run_dir" "$input"
         exit "$?" ;;
+    build-many)
+        [ "$#" -ge 6 ] && [ "$2" = --target ] && [ "$3" = macos-arm64 ] && [ "$4" = -o ] || invalid_usage ;;
     build)
         [ "$#" -eq 6 ] && [ "$2" = --target ] && [ "$5" = -o ] || invalid_usage ;;
     *) invalid_usage ;;
 esac
+case "$1:$3" in model:*|*:macos-arm64|*:solo5-arm64-spt) ;; *) invalid_usage ;; esac
+# Resolve the pinned toolchain once for all frontend, emitter and checker calls.
+. "$root/harness/jit.sh"
+export FENRIR_SHEN_JIT="$jit"
+shared=
+build_one() (
 target=$3
 if [ "$1" = model ]; then target=macos-arm64; fi
-case "$target" in macos-arm64|solo5-arm64-spt) ;; *) invalid_usage ;; esac
 src=$4
 if [ "$1" != build ]; then
     work=$(mktemp -d)
@@ -201,10 +209,37 @@ case "$target" in
             set -- "$@" -DFEN_MEM_RC
             if [ "${FENRIR_RC_CHECK:-0}" = 1 ]; then set -- "$@" -DFEN_RC_CHECK; fi
         fi
+        if [ -n "$shared" ]; then
+            # Memory flags are fixed for this invocation. Task images use
+            # a separate entry ABI and are linked with their scheduler below.
+            if [ ! -f "$shared/profile.h" ] || ! cmp -s "$work/profile.h" "$shared/profile.h"; then
+                cp "$work/profile.h" "$shared/profile.h"
+                rm -f "$shared/main.o"
+                for unit in heap managed; do
+                    clang "$@" -O2 -include "$shared/profile.h" -arch arm64 -c \
+                        "$root/runtime/native/$unit.c" -o "$shared/$unit.o"
+                done
+            fi
+            heap=$shared/heap.o
+            managed=$shared/managed.o
+        else
+            heap=$root/runtime/native/heap.c
+            managed=$root/runtime/native/managed.c
+        fi
+        main=$root/tools/aarch64/darwin-main.c
         if grep -q '^_fenrir_task_entry:$' "$work/program.s"; then
             set -- "$@" "$root/runtime/native/task-entry.c" "$root/runtime/native/scheduler.c" "$root/runtime/native/context.S"
+        else
+            if [ "${FENRIR_MEMORY:-rc}" = rc ]; then set -- "$@" -DFEN_BATCH_ENTRY; fi
+            if [ -n "$shared" ]; then
+                if [ ! -f "$shared/main.o" ]; then
+                    clang "$@" -O2 -include "$shared/profile.h" \
+                        -arch arm64 -c "$main" -o "$shared/main.o"
+                fi
+                main=$shared/main.o
+            fi
         fi
-        clang "$@" -O2 -include "$work/profile.h" -arch arm64 "$work/program.s" "$root/tools/aarch64/darwin-main.c" "$root/runtime/native/heap.c" "$root/runtime/native/managed.c" -o "$work/image" ;;
+        clang "$@" -O2 -include "$work/profile.h" -arch arm64 "$work/program.s" "$main" "$heap" "$managed" -o "$work/image" ;;
     solo5-arm64-spt)
         if [ "$(uname -sm)" = 'Linux aarch64' ]; then
             if [ -n "${FENRIR_SOLO5:-}" ]; then export PATH="$FENRIR_SOLO5/bin:$PATH"; fi
@@ -218,3 +253,20 @@ case "$target" in
         fi ;;
 esac
 mv -f "$work/image" "$out"
+)
+
+if [ "$1" = build-many ]; then
+    dest=$5
+    shift 5
+    mkdir -- "$dest"
+    shared=$(mktemp -d)
+    trap 'rm -rf "$shared"' EXIT
+    for source do
+        name=${source##*/}
+        image=$dest/${name%.fen}
+        if [ -e "$image" ]; then echo "duplicate output: $image" >&2; exit 2; fi
+        build_one build --target macos-arm64 "$source" -o "$image"
+    done
+else
+    build_one "$@"
+fi
