@@ -83,10 +83,13 @@
 
 \\ Run only after JavaScript validation. In strict mode both must accept the
 \\ same text and input; a missing/unsupported checker is not a fallback.
+(set fe.*typing-loaded* false)
 (define fe.require-typing
   _ _ _ -> true where (not (value fe.*require-shen-typing*))
   Source Text Report ->
-    (let Loaded (load (cn (value fh.*root*) "typing/validate.shen"))
+    (let Loaded (if (value fe.*typing-loaded*) skip
+                    (do (load (cn (value fh.*root*) "typing/validate.shen"))
+                        (set fe.*typing-loaded* true)))
          Input (fh.field "input" Report)
       (fe.typing-verdict Source (tv.validate-profile Text Input 2000000 (value fe.*typing-profile*)))))
 
@@ -245,6 +248,23 @@
 
 \\ ---------- commands ----------
 
+(define fe.emit-artifact
+  Source Module Out ManifestPath ->
+    (let Checked (fe.checked Source (fe.artifact Source Module))
+         Manifest (write-to-file ManifestPath
+                       (json.stringify (value fe.*input-files*) [[byte-limit 16777216]]))
+         Written (trap-error (write-to-file Out (hd Checked))
+                             (/. E (fe.finish 2 (make-string "~A: error: the file cannot be written~%" Out))))
+      (make-string "wrote ~A: ~A~%" Out (fe.summary (hd (tl Checked))))))
+
+\\ Share definitions only. Each input is elaborated and validated independently.
+(define fe.emit-many
+  [] -> (fe.finish 0 "")
+  [Source Module Dir | More] ->
+    (let Text (fe.emit-artifact Source Module (cn Dir "/artifact") (cn Dir "/inputs.json"))
+         Log (write-to-file (cn Dir "/emit.log") Text)
+      (fe.emit-many More)))
+
 (define fe.command
   ["check" Source Module] ->
     (let Checked (fe.checked Source (fe.artifact Source Module))
@@ -259,12 +279,8 @@
   ["emit-proof" Source Module Out Proof] ->
     (do (set fe.*proof-path* Proof) (fe.command ["emit" Source Module Out])) where (value fe.*require-shen-typing*)
   ["emit" Source Module Out] ->
-    (let Checked (fe.checked Source (fe.artifact Source Module))
-         Manifest (write-to-file (cn (value fe.*work*) "inputs.json")
-                       (json.stringify (value fe.*input-files*) [[byte-limit 16777216]]))
-         Written (trap-error (write-to-file Out (hd Checked))
-                             (/. E (fe.finish 2 (make-string "~A: error: the file cannot be written~%" Out))))
-      (fe.finish 0 (make-string "wrote ~A: ~A~%" Out (fe.summary (hd (tl Checked))))))
+    (fe.finish 0 (fe.emit-artifact Source Module Out (cn (value fe.*work*) "inputs.json")))
+  ["emit-many" | Inputs] -> (fe.emit-many Inputs)
   \\ An existing artifact, such as a hand fixture: validated, then run, and reported
   \\ as run reports. This is how the tests compare a surface program with a fixture.
   ["run-artifact" Path Fuel] -> (fe.command ["run-artifact" Path Fuel default "portable"])

@@ -175,7 +175,11 @@ else
 fi
 work=$(cd "$work" && pwd)
 trap 'rm -rf "$work"' EXIT
-FENRIR_BUILD_INPUTS_DIR="$work" FENRIR_NATIVE_BUILD=1 sh "$root/frontend/fenrir.sh" emit "$src" "$work/artifact" > "$work/emit.log"
+if [ -n "$shared" ]; then
+    cp "$shared/$index/artifact" "$shared/$index/inputs.json" "$shared/$index/emit.log" "$work/"
+else
+    FENRIR_BUILD_INPUTS_DIR="$work" FENRIR_NATIVE_BUILD=1 sh "$root/frontend/fenrir.sh" emit "$src" "$work/artifact" > "$work/emit.log"
+fi
 if [ "$1" = build ]; then cat "$work/emit.log"; fi
 if [ "$1" = build ] && [ -e "$out" ]; then
     python3 - "$work/inputs.json" "$out" <<'PYTHON'
@@ -255,13 +259,28 @@ esac
 mv -f "$work/image" "$out"
 )
 
+emit_many() {
+    index=0
+    for source do
+        shift
+        index=$((index + 1))
+        mkdir "$shared/$index"
+        name=${source##*/}
+        set -- "$@" "$source" "${name%.fen}" "$shared/$index"
+    done
+    FENRIR_NATIVE_BUILD=1 sh "$root/frontend/fenrir.sh" emit-many "$@"
+}
+
 if [ "$1" = build-many ]; then
     dest=$5
     shift 5
     mkdir -- "$dest"
     shared=$(mktemp -d)
     trap 'rm -rf "$shared"' EXIT
+    emit_many "$@"
+    index=0
     for source do
+        index=$((index + 1))
         name=${source##*/}
         image=$dest/${name%.fen}
         if [ -e "$image" ]; then echo "duplicate output: $image" >&2; exit 2; fi

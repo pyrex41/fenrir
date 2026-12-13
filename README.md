@@ -156,8 +156,10 @@ Nix puts the CLI at `./result/bin/fenrir`. Use it to compile the example into an
 ```
 
 On macOS ARM64, compile a set of programs into a new directory with one
-toolchain lookup and shared runtime objects. Each source still goes through
-the frontend and checked lowering. Output names must be distinct.
+toolchain lookup, one Shen frontend process and shared runtime objects.
+Each source is independently elaborated and validated before lowering.
+Output names must be distinct. The process and its scratch files last
+only for this invocation.
 
 ```sh
 bin/fenrir build-many --target macos-arm64 -o build/examples examples/*.fen

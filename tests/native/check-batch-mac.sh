@@ -22,3 +22,12 @@ status=0
 "$dir/checked-pair" --batch 3 1!live 4 > "$work/prefix" || status=$?
 test "$status" = 2
 printf '9\n' | cmp - "$work/prefix"
+
+# A later source must not inherit declarations from an earlier program.
+printf '%s\n' '(define main {I64 --> (Tuple I64 Bool)} n -> (quotient-or-product n))' > "$work/invalid.fen"
+status=0
+bin/fenrir build-many --target macos-arm64 -o "$work/rejected" \
+    examples/checked-pair.fen "$work/invalid.fen" 2>"$work/error" || status=$?
+test "$status" = 1
+grep -q 'invalid.fen' "$work/error"
+test ! -e "$work/rejected/invalid"
