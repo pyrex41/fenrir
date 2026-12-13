@@ -1,0 +1,16 @@
+{
+  "closed": 2,
+  "controls": {
+    "adjacent": "File \"./FrameBytes.v\", line 86, characters 66-77:",
+    "location": "File \"./FrameBytes.v\", line 101, characters 20-28:",
+    "return": "File \"./FrameBytes.v\", line 99, characters 17-25:"
+  },
+  "coqchk": "FrameBytes",
+  "format": "fenrir-reporter-frame/1",
+  "process": "74414f87259ac901eabc0fad3d717b60b30308375c6ce9db1dad5d0ef6dae8c7",
+  "scope": "byte specification only, Sail refinement open",
+  "sources": {
+    "FrameBytes.v": "449c5c280b12f40f703b4f2b478844f20b57c5ec324093fa589030f3102fdf2e",
+    "frame.py": "f5929a7fc00c04c345c374a16ca7573b90a7151182f5669859de24bdf2593ea7"
+  }
+}
