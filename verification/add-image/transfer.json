@@ -1,0 +1,60 @@
+{
+  "assumptions": {
+    "FrameBytes": [
+      [],
+      []
+    ],
+    "SailBytes": [
+      [],
+      [],
+      [],
+      []
+    ],
+    "SailData": [
+      [],
+      [],
+      [],
+      []
+    ],
+    "SailTransfer": [
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ]
+    ]
+  },
+  "coqchk": [
+    "FrameBytes",
+    "SailTransfer",
+    "SailData",
+    "SailBytes",
+    "Capture"
+  ],
+  "files": {
+    "FrameBytes": "449c5c280b12f40f703b4f2b478844f20b57c5ec324093fa589030f3102fdf2e",
+    "SailBytes": "081d000379beb685996fa9ec6521f18e5e1f67b0f0f304c06d85a8be2a0238aa",
+    "SailData": "7c339d3f9aa1f632569fa296754e2665547b42f97e5b18e93b5d8cd14c70165e",
+    "SailTransfer": "0bbc3143c085f4c007bdd6c03ae2dd3edd2244dd4a0da042677a08e5e7d4c78a"
+  },
+  "format": "fenrir-sail-transfer/1",
+  "prior": {
+    "architecture": "b4e776f2d8822050fc314857fe0f853a9174988c24561fb26e27e6ce09fb29e5",
+    "frame": "3f469e5642b3c410311ba413d030ba76e65cf242a3670875cd92d40bcc013e03"
+  },
+  "scope": "STP, STR and LDP equations and byte layout, access effects open",
+  "tools": {
+    "sail/join.sh": "a4e0bc2e467ad4f3d5121c58b5160c112ee6b0754b50850156fb4a0aba604e78",
+    "transfer.py": "d4f3d5bc2a2f14332370b519c24d9c7c3980790b161fc55ef32b57c5e217b208"
+  }
+}
