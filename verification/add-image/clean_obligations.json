@@ -304,11 +304,27 @@
     },
     {
       "id": "scan_iteration",
+      "source": "ScanLoop.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "all iterations of words 41 to 43 under scan_inputs and count_ready, with progress, exact trace and exit count",
+      "next": "scan_length"
+    },
+    {
+      "id": "scan_length",
+      "source": "ScanLength.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "word 44 reduces the count from 47 to 46 and reaches fetch of word 45",
+      "next": "second_write"
+    },
+    {
+      "id": "second_write",
       "status": "OPEN",
       "requires": [
-        "instantiate the scan invariant and exit predicate on register states",
-        "derive progress and all outcomes of wrapper words 41 through 43 from the executable model",
-        "connect the final count to word 44, the second write and process exit"
+        "execute the call at word 45 with the 46 source-location bytes",
+        "compose the second reply and resume at word 46",
+        "derive process exit and the complete observable trace"
       ]
     },
     {

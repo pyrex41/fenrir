@@ -38,7 +38,9 @@ MODULES = ("DerivedPair", "PlainSave", "TagIdentity", "CheckedOutput",
            "ScanBranch", "ScanDecision", "ScanTranslate", "ScanReply", "ScanRead",
            "ScanIndex", "ScanValues", "ScanInputs", "ScanOffset", "ScanStage",
            "ScanDecode",
-           "ScanFinish", "ScanRun", "ScanResult")
+           "ScanFinish", "ScanRun", "ScanResult",
+           "ScanFetch", "ScanFields", "ScanIteration", "ScanLoop", "ScanTrace", "ScanTrim", "ScanLength",
+           "ScanComplete")
 
 
 def replay(root):

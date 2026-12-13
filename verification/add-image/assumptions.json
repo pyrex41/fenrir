@@ -385,6 +385,40 @@
       "reply_result": "b1",
       "byte_result": "b5",
       "widened_value": "b1"
+    },
+    "ScanFetch": {
+      "fetch_byte_iff": "b5",
+      "after_byte_fields": "b1"
+    },
+    "ScanFields": {
+      "counted_fields": "b1",
+      "branch_fields": "b1",
+      "terminal_index": "b1"
+    },
+    "ScanIteration": {
+      "iteration_exact": "b5"
+    },
+    "ScanLoop": {
+      "compiled_iteration": "b5",
+      "compiled_scan": "b5"
+    },
+    "ScanTrace": {
+      "scan_postcondition": "b1",
+      "scan_exists": "b1",
+      "scan_unique_trace": "b1"
+    },
+    "ScanTrim": {
+      "trim_word": "b5",
+      "trim_step": "b5",
+      "trim_safe": "b5"
+    },
+    "ScanLength": {
+      "trim_exact": "b5"
+    },
+    "ScanComplete": {
+      "scan_to_call": "b5",
+      "scan_observation": "b5",
+      "scan_from_entry": "b5"
     }
   }
 }

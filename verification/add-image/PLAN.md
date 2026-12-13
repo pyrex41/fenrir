@@ -795,3 +795,29 @@ the byte value. The ordinary RAM premise remains explicit.
 
 Compilation and 90 audits passed with 360 mutations rejected.
 Independent replay is pending.
+
+## Termination of the compiled source-location scan
+
+[ScanFetch](ScanFetch.v) includes fetch, branch reset and PC advance.
+[ScanFields](ScanFields.v) proves register preservation and that the
+terminating zero occurs only at the final index. [ScanIteration](ScanIteration.v)
+builds each iteration from the actual read, increment and branch.
+[ScanLoop](ScanLoop.v) discharges the one-iteration premise of
+[ScanTotal](ScanTotal.v) for that relation. From the entry invariant and
+the preserved diagnostic bytes, every permitted path progresses and
+reads the exact 47-byte sequence, including the final zero. This result
+uses the successful ordinary RAM policy. It does not cover launch.
+
+[ScanTrace](ScanTrace.v) gives existence and trace uniqueness for a
+completed run. [ScanTrim](ScanTrim.v) and [ScanLength](ScanLength.v)
+check the instruction that changes the exit count of 47 to the payload
+length of 46. The next fetch is word 45. The second write and process
+exit remain open.
+
+[ScanComplete](ScanComplete.v) composes the loop and length proofs with
+the entry stages. Under the sample delivery contract, use
+`sample_scan_entry` to supply `scan_inputs` and `enter_scan` to
+`scan_from_entry`. The resulting `counted_scan` has a completed execution
+and every completed trace reaches the same payload length. Compilation
+and 98 audits passed with 392 mutations rejected. Independent kernel
+replay of these eight modules is pending.
