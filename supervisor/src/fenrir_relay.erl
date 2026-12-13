@@ -109,7 +109,7 @@ init([]) ->
             %% the messages in flight are gone. Every request id issued so far
             %% counts as handed over from here on.
             Handed = case defect(<<"forgetful-supervisor-restart">>, S) of
-                         true -> [];
+                         true -> #{};
                          false -> maps:get(issued, S)
                      end,
             {ok, S#{handed => Handed, net => [], incarnations := maps:get(incarnations, S) + 1}};
@@ -434,7 +434,7 @@ start_members(Spec = #{members := Members, connections := Edges, defects := Defe
     S = Base#{assembled := true, pids => Pids, order => Order, edges => Edges, defects => Defects,
               kinds => maps:from_list([{maps:get(name, M), maps:get(kind, M)} || M <- Members]),
               members => maps:from_list([{N, #{status => down, pending => none, inbox => [], next => idle}} || N <- Order]),
-              net => [], handed => [], issued => [], tags => maps:from_list([{N, 1} || N <- Order]), attempts => #{},
+              net => [], handed => #{}, issued => #{}, tags => maps:from_list([{N, 1} || N <- Order]), attempts => #{},
               budget => {maps:get(crashes, Spec), maps:get(duplicates, Spec), maps:get(supervisor_restarts, Spec)}, log => [],
               acts => #{}, kill_in_act => [], incarnations => 1, in_commit => []},
     boot_all(Order, S).
@@ -524,7 +524,7 @@ enabled_steps(S = #{order := Order, members := Members, net := Net, budget := {C
                %% handed over. Whether the peer is up or down does not matter.
                [{timeout, Tag}] ++
                [{not_delivered, Tag} || defect(<<"not-delivered-after-handover">>, S)
-                                            orelse not lists:member({Name, Peer, Rid}, maps:get(handed, S))];
+                                            orelse not maps:is_key({Name, Peer, Rid}, maps:get(handed, S))];
            _ -> []
        end || Name <- Order]),
     Crash = [{crash, Name} || Name <- Order, Up(Name), Crashes > 0],
@@ -609,7 +609,7 @@ take_step({issue, Name, Peer, Rid}, S = #{tags := Tags, net := Net, attempts := 
     S1 = set_member(Name, M#{pending := {Tag, Peer, Rid, Seq}, next := waiting}, S),
     {ok, label({issue, Name, Peer, Rid}),
      S1#{tags := Tags#{Name := N + 1}, net := lists:sort([{req, Tag, Name, Peer, Rid, Argument} | Net]),
-         issued := lists:usort([{Name, Peer, Rid} | maps:get(issued, S)]),
+         issued := maps:put({Name, Peer, Rid}, true, maps:get(issued, S)),
          attempts := Attempts#{Tag => {open, Seq}}}};
 take_step({refuse, Name, Peer, Rid}, S = #{tags := Tags, attempts := Attempts}) ->
     %% The backstop behind the start-time check: nothing is put in flight.
@@ -629,7 +629,7 @@ take_step({finish, Name}, S) ->
 take_step({deliver, Message = {req, Tag, Caller, Peer, Rid, Argument}}, S = #{net := Net, handed := Handed}) ->
     %% The hand-over is recorded before the request is written to the peer's
     %% inbox: from here on the supervisor cannot know whether the peer acted.
-    S1 = S#{net := Net -- [Message], handed := lists:usort([{Caller, Peer, Rid} | Handed])},
+    S1 = S#{net := Net -- [Message], handed := Handed#{{Caller, Peer, Rid} => true}},
     Payload = case Argument of
                   {Operation, read} -> fenrir_wire:call_payload(Caller, Operation, read);
                   {Operation, Value} -> fenrir_wire:call_payload(Caller, Operation, binary_to_integer(Rid), Value)

@@ -16,6 +16,12 @@ typedef struct { fen_object leaf; unsigned char data[LIMIT]; } request;
 typedef struct { fen_object *result; uintptr_t status; } outcome;
 extern outcome http_response(fen_object *);
 static pthread_mutex_t runtime_lock = PTHREAD_MUTEX_INITIALIZER;
+#ifdef FENRIR_HTTP_SPT
+extern void guest_select(int input, int output);
+static pthread_cond_t available = PTHREAD_COND_INITIALIZER;
+static struct lane { int input, output; } idle[CONNECTIONS] = {{0, 1}};
+static unsigned count = 1;
+#endif
 static atomic_uint active;
 #ifdef FENRIR_HTTP_PROFILE_LOCK
 #include <time.h>
@@ -43,6 +49,12 @@ static int respond(int fd, request *head, int complete) {
     uint64_t before_lock = clock_gettime_nsec_np(CLOCK_MONOTONIC);
 #endif
     pthread_mutex_lock(&runtime_lock);
+#ifdef FENRIR_HTTP_SPT
+    while (!count) pthread_cond_wait(&available, &runtime_lock);
+    struct lane lane = idle[--count];
+    pthread_mutex_unlock(&runtime_lock);
+    guest_select(lane.input, lane.output);
+#endif
 #ifdef FENRIR_HTTP_PROFILE_LOCK
     uint64_t acquired = clock_gettime_nsec_np(CLOCK_MONOTONIC);
 #endif
@@ -58,6 +70,11 @@ static int respond(int fd, request *head, int complete) {
     }
 #ifdef FENRIR_HTTP_PROFILE_LOCK
     uint64_t releasing = clock_gettime_nsec_np(CLOCK_MONOTONIC);
+#endif
+#ifdef FENRIR_HTTP_SPT
+    pthread_mutex_lock(&runtime_lock);
+    idle[count++] = lane;
+    pthread_cond_signal(&available);
 #endif
     pthread_mutex_unlock(&runtime_lock);
 #ifdef FENRIR_HTTP_PROFILE_LOCK
@@ -140,7 +157,18 @@ done:
 
 int main(int argc, char **argv) {
     char *end;
+#ifdef FENRIR_HTTP_SPT
+    if (argc < 2 || argc > 2*CONNECTIONS || argc%2) return 2;
+    for (int i = 2; i < argc; i += 2) {
+        long input = strtol(argv[i], &end, 10);
+        if (*end || input < 3 || input > INT32_MAX) return 2;
+        long output = strtol(argv[i+1], &end, 10);
+        if (*end || output < 3 || output > INT32_MAX) return 2;
+        idle[count++] = (struct lane){(int)input, (int)output};
+    }
+#else
     if (argc != 2) return 2;
+#endif
     long port = strtol(argv[1], &end, 10);
     if (end == argv[1] || *end || port < 0 || port > 65535) return 2;
     signal(SIGPIPE, SIG_IGN);

@@ -26,6 +26,6 @@ docker run -e memory_flags="$memory_flags" -e IMPL="$impl" --rm --network none -
         aarch64-solo5-none-static-cc $memory_flags -O2 -Wall -Wextra -Werror -I/src/runtime/native -c "$source"
     done
     aarch64-solo5-none-static-ld -z solo5-abi=spt ./*.o -o http.spt'
-clang -arch arm64 -O2 -Wall -Wextra -Werror -I"$root/runtime/native" \
+clang -arch arm64 -DFENRIR_HTTP_SPT -O2 -Wall -Wextra -Werror -I"$root/runtime/native" \
     "$root/benchmarks/http/server.c" "$root/benchmarks/http/guest-client.c" -o "$out/ingress"
 cp "$work/http.spt" "$out/http.spt"

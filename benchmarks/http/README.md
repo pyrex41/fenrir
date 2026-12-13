@@ -1,5 +1,13 @@
 # Bounded HTTP service benchmark
 
+Build with `sh benchmarks/http/build-spt.sh build/http` and run
+`python3 benchmarks/http/run-spt.py build/http 8080 --guests 4` for one
+listener with four persistent Solo5 routers. Each request leases a guest
+until the scalar decision has been copied. Each guest has its own heap,
+two pipes and its own memory allowance (32 MiB by default). The pool stops
+if any guest exits. The default is one guest; `--cidfile` is single-guest
+only. CPU affinity, when specified, applies to every guest in the pool.
+
 The Fenrir entry `parse-head` consumes one complete HTTP/1.1 request head,
 including its terminating empty line. Ingress must split pipelined requests
 and stop buffering at 8192 bytes. The parser accepts GET requests with one
