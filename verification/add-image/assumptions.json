@@ -246,6 +246,19 @@
       "reply_short": "b1",
       "write_reached": "b2",
       "full_reply": "b1"
+    },
+    "ConsoleReturn": {
+      "console_ret": "b5",
+      "console_safe_return": "b5",
+      "console_return_iff": "b5"
+    },
+    "HostReturn": {
+      "return_after_reply": "b2",
+      "complete_write": "b2"
+    },
+    "PrefixDelivered": {
+      "deliver_prefix": "b2",
+      "sample_delivery": "b2"
     }
   }
 }

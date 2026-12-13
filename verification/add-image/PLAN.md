@@ -626,3 +626,18 @@ the wrapper's subsequent return still require separate reasoning.
 
 The assumption gate covers 57 modules and rejects 228 mutations.
 Independent replay of this extension is pending.
+
+## Back from the first console call
+
+[ConsoleReturn](ConsoleReturn.v) checks the shared return instruction
+for both continuations. [HostReturn](HostReturn.v) connects the signed
+reply to the resumed registers. [PrefixDelivered](PrefixDelivered.v)
+proves that for every overflowing signed pair in the sample, each
+reached first call has a successful continuation under the full-write
+contract. Every such result delivers exactly `trap: Overflow\n`, preserves
+RAM and the stack pointer, and fetches wrapper instruction 38.
+
+Rocq compiled these lemmas. Independent replay is pending. The 60 module
+audits reject 240 mutations. Launch must still establish the initial
+strings and RAM policy. Next use the saved location pointer to justify
+the byte loop, then prove the second write and process exit.

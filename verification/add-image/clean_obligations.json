@@ -188,7 +188,15 @@
       "status": "compiled",
       "kernel": "pending",
       "scope": "modeled console reply preserves RAM, returns the signed count and distinguishes partial delivery from full delivery",
-      "next": "prove return to index 38 before the site scan"
+      "next": "sample_delivery"
+    },
+    {
+      "id": "sample_delivery",
+      "source": "PrefixDelivered.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "first 15 bytes and return to index 38 for overflowing sample pairs under initial string agreement, ordinary RAM and full writes",
+      "next": "load the saved source location, prove the byte loop terminates, follow the second call and exit"
     },
     {
       "id": "execution",
