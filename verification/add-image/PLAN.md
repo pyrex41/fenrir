@@ -575,3 +575,21 @@ and rejected 180 mutations. Its additional Unicode format records the
 same three reviewed assumptions. Independent branch replay is pending.
 Next prove that indices 35 and 36 prepare the 15-byte prefix for the call
 at 37. Then follow the location scan, second write, and process exit.
+
+## The first fifteen bytes
+
+[PrefixWords](PrefixWords.v) proves the instruction encodings against
+the existing wrapper, then decodes them with the pinned model.
+[PrefixSteps](PrefixSteps.v) and [PrefixCall](PrefixCall.v) give the
+register updates and characterize all related paths from index 35 to
+the first console call. [PrefixOutput](PrefixOutput.v) proves that the
+length is 15 and the indicated post-reporter bytes equal the complete
+overflow prefix. The stack and link back to index 38 are preserved as
+specified. No host result is assumed. The initial ELF string agreement
+and ordinary RAM policy still need a launch proof.
+
+A development trial reduced the wrapper list inside each decode.
+Checking the word equality separately also compiled and kept the
+instruction identity explicit. Retain this latter proof. The trials
+overlapped on one host and do not establish a performance improvement.
+All 49 module audits passed. Independent prefix replay is pending.

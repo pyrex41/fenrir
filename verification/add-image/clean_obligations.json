@@ -164,7 +164,15 @@
       "status": "compiled",
       "kernel": "pending",
       "scope": "overflowing signed pairs under sample reporter policy, wrapper index 20 to fetch at 35, no host write premise",
-      "next": "materialize prefix and length at 35 and 36 and execute console call at 37"
+      "next": "sample_prefix"
+    },
+    {
+      "id": "sample_prefix",
+      "source": "PrefixOutput.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "overflowing signed pairs, sample layout and strings preserved from ELF, exact prefix and length at console entry",
+      "next": "follow both arguments into the console write request"
     },
     {
       "id": "execution",

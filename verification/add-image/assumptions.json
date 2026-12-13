@@ -183,6 +183,26 @@
     },
     "WrapperEntry": {
       "sample_branch": "b2"
+    },
+    "PrefixWords": {
+      "prefix_address": "b5",
+      "prefix_size": "b5",
+      "prefix_call": "b5"
+    },
+    "PrefixSteps": {
+      "prefix_reg_step": "b5",
+      "prefix_reg_safe": "b5",
+      "size_step": "b5",
+      "size_safe": "b5",
+      "console_safe": "b5",
+      "console_step": "b5"
+    },
+    "PrefixCall": {
+      "first_console_iff": "b5"
+    },
+    "PrefixOutput": {
+      "console_arguments": "b2",
+      "sample_prefix": "b2"
     }
   }
 }
