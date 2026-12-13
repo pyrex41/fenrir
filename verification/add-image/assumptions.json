@@ -461,6 +461,15 @@
     "CallerDecode": {
       "caller_transfer": "b2",
       "decode_caller": "b2"
+    },
+    "RuntimeReturn": {
+      "runtime_ret": "b5",
+      "runtime_safe_return": "b5",
+      "runtime_return_iff": "b5"
+    },
+    "RuntimeStatus": {
+      "advance_caller": "b2",
+      "exit_after_site": "b2"
     }
   }
 }

@@ -875,3 +875,17 @@ python3 -B ../meta-spec/prooflab/incremental/replay_chain.py "$d/octet_replay" v
  "$d/site_replay=OverflowStatus,SiteConsole,SiteDelivery,SiteOutput" \
  "$d/caller_replay=CallerWord,CallerStage,CallerRead,CallerFinish,CallerBytes,CallerDecode"
 ```
+
+### Back to the runtime
+
+[RuntimeReturn](RuntimeReturn.v) checks the actual return instruction.
+[RuntimeStatus](RuntimeStatus.v) proves that under the sample delivery
+contract and saved runtime link, the continuation of the second write
+returns to 0x1000f0 with status one and the original stack pointer
+0x140000. The reload still uses the ordinary memory model. Rocq compiled
+both modules. The 110 assumption audits rejected 440 mutations. Kernel
+replay is pending.
+
+Next, connect the saved link to wrapper entry and both output replies.
+[Exit](Exit.v) uses a separate register model with a quiet logging premise.
+The handoff does not establish that premise or prove the process exited.

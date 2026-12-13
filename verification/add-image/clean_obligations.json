@@ -343,10 +343,18 @@
       "next": "overflow_exit"
     },
     {
+      "id": "runtime_return",
+      "source": "RuntimeStatus.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "after delivered_site with the expected saved link, words 46 to 48 return one with the sample stack restored under ordinary RAM",
+      "next": "overflow_exit"
+    },
+    {
       "id": "overflow_exit",
       "status": "OPEN",
       "requires": [
-        "derive saved link at entry, compose word 47 with status and both writes, and return through word 48",
+        "derive saved link at entry and instantiate exit_after_site through both output replies",
         "derive process exit and the complete observable trace"
       ]
     },
