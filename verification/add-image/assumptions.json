@@ -115,6 +115,11 @@
     },
     "HelperBytes": {
       "sample_helper": "b2"
+    },
+    "ReadStep": {
+      "read_continue": "b1",
+      "read_inhabited": "b1",
+      "read_after_translation": "b1"
     }
   }
 }

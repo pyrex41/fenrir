@@ -111,6 +111,14 @@
       "next": "execute the reload using the resulting memory"
     },
     {
+      "id": "read_after_translation",
+      "source": "ReadStep.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "successful replies carrying the mapped bytes after readable translation",
+      "next": "prove both decoded reload translations and compose their continuations"
+    },
+    {
       "id": "execution",
       "status": "OPEN",
       "requires": [
