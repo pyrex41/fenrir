@@ -1,0 +1,156 @@
+{
+  "assumptions": {
+    "SailConfig": [
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ]
+    ],
+    "SailLinkReturn": [
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ]
+    ],
+    "SailLocation": [
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ]
+    ],
+    "SailPair": [
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ]
+    ],
+    "SailReporter": [
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ]
+    ],
+    "SailResume": [
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ]
+    ],
+    "SailSite": [
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ]
+    ],
+    "SailSpill": [
+      [],
+      [],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ]
+    ]
+  },
+  "coqchk": [
+    "SailSpill",
+    "SailSite",
+    "SailLocation",
+    "SailConfig",
+    "SailLinkReturn",
+    "SailResume",
+    "SailReporter",
+    "SailPair",
+    "Capture"
+  ],
+  "files": {
+    "SailConfig": "19bfa30f174a5ca0c6d6d418c57929acb3cd9d2af0fd90900d224bba69fffa94",
+    "SailLinkReturn": "8acb07a349ac4a0ce946188454d15f593e805ba01b7f0fd109ddf8778f6ecc69",
+    "SailLocation": "882fe8802edfffb24aa864b630e98d233d4403fba0eb02fc928b8454b0b3fb75",
+    "SailPair": "617f0ea427646e3c48c2d63a025917636459442483b3d88ef6d42ff772d2ff94",
+    "SailReporter": "95fde7fdc8e3c50d21a1fb54c56b5563066f939b48c26fee7e8dc0c35e4749ec",
+    "SailResume": "90142ba8cb360ab04bbfa6f1d5ed6c4b2c62a436ebc05bfb4a1e00f3c1643651",
+    "SailSite": "c132a92b2c8c6be0d4baec5e0cc925171413049b2efb7b5198abb3590984836f",
+    "SailSpill": "49fbe5347c3e04771c43f739a7c2a5a503f71adf1caa9bd7c162b1bc43370642"
+  },
+  "format": "fenrir-source-and-both-paths/1",
+  "prior": {
+    "paths": "71e9adbaa406e93ff919834aa97f45a741015d2a4860fd75bbc269e3fb915910",
+    "transfer": "b9ba29794451029f1066f2c144be75e80fccf15490c7c0833a3e061c15fe9c98"
+  },
+  "scope": "register fragments with STP, STR and LDP byte summaries, actual memory effects open",
+  "tools": {
+    "reporter.py": "7cc1b5e67d22d7246e310b52eec5ba8cd8e8b482b7f89c88fb7adb086270a215",
+    "sail/join.sh": "a4e0bc2e467ad4f3d5121c58b5160c112ee6b0754b50850156fb4a0aba604e78"
+  }
+}
