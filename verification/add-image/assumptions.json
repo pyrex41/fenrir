@@ -240,6 +240,12 @@
     },
     "PrefixRequest": {
       "sample_request": "b2"
+    },
+    "HostReply": {
+      "reply_exact": "b1",
+      "reply_short": "b1",
+      "write_reached": "b2",
+      "full_reply": "b1"
     }
   }
 }

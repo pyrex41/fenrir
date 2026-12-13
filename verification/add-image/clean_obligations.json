@@ -162,7 +162,7 @@
       "id": "sample_branch",
       "source": "WrapperEntry.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "overflowing signed pairs under sample reporter policy, wrapper index 20 to fetch at 35, no host write premise",
       "next": "sample_prefix"
     },
@@ -180,7 +180,15 @@
       "status": "compiled",
       "kernel": "pending",
       "scope": "all overflowing signed pairs in the sample, first console request through fetch of write boundary, ordinary RAM and initial string agreement",
-      "next": "state the host transition and prove return to index 38 before the site scan"
+      "next": "host_reply"
+    },
+    {
+      "id": "host_reply",
+      "source": "HostReply.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "modeled console reply preserves RAM, returns the signed count and distinguishes partial delivery from full delivery",
+      "next": "prove return to index 38 before the site scan"
     },
     {
       "id": "execution",

@@ -26,7 +26,8 @@ MODULES = ("DerivedPair", "PlainSave", "TagIdentity", "CheckedOutput",
            "ReporterReturn", "DiagnosticBytes", "DiagnosticPolicy", "ReporterOutput",
            "CallerReady", "WrapperSelect", "AfterReport", "WrapperEntry",
            "PrefixWords", "PrefixSteps", "PrefixCall", "PrefixOutput",
-           "ConsoleWords", "ConsoleMoves", "ConsoleJump", "ConsoleRoute", "WriteNumber", "WriteRequest", "PrefixRequest")
+           "ConsoleWords", "ConsoleMoves", "ConsoleJump", "ConsoleRoute", "WriteNumber", "WriteRequest", "PrefixRequest",
+           "HostReply")
 
 
 def replay(root):

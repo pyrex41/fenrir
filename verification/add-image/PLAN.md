@@ -572,7 +572,7 @@ index 35 with the restored stack. No host write premise enters this theorem.
 
 The four modules compiled. The assumption gate accepted all 45 modules
 and rejected 180 mutations. Its additional Unicode format records the
-same three reviewed assumptions. Independent branch replay is pending.
+same three reviewed assumptions. Independent branch replay passed with all 180 inherited objects matched.
 Next prove that indices 35 and 36 prepare the 15-byte prefix for the call
 at 37. Then follow the location scan, second write, and process exit.
 
@@ -614,3 +614,15 @@ Check short writes separately from successful writes.
 Compilation and 56 module audits passed, including 224 rejected audit
 mutations. The independent replay is pending. The ordered replay now
 allows one hour for the larger proof set. No proof or audit is skipped.
+
+## How many bytes did the host accept?
+
+[HostReply](HostReply.v) makes the console contract explicit. A negative
+result emits nothing. A short write of a nonempty buffer cannot deliver
+the whole buffer. Under the existing full-write assumption, a request
+of at most 64 bytes has a reply and every reply preserves RAM and
+delivers exactly the requested bytes. The host implementation and
+the wrapper's subsequent return still require separate reasoning.
+
+The assumption gate covers 57 modules and rejects 228 mutations.
+Independent replay of this extension is pending.
