@@ -1,0 +1,39 @@
+{
+  "branch": "32745f26c33b6ffa78b3c371631a05deba7680efac1193c6954d3fcc1a1e11e6",
+  "closed": 7,
+  "coqchk": [
+    "SailDecode",
+    "SailArithmetic",
+    "SailStep",
+    "SailBranch",
+    "SailChoice",
+    "SailTarget",
+    "SailNext",
+    "SailWitness",
+    "SailJoin",
+    "Capture"
+  ],
+  "decoderAssumptions": [
+    "ClassicalDedekindReals.sig_forall_dec",
+    "ClassicalDedekindReals.sig_not_dec",
+    "FunctionalExtensionality.functional_extensionality_dep"
+  ],
+  "format": "fenrir-joined-add/1",
+  "inputs": {
+    "SailArithmetic": "6c4923f3f70872d8996a2cc24fbc4d907d7a6b3911e04cafff830aa0e7944147",
+    "SailBranch": "01c3817bc984f36d83b7c166f6ad17d8f6b148a8d9afd67372379f605eb3a55b",
+    "SailChoice": "9121029fdf4196ed63221a526ba4649dd94eace57e1a93929d5c3caba496e4b3",
+    "SailDecode": "2c3efd4ae012e482e1351d79daf413913cf2702258e1e436246eab0b335ff4ca",
+    "SailJoin": "4dbac8aa22832052b65d3d54086111f4b31ca078c134be04886b805135fcd67d",
+    "SailNext": "61fe3acdbad0f1ba6e2826fd697368f99ab83e1035881693ea16fbcfa7b36fff",
+    "SailStep": "02436efbf46bc06fe829dd97fe38db1ccbd560dd4d07926cde20bd5f05e37e35",
+    "SailTarget": "d7239443db66614176d76bb7c529af757a1fed4fada55dc27f1beb033573a20b",
+    "SailWitness": "83c944ee3321e80c3c654ae38d529587f7e297025f963e6f8cd9438b85cd0ae0"
+  },
+  "process": "74414f87259ac901eabc0fad3d717b60b30308375c6ce9db1dad5d0ef6dae8c7",
+  "scope": "local process and architectural ADDS and B.VC with PC fragments",
+  "tools": {
+    "join.py": "f6a4c112eb3521a333a0dee912cea9e6b288ad47bc0df7eb518f3b01b3a6a881",
+    "sail/join.sh": "a4e0bc2e467ad4f3d5121c58b5160c112ee6b0754b50850156fb4a0aba604e78"
+  }
+}
