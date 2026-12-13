@@ -73,3 +73,27 @@ cancellation and traps. Use the [five-track evidence matrix](../extensions/READM
 to connect those rules to library protocols, both queue implementations,
 synthesized schedules and checked reuse. Keep [whole-VM recovery and peer
 upgrades](../tc1/README.md) separate until their contracts and regressions agree.
+
+## Capture checkpoint · 13 December 2026
+
+[CaptureWire.v](CaptureWire.v) adapts prefix decoding from meta-spec
+`shen-hol/Certificate.v` and `Decoder.v` (see the [transfer record](../../docs/META_SPEC.md)).
+The FKL version 1 frame contains one pair of ordered definition lists.
+The reader checks octets, consumes the whole payload and bounds tree depth
+at 512. The encoder targets this fixed capture's literal subset. Acceptance
+requires exact bytes generated from the retained store. Rocq checks the
+`dm.run` suffix law, the complete 38+16 definition round trip and reconstruction
+of the linked store using Búri parsing. Controls cover trailing input, a
+truncated symbol, another version and an out-of-range octet.
+
+[CapturedProgram.v](CapturedProgram.v) starts the local theorem using the
+restored store. Development compilation reports all six printed results
+closed under the global context. To replay after the first-save build,
+copy its compiled dependencies to a fresh proof directory together with
+these two sources and `sail/join.sh`. Run `sh join.sh CaptureWire CapturedProgram`
+there in the pinned proof container.
+
+Next bind a separately emitted Shen packet to the frozen values, check
+binder and definition order mutations, and prove the producer correspondence.
+JIT readback, primitive agreement, source translation, boot and architectural
+execution remain open. The framing result is specific to this store.
