@@ -1,0 +1,48 @@
+{
+  "application": "742b4c8f07bb0840be856492e165e41ab78bc229cf79ca6e0e77e7af6f6ca8da",
+  "closed": 29,
+  "controls": {
+    "bound-variable-as-symbol": "rejected by capture_exact"
+  },
+  "coqchk": [
+    "Capture",
+    "Agreement"
+  ],
+  "format": "fenrir-add-driver/1",
+  "inputFiles": {
+    "AddFlag.v": "923d17d81285c11d56472946e3159f05b0aa4bdd462837075e5a48c744431088",
+    "Agreement.v": "64767d04fc02ccd470b61af821ea5ca4799e88e8cdcb545a7223b8aefdcc658c",
+    "Application.v": "7c50e6e1cd6148d1126ff7d29f2a202f63077804a2dd0e146fcb7fd1c3764228",
+    "Call.v": "1b70ed685a5d1980da2e6f7455eb8e98a5e2abf9cf4e095f3e84bf5ff7b3c93c",
+    "Capture.v": "909ce1e2da651c02702075f234959ecedc6e94dd1561ecde0eaea84041e9dc02",
+    "CheckedAdd.v": "7270a908cccc2e78f4ef511f72d9719bc0d5b7f247bf7719f86b33683471d488",
+    "DigitMap.v": "4daa08eeaab658e493240cc854b32affe4c466c3868af1b5c273b75ac30ff00c",
+    "Driver.v": "2b09d56bef7e51006bdae3f8ee9f872b8b5a4d8c8d427fcd48b9ded010b43ae5",
+    "Image.v": "33a144bc58863d028f222ea674d759c59b860e457272638fa46ff94764974d42",
+    "Link.v": "7a8a3f97c12abcfc9511422660ac58aa1cf971e06831d716de8993fc152b998a",
+    "Loaded.v": "b64a2f30af00b3753ebbc211073f85050614e20d2c2f5ed926ca787069b61f79",
+    "Packed.v": "b6032b199e4704c5394c329cc1b7f90391d3401751892fd1114c6c7570710d6c",
+    "Raw.v": "996327dc8abbf49697959aa58cf8bcbe2c58e29cd3aa60f0dc60ec39f9987bcf",
+    "Request.v": "aff0615973084bf985db833d99a5b63c5b851bb669454b9869a768dc8984cb19",
+    "Run.v": "e636931e9ee96d650606d4c21b2b199b4a609a255e07e4a8b3ec01e6a58dfa6b",
+    "Strings.v": "809ff59741eb083aac3a054719a7ebfdca3be39b40c4b10fa2f63cbfd895f956",
+    "TextIO.v": "f7346b136e58a0a3c0f9d17ec2da591f0588397174d879083af982491c8806fa",
+    "initial.json": "c10bb78af4de73b8601a87dbd92500f3eb53e47cc765551eb6c3ecd97e96d7b9",
+    "installed.json": "73518da28b1f8ca4124e0db04e577464234e91efd8f3671550e3a922e44c3c4f"
+  },
+  "kernel": "55911dd95b719aa0eaeff8fbd926fcbbb9cfafab04dc01f6e283750b9461e487",
+  "scope": "resolved dm.run through local application summaries",
+  "source": {
+    "harness/common.shen": "e0052bf16eb9273b652f221592cdeefc6c2054f9bb0be084bf3d882ac240bdca",
+    "harness/tc1-durable-common.shen": "2bc6f25858be371fa20d3fbf3c52f479de1b818b3f6cdbba0270fccc5df5cba6",
+    "models/tc0/i64.shen": "e8d2bda7edaeb29c20b1f9d01ef54d39bbaa5a36cab6bf9605e7de9f5d933641",
+    "models/tc1/durable-machine.shen": "c8f8785fec542d5ace3af8c9bceb3c57037a157d6330ddf3edd1629cbf5e27e7",
+    "models/tc1/handler-machine.shen": "ca52add8cb01872f143254d794e0fbb66f7cfdee87893fbc8f47169ec3f1b807",
+    "verification/decimal/terms.py": "53ec7e1c961fd470e17a3f35f788e5dc2823a290b488bdcb84c4345225b10f52"
+  },
+  "tools": {
+    "capture.shen": "f9f878dde18e8e6a19cc16d547a92f6705426c5228b9e966698afc47c10a04f1",
+    "driver.py": "6e199286cd675a280fcd4cf41349f272f68cd1f2669f2bddfd894ac0b93f09e9",
+    "driver_terms.py": "b63b374b76bc676d986a87475f098e96ba7de7e9a26dbc2932bafad38b638591"
+  }
+}
