@@ -1,0 +1,4 @@
+(define clamp {(Tuple I64 I64 I64) --> I64}
+  x lo hi -> (if (< x lo) lo (if (> x hi) hi x)))
+(define main {I64 --> I64}
+  n -> (clamp (- n 5) -100 100))
