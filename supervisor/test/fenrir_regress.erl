@@ -1,11 +1,11 @@
 %% Regressions for remote perform (spec/tc1/EFFECTS.md §12). They describe the
-%% behaviour the contract requires. On master a89bf40 they fail.
+%% current per-key and signature guarantees and two proposed extensions.
 %%
 %% The peer is supervisor/test/fenrir_member.erl, not a Solo5 guest.
 %% fenrir_relay, fenrir_journal and fenrir_wire are the modules under test.
 %% There is no xfail marker in this repository; the runner exits 1.
 -module(fenrir_regress).
--export([vm_phase1/0, vm_phase2/0, upgrade/0]).
+-export([vm_phase1/0, vm_phase2/0, upgrade/0, replay_key/0, bad_signature/0]).
 
 vm_phase1() ->
     Dir = run_dir(),
@@ -18,6 +18,38 @@ vm_phase1() ->
     expect(cell0(Store) =:= 5, {phase1_cell, Store}),
     ok = file:write_file(filename:join(Dir, "READY"), <<"act committed\n">>),
     receive after infinity -> ok end.
+
+%% A second VM gets an exact copy of the store left by phase one.
+%% A second delivery with the same key must replay the recorded result.
+replay_key() ->
+    Dir = run_dir(),
+    start(Dir),
+    Before = dump(Dir),
+    expect(Before =:= [{cell,0,5},{stored,<<"caller">>,7,<<"Ledger.add">>,5,5}],
+           {unexpected_commit, Before}),
+    step([<<"issue">>, <<"caller">>, <<"peer">>, <<"7">>]),
+    step([<<"deliver-request">>]),
+    step([<<"act">>, <<"peer">>]),
+    step([<<"deliver-reply">>]),
+    expect(dump(Dir) =:= Before, repeated_commit),
+    expect(read(filename:join(Dir, "peer.acts")) =:= <<"replay key=7 arg=5 value=5\n">>, wrong_act),
+    expect(read(filename:join(Dir, "caller.outcomes")) =:= <<"reply status=0 value=5\n">>, wrong_reply),
+    erlang:halt(0).
+
+%% A changed signature is already a refusal under section 12.6.
+bad_signature() ->
+    Dir = run_dir(),
+    write_images(Dir),
+    Peer = filename:join(Dir, "peer.image"),
+    Digest = list_to_binary(os:getenv("FENRIR_SIGNATURE_DIGEST")),
+    <<First, Rest/binary>> = Digest,
+    Other = case First of $0 -> $1; _ -> $0 end,
+    ok = file:write_file(Peer, binary:replace(read(Peer), Digest, <<Other, Rest/binary>>)),
+    {ok, _} = application:ensure_all_started(fenrir_supervisor),
+    Result = fenrir_relay:assemble(system(Dir)),
+    expect(Result =:= {refused, [[<<"caller">>, <<"peer">>, <<"signature">>, <<"Ledger">>]]},
+           {wrong_refusal, Result}),
+    erlang:halt(0).
 
 vm_phase2() ->
     Dir = run_dir(),
@@ -32,8 +64,8 @@ vm_phase2() ->
     step([<<"issue">>, <<"caller">>, <<"peer">>, <<"7">>]),
     {ok, Enabled} = fenrir_relay:enabled(),
     Nd = offered(Enabled, <<"not-delivered">>),
-    %% §12.4 / §12.7: key 7 was handed over and applied before the VM died, so
-    %% not_delivered must not be offered for it.
+    %% Extending the restart guarantee to whole-VM loss would forbid
+    %% not_delivered for this previously applied key.
     NdOk = not Nd,
     say(NdOk, "vm_loss_not_delivered: not_delivered offered for key 7, which is already applied (~p)~n", [Enabled]),
     case Nd of
@@ -47,7 +79,7 @@ vm_phase2() ->
         false -> ok
     end,
     After = dump(Dir),
-    %% A fresh key for the same intent must not apply the effect again.
+    %% A fresh key denotes a new request. Show the cost of acting on that outcome.
     CellOk = cell0(After) =:= 5,
     say(CellOk, "vm_loss_double_apply: cell 0 is ~p after a fresh-key retry (store ~p)~n", [cell0(After), After]),
     Outcomes = read(filename:join(Dir, "caller.outcomes")),

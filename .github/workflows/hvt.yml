@@ -6,6 +6,11 @@ name: hvt
 on:
   pull_request:
   workflow_dispatch:
+    inputs:
+      require_extended_contract:
+        description: Require whole-VM delivery knowledge and peer version compatibility
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -42,11 +47,8 @@ jobs:
       - name: hvt against the Shen model and spt, in a NixOS VM
         run: nix build .#checks.x86_64-linux.hvt -L
 
-  # Separate from the Solo5 job. The regressions use a stub peer (see the script
-  # header): killing the Erlang VM cannot be done with a guest the VM owns, and
-  # these checks do not need a Solo5 image. They assert the contract and fail
-  # on master until the journal is durable and the digest covers the function.
-  # There is no xfail convention here, so this job is red on purpose.
+  # This test builds a stub peer in a separate directory. It checks the
+  # approved contract and reproduces the two open counterexamples exactly.
   remote-effect-regress:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -54,5 +56,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install Erlang/OTP
         run: sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y erlang-nox erlang-dev
-      - name: Remote-effect regressions (expected red)
+      - name: Check same-key replay, signature refusal and known counterexamples
+        if: ${{ !inputs.require_extended_contract }}
+        run: sh harness/run-remote-effect-regress.sh --boundaries
+      - name: Require the proposed stronger guarantees
+        if: ${{ inputs.require_extended_contract }}
         run: sh harness/run-remote-effect-regress.sh

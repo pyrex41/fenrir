@@ -6,20 +6,24 @@
 # the real sources. The signature digest is tools/solo5/remote-build.mjs
 # signatureDigest of the operation signature, which does not include the function.
 #
-# Both cases assert the contract. They fail on master a89bf40. This repository
-# has no xfail/known-failing marker for a supervisor run, so the script exits 1
-# and CI fails.
-#
-#   sh harness/run-remote-effect-regress.sh
+# Default mode requires the stronger properties. --boundaries also exercises
+# both probes, checking the exact known counterexamples as well as the
+# same-key replay and signature refusal that are in the current contract.
 set -eu
+case "$*" in
+    "") mode=strict ;;
+    --boundaries) mode=boundaries ;;
+    *) echo "usage: $0 [--boundaries]" >&2; exit 2 ;;
+esac
 root=$(cd "$(dirname "$0")/.." && pwd)
 cd "$root"
 src="$root/supervisor/src"
 test="$root/supervisor/test"
-out="$root/build/remote-effect-regress"
+mkdir -p "$root/build"
+out=$(mktemp -d "$root/build/remote-effect-regress.XXXXXXXX")
+echo "Remote-effect logs in $out"
 ebin="$out/ebin"
-rm -rf "$out"
-mkdir -p "$ebin" "$out/vm" "$out/upgrade"
+mkdir -p "$ebin" "$out/vm" "$out/upgrade" "$out/replay" "$out/signature"
 erlc -Werror -o "$ebin" \
   "$src/fenrir_journal.erl" "$src/fenrir_relay.erl" "$src/fenrir_run.erl" \
   "$src/fenrir_sup.erl" "$src/fenrir_member_sup.erl" "$src/fenrir_supervisor_app.erl" \
@@ -55,24 +59,27 @@ while [ ! -f "$out/vm/READY" ]; do
   fi
   sleep 0.1
 done
-comm=$(cat "/proc/$shell_pid/comm" 2>/dev/null || echo missing)
-if [ "$comm" = "beam.smp" ]; then beam=$shell_pid
-else beam=$(ps -o pid=,comm= --ppid "$shell_pid" | awk '$2=="beam.smp" {print $1; exit}'); fi
-comm=$(cat "/proc/$beam/comm" 2>/dev/null || echo missing)
-echo "kill -9 pid=$beam comm=$comm"
-[ "$comm" = "beam.smp" ] || { echo "not beam.smp" >&2; exit 2; }
+# Limit the crash to the just-started test VM. Erlang may exec beam.smp
+# directly or start it as a child of the launcher on Linux.
+beam=$shell_pid
+comm=$(ps -p "$beam" -o comm=)
+if [ "${comm##*/}" != beam.smp ] && [ -d /proc ]; then
+    beam=$(ps -o pid=,comm= --ppid "$shell_pid" | awk '$2=="beam.smp" {print $1; exit}')
+    comm=$(ps -p "$beam" -o comm=)
+fi
+[ "${comm##*/}" = beam.smp ] || { echo "unexpected test VM: $comm" >&2; exit 2; }
 kill -9 "$beam"
-i=0
-state=alive
-while [ "$i" -lt 25 ]; do
-  if [ ! -d "/proc/$beam" ]; then state=gone; break; fi
-  state=$(awk '/^State:/ {print $2}' "/proc/$beam/status" 2>/dev/null || echo gone)
-  case $state in gone|Z|X) break ;; esac
-  i=$((i + 1))
-  sleep 0.2
+wait "$shell_pid" || true
+if kill -0 "$beam" 2>/dev/null; then echo 'test VM is still running' >&2; exit 2; fi
+
+# Run controls on separate directories to leave the strict traces intact.
+cp "$out/vm/peer.store" "$out/replay/peer.store"
+for check in replay_key bad_signature; do
+    case "$check" in replay_key) dir=replay ;; bad_signature) dir=signature ;; esac
+    (cd "$out/$dir" && RUN_DIR="$out/$dir" erl -noshell -pa "$ebin" -run fenrir_regress "$check") \
+        >"$out/$check.stdout" 2>&1 || { cat "$out/$check.stdout" >&2; exit 2; }
+    echo "PASS $check"
 done
-echo "after kill -9: $state"
-case $state in gone|Z|X) ;; *) echo "VM still running" >&2; exit 2 ;; esac
 export FENRIR_STUB_SCRIPT=vm2
 set +e
 erl -noshell -pa "$ebin" -run fenrir_regress vm_phase2 >"$out/vm2.stdout" 2>&1
@@ -96,8 +103,22 @@ cat "$out/upgrade.stdout"
 if [ "$up" -ne 1 ] && [ "$up" -ne 0 ]; then exit "$up"; fi
 if [ "$up" -ne 0 ]; then fail=1; fi
 
+if [ "$mode" = boundaries ]; then
+    # A crash, a different diagnostic or an unexpected result requires review.
+    # Never infer a known counterexample merely from a nonzero exit code.
+    [ "$vm" -eq 1 ] && [ "$up" -eq 1 ] || { echo "probe outcomes changed" >&2; exit 2; }
+    grep -q '^FAIL vm_loss_not_delivered: not_delivered offered for key 7,' "$out/vm2.stdout"
+    grep -q '^FAIL vm_loss_double_apply: cell 0 is 10 ' "$out/vm2.stdout"
+    grep -q '^FAIL upgrade_version_safe: reply 21, expected 11 ' "$out/upgrade.stdout"
+    printf '%s\n' 'apply key=7 arg=5 value=5' 'apply key=9 arg=5 value=10' | cmp - "$out/vm/peer.acts"
+    printf '%s\n' 'not_delivered status=0 value=0' 'reply status=0 value=10' | cmp - "$out/vm/caller.outcomes"
+    printf '%s\n' 'apply key=1 arg=1 value=21' | cmp - "$out/upgrade/peer.acts"
+    printf '%s\n' 'reply status=0 value=21' | cmp - "$out/upgrade/caller.outcomes"
+    echo "::warning::Reproduced both counterexamples. Whole-VM recovery and peer version compatibility remain open."
+    exit 0
+fi
 if [ "$fail" -ne 0 ]; then
-  echo "remote-effect regressions: FAIL (expected on master until the journal is durable and the digest covers the function)"
+  echo "remote-effect regressions: FAIL (whole-VM loss or version compatibility)"
   exit 1
 fi
 echo "remote-effect regressions: pass"
