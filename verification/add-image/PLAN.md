@@ -641,3 +641,18 @@ Rocq compiled these lemmas. Independent replay is pending. The 60 module
 audits reject 240 mutations. Launch must still establish the initial
 strings and RAM policy. Next use the saved location pointer to justify
 the byte loop, then prove the second write and process exit.
+
+## Finding the saved source location
+
+[LocationPage](LocationPage.v) checks wrapper instruction 38 against the
+image and proves its register effects. [LocateAfterPrefix](LocateAfterPrefix.v)
+uses the first delivery theorem to show that a step exists and every
+result fetches instruction 39 with the stack restored and R0 plus 88
+equal to the reporter's slot. Reading the pointer from that slot remains
+open. Rocq compiled both modules. The assumption gate verified 62 audits
+and rejected 248 mutations. Independent replay is pending.
+
+The meta-spec growing cache experiment at c15d028b compared all 255
+nonempty three-bit tables. Permutation grouping saved 176 searches,
+but direct batched search was fastest cold and exact caching fastest
+warm. Keep grouping optional until measured on compiler obligations.

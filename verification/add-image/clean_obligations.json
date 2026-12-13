@@ -196,7 +196,15 @@
       "status": "compiled",
       "kernel": "pending",
       "scope": "first 15 bytes and return to index 38 for overflowing sample pairs under initial string agreement, ordinary RAM and full writes",
-      "next": "load the saved source location, prove the byte loop terminates, follow the second call and exit"
+      "next": "location_page"
+    },
+    {
+      "id": "location_page",
+      "source": "LocateAfterPrefix.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "after first delivery, instruction 38 reaches the fetch at 39 with the correct base for the saved location slot",
+      "next": "execute the pointer load, prove the byte loop terminates, follow the second call and exit"
     },
     {
       "id": "execution",

@@ -259,6 +259,15 @@
     "PrefixDelivered": {
       "deliver_prefix": "b2",
       "sample_delivery": "b2"
+    },
+    "LocationPage": {
+      "location_page": "b5",
+      "location_reg_step": "b5",
+      "location_reg_safe": "b5",
+      "location_page_iff": "b5"
+    },
+    "LocateAfterPrefix": {
+      "locate_after_prefix": "b2"
     }
   }
 }
