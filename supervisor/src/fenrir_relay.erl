@@ -120,10 +120,18 @@ init([]) ->
 handle_call(ready, _From, S) -> {reply, ok, S};
 handle_call(_, _From, S = #{broken := true}) -> {reply, {error, relay_died_outside_a_step}, S};
 handle_call(Request, From, S0) ->
-    {reply, Reply, S} = call(Request, From, S0),
+    {reply, Reply, Updated} = call(Request, From, S0),
+    S = maps:remove(new_entries, Updated),
     Planned = case Reply of {restart, _} -> true; _ -> false end,
-    ok = fenrir_journal:put(maps:without([handed, net], S), Planned),
+    Snapshot = maps:without([handed, net, log], S),
+    ok = fenrir_journal:put(Snapshot, Planned, maps:get(new_entries, Updated, [])),
     {reply, Reply, S}.
+
+%% Both processes keep newest-first histories. Only copy this call's prefix
+%% across the process boundary, including multiple deaths in one observation.
+record_entries(Entries, S) ->
+    S#{log := Entries ++ maps:get(log, S),
+       new_entries => Entries ++ maps:get(new_entries, S, [])}.
 
 call({assemble, Spec}, _From, #{assembled := false}) ->
     case assemble_system(Spec) of
@@ -145,15 +153,15 @@ call({step, Command}, _From, S0) ->
                     case take_step(Step, S1) of
                         {ok, Label, S2} ->
                             Seen = #{label => Label, enabled => [label(E) || E <- Enabled]},
-                            {reply, {ok, Label}, S2#{log := [Seen | maps:get(log, S2)]}};
+                            {reply, {ok, Label}, record_entries([Seen], S2)};
                         {ok, Label, S2, Then} ->
                             %% One command, two steps: what else was enabled between them was not looked at.
                             Seen = #{label => Label, enabled => [label(E) || E <- Enabled]},
                             After = #{label => Then, enabled => <<"unobserved">>},
-                            {reply, {ok, Label}, S2#{log := [After, Seen | maps:get(log, S2)]}};
+                            {reply, {ok, Label}, record_entries([After, Seen], S2)};
                         {restart, Label, S2} ->
                             Seen = #{label => Label, enabled => [label(E) || E <- Enabled]},
-                            {reply, {restart, Label}, S2#{log := [Seen | maps:get(log, S2)]}};
+                            {reply, {restart, Label}, record_entries([Seen], S2)};
                         {error, Reason, S2} -> {reply, {error, Reason}, S2}
                     end
             end;
@@ -166,7 +174,7 @@ call(observe, _From, S = #{assembled := true, order := Order}) ->
                    {ok, Label, Acc1} = crashed(Name, Acc),
                    %% What else was enabled is not known here: the dead image may
                    %% not have reached a scheduling point.
-                   Acc1#{log := [#{label => Label, enabled => <<"unobserved">>} | maps:get(log, Acc1)]}
+                   record_entries([#{label => Label, enabled => <<"unobserved">>}], Acc1)
            end, S, Dead),
     {reply, {ok, Dead}, S1};
 call({inject_kill, Name}, _From, S) ->

@@ -6,19 +6,28 @@
 %% the relay process, not the Erlang VM.
 -module(fenrir_journal).
 -behaviour(gen_server).
--export([start_link/0, put/2, take/0]).
+-export([start_link/0, put/3, take/0]).
 -export([init/1, handle_call/3, handle_cast/2, handle_info/2]).
 
 start_link() -> gen_server:start_link({local, ?MODULE}, ?MODULE, [], []).
 
 %% Planned: the relay is about to be killed by its own supervisor-restart step.
-put(State, Planned) -> gen_server:call(?MODULE, {put, State, Planned}, 20000).
+put(State, Planned, Entries) -> gen_server:call(?MODULE, {put, State, Planned, Entries}, 20000).
 %% none | {State, Planned}. A second take without a put in between says false.
 take() -> gen_server:call(?MODULE, take, 20000).
 
 init([]) -> {ok, none}.
 
-handle_call({put, State, Planned}, _From, _) -> {reply, ok, {State, Planned}};
+handle_call({put, State, Planned, Entries}, _From, Previous) ->
+    Log = case Previous of
+              {#{log := History}, _} -> History;
+              _ -> []
+          end,
+    Snapshot = case State of
+                   #{assembled := true} -> State#{log => Entries ++ Log};
+                   _ -> State
+               end,
+    {reply, ok, {Snapshot, Planned}};
 handle_call(take, _From, none) -> {reply, none, none};
 handle_call(take, _From, {State, Planned}) -> {reply, {State, Planned}, {State, false}}.
 
