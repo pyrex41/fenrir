@@ -4,7 +4,8 @@
     "b1": "Closed under the global context",
     "b2": "Axioms:\nClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}\nClassicalDedekindReals.sig_forall_dec\n  : forall P : nat -> Prop,\n    (forall n : nat, {P n} + {~ P n}) ->\n    {n : nat | ~ P n} + {forall n : nat, P n}\nFunctionalExtensionality.functional_extensionality_dep\n  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),\n    (forall x : A, f x = g x) -> f = g",
     "b3": "Axioms:\nClassicalDedekindReals.sig_forall_dec\n  : \u2200 P : nat \u2192 Prop,\n      (\u2200 n : nat, {P n} + {\u00ac P n}) \u2192 {n : nat | \u00ac P n} + {\u2200 n : nat, P n}",
-    "b4": "Axioms:\nClassicalDedekindReals.sig_forall_dec\n  : forall P : nat -> Prop,\n    (forall n : nat, {P n} + {~ P n}) ->\n    {n : nat | ~ P n} + {forall n : nat, P n}\nFunctionalExtensionality.functional_extensionality_dep\n  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),\n    (forall x : A, f x = g x) -> f = g"
+    "b4": "Axioms:\nClassicalDedekindReals.sig_forall_dec\n  : forall P : nat -> Prop,\n    (forall n : nat, {P n} + {~ P n}) ->\n    {n : nat | ~ P n} + {forall n : nat, P n}\nFunctionalExtensionality.functional_extensionality_dep\n  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),\n    (forall x : A, f x = g x) -> f = g",
+    "b5": "Axioms:\nClassicalDedekindReals.sig_not_dec : \u2200 P : Prop, {\u00ac \u00ac P} + {\u00ac P}\nClassicalDedekindReals.sig_forall_dec\n  : \u2200 P : nat \u2192 Prop,\n      (\u2200 n : nat, {P n} + {\u00ac P n}) \u2192 {n : nat | \u00ac P n} + {\u2200 n : nat, P n}\nFunctionalExtensionality.functional_extensionality_dep\n  : \u2200 (A : Type) (B : A \u2192 Type) (f g : \u2200 x : A, B x),\n      (\u2200 x : A, f x = g x) \u2192 f = g"
   },
   "modules": {
     "CheckedOutput": {
@@ -167,6 +168,21 @@
     },
     "ReporterOutput": {
       "sample_output": "b2"
+    },
+    "CallerReady": {
+      "caller_ready": "b2"
+    },
+    "WrapperSelect": {
+      "check_error": "b5",
+      "select_error": "b5",
+      "select_safe": "b5"
+    },
+    "AfterReport": {
+      "branch_fragment": "b2",
+      "after_report": "b2"
+    },
+    "WrapperEntry": {
+      "sample_branch": "b2"
     }
   }
 }

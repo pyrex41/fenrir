@@ -130,7 +130,7 @@
       "id": "finish_reload",
       "source": "ReloadPair.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "ordered reads and register restoration conditional on both individual reads",
       "next": "decoded_reload"
     },
@@ -138,7 +138,7 @@
       "id": "decoded_reload",
       "source": "DecodedReload.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "sample layout, all overflowing signed pairs under successful RAM policy through decoded reload",
       "next": "sample_report"
     },
@@ -146,7 +146,7 @@
       "id": "sample_report",
       "source": "ReporterReturn.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "all overflowing I64 pairs at constructed call, sample layout and successful RAM replies, through reporter return",
       "next": "sample_output"
     },
@@ -157,6 +157,14 @@
       "kernel": "pending",
       "scope": "post-reporter RAM summary, sample layout, initial ELF string agreement, successful ordinary RAM and full writes",
       "next": "refine the wrapper branch, console calls, indexed byte loop and return to exit using executable instruction semantics"
+    },
+    {
+      "id": "sample_branch",
+      "source": "WrapperEntry.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "overflowing signed pairs under sample reporter policy, wrapper index 20 to fetch at 35, no host write premise",
+      "next": "materialize prefix and length at 35 and 36 and execute console call at 37"
     },
     {
       "id": "execution",

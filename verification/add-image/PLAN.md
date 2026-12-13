@@ -533,8 +533,8 @@ caller inside the image. The process has yet to print or exit.
 | Evidence | Checked scope | Remaining work |
 |---|---|---|
 | HelperReturn, HelperBytes, ReadStep, PlainLoad | [Ordered replay](load_entry_replay.json) passed through PlainLoad in 954.42 seconds | Clean rebuild |
-| ReadWord through ReporterReturn | Rocq compilation and assumption audit | Independent kernel replay |
-| 38 module audits | Four mutations per module including stale source | Replay all dependencies from retained inputs |
+| ReadWord through ReporterReturn | Six-module incremental kernel replay passed with matching dependencies | Clean rebuild |
+| 45 module audits | Four mutations per module including stale source | Replay all dependencies from retained inputs |
 
 Next connect the message pointer and stored location to the diagnostic
 writer. Account for each fetch and cycle transition at the boundaries
@@ -559,3 +559,19 @@ and effects starting at wrapper index 20, through 35–45, then 46–48.
 The full-write contract and initialized RAM still need launch evidence.
 The 41-module assumption gate covers 164 mutations. Independent replay
 of these three additions is pending.
+
+## Which way to the printer?
+
+For example, adding one to the maximum signed integer must take the
+overflow branch. [WrapperEntry](WrapperEntry.v) covers every overflowing
+signed pair in the sample layout. [CallerReady](CallerReady.v) recovers
+the conditions needed at the caller. [WrapperSelect](WrapperSelect.v)
+checks the actual instruction at wrapper index 20. [AfterReport](AfterReport.v)
+proves the branch has a result and each related result reaches the fetch at
+index 35 with the restored stack. No host write premise enters this theorem.
+
+The four modules compiled. The assumption gate accepted all 45 modules
+and rejected 180 mutations. Its additional Unicode format records the
+same three reviewed assumptions. Independent branch replay is pending.
+Next prove that indices 35 and 36 prepare the 15-byte prefix for the call
+at 37. Then follow the location scan, second write, and process exit.
