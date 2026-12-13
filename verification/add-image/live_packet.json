@@ -1,0 +1,22 @@
+{
+  "closed": {
+    "CaptureWire": 5,
+    "CapturedProgram": 1,
+    "LivePacket": 2
+  },
+  "driver": "dbf944027b155dd1366caa5b9228a0606a3be2753ca2c798a95669a0ee006ab2",
+  "files": {
+    "CaptureWire.v": "7199f625eca8d2f6d03afa68af589bf19c7acad34fe7574428be55ed42bc76a2",
+    "CapturedProgram.v": "2e5a1060d1ccfc415394dec551101e9e84a266d349078dc88f6d1eefd61ceb32",
+    "LivePacket.v": "7be9bec5413a0292eee6daab990f3328886b85cd051bc9f67442e2efd930d1f9",
+    "join.sh": "a4e0bc2e467ad4f3d5121c58b5160c112ee6b0754b50850156fb4a0aba604e78",
+    "live.shen": "aa864cb56d461ae8b6b044adbf580e69038caccb1d612ad68df67788f425b810",
+    "store.fkl": "9c4c70c2e91dcf7cdfef3c7d36e19b5ec022077e4ef4f4e4cac6b9438ae05b3a"
+  },
+  "format": "fenrir-live-capture/1",
+  "jit": "7cefe322dd52be290864e0b24bee8ff867b68a847878e160d44f8ac2d67f4508",
+  "tools": {
+    "live_capture.py": "3072ed6c49f13dd6cb73adf70e5ff8e4fc1971cbc7c271373dc943e3d5b26514",
+    "packet.shen": "836b433058f582e35b87bc9b23aeca542f234931227534223f76753e12ac68c7"
+  }
+}
