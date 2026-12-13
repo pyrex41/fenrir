@@ -1,0 +1,24 @@
+{
+  "add": "b7f71afcf9416f05df8b8a88cdb10e2923ab63758ec4b48266654c0640f2aafc",
+  "closed": 3,
+  "coqchk": "SailWitness",
+  "decoderAssumptions": [
+    "ClassicalDedekindReals.sig_forall_dec",
+    "ClassicalDedekindReals.sig_not_dec",
+    "FunctionalExtensionality.functional_extensionality_dep"
+  ],
+  "files": {
+    "SailBranch": "01c3817bc984f36d83b7c166f6ad17d8f6b148a8d9afd67372379f605eb3a55b",
+    "SailChoice": "9121029fdf4196ed63221a526ba4649dd94eace57e1a93929d5c3caba496e4b3",
+    "SailNext": "61fe3acdbad0f1ba6e2826fd697368f99ab83e1035881693ea16fbcfa7b36fff",
+    "SailTarget": "d7239443db66614176d76bb7c529af757a1fed4fada55dc27f1beb033573a20b",
+    "SailWitness": "83c944ee3321e80c3c654ae38d529587f7e297025f963e6f8cd9438b85cd0ae0"
+  },
+  "format": "fenrir-sail-branch/1",
+  "scope": "EL0 ADDS and B.VC decoder trees with PC fragments",
+  "tool": "29f1b18be97fe964aa8f38535e902a566a31605337514cb0b744369dd78d495d",
+  "upstream": {
+    "BuriArmDecode": "e769cb236d26ce9d70377d98e08d8245b23cb8f929edfd73e730077e53737585",
+    "BuriArmPC": "ba7c58b3a02347b77eebaefdc435103c758f645e9eb50ad01a9ebac1788e32e3"
+  }
+}
