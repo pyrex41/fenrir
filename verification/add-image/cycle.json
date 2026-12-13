@@ -1,0 +1,93 @@
+{
+  "app": "742b4c8f07bb0840be856492e165e41ab78bc229cf79ca6e0e77e7af6f6ca8da",
+  "architecture": "b4e776f2d8822050fc314857fe0f853a9174988c24561fb26e27e6ce09fb29e5",
+  "arm": "7d0581642d0e3aaca367bbc5650aca7c53057543",
+  "assumptions": {
+    "SailCycle": [
+      [],
+      [],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ]
+    ],
+    "SailFetch": [
+      [],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ]
+    ],
+    "SailGuarded": [
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ]
+    ],
+    "SailOpening": [
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ]
+    ]
+  },
+  "coqchk": [
+    "Packed",
+    "Loaded",
+    "StepSource",
+    "SailCycle",
+    "SailGuarded",
+    "SailOpening",
+    "SailFetch"
+  ],
+  "files": {
+    "Loaded": "b64a2f30af00b3753ebbc211073f85050614e20d2c2f5ed926ca787069b61f79",
+    "Packed": "b6032b199e4704c5394c329cc1b7f90391d3401751892fd1114c6c7570710d6c",
+    "SailCycle": "a2984e13487f4dd3d08cd74c6af05530eca6e973b92ced213b2fc819d635b26e",
+    "SailFetch": "00e9bf14612e0bcfcafc46c5ee953eed155dc8ed24a9698910c8a2c9a861becc",
+    "SailGuarded": "448662177933e362288143a2cd143c194109086ab9757b57cf688a6caba177fe",
+    "SailOpening": "d697da5a8d4b647da05c2305ee2b0b3cab6492966a48d7be7e686df7d9df552d",
+    "StepSource": "152160fefb8c16b3ef92fe97476bec8caba79ff729cd0fec43f9169a306b124a"
+  },
+  "format": "fenrir-arm-cycle/1",
+  "scope": "step_model prefix, initial ELF reads, selected decode, execute and PC fragments",
+  "tools": {
+    "cycle.py": "f2d2936aa34e6be5c682a85bf15dc7e94f743b6840c768a7f1c5f0ee0fb6c7ad",
+    "sail/prove.sh": "2ce894b53bd814c440d7089c7cee537acf9031470df3e6499e0c2fc271618877"
+  },
+  "wrapper": "c7f67c4cdfe04b1da0f38ab000e89a4a47968fa0cff7bee7ad2aedba489161f8"
+}
