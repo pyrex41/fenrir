@@ -203,6 +203,43 @@
     "PrefixOutput": {
       "console_arguments": "b2",
       "sample_prefix": "b2"
+    },
+    "ConsoleWords": {
+      "console_loaded": "b1",
+      "console_length": "b5",
+      "console_buffer": "b5",
+      "console_fd": "b5",
+      "console_jump": "b5"
+    },
+    "ConsoleMoves": {
+      "move_zero": "b1",
+      "length_step": "b5",
+      "length_safe": "b5",
+      "buffer_step": "b5",
+      "buffer_safe": "b5",
+      "fd_step": "b5",
+      "fd_safe": "b5"
+    },
+    "ConsoleJump": {
+      "write_jump_step": "b5",
+      "write_jump_safe": "b5"
+    },
+    "ConsoleRoute": {
+      "console_path_iff": "b5"
+    },
+    "WriteNumber": {
+      "write_loaded": "b1",
+      "decode_number": "b5",
+      "number_step": "b5",
+      "number_safe": "b5"
+    },
+    "WriteRequest": {
+      "call_write_iff": "b2",
+      "console_request": "b2",
+      "prefix_request": "b2"
+    },
+    "PrefixRequest": {
+      "sample_request": "b2"
     }
   }
 }

@@ -25,7 +25,8 @@ MODULES = ("DerivedPair", "PlainSave", "TagIdentity", "CheckedOutput",
            "ReadWord", "Reload", "ReloadPair", "SampleReload", "DecodedReload",
            "ReporterReturn", "DiagnosticBytes", "DiagnosticPolicy", "ReporterOutput",
            "CallerReady", "WrapperSelect", "AfterReport", "WrapperEntry",
-           "PrefixWords", "PrefixSteps", "PrefixCall", "PrefixOutput")
+           "PrefixWords", "PrefixSteps", "PrefixCall", "PrefixOutput",
+           "ConsoleWords", "ConsoleMoves", "ConsoleJump", "ConsoleRoute", "WriteNumber", "WriteRequest", "PrefixRequest")
 
 
 def replay(root):
@@ -66,7 +67,7 @@ grep -F 'translates_to mapping t (high_at (down (sp rs))) d t' negative.log
     inputs = {p.name: digest(p) for p in sorted(out.iterdir())}
     start = time.monotonic()
     container(root, "cd /proof/reporter_frame_replay; sh reject.sh; sh join.sh " + " ".join(MODULES),
-              "reporter_frame_replay/proof.log", 1800)
+              "reporter_frame_replay/proof.log", 3600)
     receipt.update(image=IMAGE, inputs=inputs, replay_seconds=time.monotonic() - start,
                    audits={n + ".audit": check(n, (out / (n + ".v")).read_text(),
                                              (out / (n + ".audit")).read_text())

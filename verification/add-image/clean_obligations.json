@@ -172,7 +172,15 @@
       "status": "compiled",
       "kernel": "pending",
       "scope": "overflowing signed pairs, sample layout and strings preserved from ELF, exact prefix and length at console entry",
-      "next": "follow both arguments into the console write request"
+      "next": "sample_request"
+    },
+    {
+      "id": "sample_request",
+      "source": "PrefixRequest.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "all overflowing signed pairs in the sample, first console request through fetch of write boundary, ordinary RAM and initial string agreement",
+      "next": "state the host transition and prove return to index 38 before the site scan"
     },
     {
       "id": "execution",

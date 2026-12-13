@@ -593,3 +593,24 @@ Checking the word equality separately also compiled and kept the
 instruction identity explicit. Retain this latter proof. The trials
 overlapped on one host and do not establish a performance improvement.
 All 49 module audits passed. Independent prefix replay is pending.
+
+## One request, still waiting for an answer
+
+[ConsoleWords](ConsoleWords.v) verifies the console instructions against
+the immutable image. [ConsoleMoves](ConsoleMoves.v) preserves arbitrary
+buffer and length arguments through the register moves. [ConsoleJump](ConsoleJump.v)
+and [ConsoleRoute](ConsoleRoute.v) connect these operations to the write
+routine. [WriteNumber](WriteNumber.v) checks its first two words and
+executes the first. [WriteRequest](WriteRequest.v) derives the descriptor,
+arguments, continuation, preserved frame and fetch at the host boundary.
+
+[PrefixRequest](PrefixRequest.v) connects that reusable result to the
+reporter's updated RAM. The bytes requested on descriptor 1 are exactly
+the 15-byte prefix. No write result or console output is assumed here.
+The proof stops before the host transition. Next specify the return
+count and preserved state, then follow the continuation to index 38.
+Check short writes separately from successful writes.
+
+Compilation and 56 module audits passed, including 224 rejected audit
+mutations. The independent replay is pending. The ordered replay now
+allows one hour for the larger proof set. No proof or audit is skipped.
