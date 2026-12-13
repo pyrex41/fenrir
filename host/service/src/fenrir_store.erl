@@ -23,6 +23,7 @@
 -behaviour(gen_server).
 -export([start_link/1, commit/2, snapshot/0, pending_jobs/0, port_os_pid/0, arm_port/2, info/0, connection_settings/0, io_counters/0, vfs_time/0, storage_profile/0]).
 -export([maintenance/1, commit_v2/4, handler_in_force/1, routing_phase/0]).
+-export([commit_batch/2]).
 -export([init/1, handle_call/3, handle_cast/2, handle_info/2, terminate/2]).
 -export([parse_tx/1, schema/0, read_snapshot/2, open_configured/2]).
 
@@ -31,7 +32,14 @@
 start_link(Opts) -> gen_server:start_link({local, ?MODULE}, ?MODULE, Opts, []).
 
 commit(Scope, Tx) ->
-    try gen_server:call(?MODULE, {commit, Scope, Tx}, 60000)
+    store_call({commit, Scope, Tx}).
+
+%% Trusted A3 callers may explicitly request one atomic, ordered group.
+%% No individual result escapes before the group's COMMIT.
+commit_batch(Scope, Txs) -> store_call({commit_batch, Scope, Txs}).
+
+store_call(Request) ->
+    try gen_server:call(?MODULE, Request, 60000)
     catch exit:Reason -> {indeterminate, {store_call, element(1, Reason)}}
     end.
 snapshot() -> gen_server:call(?MODULE, snapshot, 60000).
@@ -138,6 +146,15 @@ handle_call({commit, Scope, TxValue}, _From, S0 = #{tenants := N}) ->
         {ok, _} -> {reply, {aborted, unauthorized_scope}, S0};
         error -> {reply, {aborted, malformed_tx}, S0}
     end;
+handle_call({commit_batch, Scope, Values}, _From, S = #{mutant := normal, a4 := false, tenants := N}) ->
+    case parse_batch(Values, Scope, N, []) of
+        {ok, Txs} ->
+            {Out, Next} = timed_commit({batch, Txs}, S),
+            reply_or_stop(Out, Next);
+        Error -> {reply, Error, S}
+    end;
+handle_call({commit_batch, _, _}, _From, S) ->
+    {reply, {aborted, unsupported_batch}, S};
 handle_call({maintenance, Request}, {Caller, _}, S) ->
     {Out, S1} = maintenance_call(Caller, Request, S),
     reply_or_stop(Out, S1);
@@ -246,6 +263,16 @@ reply_or_stop(Out, S) -> {reply, Out, S}.
 
 %% ---------- the transaction ----------
 
+parse_batch([], _, _, [_|_] = Acc) -> {ok, lists:reverse(Acc)};
+parse_batch([Value|Rest], Scope, N, Acc) when length(Acc) < 10 ->
+    case parse_tx(Value) of
+        {ok, Tx = {tx, T, _, _}} when Scope =:= {tenant, T}, T >= 0, T < N ->
+            parse_batch(Rest, Scope, N, [Tx|Acc]);
+        {ok, _} -> {aborted, unauthorized_scope};
+        error -> {aborted, malformed_tx}
+    end;
+parse_batch(_, _, _, _) -> {aborted, invalid_batch}.
+
 parse_tx({data, <<"Tx">>, <<"Tx">>, [Cap, Guard, Writes]}) ->
     try {ok, {tx, cap(Cap), guard(Guard), writes(Writes)}}
     catch _:_ -> error
@@ -292,6 +319,8 @@ ensure_schema(Port, Tenants, Mutant, A4) ->
         _ -> throw(invalid_metadata_format)
     end,
     State = upgrade_state(Port),
+    ?Q("CREATE INDEX IF NOT EXISTS jobs_pending ON jobs(tenant,id,report) WHERE status='pending'",
+       [], init_schema),
     case State of
         v1 ->
             [?Q("INSERT OR IGNORE INTO tenants VALUES (?1, 0)", [T], init_tenant) ||
@@ -625,7 +654,7 @@ do_commit(Tx, S = #{mutant := no_transaction}) -> {run_tx(Tx, S, false), S};
 do_commit(Tx, S) -> {run_tx(Tx, S, true), S}.
 
 %% One transaction (Transactional = false only for the no_transaction mutant).
-run_tx({tx, T, Guard, Writes}, S, Transactional) ->
+run_tx(Tx, S, Transactional) ->
     erase(second),
     Port = maps:get(port, S),
     Mutant = maps:get(mutant, S),
@@ -640,7 +669,9 @@ run_tx({tx, T, Guard, Writes}, S, Transactional) ->
                 false -> ok
             end,
     case Begun of
-        busy when Mutant =:= busy_as_success -> {reply, fabricate(T, Guard, Writes, Port)};
+        busy when Mutant =:= busy_as_success ->
+            {tx, T, Guard, Writes} = Tx,
+            {reply, fabricate(T, Guard, Writes, Port)};
         busy -> busy;
         {aborted, _} = A -> A;
         ok ->
@@ -649,7 +680,7 @@ run_tx({tx, T, Guard, Writes}, S, Transactional) ->
                 %% This path is A3/v1 only. Neither the guest constructor nor
                 %% its claimed tenant can select the contract that is in force.
                 case fenrir_upgrade_state:fence(1, upgrade_state(Port)) of
-                    ok -> body(T, Guard, Writes, S, Transactional);
+                    ok -> transaction_body(Tx, S, Transactional);
                     {error, FenceWhy} -> throw({version_fence, FenceWhy})
                 end
             of
@@ -665,6 +696,17 @@ run_tx({tx, T, Guard, Writes}, S, Transactional) ->
                 throw:{sql_error, Phase, C, E, M} -> rollback(Port), {aborted, {sql_error, Phase, C, E, M}}
             end
     end.
+
+transaction_body({tx, T, Guard, Writes}, S, Transactional) ->
+    body(T, Guard, Writes, S, Transactional);
+transaction_body({batch, Txs}, S, true) ->
+    %% A guard miss must not roll back earlier members. The outer run_tx
+    %% owns the transaction, including rollback on any statement failure.
+    Replies = lists:map(fun({tx, T, Guard, Writes}) ->
+                                {_, Reply} = body(T, Guard, Writes, S, false),
+                                Reply
+                        end, Txs),
+    {commit, Replies}.
 
 finish(_Port, Reply, S, false, _) -> hit(s4_after_commit, S), {reply, Reply};
 finish(Port, Reply, S, true, Fault) ->

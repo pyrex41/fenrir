@@ -9,6 +9,19 @@ the handler's one durable operation, `Store.commit`, against SQLite. The host is
 infrastructure with a stated contract, [CONTRACT.md](CONTRACT.md): named assumptions,
 each mapped to the tests that exercise it, none covered by Fenrir's proofs.
 
+On open, the store creates a partial covering index for `pending_jobs/0`.
+The first open of an existing database builds it under the schema write lock.
+
+Trusted OTP callers on the normal A3 store can use
+`fenrir_store:commit_batch({tenant, T}, Txs)` for 1–10 transactions belonging
+to that tenant. This is one atomic host operation, not automatic grouping of
+guest calls. Guards see earlier writes in the batch. `Recorded` and `Skipped`
+are ordinary results. Success returns `{reply, Replies}` in input order after
+COMMIT. A statement error rolls back the group; `busy` applies to the whole
+group. An `indeterminate` outcome requires reconciliation before retrying;
+only replay operations whose guards make that safe. A4 and mutant stores
+reject this API.
+
 **A3 development evidence only.** Host-only checks run without a guest; the
 Solo5 campaign requires Linux and the pinned or explicit tools. See
 [INTEGRATION.md](INTEGRATION.md) for integration and provenance. The intended campaign's
