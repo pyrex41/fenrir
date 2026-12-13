@@ -84,8 +84,8 @@ def sums(work):
     src = HERE / "sum"
     bench = ROOT / "benchmarks/optimization/sum"
     # Reconstruct the exact input set for this historical measurement.
-    # Only the registry and two dispatchers changed. Re-hash both archived
-    # dispatchers and all the other live files against the original stamp.
+    # Verify the archived registry, dispatchers and emitter inputs along
+    # with the remaining live files against the original stamp.
     snapshot = work.parent / "sum-source"
     shutil.copytree(HERE / "legacy", snapshot)
     registry = runpy.run_path(str(snapshot / "benchmarks/solo5-build-inputs.py"))
@@ -133,8 +133,10 @@ def sums(work):
         run = api["command"]
         run("sh", ROOT / "frontend/fenrir.sh", "emit", "stream.fen", d / "fresh.json",
             cwd=api["STREAM"], env=env)
+        # The archived runner defaults to the snapshot directory. Exercise
+        # the current compiler and compare its output with the original bytes.
         run("sh", "harness/emit-arm64.sh", target, d / "fresh.json", d / "fresh.s",
-            "--application", json.dumps(api["EXPORTS"]), env=env)
+            "--application", json.dumps(api["EXPORTS"]), cwd=ROOT, env=env)
         if sha(d / "fresh.json") != hashes["artifact.json"] or sha(d / "fresh.s") != hashes["ordinary.s"]:
             raise ValueError(f"ordinary lowering changed on {key}")
         run("node", bench / "check.mjs", "replay", d)
