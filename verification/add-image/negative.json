@@ -1,0 +1,30 @@
+{
+  "controls": {
+    "return_pc": {
+      "input": "7eb3d0067d162c01eb248c77fb7ff7f979a2826e91f847f1799136132828d143",
+      "kind": "Unable to unify",
+      "line": 41,
+      "proof": "final_fragment"
+    },
+    "saved_link": {
+      "input": "fd057021e487bdaacfb522c9124b8872529400b2e894d297a37d48eda1e903e0",
+      "kind": "Unable to unify",
+      "line": 98,
+      "proof": "spill_layout"
+    },
+    "site_offset": {
+      "input": "7ff54c955300e4e15ac37f77b3859462a7d71e048ff8896c8e2626f99056b198",
+      "kind": "Found no subterm matching",
+      "line": 68,
+      "proof": "until_load"
+    }
+  },
+  "format": "fenrir-call-controls/1",
+  "prior": {
+    "reporter": "46c3d729cc6fd9babc1ea21605b1644a99d887a3dc227a812a52bf88cfc7407c"
+  },
+  "tools": {
+    "negative.py": "3b868a19ef7ea6e86d7922e3ba4959da3bb7b1c5108dfecd249cb380caf4ece2",
+    "sail/join.sh": "a4e0bc2e467ad4f3d5121c58b5160c112ee6b0754b50850156fb4a0aba604e78"
+  }
+}
