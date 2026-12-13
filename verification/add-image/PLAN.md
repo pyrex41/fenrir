@@ -147,7 +147,7 @@ Run the producer from the checkout with the locked JIT.
 
 ```sh
 "$FENRIR_SHEN_JIT/bin/shen-jit" eval -l verification/add-image/sequence.shen \
-  -e '(save.derive [pair image args p [state r m]])' -e '(save.controls)'
+  -e '(save.derive [pair image args p [state r initial m]])' -e '(save.controls)'
 ```
 
 [Shen](sequence.shen) derives both symbolic states. The controls reject
@@ -195,3 +195,22 @@ event. Extend the sequential transfer judgment to take input and output
 register files as well as RAM, retaining the old equal-state theorem as
 a special case. The first write still needs to establish the precise
 input state used by the high-word theorem. Boot reachability remains open.
+
+### Passing the updated state to the second store
+
+[SailPostState.v](SailPostState.v) allows translation to change the
+register file. The actual continuation consumes that file. The second
+store takes both the intermediate registers and the first store's RAM.
+[SailGuardPair.v](SailGuardPair.v) specializes the relation to a cleared
+guard on the constructed overflow path. For each issued descriptor it
+requires successful, admissible low and high translations whose output
+registers equal the cleared file. Under these premises it derives both
+word transfers and a run of the save continuation with SP updated.
+Development compilation reports four closed results and three using
+existing Sail dependencies. Replay with the compiled save_parameters
+modules, SailSequential.vo and the pinned runner using
+`sh join.sh SailPostState SailGuardPair`.
+
+Shen now also rejects a stale intermediate guard. Next establish the
+two translation witnesses and prove that the RAM reply policy exhausts
+the allowed executions. The conditional run alone leaves both open.
