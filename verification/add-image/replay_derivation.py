@@ -15,11 +15,11 @@ from toolchain import container, IMAGE
 
 
 MODULES = ("DerivedPair", "PlainSave", "TagIdentity", "CheckedOutput",
-           "FullAddressProof", "SampleWalks")
+           "FullAddressProof", "SampleWalks", "TranslateChecked", "CheckedWitness", "SamplePair")
 
 
 def replay(root):
-    out = root / "derived_replay"
+    out = root / "pair_witness_replay"
     out.mkdir()  # Never accept stale objects or overwrite a prior receipt.
     jit = Path(os.environ["FENRIR_SHEN_JIT"])
     kernel = root / "pair/ShenOSKernel-43.7"
@@ -34,6 +34,7 @@ def replay(root):
             shutil.copyfile(obj, out / obj.name)
     for name in ("SailAlignmentCheck.vo", "SailSize.vo"):
         shutil.copyfile(root / "sequential" / name, out / name)
+    shutil.copyfile(root / "guard_change/SailGuardDelta.vo", out / "SailGuardDelta.vo")
     for name in [n + ".v" for n in MODULES[1:]] + ["sail/join.sh"]:
         shutil.copy(HERE / name, out)
     source = (out / "DerivedPair.v").read_text()
@@ -49,8 +50,8 @@ grep -F 'translates_to mapping t (high_at (down (sp rs))) d t' negative.log
 """)
     inputs = {p.name: digest(p) for p in sorted(out.iterdir())}
     start = time.monotonic()
-    container(root, "cd /proof/derived_replay; sh reject.sh; sh join.sh " + " ".join(MODULES),
-              "derived_replay/proof.log", 1800)
+    container(root, "cd /proof/pair_witness_replay; sh reject.sh; sh join.sh " + " ".join(MODULES),
+              "pair_witness_replay/proof.log", 1800)
     receipt.update(image=IMAGE, inputs=inputs, replay_seconds=time.monotonic() - start,
                    audits={p.name: p.read_text() for p in out.glob("*.audit")},
                    status="incremental kernel replay", application="OPEN")

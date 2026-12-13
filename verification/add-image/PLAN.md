@@ -328,3 +328,27 @@ starting from the first cleared file. The replays used retained dependencies.
 | Conditional derived_pair, descriptor selection, tag identity | Kernel replay passed | Supply concrete translations |
 | sample_walks and sample_full | Kernel replay passed | Prove outer translation checks and backing |
 | Source to observation | OPEN | Both branches and launch contract |
+
+### Using the generated save proof in the reporter
+
+[TranslateChecked](TranslateChecked.v) lifts the inner result through
+TranslateAddress conditional on a clean result of the model's remaining
+CheckDebug computation. [CheckedWitness](CheckedWitness.v) proves both
+sample mappings using covers_self and extracts a successful execution
+whose result satisfies admissible. Direct computation of the quantified
+mapping obligations timed out at 120 seconds. Factoring the range argument
+out gave a closed sample_identity proof.
+
+[SamplePair](SamplePair.v) uses the generated derived_pair directly.
+For all overflowing signed inputs, the sample layout and identity mapping,
+it constructs both translation witnesses given clean_checks for the two
+addresses. It preserves the requirement for plain_gpr, which is proved
+separately at decode. The two clean checks both run in the cleared state
+by clear_twice. The proof of sexec establishes existence only.
+
+| Obligation | Status | Next evidence |
+|---|---|---|
+| sample_identity | Rocq closed | Kernel replay |
+| sample_translations and sample_pair | Conditional, compiled with sig_not_dec, sig_forall_dec and dependent functional extensionality | Derive clean_checks from the constructed state |
+| Replay | Pending | Run replay_derivation.py as above with guard_change retained, read pair_witness_replay/receipt.json |
+| Full theorem | OPEN | All permitted replies, launch, runtime and source composition |
