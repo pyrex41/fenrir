@@ -515,3 +515,15 @@ failures. A timeout leaves that control open.
 4. Discharge or explicitly retain the capture, model-generation and host
    trust assumptions. Require a clean independent replay of the final
    composed theorem before marking the source-to-image milestone complete.
+
+### Work plan for the first eight bytes
+
+For the compiled addition example, keep the two sides of address
+translation separate. First inspect the decoder's call to translation,
+including its address, descriptor, size and alignment. Then inspect the
+actual data event and its reply for each admissible translation result.
+Relate that event to the existing byte store, preserving all bytes outside
+the word. Keep the obligation to produce such a translation result open
+until the model proves it. A successful reply in isolation cannot discharge
+that obligation. Carry the same obligations to the second word, location
+cell and two reloads before replacing the three summaries.
