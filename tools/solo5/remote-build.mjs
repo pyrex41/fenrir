@@ -219,7 +219,7 @@ export function describe(member,manifest,dir) {
   return {...base,store:member.store,writes,serves,signatures:signed,unfit:wireProblems(serves),declaration:peerDeclaration(serves,member.store,writes,signed)};
 }
 
-function compile(tools,dir,member) {
+function compile(tools,dir,member,armCrc) {
   mkdirSync(dir,{recursive:true});
   const caller=member.kind==='caller',lowered=lowerBatch([{program:member.artifact,input:caller?INPUT:['unit']}]);
   writeFileSync(resolve(dir,'data.h'),lowered.header+(caller?
@@ -239,7 +239,7 @@ function compile(tools,dir,member) {
   // The machine is compiled as the pure-call guest compiles it; the remote sources as C99.
   for(const unit of ['machine','format'])must(tools.cc,['-std=c11',...FLAGS,'-c',unit+'.c','-o',unit+'.o'],{cwd:dir,timeout:600000});
   const units=caller?['wire','support','caller']:['wire','support','serve','peer'];
-  for(const unit of units)must(tools.cc,['-std=c99',...FLAGS,...(!caller&&!member.store?['-DPEER_NO_STORE']:[]),'-c',unit+'.c','-o',unit+'.o'],{cwd:dir,timeout:600000});
+  for(const unit of units)must(tools.cc,['-std=c99',...FLAGS,...(armCrc&&unit==='wire'?['-march=armv8-a+crc']:[]),...(!caller&&!member.store?['-DPEER_NO_STORE']:[]),'-c',unit+'.c','-o',unit+'.o'],{cwd:dir,timeout:600000});
   const devices=caller||!member.store?['inbox','outbox']:['inbox','outbox','store'];
   writeFileSync(resolve(dir,'image-manifest.json'),DEVICES(devices));
   must(tools.elftool,['gen-manifest','image-manifest.json','image-manifest.c'],{cwd:dir});
@@ -249,7 +249,8 @@ function compile(tools,dir,member) {
   return {image,image_sha256:sha(readFileSync(image)),program_sha256:lowered.batch_sha256};
 }
 
-export function buildRemote(tools,dir,manifestFile=MANIFEST) {
+export function buildRemote(tools,dir,manifestFile=MANIFEST,armCrc=false) {
+  if(armCrc&&!tools.triple.startsWith('aarch64-'))throw new Error('--arm-crc requires an AArch64 target');
   mkdirSync(dir,{recursive:true});
   const manifest=readManifest(manifestFile);
   const members=manifest.members.map(m=>describe(m,manifest,dir));
@@ -272,7 +273,7 @@ export function buildRemote(tools,dir,manifestFile=MANIFEST) {
       return {...made,refusals};
     });
   const record=m=>{
-    const built=compile(tools,resolve(dir,'build-'+m.name),m),{artifact,unfit,key,...rest}=m;
+    const built=compile(tools,resolve(dir,'build-'+m.name),m,armCrc),{artifact,unfit,key,...rest}=m;
     return {...rest,...built,...(m.kind==='caller'?{operations:m.operations.map(o=>[o.effect,o.operation,o.peer,o.mode])}:{serves:m.serves.map(o=>[`${o.effect}.${o.operation}`,o.mode,o.function])})};
   };
   const built=members.map(record);
@@ -281,7 +282,7 @@ export function buildRemote(tools,dir,manifestFile=MANIFEST) {
   writeFileSync(resolve(dir,'manifest.json'),JSON.stringify(system)+'\n');
   const info={manifest:manifestFile,manifest_sha256:sha(readFileSync(resolve(root,manifestFile))),system_manifest:resolve(dir,'manifest.json'),
     connections:manifest.connections,bindings:manifest.bindings,tender:tools.tender,abi:tools.abi,tender_sha256:tools.tender_sha256,solo5_commit:SOLO5_COMMIT,
-    solo5_source:tools.solo5_source,solo5_path:tools.solo5_path,wire_version:'4',members:built,
+    solo5_source:tools.solo5_source,solo5_path:tools.solo5_path,wire_version:'4',arm_crc:armCrc,members:built,
     extras:Object.fromEntries(extras.map(x=>[x.key,record(x)]))};
   writeFileSync(resolve(dir,'build.json'),JSON.stringify(info)+'\n');
   return info;
@@ -292,7 +293,7 @@ function main() {
   const option=(name,fallback)=>{const i=args.indexOf(name);return i<0?fallback:args[i+1];};
   const tools=toolchain(resolve(option('--solo5',defaultSolo5())),option('--abi','spt'));
   const out=resolve(option('--out',resolve(root,'build/solo5/remote',`${Date.now()}-${process.pid}`)));
-  buildRemote(tools,out,option('--manifest',MANIFEST));
+  buildRemote(tools,out,option('--manifest',MANIFEST),args.includes('--arm-crc'));
   console.log(out);
 }
 if(process.argv[1]&&resolve(process.argv[1])===import.meta.filename)main();

@@ -1,5 +1,13 @@
 # The supervisor between images
 
+For AArch64 guests on CPUs with the CRC32 extension, pass `--arm-crc` to
+`node tools/solo5/remote-build.mjs` to accelerate the wire checksum. This
+sets `arm_crc` in `build.json` and requires CRC32 support on the executing
+CPU. Omit the flag for portable guests. Both use wire version 4. After
+entering a receive, the guest polls for up to 2 ms before sleeping between
+reads; the OTP member retries an unchanged outbox up to 128 times before
+sleeping. This trades CPU time during short waits for lower reply latency.
+
 Erlang/OTP implementation of the supervisor's part of remote perform. The
 contract is [spec/tc1/EFFECTS.md](../spec/tc1/EFFECTS.md) §12; the model is
 [models/tc1/remote-system.shen](../models/tc1/remote-system.shen). First
