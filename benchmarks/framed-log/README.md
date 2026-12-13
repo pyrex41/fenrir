@@ -65,9 +65,9 @@ The long corpus stresses payload scanning; the mixed corpus stresses record
 dispatch and key updates. Compare like profiles and retain both results.
 
 The decoder accepts keys 0 through 63. While reading a chunk it carries four
-groups of sixteen keys as separate arguments. A sparse group stores its
-first even/odd key pair directly. When another pair arrives, the group
-expands into eight pair slots. Each pair keeps independent record counts,
+groups of sixteen keys as separate arguments. The first record in a group
+allocates eight pair slots so even repeated updates to one key can use the
+checked parent/leaf loop. Unused slots stay vacant. Each pair keeps independent record counts,
 payload lengths and sums for its two keys. Chunk boundaries retain all four
 groups in the decoder state so a saved state can resume with either suffix.
 

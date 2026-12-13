@@ -21,7 +21,10 @@
 
 (define update-group {(Tuple Counts I64 I64 I64) --> Counts}
   tree key size sum -> (match tree
-    (Vacant -> (update-pair Vacant key size sum))
+    \\ Allocate the route on first use so even a single hot pair can use
+    \\ the checked parent/leaf update on subsequent records.
+    (Vacant -> (update-group
+      (Branch Vacant Vacant Vacant Vacant Vacant Vacant Vacant Vacant) key size sum))
     ((Pair k n s v m t w) ->
       (if (= k (* 2 (/ key 2))) (update-pair tree key size sum)
         (let index (/ (- k (* 16 (/ k 16))) 2)
