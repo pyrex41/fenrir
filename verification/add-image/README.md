@@ -1,9 +1,22 @@
-# Checked addition from source to Solo5
+# How many doughnuts fit in an I64?
 
-The [goal](../../GOAL.md#next-proof-milestone) is universal over both signed
-operands. Use the established Shen semantics and Búri's KLambda contract
-calculus. Reconstruct proofs with Rocq. Shen/JIT, THORN, ELF tooling and
-native tests supply evidence that requires checking.
+Bandit has 9,223,372,036,854,775,807 doughnuts. Waffles brings one more.
+The bakery has a storage problem. Our [three-line program](pair.fen) has
+a precise obligation. It must report overflow at `pair.fen:3:10`, the opening
+parenthesis of the addition. Subtract one from Bandit's pile and repeat.
+Now the answer must be exactly 9,223,372,036,854,775,807.
+
+The [goal](../../GOAL.md#next-proof-milestone) covers every signed pair,
+including the slightly less popular negative doughnuts. The bakery is
+illustrative. The input is two signed words. Neither raccoon is an axiom.
+
+**The full source-to-image theorem is open.** Rocq checks the executable
+Búri semantics of the captured Shen driver, a local process model, and
+selected instruction fragments of the linked Solo5 binary. The [joint theorem](SailPair.v) starts the
+instruction proof at a constructed call state. It covers the in-range return
+and reaches the first spill on overflow. The rest of the overflow path uses
+[three explicit memory summaries](SailReporter.v). See the
+[remaining obligations](#next-gates).
 
 ## Plan and evidence matrix
 
@@ -13,9 +26,10 @@ native tests supply evidence that requires checking.
 | Capture | Prove the selected source and artifact reach the actual checked arithmetic definition and propagate its result through the Shen machine | [Checked for this schema](Program.v) subject to the capture boundary below |
 | Arithmetic | Búri evaluates captured decimal addition for every canonical signed pair | [Existing conditional theorem](../decimal/README.md) |
 | Register call | Decode actual linked words, prove both exits including location, stack, return and frame conditions, connect to arithmetic | [Proved in the local model](Call.v) with an abstract frame and global slot |
-| Architecture | Check instruction effects against Búri's pinned Armv9.4 Sail model and audit dependencies | Open |
-| Loaded application | Bind ELF segments, launch, input, runtime, console writes and exit to the observation relation, prove progress and exhibit a valid launch | [ELF layout](Loaded.v) and [application summaries](Application.v) checked. Architectural memory, bootstrap and process exit open |
-| Replay | Rebuild independently and reject changed source, projection, opcode, target and location | [Call](call.json) and [application](application.json) checked. Source translation still open |
+| Architecture | Check instruction effects against Búri's pinned Armv9.4 Sail model and audit dependencies | [Decoder equations and selected effect proofs](architecture.json). [Initial ELF reads](cycle.json), [normal return](normal.json) and [overflow up to STP](paths.json). [Transfer equations and byte layout](transfer.json) checked. Full cycles and memory remain open |
+| Overflow reporter | Recover caller state and update exactly the location cell and spill bytes | [Register fragments with three memory summaries](reporter.json). Replacement of the summaries by architectural effects is open |
+| Loaded application | Bind ELF segments, launch, input, runtime, console writes and exit to the observation relation, prove progress and exhibit a valid launch | [ELF layout](Loaded.v), [application summaries](Application.v) and [quiet exit](Process.v) checked locally. Architectural execution and host acceptance remain open |
+| Replay | Rebuild independently and reject changed source, projection, opcode, target and location | [Call](call.json), [application](application.json), [source](program.json) and [joint result](joined.json) checked for this program. Full source-to-image replay remains open |
 
 The standalone CLI accepts a single I64. Two independent operands require a
 different input contract. Use the existing TC1-D1 tuple request interface with
@@ -27,6 +41,17 @@ Use the same locked Coq 8.18 checker that already checks the decimal proof.
 Build the separate Sail dependencies pinned by Búri for that checker.
 Record any model axioms separately from arithmetic and local execution proofs.
 
+
+## Who checks whose homework?
+
+- Shen/JIT 0.16 runs the frontend. The sequent rules derive the argument
+  order and source site. THORN finds paths through the linked code.
+- Búri evaluates the captured KLambda definitions. Its observable result
+  fixes what the compiled program owes the caller.
+- Rocq checks the derivations independently. In particular, the two paths
+  must disagree on the word fetched after the branch. A witness for the
+  wrong path would force two distinct instructions to occupy the same four
+  bytes of the same initial image.
 
 ## Rebuild
 
@@ -115,3 +140,248 @@ The capture boundary still trusts JIT readback, the data encoders, kernel
 tokenization and the correspondence of JIT primitives to Búri. This proof
 does not verify the JIT compiler or the host. Independently checking the
 local theorem leaves architectural execution and memory safety open.
+
+## Process and architecture
+
+To replay every stage after `prove-add`, use a fresh arithmetic output
+directory **instead of** running the individual commands above in it.
+Each stage verifies its receipt and fails if the expected inputs change.
+
+```sh
+sh verification/add-image/replay.sh "$out" "$kernel" ../buri
+```
+
+The first Sail build needs the pinned Arm snapshot and two library archives.
+Pass `--cache /path/to/inputs` as the last two arguments to use the five
+files named in [sail.py](sail.py) and the matching `elfmain.sail` named in
+[cycle.py](cycle.py). Keep them together in one directory.
+Each download and cache hit has to pass its SHA-256 check. Compilation and
+kernel checking run offline with the arithmetic proof's Coq 8.18 packages.
+The scripts extract the Arm proofs from the pinned Búri revision. They
+compile the generated Armv9.4-A snapshot, coq-sail and stdpp from source.
+This is a substantial build, especially under amd64 emulation.
+
+For an existing build you can check for stale receipts and rerun the
+negative controls without recompiling. These commands check recorded hashes and
+assumption logs. Only a fresh replay rebuilds the proofs and calls
+`coqchk`.
+
+```sh
+python3 -B verification/add-image/audit.py --from "$out"
+python3 -B verification/add-image/controls.py "$out"
+```
+
+The controls alter temporary copies of a receipt, a proof input and two
+assumption logs. One log loses a statement. The other gains an axiom. Each
+modified copy must be rejected for the intended reason.
+
+### The quiet SPT path
+
+[Exit.v](Exit.v) runs a local interpreter for the exit sequence from
+0x1000f0. It fetches from the ELF, tracks values that affect control or
+status, bounds spill writes to the 640 bytes below the incoming stack
+pointer, and invalidates overlapping spills. Both statuses reach the SVC at
+0x1029c4 with x8 = 94. A change to the syscall number or the log frame
+allocation must fail. Registers irrelevant to these observations are
+abstracted. This result does not prove that SIMD is enabled, or that the
+host accepts a syscall.
+
+[Process.v](Process.v) connects the application to that sequence. Its
+command-line summary consumes the quiet option and separator and proves that
+the remaining bytes are the request. The log level in the file is 2. At
+that level the exit code branches out of the quiet path. Startup must set it
+to 0. Rocq checks the flag spelling, setter words and target cell. Execution
+of the command-line parser and the rest of the SPT bootstrap is still open.
+The [process receipt](process.json) records the local result.
+
+### What the Arm checks mean
+
+- [SailDecode.v](SailDecode.v) equates the actual ADDS decoder result to a
+  register-transfer tree. [SailArithmetic.v](SailArithmetic.v) proves its
+  signed sum and V flag for arbitrary words. [SailStep.v](SailStep.v) checks
+  the sequential register interpretation. [SailCompose.v](SailCompose.v)
+  connects the result to Búri's captured checked arithmetic. The
+  [arithmetic receipt](sail.json) records the imported model and assumptions.
+- [SailBranch.v](SailBranch.v) checks the exact B.VC word.
+  [SailChoice.v](SailChoice.v) and [SailTarget.v](SailTarget.v) select the
+  branch and establish the effect under explicit EL0 assumptions.
+  [SailNext.v](SailNext.v) composes two decode trees with the PC-update
+  fragment from Búri. [SailWitness.v](SailWitness.v) constructs a witness
+  for arbitrary operands. The [branch witness](branch.json) is a register state at ADDS. It does
+  not establish reachability from a loaded SPT launch.
+- [SailCall.v](SailCall.v) checks all other decoder equations in the body
+  and helper. The three copies of RET share an encoding. A decoder equation
+  fixes the arguments passed to an execute function. Each execute function
+  still needs its own effect proof.
+- [SailSafety.v](SailSafety.v) requires finite trees of permitted register
+  reads, whitelisted writes and universally quantified choices.
+  [SailControls.v](SailControls.v) checks B.VC and PC advancement, with
+  controls for an unexpected write to R1 and an undefined-instruction
+  exception. The register-only argument covers the arithmetic, branch and
+  PC fragments. It cannot be used to justify the stack or global accesses.
+- [SailJoin.v](SailJoin.v) states the relationship between the source
+  observation, local process, signed register result and architectural
+  successor PC. The driver and Arm lemmas are recompiled in one environment.
+  The source proof and ELF interpreter do not depend on the Arm model.
+
+The decoder imports three standard-library assumptions through the
+generated model's real-number definitions. They are
+`ClassicalDedekindReals.sig_not_dec`,
+`ClassicalDedekindReals.sig_forall_dec` and
+`FunctionalExtensionality.functional_extensionality_dep`.
+The assumption audit distinguishes these statements from closed proofs.
+The Arm-to-Sail model and Sail-to-Coq generation are trust boundaries.
+
+### Instruction boundaries and the retry register
+
+The first linked word moves SP to X9 and leaves the decoder retry register
+`SEE` at 18. ADDS needs `SEE < 15`. [SailRetry.v](SailRetry.v) proves that
+chaining the decoder trees with just the PC update fails the safety check.
+Búri's sequential register relation alone can still return a successor. Its
+`SOther` rule permits a response to an exception. Requiring safety as well
+rules this out. [SailHandler.v](SailHandler.v) proves that the real
+`__DecodeExecute` handler propagates this undefined instruction in the
+selected running state. It retries a different exception. For safe decoder
+trees it preserves safety and the entire register result.
+
+The generated Coq snapshot includes `__TopLevel` and `__CycleEnd`. The
+outer loop lives in [the same revision of elfmain.sail](https://github.com/rems-project/sail-arm/blob/7d0581642d0e3aaca367bbc5650aca7c53057543/arm-v9.4-a/src/elfmain.sail#L53-L58).
+[SailCycle.v](SailCycle.v) parses a restricted grammar for its step function
+from the digest-checked source, checks the exact sequence and proves that
+the first event resets `SEE` to −1 before either call. Deleting the reset
+breaks the order check. This translation trusts extraction of the function
+and the interpretation of the three Sail statements. No change is made to
+the generated model. The reset occurs at the start of the cycle. Proving it
+survives until decode requires the intervening steps.
+
+### Counting to five
+
+[SailOpening.v](SailOpening.v) checks the writes of `MOV X9, SP`.
+[SailGuarded.v](SailGuarded.v) checks the running-state handler and PC
+updates around `ADDS` and `B.VC`. [SailFetch.v](SailFetch.v) relates those
+PCs to the exact little-endian words in the initial executable segment.
+The final two in-range instructions clear X1 and return through X30.
+[SailSuccess.v](SailSuccess.v) checks that suffix, including the explicit
+branch flag reset. [SailInvoke.v](SailInvoke.v) proves the five fragments
+return to `0x102a48` with the exact signed sum, zero status, the caller's
+stack pointer and the original link register.
+
+The range of a Sail choice matters. `MOVZ` picks an unused initial value
+from an enumeration with three elements. [SailCheckMark.v](SailCheckMark.v)
+shows why offering index 3 fails the unconditional write judgment.
+[SailLegal.v](SailLegal.v) proves progress using an inhabited choice domain
+and requires the continuation to succeed on **every** reply satisfying
+Sail's `choose_prop`. The status instructions and RET use that explicit
+environment contract. Earlier unrestricted checks remain in force. The
+return argument assumes the specified EL0 configuration with GCS disabled.
+
+### One doughnut too many
+
+[SailRoute.v](SailRoute.v) and [SailOverflow.v](SailOverflow.v) check
+the restore, status and jump fragments. At `0x102af0`, SP is restored,
+X1 is 1, X30 holds the caller address, and the next fetched word is STP.
+[SailExclusive.v](SailExclusive.v) treats the path as an output. For each
+input there is a path, and any path must agree on the status. The alternatives
+are incompatible because `MOVZ X1, #0` and `MOV SP, X9` have different encodings.
+
+[SailProgram.v](SailProgram.v) combines that result with the parsed request,
+the exact Fenrir source, the Búri run and the local process result. The call
+frame is 16 bytes below the launch stack pointer and aligned to 16 bytes.
+The joint theorem gets the observed overflow location and printed bytes
+from the local model. Its instruction proof stops before STP.
+
+[FrameBytes.v](FrameBytes.v) specifies the reporter's memory obligations
+in bytes. For every valid launch and initial byte function, storing status
+and X30 below the call frame and writing the location pointer into the
+linked slot leaves all other bytes unchanged. Each word fits and is aligned
+and writable under the stack and ELF permissions. The readbacks recover all
+three values. Moving the second spill by a byte, adding four to the return
+address, or adding one to the location pointer must break [the proof](frame.json).
+This is the specification that the architectural memory operations must refine.
+
+### Where did the return address go?
+
+The reporter saves X1 and X30 before calling the location helper. The
+helper needs X1 to calculate the address of the global slot. Calling it
+overwrites X30. A correct sum and overflow bit alone would be little
+comfort if the program then returned to the wrong place.
+
+[SailTransfer.v](SailTransfer.v) specializes the actual STP, STR and LDP
+decoder trees. The equations retain access descriptor creation, the stack
+alignment checks, writeback and the model's memory operations. Depending on
+`HaveLSE2Ext`, the pair uses either two eight-byte accesses or one
+sixteen-byte access. [SailData.v](SailData.v) proves that packing and
+unpacking preserve both words under either consistent byte order. Switching
+endianness between them swaps the words. [SailBytes.v](SailBytes.v) proves
+the two little-endian stores give the same byte function for all register
+values and initial memories. The [transfer receipt](transfer.json) covers
+the equations and layout. It leaves access authorization, completion,
+atomicity and faults open.
+
+### The trip back from the bakery
+
+[SailSpill.v](SailSpill.v) connects the stack and live register values
+from the overflow path to the little-endian byte specification. For any
+valid launch, subtracting 16 from the call SP yields the aligned spill
+address, both offsets fit and adding 16 restores the exact original SP.
+Both save layouts work with either reload layout. The proof quantifies
+over all four combinations and every initial byte function.
+
+[SailConfig.v](SailConfig.v) carries the EL0 branch configuration to the
+spill. [SailSite.v](SailSite.v) and [SailLocation.v](SailLocation.v) check
+the four instructions from the first ADRP through the helper's ADRP.
+At the STR, X0 points to the location string at `0x102b08`. The base in
+X1 plus 88 gives `0x108058`, the linked location slot.
+[SailLinkReturn.v](SailLinkReturn.v) and [SailResume.v](SailResume.v)
+check both RETs. The helper must return to `0x102b00` for the reload.
+The reporter must return to `0x102a48` in the wrapper.
+
+The [reporter theorem](SailReporter.v) quantifies over every overflow
+prefix for every signed pair and valid launch. Its relation admits an
+execution and constrains all its results. It uses register fragments
+for the six instructions between or after the memory accesses. It
+**assumes successful STP, STR and LDP** by interpreting them as byte
+operations. The postcondition requires the original SP, X30 and status,
+the site pointer in X0 and equality to the specified memory function.
+[The receipt](reporter.json) leaves real Sail memory effects open.
+To replace a summary, prove that the corresponding transfer tree
+completes for all permitted replies and refines the same byte and
+register updates, including the frame condition.
+
+### What the combined theorem actually buys us
+
+[SailPair.v](SailPair.v) proves `source_and_both_paths` for all signed
+inputs under the same launch, stack and host hypotheses as the local
+theorem. It takes the old cell from the initial byte function. For each
+save and reload layout it exhibits a call run, then constrains **every**
+such run. The returned status and cell must agree with the Búri observation
+and the local wrapper. In range, the signed X0 result equals the mathematical
+sum and the modeled call leaves memory unchanged. On overflow, X0 is the
+site pointer and the entire byte function equals `reporter_bytes`. Both
+outcomes require the caller PC, link register and SP. Here a run means
+`call_with_summaries`. The memory operations, guest startup and outer
+processor cycle still need refinement.
+
+[Three additional controls](negative.json) move the store eight bytes,
+exchange the reloaded status and return address, and put the final RET
+four bytes late. The last variant tries to fetch an instruction from the
+first four bytes of the diagnostic string. The checker must reject each
+variant inside the corresponding proof. A build failure elsewhere fails
+the control.
+
+### Next gates
+
+1. Prove the guest reaches the constructed call state. Refine the input
+   loop and the prologue. Include instruction fetch, interrupts, the
+   intervening effects of `__InstructionExecute` and `__CycleEnd`. Show
+   the cycle reset reaches decode and the choice provider meets its contract.
+2. Interpret the real memory tree with page permissions, byte values,
+   frames, alignment and faults. Cover STP/LDP, the reporter store, return
+   target and all wrapper loads and stores. Prove unchanged memory outside
+   the allowed footprint.
+3. Refine startup, console and exit against executable steps. Connect the
+   SPT loader, stack, command line and full-write assumptions to a reachable
+   state. Stop at a stated host boundary with a checked termination rule.
+4. Discharge or explicitly retain the capture, model-generation and host
+   trust assumptions. Require a clean independent replay of the final
+   composed theorem before marking the source-to-image milestone complete.
