@@ -28,6 +28,7 @@ run paths
 run transfer
 run reporter
 run negative
+run access
 python3 -B "$base/audit.py" --from "$out"
 python3 -B "$base/controls.py" "$out"
 echo "Local program and selected Arm results replayed. Full source-to-image proof remains open."

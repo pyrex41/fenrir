@@ -1,0 +1,144 @@
+{
+  "assumptions": {
+    "SailAccess": [
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ]
+    ],
+    "SailAlign": [
+      [],
+      [],
+      []
+    ],
+    "SailInputs": [
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ]
+    ],
+    "SailPrefix": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ]
+    ],
+    "SailProfile": [
+      [],
+      [],
+      [],
+      []
+    ],
+    "SailReadOnly": [
+      [],
+      [],
+      []
+    ],
+    "SailSingle": [
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ]
+    ],
+    "SailStack": [
+      [],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ]
+    ],
+    "SailStackPath": [
+      [],
+      [],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ]
+    ]
+  },
+  "coqchk": [
+    "SailReadOnly",
+    "SailAlign",
+    "SailStack",
+    "SailProfile",
+    "SailPrefix",
+    "SailSingle",
+    "SailStackPath",
+    "SailAccess",
+    "SailInputs",
+    "Capture"
+  ],
+  "files": {
+    "SailAccess": "bca62a198c1edde6f250719698ba16573fb491d314d2ea5194a570e196ea8d3e",
+    "SailAlign": "6d31bbefd292ac03d4a6c2fe34ae7504f78690f04d05f42f19db8c0fa981fae3",
+    "SailInputs": "fc8e68b1fc7b4566edfb4d7f228ecc94a582e63fca16ad8f70cada0046476cdf",
+    "SailPrefix": "98ff3d2b47546e94a717c6637a93c56e66e73c0004db715fb8c17e894b36775a",
+    "SailProfile": "0f804d3f7f1073a7467ee9f09e627d67fd484f4f23a1375e16ad0ef427874920",
+    "SailReadOnly": "4e1431ff24eeb4370cfd7af79b102029fbfea22165430d3558e56ab8ae504634",
+    "SailSingle": "6693acc8e846854a8ff8d6a9cef8b8cff2d5642bcd7a575b4d63dd1b808aee81",
+    "SailStack": "e4124697b7faadf6bd0fd4c5b0176fe0c2c4326274ec7825470c6ca0c485da80",
+    "SailStackPath": "5c2689378f84abae84ec1468228fd85776d963653f3ded7335eab3f61d89e3d7"
+  },
+  "format": "fenrir-reporter-preconditions/1",
+  "prior": {
+    "reporter": "46c3d729cc6fd9babc1ea21605b1644a99d887a3dc227a812a52bf88cfc7407c"
+  },
+  "scope": "idle sampling, stack and GPR access prefixes. Descriptors and memory completion open",
+  "tools": {
+    "access.py": "4e3312976da5382e6b1e546ac3a40bf49cb994d59e025cf526454585b38c0d3a",
+    "sail/join.sh": "a4e0bc2e467ad4f3d5121c58b5160c112ee6b0754b50850156fb4a0aba604e78"
+  }
+}

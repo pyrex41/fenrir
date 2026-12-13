@@ -18,6 +18,7 @@ STAGES = {
     "transfer": ("transfer",),
     "reporter": ("reporter",),
     "negative": ("negative",),
+    "access": ("access",),
 }
 
 
@@ -73,7 +74,7 @@ def stage(d, name):
                 check(HERE/path, digest)
             else:
                 if name in ("joined", "branch", "architecture", "cycle", "normal",
-                            "paths", "transfer", "reporter"):
+                            "paths", "transfer", "reporter", "access"):
                     path += ".v"
                 check(d/path, digest)
                 # Some files (e.g. the packed executable) are generated.

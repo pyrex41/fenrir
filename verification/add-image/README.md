@@ -28,6 +28,7 @@ and reaches the first spill on overflow. The rest of the overflow path uses
 | Register call | Decode actual linked words, prove both exits including location, stack, return and frame conditions, connect to arithmetic | [Proved in the local model](Call.v) with an abstract frame and global slot |
 | Architecture | Check instruction effects against Búri's pinned Armv9.4 Sail model and audit dependencies | [Decoder equations and selected effect proofs](architecture.json). [Initial ELF reads](cycle.json), [normal return](normal.json) and [overflow up to STP](paths.json). [Transfer equations and byte layout](transfer.json) checked. Full cycles and memory remain open |
 | Overflow reporter | Recover caller state and update exactly the location cell and spill bytes | [Register fragments with three memory summaries](reporter.json). Replacement of the summaries by architectural effects is open |
+| Access preparation | Prove the model selects the intended stack, endian and alignment behavior | [Idle sampling and five access prefixes](access.json). Single-access completion remains open |
 | Loaded application | Bind ELF segments, launch, input, runtime, console writes and exit to the observation relation, prove progress and exhibit a valid launch | [ELF layout](Loaded.v), [application summaries](Application.v) and [quiet exit](Process.v) checked locally. Architectural execution and host acceptance remain open |
 | Replay | Rebuild independently and reject changed source, projection, opcode, target and location | [Call](call.json), [application](application.json), [source](program.json) and [joint result](joined.json) checked for this program. Full source-to-image replay remains open |
 
@@ -369,6 +370,66 @@ first four bytes of the diagnostic string. The checker must reject each
 variant inside the corresponding proof. A build failure elsewhere fails
 the control.
 
+### Does the model agree about the stack?
+
+These are compiler-correctness checks for [pair.fen](pair.fen) and its
+linked overflow reporter. They use the same launch bounds and initial
+image view. They do not execute the entire guest.
+
+[SailReadOnly.v](SailReadOnly.v) requires a finite tree of register reads
+and choices. Each choice domain has a witness and **all** legal replies
+must satisfy the postcondition. The judgment implies the existing
+no-write policy and supplies a run with the required result. Its
+[companion judgment](SailPrefix.v) uses the same rules up to a named
+remaining computation. Progress and permission for the remainder are
+still premises.
+
+[SailAlign.v](SailAlign.v) proves that the model's alignment test on a
+64-bit word is equivalent to a zero remainder for every positive
+alignment. Both SP values are 16-byte aligned. The second spilled word
+passes the 8-byte check and fails the 16-byte one. [SailStack.v](SailStack.v)
+checks the model's SP selection, control-register read, byte order and
+`CheckSPAlignment` without requiring stack alignment checking to be off.
+
+#### A surprise in the defaults
+
+The witness used for the arithmetic decoder inherits the generated
+register record's default `SPESampleInFlight = true`. The
+[profiling suffix](SailProfile.v) in the three transfer equations
+would therefore write `SPESampleClass`, `SPESampleSubclass` and
+`SPESampleSubclassValid` if reached with that flag. The default
+persists through the overflow prefix. This is a counterexample to
+taking the register defaults as a quiet launch. The earlier register
+proofs stopped before that suffix.
+
+[SailStackPath.v](SailStackPath.v) sets the flag to false at the
+constructed call entry and proves the setting is preserved up to the
+spill. The helper and reload states use the three successful byte
+summaries. The profiling suffix makes no writes when entered with that
+flag clear. We still need to prove that a real launch establishes it and
+that the intervening memory computations preserve it.
+
+#### Five accesses, three instructions
+
+The constructed configuration selects two 8-byte words for the save,
+one for the source pointer and two for the reload. For a general-purpose
+register descriptor, [SailSingle.v](SailSingle.v) checks the actual
+`Mem_set` and `Mem_read` prefixes down to
+`AArch64_MemSingle_set__1` and `AArch64_MemSingle_read__1`. A read
+retains the subsequent byte-order operation. [SailAccess.v](SailAccess.v)
+specializes these facts to all five addresses in the specified states.
+Each access is considered individually. The second access still needs
+the first to finish and preserve its premises.
+
+[The joint result](SailInputs.v) keeps the earlier byte-summary theorem
+on its original state. On the state with sampling idle it proves operand
+placement, both branch outcomes, the in-range return, and the above
+conditions at the reporter. Both states are tied to the same source,
+operands and captured Búri observation. [The access receipt](access.json)
+records the exact assumption list for each statement. This leaves the
+single-access memory implementation, the intervening effects and real
+launch reachability open.
+
 ### Next gates
 
 1. Prove the guest reaches the constructed call state. Refine the input
@@ -385,14 +446,3 @@ the control.
 4. Discharge or explicitly retain the capture, model-generation and host
    trust assumptions. Require a clean independent replay of the final
    composed theorem before marking the source-to-image milestone complete.
-
-### Work in progress — the compiler's stack frames
-
-This is a compiler-correctness check for the fixed [addition program](pair.fen).
-The next step relates the existing arithmetic bounds on Fenrir's two
-stack frames to the pinned Sail definitions. Require a finite derivation
-for every legal choice, exact register results and an inhabited choice
-domain. Check the model's own alignment comparison, stack register
-selection and memory byte order on the reporter path. Check that shifting
-a frame by eight bytes breaks the 16-byte judgment. Keep the memory
-transfers open until their effects have been checked as well.
