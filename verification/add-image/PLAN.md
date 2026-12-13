@@ -730,3 +730,23 @@ initial choice. Rocq checked the new choice lemma without assumptions.
 Deriving translation success and the byte value at every index remains
 open. All 76 module audits passed with 304 rejected mutations.
 Independent replay of this extension is pending.
+
+## Checking each branch and each byte reply
+
+[ScanBranch](ScanBranch.v) checks both outcomes and the corresponding
+register writes of word 43. [ScanDecision](ScanDecision.v) proves that
+the 32-bit comparison agrees with testing the entire unsigned byte for
+zero. The bound on the register matters because the comparison ignores
+the upper 32 bits.
+
+[ScanTranslate](ScanTranslate.v) generalizes the translation proof over
+the access size under the existing walk and profile conditions.
+[ScanReply](ScanReply.v) ties a successful physical read to its RAM
+byte without imposing the eight-byte alignment used by the stack.
+[ScanRead](ScanRead.v) composes those lemmas through the executable
+single-byte read. This still needs address facts for every index,
+the decoded instruction's register update and composition with the
+increment and branch. The ordinary successful RAM contract remains.
+
+Rocq compiled all five modules. The 81 audits rejected 324 mutations.
+Independent replay is pending.

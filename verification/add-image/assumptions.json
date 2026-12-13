@@ -324,6 +324,28 @@
       "undef_octet": "b0",
       "octet_event": "b1",
       "octet_translation": "b0"
+    },
+    "ScanBranch": {
+      "scan_safe": "b5",
+      "scan_step": "b5"
+    },
+    "ScanDecision": {
+      "test_byte_correct": "b1",
+      "decide_iff": "b5"
+    },
+    "ScanTranslate": {
+      "context_sized": "b0",
+      "clean_any_size": "b0",
+      "translate_any_size": "b0"
+    },
+    "ScanReply": {
+      "octet_unsigned": "b1",
+      "byte_continue": "b1",
+      "byte_inhabited": "b1"
+    },
+    "ScanRead": {
+      "octet_dispatch": "b0",
+      "read_octet": "b0"
     }
   }
 }

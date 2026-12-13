@@ -255,6 +255,22 @@
       "next": "scan_iteration"
     },
     {
+      "id": "scan_decision",
+      "source": "ScanDecision.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "both outcomes of word 43 and agreement of its 32-bit test with zero comparison for unsigned byte values",
+      "next": "scan_iteration"
+    },
+    {
+      "id": "scan_read",
+      "source": "ScanRead.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "single-byte read under explicit walk, ordinary RAM, value and profile premises, including every successful response",
+      "next": "scan_iteration"
+    },
+    {
       "id": "scan_iteration",
       "status": "OPEN",
       "requires": [
