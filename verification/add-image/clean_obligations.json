@@ -83,6 +83,17 @@
       "next": "execute the site store"
     },
     {
+      "id": "store_location",
+      "source": "SiteDecode.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "requires": [
+        "ready_at",
+        "destination is slot",
+        "value is message"
+      ]
+    },
+    {
       "id": "execution",
       "status": "OPEN",
       "requires": [

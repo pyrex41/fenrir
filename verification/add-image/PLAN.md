@@ -469,3 +469,18 @@ itself and printing the location remain OPEN.
 |---|---|---|
 | sample_to_site | Compiled with sig_not_dec, sig_forall_dec and dependent functional extensionality | Kernel replay and actual site store |
 | Meta-spec permutation experiment | 58306a0, Permuted.v independently checked | Persistent-JIT comparison and unseen applications |
+
+### Decode the location write
+
+[SiteWalk](SiteWalk.v) uses word_unsigned to identify the location slot
+and verifies its size, tag and backing conditions. [SiteWrite](SiteWrite.v)
+reuses total_word on the reporter's third write. [SiteDecode](SiteDecode.v)
+derives the stronger descriptor facts from the actual decoder and connects
+them to site_rest under ready_at. Every permitted successful RAM reply
+must yield the same bytes.
+
+| Result | Evidence | Next gate |
+|---|---|---|
+| slot_facts | Compiled closed | Replay |
+| store_location | Compiled with sig_not_dec, sig_forall_dec and dependent functional extensionality | Prove ready_at on the materialized state |
+| Reporter output | OPEN | Continue through return, reload and runtime |
