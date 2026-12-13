@@ -1,0 +1,25 @@
+{
+  "controls": {
+    "raw_width": {
+      "diagnostic": "Unable to unify \"56\" with \"1\".",
+      "input": "9a7ad20bd024fbbd009fc4b1fdc45ba5b4177cfdb0c60dea48062ae3ce18c487",
+      "line": 18,
+      "proof": "core_width"
+    },
+    "unmapped": {
+      "diagnostic": "Unable to unify \"1\" with \"0\".",
+      "input": "b6acea414123562bfd6406b785d19431dca4c54f87d3bd778b9b4197b8190b3b",
+      "line": 16,
+      "proof": "missing_mapping"
+    }
+  },
+  "format": "fenrir-word-controls/1",
+  "prior": {
+    "translation_setup": "1558a1486356a20d6e284891dce8a10d77d1c1a77d6e56d3b1d86189c60edc07",
+    "word_memory": "498fdfd51b007085dacbbb9597127a3e71a3c85e941bf17db2a264abda7b49b1"
+  },
+  "tools": {
+    "sail/join.sh": "a4e0bc2e467ad4f3d5121c58b5160c112ee6b0754b50850156fb4a0aba604e78",
+    "word_controls.py": "9d2cb9a82aed40319ddcebdacd7a08cb8c2c50108239a8181eed9f477c3a03d2"
+  }
+}
