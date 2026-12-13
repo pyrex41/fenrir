@@ -4,9 +4,21 @@ Make Fenrir able to explain why a program typechecks, explore its permitted beha
 
 ## Checkpoint
 
-All six milestones have [revision-specific development evidence](verification/extensions/README.md). The [native refresh](verification/extensions/refresh/README.md) covers P0–P4 and the installed applications. [P5](verification/extensions/README.md#module-campaign) covers two sealed queues with unchanged clients. The [installed replay](verification/extensions/refresh/README.md#installed-proof-replay) rebuilt the checked-add and local results. [Checked optimizations](examples/optimization/README.md) cover byte scans and restricted RC reuse. The [kernel rebaseline](verification/extensions/kernels/README.md) passed on macOS and failed on Solo5. Functional alpha still requires an independent installation. Performance alpha fails. The capture boundary, dynamic one-shot use, ownership transfer and whole-program preservation remain open.
+All six milestones have [revision-specific development evidence](verification/extensions/README.md). The [native refresh](verification/extensions/refresh/README.md) covers P0–P4 and the installed applications. [P5](verification/extensions/README.md#module-campaign) covers two sealed queues with unchanged clients. The [installed replay](verification/extensions/refresh/README.md#installed-proof-replay) rebuilt the checked-add and local results. [Checked optimizations](examples/optimization/README.md) cover byte scans and restricted RC reuse.
 
-## Launch
+The [original kernel campaign](verification/extensions/kernels/README.md) failed on Solo5. On 12 December 2026, [both installed kernel scorecards passed at `369c9f7`](verification/solo5-speed/README.md#installed-scorecard-at-369c9f7). Functional alpha still requires independent installation. High-performance alpha remains open pending the same release's functional, service capacity and tail latency evidence.
+
+## Next proof milestone
+
+Prove one complete checked-I64-add program from its exact Fenrir source to the loaded Solo5 ARM64 image. For every signed operand pair under an explicit launch contract, execution must terminate with the mathematical sum when representable or report overflow at the source location otherwise. Exclude unexpected faults, writes and effects. Demonstrate a valid launch state and retain rejected variants.
+
+1. Close the [capture and translation gap](verification/decimal/README.md#remaining-trust-and-proof-obligations) between the source artifact, executable Shen and Búri's checked terms. Bind the result to the program being compiled.
+2. Carry the [register proof](verification/preservation/README.md#three-local-results) through operand placement, encoded instructions, both exits and the trap reporter. Use [ARM-02 through ARM-04](verification/aarch64/PLAN.md#dependency-ordered-work) and the relevant runtime obligations from ARM-06.
+3. Require an independent rebuild and kernel check from retained inputs. Mutate the artifact, instruction, branch and reported source location separately. A missing premise or exhausted search leaves the theorem open.
+
+The [Shen and THORN load-pair proof](verification/theorems/README.md) demonstrates reconstruction on ten linked rewrites. Extending it requires reachable heap invariants and architectural instruction proofs. Dynamic one-shot use, ownership transfer, cancellation and general compiler preservation remain separate obligations.
+
+## Original roadmap launch
 
 Run from the Fenrir checkout in Codex.
 
