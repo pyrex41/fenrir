@@ -1,0 +1,194 @@
+{
+  "assumptions": {
+    "SailActions": [
+      [],
+      [],
+      [],
+      []
+    ],
+    "SailBacking": [
+      [],
+      []
+    ],
+    "SailBoundaries": [
+      [],
+      [],
+      []
+    ],
+    "SailCommit": [
+      [],
+      [],
+      [],
+      []
+    ],
+    "SailExecution": [
+      [],
+      [],
+      [],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ]
+    ],
+    "SailFields": [
+      [],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ]
+    ],
+    "SailFinish": [
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "SailJointMemory": [
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ]
+    ],
+    "SailLayout": [
+      [],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ]
+    ],
+    "SailMapControls": [
+      [],
+      []
+    ],
+    "SailPosted": [
+      []
+    ],
+    "SailRam": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "SailReceive": [
+      [],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ]
+    ],
+    "SailReply": [
+      [],
+      [],
+      [],
+      []
+    ],
+    "SailTranslate": [
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ]
+    ],
+    "SailWordStep": [
+      [],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [],
+      []
+    ]
+  },
+  "coqchk": [
+    "SailBacking",
+    "SailRam",
+    "SailBoundaries",
+    "SailPosted",
+    "SailTranslate",
+    "SailCommit",
+    "SailReceive",
+    "SailReply",
+    "SailWordStep",
+    "SailActions",
+    "SailFinish",
+    "SailFields",
+    "SailLayout",
+    "SailExecution",
+    "SailMapControls",
+    "SailJointMemory",
+    "Capture"
+  ],
+  "files": {
+    "SailActions": "0d4616eccb0a8529922478dacc503a4d27880861a83348c769c14a7dbfe77319",
+    "SailBacking": "ab341cb63df4517e5bc14619ab0b9cca189a98e3f8fc7456855f40b5045b5056",
+    "SailBoundaries": "90a1de1eaafdff61326045af2a7a309b7e06a3cadd43b3797ebfbac4eb38fd24",
+    "SailCommit": "f0a474415c3cb3a76daf56f03fcc77e03bc7ab2f2b1a62bc2e4be5bf5e83e457",
+    "SailExecution": "7e85a9a9208d287b27b306e623cd7e82e31e4ad49c5e0b3d729ece6ca98b29c7",
+    "SailFields": "556e2535973e929a6455b41dc57a6213725c50f9af736ee96a1df8aa3ab359c9",
+    "SailFinish": "13490fffbe4c4fb605f25fae57ea974965b18bb7fbf669398a7f87c3a9d9fd87",
+    "SailJointMemory": "78c0e160bdb0528333f23c0ba793265645067a08b3725ce97fce69d0865cb99d",
+    "SailLayout": "e1c2f2edd969f7ca24c5b5f0c01df6046b52fb6330f690d9802e064e921d4a0e",
+    "SailMapControls": "4047564582fb5824fc666df0c28695b12a954d3f7be559642635e59ae8d53a61",
+    "SailPosted": "aeee12f0834ed248b4d7f8d8f2cd12a3245821494a88a571385293cc2a021168",
+    "SailRam": "ccba2ffd43f74143b329577f4b665d00e86d095a99e5c02d962b4658d38cf65e",
+    "SailReceive": "3ac1035d609a7224e110ffc45c43e08777ed67bbd7532099dc10559810b5ccb5",
+    "SailReply": "f585bc40186fea578e8d8574f957febce10c8a3322bc958c7f5f35fa03c91a77",
+    "SailTranslate": "b210d0b69c56eb18331ec505a7c0d298618ffdba8237d57caaf13bdc37278dcd",
+    "SailWordStep": "940268281214007b35fffefbb3e99eb2c9a7e8db1f57d00dca8e231f56468d94"
+  },
+  "format": "fenrir-word-memory/1",
+  "prior": {
+    "transfer_requests": "f2c638cfbf3538626ba8c1831bbc747b2a6d112577ad8277f8add8c69bfc2e29"
+  },
+  "scope": "Mapped data events and separate decoder runs conditional on translation. Boot and full cycles open",
+  "tools": {
+    "sail/join.sh": "a4e0bc2e467ad4f3d5121c58b5160c112ee6b0754b50850156fb4a0aba604e78",
+    "word_memory.py": "3ca4304b23756362909a1f2d6bce54ccabeb3f87685d1f604ca27281bf613de8"
+  }
+}
