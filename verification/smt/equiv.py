@@ -35,6 +35,8 @@ class Checker:
     """Satisfiability queries. Terms are always built with z3; `solver` picks who decides them."""
 
     def __init__(self, timeout, solver="z3"):
+        if not 0.001 <= timeout <= 3600:
+            raise Inconclusive("solver timeout must be between 0.001 and 3600 seconds")
         self.timeout = timeout
         self.backend = solver
         self.solver = z3.Solver()
@@ -85,13 +87,16 @@ class Checker:
 
 def build(source, work):
     """Run the frontend and the backend; return (artifact, assembly text)."""
-    env = dict(os.environ, FENRIR_NATIVE_BUILD="1", FENRIR_OWNERSHIP_CHECK="off")
+    env = dict(os.environ, FENRIR_NATIVE_BUILD="1", FENRIR_OWNERSHIP_CHECK="error")
     artifact = os.path.join(work, "artifact")
     assembly = os.path.join(work, "program.s")
     for command in (["sh", f"{ROOT}/frontend/fenrir.sh", "emit", source, artifact],
                     ["sh", f"{ROOT}/tools/aarch64/native-image.sh", "solo5-arm64-spt", artifact,
                      assembly, os.path.join(work, "profile.h")]):
-        done = subprocess.run(command, env=env, capture_output=True, text=True)
+        try:
+            done = subprocess.run(command, env=env, capture_output=True, text=True, timeout=120)
+        except subprocess.TimeoutExpired as exc:
+            raise Inconclusive("compiler timeout") from exc
         if done.returncode != 0:
             raise Unsupported("build failed: " + (done.stderr or done.stdout).strip()[:300])
     return json.load(open(artifact)), open(assembly).read()
@@ -107,12 +112,21 @@ def describe(outcome, events, model):
     return shown + str(number(outcome[1]))
 
 
+def require_coverage(checker, paths, side):
+    """Reject empty or partial path sets before comparing their intersection."""
+    guards = [z3.And(*conditions) for conditions in paths]
+    if not guards or checker.feasible([z3.Not(z3.Or(*guards))]):
+        raise Inconclusive(f"incomplete {side} paths")
+
+
 def compare(artifact, assembly, timeout, solver="z3"):
     """Return (verdict, detail) where verdict is 'proved' or 'counterexample'."""
     checker = Checker(timeout, solver)
     n = z3.BitVec("input", 64)
     source_paths = Evaluator(artifact, checker.feasible).run(artifact["entry"], n)
     machine = Executor(Program(assembly), checker.feasible).run("fenrir_entry", {"x0": n})
+    require_coverage(checker, (case[0] for case in source_paths), "source")
+    require_coverage(checker, (state.conditions for state in machine), "machine")
     pairs = 0
     for state in machine:
         status = state.regs.get("x1")
@@ -141,6 +155,8 @@ def compare(artifact, assembly, timeout, solver="z3"):
                 given = given - (1 << 64) if given >> 63 else given
                 return "counterexample", (f"input {given}\n  source:  {describe(outcome, events, model)}\n"
                                           f"  machine: {describe(machine_outcome, state.events, model)}")
+    if not pairs:
+        raise Inconclusive("no common path")
     return "proved", (f"{len(source_paths)} source paths, {len(machine)} machine paths, "
                       f"{pairs} joint cases, {checker.queries} solver queries")
 
@@ -163,7 +179,7 @@ def main():
         print(f"UNSUPPORTED {options.program}: {reason}")
         return 2
     except Inconclusive as reason:
-        print(f"INCONCLUSIVE {options.program}: solver gave up ({reason})")
+        print(f"INCONCLUSIVE {options.program}: {reason}")
         return 2
     print(f"{'PROVED' if verdict == 'proved' else 'COUNTEREXAMPLE'} {options.program}: {detail}")
     return 0 if verdict == "proved" else 1

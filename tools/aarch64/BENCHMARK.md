@@ -39,7 +39,7 @@ physical-hardware baseline.
 | Checked Collatz tail loop | 170.67 | 16.27 | 10.49× |
 
 Geometric mean: **4.83×**. The C disassembly uses shifts rather than
-`sdiv` for the Collatz kernel; the current Fenrir emitter uses its general
+`sdiv` for the Collatz kernel; the restricted call emitter in this benchmark uses its general
 checked division sequence and stack-based operands. This suggests a first
 optimization experiment: constant-divisor lowering with signed rounding and
 trap preservation, measured separately from register allocation or tail-loop
@@ -55,3 +55,12 @@ The tests check boundary values, a fixed sample, and a negative control.
 The existing compiler and its proof model are unchanged. Before enabling
 this in the proved profile, model and check the encodings and prove this
 rule preserves the result and trap observations.
+
+## Connection to the standalone compiler
+
+The benchmark uses [the restricted call compiler](call.mjs). The standalone
+[RC emitter](../../backends/arm64/rc-emit.shen) already emits a sign bias
+and shift for positive powers of two. The [scalar SMT experiment](../../verification/smt/README.md)
+checks the emitted division-by-two sequence and requires a counterexample
+after removing the rounding correction. The VM figures above belong to the
+original call compiler. They do not measure this standalone optimization.

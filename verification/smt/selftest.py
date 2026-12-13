@@ -2,7 +2,7 @@
 
 Usage: selftest.py [--timeout SECONDS]
 
-Each sample under programs/ must be proved. Then the emitted assembly of two samples is
+Each sample under programs/ must be proved. Then the emitted assembly of selected samples is
 altered in ways a compiler bug could produce, and each altered version must yield a
 counterexample. Exit status 0 only if every expectation holds.
 """
@@ -24,14 +24,31 @@ FAULTS = [
     ("add-const.fen", "overflow check removed", r"b\.vs LregionExit", "mov x9, x9"),
     ("div-variable.fen", "zero-divisor check removed", r"cbz x\d+, LregionExit", "mov x9, x9"),
     ("div-by-7.fen", "wrong divisor", r"mov x1, #7\b", "mov x1, #9"),
+    ("div-shift-2.fen", "rounding toward zero removed", r"add (x\d+), (x\d+), x\d+, lsr #63", r"mov \1, \2"),
     ("div-shift-8.fen", "rounding toward zero removed", r"add (x\d+), (x\d+), x\d+, lsr #61", r"mov \1, \2"),
 ]
+
+
+def coverage_controls():
+    checker = equiv.Checker(5)
+    guard = equiv.z3.Bool("coverage_guard")
+    equiv.require_coverage(checker, [[guard], [equiv.z3.Not(guard)]], "complete")
+    for paths in ([], [[guard]]):
+        try:
+            equiv.require_coverage(checker, paths, "test")
+        except equiv.Inconclusive as error:
+            if str(error) != "incomplete test paths":
+                raise
+        else:
+            raise AssertionError("missing input coverage was accepted")
+    print("ok   empty and partial path sets are inconclusive")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--timeout", type=float, default=300.0)
     options = parser.parse_args()
+    coverage_controls()
     failed = 0
     built = {}
     for source in sorted(glob.glob(os.path.join(HERE, "programs", "*.fen"))):

@@ -1,8 +1,13 @@
 # Equivalence of emitted ARM64 with the source, by SMT
 
-A development spike. For one program it either proves that the emitted ARM64 code
-returns the same status, value and output events as the source semantics for every
-I64 input, or prints an input on which they differ.
+This development experiment compares two symbolic interpreters on a
+loop-free scalar program. The result covers return status, value on success
+and ordered output events for every signed I64 input in these models.
+It omits trap locations, the loaded image and host effects. The
+[Shen, Búri and Rocq milestone](../add-image/README.md) remains separate.
+
+Use the locked Shen/JIT, Node 22 and a Python environment with Z3.
+The build requires frame ownership checks in rejecting mode.
 
 ```sh
 export FENRIR_SHEN_JIT="$(nix build --no-link --print-out-paths .#shen-jit)"
@@ -26,10 +31,16 @@ python3 verification/smt/selftest.py
 
 ## What the self-test shows
 
-`selftest.py` proves the eleven programs under [`programs/`](programs) and then alters
-their emitted assembly in five ways a compiler bug could (wrong constant, removed
-overflow check, removed zero-divisor check, wrong divisor, removed rounding). Each
-altered version must produce a counterexample.
+The self-test checks twelve programs and requires counterexamples for
+six changes to emitted assembly. The division-by-two case links the
+[signed rounding experiment](../../tools/aarch64/BENCHMARK.md) to the
+current RC emitter. Removing the sign correction changes negative odd
+quotients. Empty and partial path sets must be inconclusive.
+
+`PROVED` means Z3 excluded mismatching shared paths after checking that
+both models cover the entire input domain. The checker exits 1 for a
+counterexample and 2 for unsupported or inconclusive cases. A timeout
+leaves the claim open.
 
 ## Limits
 
