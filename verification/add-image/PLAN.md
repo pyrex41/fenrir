@@ -267,3 +267,29 @@ kernel replay pending. The Python renderer is unverified.
 | Translation search without witnesses | UNKNOWN | Prove both open leaves in the diagnostic trace |
 | Diagnostic open leaves | OPEN | Low from initial, high from cleared, both finish cleared |
 | Application theorem | OPEN | All permitted executions through both exits |
+
+### Descriptor and address premises
+
+[PlainSave](PlainSave.v) carries plain_gpr through the actual decoded
+save for stack_ready and aligned input. This establishes tagaccess and
+a32lsmd are false for the selected descriptor. [TagIdentity](TagIdentity.v)
+shows both tag updates preserve each sample address for any x and y.
+processed_size transports the size test across those updates. Both files
+compiled. The tag lemmas are closed. decoded_plain uses sig_not_dec,
+sig_forall_dec and dependent functional extensionality.
+
+Run the combined incremental check once per fresh retained proof workspace:
+
+```sh
+python3 -B verification/add-image/replay_derivation.py build/add-image/build/final
+```
+
+It rejects the swapped translation, recompiles the three modules, invokes
+coqchk and writes derived_replay/receipt.json on success. This command
+requires the existing post_state, sequential and pair inputs. It leaves
+the clean independent rebuild gate OPEN.
+
+| Obligation | Status | Next evidence |
+|---|---|---|
+| Decoded descriptor and tag identity | Compiled, kernel replay pending | Use in S1DisabledOutput with actual walk parameters |
+| Both translations | OPEN | Establish attributes, fault result, admissibility and final state |

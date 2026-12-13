@@ -1,0 +1,58 @@
+"""Incremental independent replay using the retained post_state and sequential objects."""
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+
+from check_derivation import digest
+from derive import HERE, require
+
+sys.path.insert(0, str(HERE.parent / "contracts"))
+from toolchain import container, IMAGE
+
+
+def replay(root):
+    out = root / "derived_replay"
+    out.mkdir()  # Never accept stale objects or overwrite a prior receipt.
+    jit = Path(os.environ["FENRIR_SHEN_JIT"])
+    kernel = root / "pair/ShenOSKernel-43.7"
+    generation = subprocess.check_output(
+        [sys.executable, "-B", HERE / "check_derivation.py", jit, kernel, out],
+        text=True, timeout=60)
+    receipt = json.loads(generation)
+    locked = json.loads((HERE / "pair_evidence.json").read_text())
+    require(receipt["sha256"] == locked["sha256"], "producer identity mismatch")
+    for obj in (root / "post_state").glob("*.vo"):
+        if obj.stem not in {"SailGuardPair", "DerivedPair", "TagIdentity", "PlainSave"}:
+            shutil.copyfile(obj, out / obj.name)
+    for name in ("SailAlignmentCheck.vo", "SailSize.vo"):
+        shutil.copyfile(root / "sequential" / name, out / name)
+    for name in ("PlainSave.v", "TagIdentity.v", "sail/join.sh"):
+        shutil.copy(HERE / name, out)
+    source = (out / "DerivedPair.v").read_text()
+    require(source.count("exact T2") == 1, "mutation site")
+    (out / "WrongTranslation.v").write_text(source.replace("exact T2", "exact T1"))
+    join = (out / "join.sh").read_text()
+    setup, separator, _ = join.partition('for n in "$@"; do')
+    require(separator, "missing compiler setup")
+    (out / "reject.sh").write_text(setup + """
+if check coqc -q WrongTranslation.v >negative.log 2>&1; then exit 1; fi
+grep -F 'The term "T1" has type' negative.log
+grep -F 'translates_to mapping t (high_at (down (sp rs))) d t' negative.log
+""")
+    inputs = {p.name: digest(p) for p in sorted(out.iterdir())}
+    start = time.monotonic()
+    container(root, "cd /proof/derived_replay; sh reject.sh; sh join.sh DerivedPair PlainSave TagIdentity",
+              "derived_replay/proof.log", 1800)
+    receipt.update(image=IMAGE, inputs=inputs, replay_seconds=time.monotonic() - start,
+                   audits={p.name: p.read_text() for p in out.glob("*.audit")},
+                   status="incremental kernel replay", application="OPEN")
+    (out / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+    print(out / "receipt.json")
+
+
+if __name__ == "__main__":
+    replay(Path(sys.argv[1]).resolve())
