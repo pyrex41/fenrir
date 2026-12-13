@@ -370,6 +370,21 @@
     "ScanDecode": {
       "indexed_exact": "b1",
       "decode_byte": "b5"
+    },
+    "ScanFinish": {
+      "stage_five": "b1",
+      "finish_indexed": "b3"
+    },
+    "ScanRun": {
+      "byte_run_model": "b1",
+      "byte_invert": "b1",
+      "stage_result": "b1",
+      "stage_only": "b1"
+    },
+    "ScanResult": {
+      "reply_result": "b1",
+      "byte_result": "b5",
+      "widened_value": "b1"
     }
   }
 }

@@ -242,7 +242,7 @@
       "id": "scan_words",
       "source": "ScanByteWord.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "decode words 41 through 43 and prove counter update with exact writes and explicit no-wrap bound",
       "next": "scan_iteration"
     },
@@ -250,7 +250,7 @@
       "id": "scan_receive",
       "source": "ScanReceive.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "one-byte read translation request and corresponding physical event under data RAM conditions, including external error continuation",
       "next": "scan_iteration"
     },
@@ -292,6 +292,14 @@
       "status": "compiled",
       "kernel": "pending",
       "scope": "word 41 computes the exact indexed address and reaches the image-byte read under the scan invariant and scan_inputs",
+      "next": "scan_iteration"
+    },
+    {
+      "id": "scan_result",
+      "source": "ScanResult.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "word 41 has an execution and all legal choices with successful ordinary byte reads yield the same register state",
       "next": "scan_iteration"
     },
     {

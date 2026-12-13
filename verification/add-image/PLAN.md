@@ -716,7 +716,7 @@ in 64 bits, the resulting unsigned value is exactly that successor.
 The arithmetic lemma is closed under the global context.
 
 Rocq compiled these modules. All 75 audits passed with 300 rejected
-mutations. Independent replay is pending. The byte read's memory
+mutations. Independent replay passed with 211 inherited objects matched. The byte read's memory
 semantics and the two branch outcomes still require separate proofs.
 
 ## A single byte from the location string
@@ -729,7 +729,7 @@ The previous eight-byte helper did not typecheck for the eight-bit
 initial choice. Rocq checked the new choice lemma without assumptions.
 Deriving translation success and the byte value at every index remains
 open. All 76 module audits passed with 304 rejected mutations.
-Independent replay of this extension is pending.
+Independent replay passed with 214 inherited objects matched.
 
 ## Checking each branch and each byte reply
 
@@ -781,4 +781,17 @@ single-byte read. The theorem retains the continuation that writes the
 register. Executing it and composing with words 42 and 43 remain open.
 
 Rocq compiled the module. The 87 audits rejected 348 mutations.
+Independent replay is pending.
+
+## From a byte reply to the comparison register
+
+[ScanFinish](ScanFinish.v) proves that all successful replies at the
+selected byte reach the R2 update. [ScanRun](ScanRun.v) defines the
+allowed executions using Sail choices and the physical RAM byte.
+Every execution projects to the pinned model. [ScanResult](ScanResult.v)
+proves an equivalence between that relation and the computed final state.
+The reverse direction establishes existence. Zero extension preserves
+the byte value. The ordinary RAM premise remains explicit.
+
+Compilation and 90 audits passed with 360 mutations rejected.
 Independent replay is pending.
