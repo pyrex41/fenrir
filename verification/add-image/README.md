@@ -1,5 +1,7 @@
 # How many doughnuts fit in an I64?
 
+This compiler checker asks whether Fenrir’s compiled addition preserves the answer and source location promised by the language.
+
 Bandit has 9,223,372,036,854,775,807 doughnuts. Waffles brings one more.
 The bakery has a storage problem. Our [three-line program](pair.fen) has
 a precise obligation. It must report overflow at `pair.fen:3:10`, the opening
@@ -22,7 +24,7 @@ from those states. The [joint result](SailJointMemory.v) connects the
 source observation to five word operations. **Completion depends on
 translation.** The [first save](#the-one-bit-bakery) exposed a bad
 default in our constructed state. We kept that case and checked a separate
-candidate up to the model's request for translation parameters.
+candidate through the parameter lookup and guard write for each stack word.
 See the [source-to-exit plan](PLAN.md) and the [remaining obligations](#next-gates).
 
 ## Plan and evidence matrix
@@ -39,7 +41,7 @@ See the [source-to-exit plan](PLAN.md) and the [remaining obligations](#next-gat
 | Reporter instructions | Connect the three decoded instructions to their first single-word operations | [Three separate prefixes](transfer_requests.json) for every overflowing pair. The first spill still needs to finish before the helper runs |
 | Memory data | Check physical word events, replies, readback and unchanged bytes | [Five access contracts and three conditional decoder runs](word_memory.json). Successful translation for each access remains a premise |
 | Address size | Check the width and translation regime at the first save | [Raw and adjusted calls](translation_setup.json). The raw width fails the model helper. Boot reachability remains open |
-| First stack save | Follow both word paths with the descriptor fields used by the model | [Parameter lookup request](first_save.json) for the 56-bit candidate. The lookup, translation result and complete save remain open |
+| First stack save | Follow both word paths with the descriptor fields used by the model | [Parameter lookup and guard write](save_parameters.json) on both addresses from the constructed snapshot. Sequential translation and the complete save remain open |
 | Loaded application | Bind ELF segments, launch, input, runtime, console writes and exit to the observation relation, prove progress and exhibit a valid launch | [ELF layout](Loaded.v), [application summaries](Application.v) and [quiet exit](Process.v) checked locally. Architectural execution and host acceptance remain open |
 | Replay | Rebuild independently and reject changed source, projection, opcode, target and location | [Call](call.json), [application](application.json), [source](program.json), [joint result](joined.json), [reporter controls](request_controls.json) and [word controls](word_controls.json) checked for this program. Full source-to-image replay remains open |
 
@@ -644,14 +646,29 @@ Replay these five modules after the first-save stage with
 The runner invokes the independent kernel checker and audits the ordered
 assumption reports.
 
+### One wrong checkbox at the bakery
+
+The [alignment check](SailAlignmentCheck.v) follows the model’s descriptor
+constructor. It clears both the AArch32 multiple-transfer flag and the tag
+access flag. For an aligned access, the model then reports no alignment
+fault for any memory attributes. Flip just the first flag and the earlier
+`issued` predicate still accepts the result. The stronger `plain_gpr`
+predicate rejects it. With nGnRnE device attributes and NTLSMD zero, the
+model now reports an alignment fault. This example tests the proof premise.
+
+The [size check](SailSize.v) covers the two original sample addresses for
+either address top. Both files have development compilation evidence.
+Connecting these checks to the address after tag processing and replaying
+them independently remain open.
+
 ### Next gates
 
 1. Prove the guest reaches the constructed call state. Refine the input
    loop and the prologue. Include instruction fetch, interrupts, the
    intervening effects of `__InstructionExecute` and `__CycleEnd`. Show
    the cycle reset reaches decode and the choice provider meets its contract.
-2. Evaluate `AArch64_S1TTWParamsEL10` for the actual address range.
-   Account for the guard write, address size, alignment, permissions and
+2. Carry the guard update into address construction.
+   Account for tag processing, address size, alignment, permissions and
    remaining model checks. Establish admissible translations for both
    spill words. Prove register preservation where required or thread the
    updated state through the continuations. Derive actual replies from
