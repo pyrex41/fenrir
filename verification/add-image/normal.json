@@ -1,0 +1,95 @@
+{
+  "assumptions": {
+    "SailCheckMark": [
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ]
+    ],
+    "SailInvoke": [
+      [],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ]
+    ],
+    "SailLegal": [
+      [],
+      [],
+      []
+    ],
+    "SailReturnPath": [],
+    "SailReturnSafe": [
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ]
+    ],
+    "SailSuccess": [
+      [],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ]
+    ]
+  },
+  "coqchk": [
+    "SailLegal",
+    "SailCheckMark",
+    "SailReturnPath",
+    "SailReturnSafe",
+    "SailSuccess",
+    "SailInvoke"
+  ],
+  "cycle": "e94e63c83382a8ca4f6b836540387c3857b1a3857e5fe28d44500eb46d069fd6",
+  "files": {
+    "SailCheckMark": "6858705fa2a205cf891ebcbae87f73760f9cf7435f2d1de9afc3ede8de0f3716",
+    "SailInvoke": "ee9c8ebbccafa19bf8c3b41cc71e81b373580b56aa8367b3fdb565557062b279",
+    "SailLegal": "c0665e49a183fa9fa101dd6d249becf3491dc0f5cf8c7ae829e3e7c7fbe0f41e",
+    "SailReturnPath": "67e25f88cd8ef0e6c07c5844ee0c8d4b8e45d556a9b28ebaef3badf68f4b7783",
+    "SailReturnSafe": "47f48fbb9aebb407483526a4fd96b9f733bad02275fdff2659353f675eb1a3a5",
+    "SailSuccess": "7a0637beb9cea89a18ec593fb8798e7a68c034e84dab47fc1fd768fe8ff95ef0"
+  },
+  "format": "fenrir-arm-normal/1",
+  "scope": "in-range call decoder and PC fragments under legal choices and initial ELF mapping",
+  "tool": "865e4eea1df00c721ffd4324446482d34cac4ea9e19754c5592032bc41ac64fc"
+}
