@@ -385,3 +385,14 @@ the control.
 4. Discharge or explicitly retain the capture, model-generation and host
    trust assumptions. Require a clean independent replay of the final
    composed theorem before marking the source-to-image milestone complete.
+
+### Work in progress — the compiler's stack frames
+
+This is a compiler-correctness check for the fixed [addition program](pair.fen).
+The next step relates the existing arithmetic bounds on Fenrir's two
+stack frames to the pinned Sail definitions. Require a finite derivation
+for every legal choice, exact register results and an inhabited choice
+domain. Check the model's own alignment comparison, stack register
+selection and memory byte order on the reporter path. Check that shifting
+a frame by eight bytes breaks the 16-byte judgment. Keep the memory
+transfers open until their effects have been checked as well.
