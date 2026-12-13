@@ -428,3 +428,30 @@ or unconditional execution from the loader.
 | reached_profile, reached_pair, decoded_sample | Compiled with sig_not_dec, sig_forall_dec and dependent functional extensionality | Combined incremental replay pending in clean_pair_replay |
 | Every permitted reporter execution | OPEN | Relate the same chosen writes to every allowed reply and the reporter continuation |
 | Launch and final result | OPEN | Link source, initialization and both exits |
+
+### The raccoons keep their receipts
+
+The independent incremental replay of CleanCover and CleanModel passed.
+[TotalEffects](TotalEffects.v) defines a finite execution tree indexed by
+the final registers, RAM, result and ordered effects. Each legal choice
+must have an answer and every legal answer must satisfy the same contract.
+The ordinary RAM policy accepts successful replies only. The theorem
+does not infer that the platform always supplies such a reply.
+
+[TotalWord](TotalWord.v) and [TotalPair](TotalPair.v) compose the
+translation and write proofs. [TotalSample](TotalSample.v) applies them
+to every descriptor selected by the decoder for the sample overflow
+path. The trace after selection contains two guard assignments, each
+followed by its own word write, then the stack pointer update.
+[TraceBytes](TraceBytes.v) proves that replaying the trace determines
+the output memory. Changing any byte outside the trace contradicts total.
+[ReporterFrame](ReporterFrame.v) specializes this result to the save.
+
+| Result | Evidence | Next gate |
+|---|---|---|
+| total_frame and reject_changed_byte | Rocq compiled, no assumptions | Kernel replay |
+| all_sample and reporter_frame | Rocq compiled with sig_not_dec, sig_forall_dec and dependent functional extensionality | Run replay_derivation.py with fresh reporter_frame_replay output |
+| Application | OPEN | Establish the RAM reply contract at launch, compose the subsequent instructions and both observable exits |
+
+This covers the modeled writes and register assignments of the save.
+The subsequent reporter operations and the full source theorem remain open.

@@ -7,7 +7,8 @@
       "id": "cover_exact",
       "source": "CleanCover.v",
       "status": "compiled",
-      "assumptions": []
+      "assumptions": [],
+      "kernel": "incremental replay passed"
     },
     {
       "id": "profile_pair",
@@ -18,7 +19,8 @@
         "plain_gpr",
         "overflow",
         "sample_layout"
-      ]
+      ],
+      "kernel": "incremental replay passed"
     },
     {
       "id": "clean_profile",
@@ -51,6 +53,25 @@
         "overflow"
       ],
       "scope": "sample layout, candidate prefix, existential instruction run",
+      "kernel": "pending"
+    },
+    {
+      "id": "all_sample",
+      "source": "TotalSample.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "requires": [
+        "I64 overflow",
+        "sample layout",
+        "ordinary successful write policy"
+      ],
+      "scope": "all legal model choices and successful replies through the decoded save"
+    },
+    {
+      "id": "total_frame",
+      "source": "TraceBytes.v",
+      "status": "compiled",
+      "assumptions": [],
       "kernel": "pending"
     },
     {

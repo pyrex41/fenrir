@@ -17,11 +17,12 @@ from toolchain import container, IMAGE
 MODULES = ("DerivedPair", "PlainSave", "TagIdentity", "CheckedOutput",
            "FullAddressProof", "SampleWalks", "TranslateChecked", "CheckedWitness", "SamplePair",
            "CleanCover", "CleanModel", "RunningFields", "RunningCheck", "RunningProfile",
-           "ReachedPair", "DecodedPair")
+           "ReachedPair", "DecodedPair", "TotalEffects", "TotalWord", "TotalPair",
+           "TotalSample", "TraceBytes", "ReporterFrame")
 
 
 def replay(root):
-    out = root / "clean_pair_replay"
+    out = root / "reporter_frame_replay"
     out.mkdir()  # Never accept stale objects or overwrite a prior receipt.
     jit = Path(os.environ["FENRIR_SHEN_JIT"])
     kernel = root / "pair/ShenOSKernel-43.7"
@@ -57,8 +58,8 @@ grep -F 'translates_to mapping t (high_at (down (sp rs))) d t' negative.log
 """)
     inputs = {p.name: digest(p) for p in sorted(out.iterdir())}
     start = time.monotonic()
-    container(root, "cd /proof/clean_pair_replay; sh reject.sh; sh join.sh " + " ".join(MODULES),
-              "clean_pair_replay/proof.log", 1800)
+    container(root, "cd /proof/reporter_frame_replay; sh reject.sh; sh join.sh " + " ".join(MODULES),
+              "reporter_frame_replay/proof.log", 1800)
     receipt.update(image=IMAGE, inputs=inputs, replay_seconds=time.monotonic() - start,
                    audits={p.name: p.read_text() for p in out.glob("*.audit")},
                    status="incremental kernel replay", application="OPEN")
