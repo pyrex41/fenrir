@@ -109,6 +109,12 @@
     },
     "SiteExecution": {
       "sample_site_execution": "b2"
+    },
+    "HelperReturn": {
+      "after_helper": "b2"
+    },
+    "HelperBytes": {
+      "sample_helper": "b2"
     }
   }
 }
