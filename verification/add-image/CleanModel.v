@@ -35,8 +35,8 @@ Definition clean_profile rs :=
     reads rs H (HaltOnBreakpointOrWatchpoint tt) /\
     forall g h, G g -> H h -> sufficient g (enabled_bit rs) h.
 
-Lemma clean_for_all_addresses rs d :
-  plain_gpr MemOp_STORE d -> clean_profile rs ->
+Lemma clean_for_all_addresses {op : MemOp} rs d :
+  plain_gpr op d -> clean_profile rs ->
   forall p, reads rs (clean_fault d) (AArch64_CheckDebug p d 8).
 Proof.
   intros (((Kind&_)&_)&_) (G&H&Gen&Halt&Cover) p.
@@ -58,7 +58,7 @@ Qed.
 Lemma profile_checks t d :
   plain_gpr MemOp_STORE d -> clean_profile (clear_guard t) -> clean_checks t d.
 Proof.
-  intros D C. split; apply clean_for_all_addresses; assumption.
+  intros D C. split; apply (clean_for_all_addresses (op:=MemOp_STORE)); assumption.
 Qed.
 Print Assumptions clean_for_all_addresses.
 Print Assumptions profile_checks.

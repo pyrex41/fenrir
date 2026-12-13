@@ -79,6 +79,6 @@ Theorem sample_full x y :
 Proof.
   intros X Y O path. destruct (sample_walks _ _ X Y O) as (A&K).
   split;[exact A|]. intros rs T t p d D done.
-  destruct (K rs T d D) as (Lo&Hi). split; apply full_address; assumption.
+  destruct (K rs T d D) as (Lo&Hi). split; apply (full_address MemOp_STORE); assumption.
 Qed.
 Print Assumptions sample_full.

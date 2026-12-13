@@ -55,11 +55,11 @@ Definition completed_address p (m:Mon (FaultRecord * AddressDescriptor)) :=
   exists f a, FaultRecord_statuscode f = Fault_None /\ good_address p a /\
     m = returnM (f,a).
 
-Lemma checked_prefix rs p d f :
+Lemma checked_prefix {op : MemOp} rs p d f :
   reads rs (fun w => S1TTWParams_tgx w = TGx_4KB)
     (AArch64_GetS1TTWParams Regime_EL10 (AccessDescriptor_ss d) p) ->
   route_ready (clear_guard rs) -> width rs = 56 ->
-  plain_gpr MemOp_STORE d -> clean_fault d f -> stable_tag p ->
+  plain_gpr op d -> clean_fault d f -> stable_tag p ->
   (forall b k t, is_zero_subrange p (AArch64_AddrTop b k t) 56 = true) ->
   stage (fun t m => t = clear_guard rs /\ completed_address p m)
     rs (disabled f p d) (cons (Name InGuardedPage) nil).

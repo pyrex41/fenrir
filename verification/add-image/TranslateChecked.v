@@ -34,8 +34,8 @@ Proof.
   repeat split; assumption.
 Qed.
 
-Lemma translate_checked rs p d :
-  walk_ready rs p d ->
+Lemma translate_checked {op : MemOp} rs p d :
+  walk_for op rs p d ->
   reads (clear_guard rs) (clean_fault d) (AArch64_CheckDebug p d 8) ->
   stage (returned_address rs p) rs (AArch64_TranslateAddress p d true 8)
     (cons (Name InGuardedPage) nil).
@@ -50,7 +50,7 @@ Proof.
   eapply stage_bind; [exact (context_start rs d p U L Tr)|]. intros tsi _.
   rewrite start_notice.
   eapply stage_sequence with (before:=cons (Name InGuardedPage) nil) (after:=nil);
-    [exact (full_address _ _ _ W)|].
+    [exact (full_address op _ _ _ W)|].
   intros s rest (->&addr&A&->).
   match goal with |- stage _ _ (_ >>= ?k) _ =>
     change (stage (returned_address rs p) (clear_guard rs) (k addr) nil) end.

@@ -35,17 +35,19 @@ Proof.
   - apply Resolve; auto.
 Qed.
 
-Definition walk_ready rs p d :=
+Definition walk_for op rs p d :=
   reads rs (fun w => S1TTWParams_tgx w = TGx_4KB)
     (AArch64_GetS1TTWParams Regime_EL10 (AccessDescriptor_ss d) p) /\
-  route_ready rs /\ width rs = 56 /\ plain_gpr MemOp_STORE d /\ stable_tag p /\
+  route_ready rs /\ width rs = 56 /\ plain_gpr op d /\ stable_tag p /\
   (forall b k t, is_zero_subrange p (AArch64_AddrTop b k t) 56 = true).
+
+Definition walk_ready := walk_for MemOp_STORE.
 
 Definition returned_address rs p s (m:Mon AddressDescriptor) :=
   s = clear_guard rs /\ exists a, good_address p a /\ m = returnM a.
 
-Lemma full_address rs p d :
-  walk_ready rs p d ->
+Lemma full_address op rs p d :
+  walk_for op rs p d ->
   stage (returned_address rs p) rs (AArch64_FullTranslate p d true)
     (cons (Name InGuardedPage) nil).
 Proof.
