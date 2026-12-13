@@ -148,7 +148,15 @@
       "status": "compiled",
       "kernel": "pending",
       "scope": "all overflowing I64 pairs at constructed call, sample layout and successful RAM replies, through reporter return",
-      "next": "connect returned state and location bytes to executable diagnostic output"
+      "next": "sample_output"
+    },
+    {
+      "id": "sample_output",
+      "source": "ReporterOutput.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "post-reporter RAM summary, sample layout, initial ELF string agreement, successful ordinary RAM and full writes",
+      "next": "refine the wrapper branch, console calls, indexed byte loop and return to exit using executable instruction semantics"
     },
     {
       "id": "execution",

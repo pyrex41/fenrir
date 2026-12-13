@@ -540,3 +540,22 @@ Next connect the message pointer and stored location to the diagnostic
 writer. Account for each fetch and cycle transition at the boundaries
 between fragments. Derive successful replies from launch and the loaded
 memory. Preserve the counterexample for unrestricted layouts.
+
+## Follow the bytes
+
+[ReporterOutput](ReporterOutput.v) uses the returned PC and error flag,
+reads the pointer from the updated location cell, and computes the two
+buffers from the RAM left by the reporter. [DiagnosticBytes](DiagnosticBytes.v)
+requires initial agreement on just the two string ranges and proves their
+preservation. The ELF byte map witnesses that premise. The 128-byte scan
+budget suffices for this exact site, including its terminator.
+
+[DiagnosticPolicy](DiagnosticPolicy.v) rules out successful summary
+results for a missing terminator or short write and rules out the required
+observation for a wrong location. The summary checks both write counts
+after scanning. It gives no account of partial output on failure. The
+wrapper calls the prefix writer before the scan. Prove the actual order
+and effects starting at wrapper index 20, through 35–45, then 46–48.
+The full-write contract and initialized RAM still need launch evidence.
+The 41-module assumption gate covers 164 mutations. Independent replay
+of these three additions is pending.
