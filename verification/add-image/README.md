@@ -614,6 +614,20 @@ The complete decoded save still requires an admissible translation
 for both words of each descriptor satisfying `issued`. No translation
 witness or loaded entry state is assumed to exist.
 
+### Which address range does the stack use?
+
+[SailRange.v](SailRange.v) checks both addresses from the frame calculation.
+If the full 16-byte spill is in the first 2^55 virtual bytes, both requests
+select `VARange_LOWER`. The boundary example checks the last lower byte and
+the first upper byte. Physical width 56 alone cannot supply this premise.
+The request lemma inherits the existing real-choice assumption from
+`get_params`. The range proofs and boundary example are closed.
+
+This is a development check pending independent replay. After building
+`first_save`, copy the module into that directory and compile it there
+with the same Rocq load paths as `sail/join.sh`. The launch bound and
+evaluation of the selected parameter function remain open.
+
 ### Next gates
 
 1. Prove the guest reaches the constructed call state. Refine the input
