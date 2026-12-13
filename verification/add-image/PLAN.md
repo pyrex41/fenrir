@@ -393,3 +393,20 @@ clean_pair_replay. [Obligations](clean_obligations.json) track the next gates.
 | profile_pair | Conditional, compiled | Derive clean_profile at the reached state |
 | Discovery transfer | Finite proposal checked | Measure reuse on held-out obligations and ordinary caching |
 | Full theorem | OPEN | Preserve all previous acceptance gates |
+
+### Use the initialized state
+
+The [nine-module replay](pair_replay.json) passed in 768.87 seconds.
+This includes SamplePair with the two clean checks as hypotheses.
+
+A proposed derivation using core directly failed at start, which sets a
+different status. [RunningFields](RunningFields.v) proves the initialized
+fields and that the executable Halted query returns false. [RunningCheck](RunningCheck.v)
+and [RunningProfile](RunningProfile.v) use the first Shen-discovered
+alternative. The proof covers either value of the first Boolean input.
+It uses sig_forall_dec. This removes a need to predict that input.
+
+| Obligation | Evidence | Next gate |
+|---|---|---|
+| Initialized fields to clean_profile | Compiled | Prove field preservation along overflow_prefix |
+| Running launch | OPEN | Establish that the loader reaches the constructed state |
