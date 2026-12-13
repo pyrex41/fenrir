@@ -75,6 +75,14 @@
       "kernel": "pending"
     },
     {
+      "id": "sample_to_site",
+      "source": "SaveToSite.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "post-save materialization and write_site equality",
+      "next": "execute the site store"
+    },
+    {
       "id": "execution",
       "status": "OPEN",
       "requires": [

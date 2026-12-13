@@ -455,3 +455,17 @@ the output memory. Changing any byte outside the trace contradicts total.
 
 This covers the modeled writes and register assignments of the save.
 The subsequent reporter operations and the full source theorem remain open.
+
+### From the saved state to the location helper
+
+[SaveToSite](SaveToSite.v) starts materialization from pc_next of the
+actual final register state in accounted. Every materialization reaches
+the expected message, slot, link and stack pointer. The modeled site
+write on the resulting RAM is exactly an eight-byte store of Image.message
+at Image.slot. The equality describes write_site. Execution of the store
+itself and printing the location remain OPEN.
+
+| Result | Evidence | Next gate |
+|---|---|---|
+| sample_to_site | Compiled with sig_not_dec, sig_forall_dec and dependent functional extensionality | Kernel replay and actual site store |
+| Meta-spec permutation experiment | 58306a0, Permuted.v independently checked | Persistent-JIT comparison and unseen applications |
