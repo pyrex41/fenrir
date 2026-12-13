@@ -1,0 +1,252 @@
+{
+  "columns": [
+    {
+      "candidates": 81,
+      "counterexamples": [
+        {
+          "2": [
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "1": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "3": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "1": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "3": [
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "0": [
+            0,
+            1,
+            0,
+            1
+          ]
+        }
+      ],
+      "patterns": [
+        [
+          "any",
+          "any",
+          "1",
+          "any"
+        ],
+        [
+          "any",
+          "0",
+          "any",
+          "1"
+        ],
+        [
+          "any",
+          "1",
+          "any",
+          "0"
+        ],
+        [
+          "1",
+          "any",
+          "any",
+          "any"
+        ]
+      ]
+    },
+    {
+      "candidates": 81,
+      "counterexamples": [
+        {
+          "2": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "3": [
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "1": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "3": [
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "0": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "1": [
+            1,
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "patterns": [
+        [
+          "any",
+          "any",
+          "1",
+          "1"
+        ],
+        [
+          "any",
+          "1",
+          "any",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "any",
+          "any"
+        ]
+      ]
+    }
+  ],
+  "inputs": {
+    "circuits.py": "4c558632136c6dfa2c89ae715a6cedd789a0e42344323f029819d9baca135cb4",
+    "cubes.shen": "593d8be70c6d76a506d20b8935245973d190eac37b157caf121ac634bf493d2c",
+    "discover.py": "e69a7a8c5d1d1f1ce0b7651dafc6d072fd3a9baad631e3a32ef1cb53898f44a9",
+    "generate.py": "8ad0602bad11c03b362278b83aefae5ae9da8deb21573d4a403680a6dac8cb4e",
+    "ownership.shen": "a5a5232bb1de24f11683a391435b426f623897b8d014cd83ec8242e7b5ed9175",
+    "shen-jit": "7cefe322dd52be290864e0b24bee8ff867b68a847878e160d44f8ac2d67f4508"
+  },
+  "observations": [
+    [
+      "ROW",
+      "empty",
+      "empty",
+      "empty"
+    ],
+    [
+      "ROW",
+      "empty",
+      "full",
+      "either"
+    ],
+    [
+      "ROW",
+      "empty",
+      "either",
+      "either"
+    ],
+    [
+      "ROW",
+      "empty",
+      "untracked",
+      "untracked"
+    ],
+    [
+      "ROW",
+      "full",
+      "empty",
+      "either"
+    ],
+    [
+      "ROW",
+      "full",
+      "full",
+      "full"
+    ],
+    [
+      "ROW",
+      "full",
+      "either",
+      "either"
+    ],
+    [
+      "ROW",
+      "full",
+      "untracked",
+      "untracked"
+    ],
+    [
+      "ROW",
+      "either",
+      "empty",
+      "either"
+    ],
+    [
+      "ROW",
+      "either",
+      "full",
+      "either"
+    ],
+    [
+      "ROW",
+      "either",
+      "either",
+      "either"
+    ],
+    [
+      "ROW",
+      "either",
+      "untracked",
+      "untracked"
+    ],
+    [
+      "ROW",
+      "untracked",
+      "empty",
+      "untracked"
+    ],
+    [
+      "ROW",
+      "untracked",
+      "full",
+      "untracked"
+    ],
+    [
+      "ROW",
+      "untracked",
+      "either",
+      "untracked"
+    ],
+    [
+      "ROW",
+      "untracked",
+      "untracked",
+      "untracked"
+    ]
+  ]
+}

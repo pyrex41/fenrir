@@ -87,7 +87,7 @@
       "id": "store_location",
       "source": "SiteDecode.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "requires": [
         "ready_at",
         "destination is slot",
@@ -98,7 +98,7 @@
       "id": "sample_site_execution",
       "source": "SiteExecution.v",
       "status": "ordered compilation and assumption check passed",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "all overflow pairs, sample layout, ordinary successful RAM policy",
       "next": "sample_helper"
     },
@@ -148,9 +148,12 @@
       "id": "transfer",
       "status": "OPEN",
       "requires": [
-        "ownership proof",
-        "duplication control"
-      ]
+        "live Shen correspondence",
+        "emitted move correspondence"
+      ],
+      "source": "../ownership/JoinProof.v",
+      "kernel": "five closed theorems replayed",
+      "scope": "finite ownership join and two-location transfer, three negative controls"
     },
     {
       "id": "learning",
