@@ -122,4 +122,7 @@ jobs:
       - name: Check sealed interfaces, FIFO laws and effect substitution
         run: nix develop --no-update-lock-file -c node --test tests/modules/modules.test.mjs
       - name: Annotated programs in both modes, then reference counting against tracing GC
+        # Runs even when an earlier replay step fails, so a stale retained report
+        # does not hide the result of the native comparison.
+        if: ${{ !cancelled() }}
         run: nix develop --no-update-lock-file -c sh tools/aarch64/check-memory-modes.sh macos-arm64

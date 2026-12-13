@@ -1451,6 +1451,12 @@
                            FB (reverse (value arm.*buffer*))
                         FB))
          Reset (set arm.*buffer* none)
+         \\ Frame ownership check on the lines just emitted (ownership.shen).
+         OwnFull (map (/. B (hd (tl B))) InitEnv)
+         OwnExempt (if UseTrmc [(value rc.*trmc-acc*)] [])
+         Own1 (own.check-function Id Name Body OwnFull OwnExempt (value mg.*peak*) (value rc.*oreg-peak*))
+         Own2 (if (= FastBody []) skip
+                  (own.check-function Id Name FastBody OwnFull OwnExempt (value mg.*peak*) (value rc.*oreg-peak*)))
          Linked (set mg.*link* (and (value mg.*tasks*) (> (value mg.*peak*) 0)))
          Size (+ 48 (* 16 (rc.reg-pairs (value rc.*reg-peak*))) (* 8 (+ (value mg.*peak*) (value mg.*word-peak*))))
          FrameCheck (if (> Size (mg.limit "max_managed_frame_bytes"))
