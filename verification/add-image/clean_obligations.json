@@ -106,7 +106,7 @@
       "id": "sample_helper",
       "source": "HelperBytes.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed before operation generalization",
       "scope": "sample layout under successful RAM policy, through helper return with exact bytes",
       "next": "execute the reload using the resulting memory"
     },
@@ -114,7 +114,7 @@
       "id": "read_after_translation",
       "source": "ReadStep.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed before operation generalization",
       "scope": "successful replies carrying the mapped bytes after readable translation",
       "next": "prove both decoded reload translations and compose their continuations"
     },
@@ -125,6 +125,14 @@
       "kernel": "pending",
       "scope": "decoded reload prefix from ready reporter state at the saved stack pointer",
       "next": "derive translation for the selected load descriptor"
+    },
+    {
+      "id": "finish_reload",
+      "source": "ReloadPair.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "ordered reads and register restoration conditional on both individual reads",
+      "next": "instantiate read_word twice from the returned state and saved bytes"
     },
     {
       "id": "execution",

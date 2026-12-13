@@ -124,6 +124,21 @@
     "PlainLoad": {
       "decoded_plain_load": "b2",
       "reload_entry": "b2"
+    },
+    "ReadWord": {
+      "read_word": "b0",
+      "sample_readable": "b1",
+      "spill_walks": "b0"
+    },
+    "Reload": {
+      "reload_bind": "b1",
+      "reload_run": "b1",
+      "reload_word": "b1",
+      "reload_reaches": "b1",
+      "reload_resume4": "b1"
+    },
+    "ReloadPair": {
+      "finish_reload": "b1"
     }
   }
 }
