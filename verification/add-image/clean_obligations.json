@@ -210,7 +210,7 @@
       "id": "location_read",
       "source": "LocationFinish.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "aligned read of the saved source pointer under ordinary RAM and slot agreement, with a register update",
       "next": "location_path"
     },

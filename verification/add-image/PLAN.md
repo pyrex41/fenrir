@@ -667,7 +667,8 @@ load and [LocationFinish](LocationFinish.v) proves the ordered effects
 through the update of R0. These lemmas require the slot to contain the
 source pointer. Connect that premise to the reporter's store and check
 the instruction against the pinned decoder. Compilation and 65 audits
-passed with 260 mutations rejected. Independent replay is pending.
+passed with 260 mutations rejected. Independent replay passed with all
+201 inherited objects matched.
 
 ## The pointer survives the first console call
 
