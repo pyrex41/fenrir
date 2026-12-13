@@ -1,0 +1,26 @@
+{
+  "artifact": "6ca0cea3f982afbee78a798ce570214a174a1fea32ffd83af60a3f3f1dfa0174",
+  "closed": 3,
+  "controls": {
+    "artifact": "File \"./Source.v\", line 65, characters 20-31:",
+    "column": "File \"./Source.v\", line 65, characters 20-31:",
+    "source": "File \"./Source.v\", line 65, characters 20-31:"
+  },
+  "coqchk": [
+    "Program",
+    "Capture"
+  ],
+  "driver": "dbf944027b155dd1366caa5b9228a0606a3be2753ca2c798a95669a0ee006ab2",
+  "format": "fenrir-local-program/1",
+  "inputs": {
+    "Program.v": "ea4f02cee1da7c4c0ebe769fbce9d07d3fd0792667e8d4fce60b8c920c76f722",
+    "Source.v": "a71127d74835d61bfdad587668280af90d19ab1e60785c3cf55cc7c50624aa5b",
+    "SourceData.v": "a73e6e50dc5570b1ea00fb2511740e1ffd835c52b396a40c81800d13972c625a"
+  },
+  "scope": "exact pair schema through dm.run to local application summaries",
+  "source": "7a9406a4af4dfdb7651b21f2a439c8bcdbfba1c84a965dd9a994d3b94550dec4",
+  "tools": {
+    "program.py": "f328992d6779e047520d3098a1c2c00414fd4532e04aee016dae71e5290dbc62",
+    "source_data.py": "7f58c4e6af0c9244f4800b6db16d1a5ed229e507386bceda91c64ac16ff3e385"
+  }
+}

@@ -9,8 +9,8 @@ native tests supply evidence that requires checking.
 
 | Boundary | Acceptance condition | Status |
 |---|---|---|
-| Request | One immutable source, parsed and dual-validated, two independent signed words, no performed effects | [Pair source](pair.fen), two validators, [ten bounded comparisons](native.json). Universal source execution open |
-| Capture | Prove the selected source and artifact reach the actual checked arithmetic definition and propagate its result through the Shen machine | Open |
+| Request | One immutable source, parsed and dual-validated, two independent signed words, no performed effects | [Pair source](pair.fen), two validators, [ten bounded comparisons](native.json). [Universal Búri execution](Run.v) for the captured input schema |
+| Capture | Prove the selected source and artifact reach the actual checked arithmetic definition and propagate its result through the Shen machine | [Checked for this schema](Program.v) subject to the capture boundary below |
 | Arithmetic | Búri evaluates captured decimal addition for every canonical signed pair | [Existing conditional theorem](../decimal/README.md) |
 | Register call | Decode actual linked words, prove both exits including location, stack, return and frame conditions, connect to arithmetic | [Proved in the local model](Call.v) with an abstract frame and global slot |
 | Architecture | Check instruction effects against Búri's pinned Armv9.4 Sail model and audit dependencies | Open |
@@ -70,3 +70,48 @@ control to the Solo5 exit call. The summaries assume the ABI restores SP and
 the return address. They do not establish that every architectural access is
 safe or that the process exits. A quiet-mode launch still executes a logging
 prologue before `exit_group`. The stack reservation includes that path.
+
+## Source, capture and execution
+
+After the application replay above, run the following in the same build tree.
+
+```sh
+python3 -B verification/add-image/driver.py --from "$out" --kernel "$kernel" --replay
+python3 -B verification/add-image/program.py --from "$out" --replay
+```
+
+[Source.v](Source.v) checks a narrow syntax-directed translation. It reprints
+the complete two-binder clause and declarations, checks distinct lower-case
+single-letter binders and resolves the references. The resulting tree must
+match the artifact and the initial durable state for arbitrary operand texts.
+The column identifies the opening parenthesis of the addition. The source
+bytes, signature, complete expression, site and ELF agree for this program.
+There is no general frontend-correctness claim.
+
+[capture.shen](capture.shen) reads back installed KLambda definitions from
+Shen/JIT 0.16. It requires all 37 TC0 definitions to match the earlier
+arithmetic capture exactly. The [driver check](driver.json) reconstructs the
+38-definition base, adds 15 TC1/driver functions and the pinned kernel's
+`nth`, then recompiles the arithmetic and application proofs in that store.
+[Capture.v](Capture.v) uses Búri's own `parse` on unresolved KLambda data.
+Its resolution must match the entire store, including primitives. A variable
+changed to a symbol must fail that equality.
+
+[Run.v](Run.v) reduces Búri's actual `next` from `dm.run` to a pending
+`tc0.arithmetic` call. The prefix proof retains the continuation and checks
+both arguments and the current store. The arithmetic theorem discharges the
+call with no fixed fuel assumption on its running time. Two continuation
+proofs check every recorded site and event through terminal state. Both have
+21 records, no durable request, zero request count, and only the prescribed
+scope-exit and task-termination events. The driver receives 128 steps. The
+prefix and suffix computations have separate search bounds. Reaching a bound
+cannot establish completion by itself. The final theorem uses `term_run`
+and requires an unbounded Búri continuation stack.
+
+[Program.v](Program.v) combines this execution with the local application
+result. Its [receipt](program.json) requires kernel checking and rejection of
+swapped source references, a changed projection and a changed column.
+The capture boundary still trusts JIT readback, the data encoders, kernel
+tokenization and the correspondence of JIT primitives to Búri. This proof
+does not verify the JIT compiler or the host. Independently checking the
+local theorem leaves architectural execution and memory safety open.
