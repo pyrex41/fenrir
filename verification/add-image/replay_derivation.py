@@ -33,7 +33,8 @@ MODULES = ("DerivedPair", "PlainSave", "TagIdentity", "CheckedOutput",
            "LocationRead", "LocationStage", "LocationFinish",
            "LocationWord", "LocationDecode", "LocationPath",
            "ScanStart", "ScanEntry", "ScanPath", "ScanTotal",
-           "ScanByteWord", "ScanWords", "ScanIncrement")
+           "ScanByteWord", "ScanWords", "ScanIncrement",
+           "ScanReceive")
 
 
 def replay(root):

@@ -637,7 +637,8 @@ reached first call has a successful continuation under the full-write
 contract. Every such result delivers exactly `trap: Overflow\n`, preserves
 RAM and the stack pointer, and fetches wrapper instruction 38.
 
-Rocq compiled these lemmas. Independent replay is pending. The 60 module
+Rocq compiled these lemmas. Independent replay passed with 196 inherited
+objects matched. The 60 module
 audits reject 240 mutations. Launch must still establish the initial
 strings and RAM policy. Next use the saved location pointer to justify
 the byte loop, then prove the second write and process exit.
@@ -650,7 +651,8 @@ uses the first delivery theorem to show that a step exists and every
 result fetches instruction 39 with the stack restored and R0 plus 88
 equal to the reporter's slot. Reading the pointer from that slot remains
 open. Rocq compiled both modules. The assumption gate verified 62 audits
-and rejected 248 mutations. Independent replay is pending.
+and rejected 248 mutations. Independent replay passed with 199 inherited
+objects matched.
 
 The meta-spec growing cache experiment at c15d028b compared all 255
 nonempty three-bit tables. Permutation grouping saved 176 searches,
@@ -715,3 +717,15 @@ The arithmetic lemma is closed under the global context.
 Rocq compiled these modules. All 75 audits passed with 300 rejected
 mutations. Independent replay is pending. The byte read's memory
 semantics and the two branch outcomes still require separate proofs.
+
+## A single byte from the location string
+
+[ScanReceive](ScanReceive.v) follows the model's one-byte read to
+translation and shows how a successful translation reaches the physical
+read under the explicit quiet-state conditions. It checks the event's
+address, kind and reply continuation, including the external error path.
+The previous eight-byte helper did not typecheck for the eight-bit
+initial choice. Rocq checked the new choice lemma without assumptions.
+Deriving translation success and the byte value at every index remains
+open. All 76 module audits passed with 304 rejected mutations.
+Independent replay of this extension is pending.

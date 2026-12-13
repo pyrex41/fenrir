@@ -194,7 +194,7 @@
       "id": "sample_delivery",
       "source": "PrefixDelivered.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "first 15 bytes and return to index 38 for overflowing sample pairs under initial string agreement, ordinary RAM and full writes",
       "next": "location_page"
     },
@@ -202,7 +202,7 @@
       "id": "location_page",
       "source": "LocateAfterPrefix.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "after first delivery, instruction 38 reaches the fetch at 39 with the correct base for the saved location slot",
       "next": "location_read"
     },
@@ -244,6 +244,14 @@
       "status": "compiled",
       "kernel": "pending",
       "scope": "decode words 41 through 43 and prove counter update with exact writes and explicit no-wrap bound",
+      "next": "scan_iteration"
+    },
+    {
+      "id": "scan_receive",
+      "source": "ScanReceive.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "one-byte read translation request and corresponding physical event under data RAM conditions, including external error continuation",
       "next": "scan_iteration"
     },
     {

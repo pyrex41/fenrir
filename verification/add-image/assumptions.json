@@ -319,6 +319,11 @@
       "bump_safe": "b5",
       "bump_iff": "b5",
       "bump_count": "b1"
+    },
+    "ScanReceive": {
+      "undef_octet": "b0",
+      "octet_event": "b1",
+      "octet_translation": "b0"
     }
   }
 }
