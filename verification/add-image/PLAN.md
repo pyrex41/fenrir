@@ -137,3 +137,39 @@ compilation produced seven closed reports. For independent replay, copy
 the compiled capture dependencies and this module into a fresh directory
 under the proof root and run `sh join.sh CaptureLaws` with the same
 pinned runner as above. Producer refinement remains open.
+
+### Sequential stack save
+
+The kernel replay of [CaptureLaws.v](CaptureLaws.v) passed with seven
+closed reports. The next development result uses the shared-variable
+sequent pattern in meta-spec's `prooflab/composition/calculi.shen`.
+Run the producer from the checkout with the locked JIT.
+
+```sh
+"$FENRIR_SHEN_JIT/bin/shen-jit" eval -l verification/add-image/sequence.shen \
+  -e '(save.derive [pair image args p [state r m]])' -e '(save.controls)'
+```
+
+[Shen](sequence.shen) derives both symbolic states. The controls reject
+stale RAM, changed registers and a repeated low address. Image and
+operand labels are schematic. The emitted term still needs a checked
+binding to the concrete application.
+
+[The Rocq proof](SailSequential.v) carries the physical post-state of
+the first committed event into the second one. It derives a run of
+`save_rest` using those word proofs and connects the resulting RAM plus
+the site write to `updated`. The shifted-map example shows that starting
+the second store with stale RAM preserves the caller while losing the
+first word. All five printed results compiled closed. Replay after
+`first_save` with its compiled dependencies, the three source modules
+and the pinned `sail/join.sh` runner in a fresh proof directory.
+
+```sh
+sh join.sh SailSequential SailAlignmentCheck SailSize
+```
+
+This is conditional on `issued_pair`, including successful translations
+returning the original register state. Establish that equality after
+the guard write or thread the changed registers through the next step.
+A universal execution theorem also needs to constrain every external
+reply and exclude divergent paths.
