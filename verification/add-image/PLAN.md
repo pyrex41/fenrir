@@ -506,7 +506,7 @@ upgrades. The gate supplements kernel replay.
 |---|---|---|
 | Sixteen modules through DecodedPair | [Incremental replay](decoded_replay.json) passed in 882.65 seconds | Clean rebuild |
 | TotalEffects through TotalSample and TraceBytes | Incremental kernel replay passed | Launch justification |
-| sample_site_execution | Five-module incremental kernel replay passed before operation generalization | Recheck shared translation dependencies |
+| sample_site_execution | [32-module replay](load_entry_replay.json) passed after generalization | Clean rebuild |
 | Assumption gate | Proof source identity, declaration list and assumption blocks checked | Maintain reviewed policy for additions |
 
 After running replay_derivation.py, exercise the controls from the root
@@ -532,7 +532,7 @@ caller inside the image. The process has yet to print or exit.
 
 | Evidence | Checked scope | Remaining work |
 |---|---|---|
-| HelperReturn, HelperBytes, ReadStep, PlainLoad | Incremental kernel replays passed before generalizing operation parameters | Replay changed dependencies |
+| HelperReturn, HelperBytes, ReadStep, PlainLoad | [Ordered replay](load_entry_replay.json) passed through PlainLoad in 954.42 seconds | Clean rebuild |
 | ReadWord through ReporterReturn | Rocq compilation and assumption audit | Independent kernel replay |
 | 38 module audits | Four mutations per module including stale source | Replay all dependencies from retained inputs |
 
