@@ -1,0 +1,163 @@
+{
+  "assumptions": {
+    "SailDescriptor": [
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ]
+    ],
+    "SailFirst": [
+      [],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ]
+    ],
+    "SailGpr": [
+      [],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ]
+    ],
+    "SailIssue": [
+      [],
+      [],
+      [],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ]
+    ],
+    "SailLabels": [
+      [],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ]
+    ],
+    "SailSourceRequests": [
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ]
+    ],
+    "SailStackRequests": [
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ]
+    ],
+    "SailStage": [
+      [],
+      [],
+      [],
+      []
+    ],
+    "SailStore": [
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ]
+    ],
+    "SailThree": [
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ]
+    ]
+  },
+  "coqchk": [
+    "SailDescriptor",
+    "SailLabels",
+    "SailGpr",
+    "SailStage",
+    "SailIssue",
+    "SailStore",
+    "SailFirst",
+    "SailStackRequests",
+    "SailThree",
+    "SailSourceRequests",
+    "Capture"
+  ],
+  "files": {
+    "SailDescriptor": "954b70595c87d8c396d76508df560c8a6375eb51a79844ec063ad0b8ce6e7e5c",
+    "SailFirst": "50733c2ff00091f3199b624dcdb13ce5de053bc8dd564532475153d5f0a75cc6",
+    "SailGpr": "e41f3536931460b3c49e973854dfba91d4bfbe8982bf9a09ac936afdfcf07278",
+    "SailIssue": "f152311c176c7d43def6f7fe4752e31c7c1b44233700df87711d55776796bd07",
+    "SailLabels": "84e27b80de173f3588a41e0eb7a86a043fec7fdd2cef7e8e5e03567201e60342",
+    "SailSourceRequests": "585413006bc4f1d43198ebee41b2ddbb52c1b5bb41e055d7883dd7eb5bfee4d4",
+    "SailStackRequests": "608a939512bc523cb4e3317813d78ca230f7c56ff9702bcdc3e96d766fceab8d",
+    "SailStage": "ca5208a31aa48202e7a87289a573c62f279be702b3eb0eef19d42c14023cfc16",
+    "SailStore": "5bda06f82db05f1e5102b1da93a20f06858b75c7374c73758b05b29f4dcf60f2",
+    "SailThree": "9c3d1ced653412c5ab60dae6a9463822ad05c89a9aca9ede50ad6a006ec64035"
+  },
+  "format": "fenrir-transfer-requests/1",
+  "prior": {
+    "access": "70c0f5ed9eb3934573acba74e8cb4b5776dfd2cc03eac7cdd16c4345badc5f94"
+  },
+  "scope": "Captured source and three separate decoder prefixes. Memory completion and boot open",
+  "tools": {
+    "sail/join.sh": "a4e0bc2e467ad4f3d5121c58b5160c112ee6b0754b50850156fb4a0aba604e78",
+    "transfer_requests.py": "b9f6ebd1f0fb8f936def1142f17aeb5552188eb427a97825b3d5fe2ee4ebc25c"
+  }
+}
