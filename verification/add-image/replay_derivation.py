@@ -14,6 +14,10 @@ sys.path.insert(0, str(HERE.parent / "contracts"))
 from toolchain import container, IMAGE
 
 
+MODULES = ("DerivedPair", "PlainSave", "TagIdentity", "CheckedOutput",
+           "FullAddressProof", "SampleWalks")
+
+
 def replay(root):
     out = root / "derived_replay"
     out.mkdir()  # Never accept stale objects or overwrite a prior receipt.
@@ -26,11 +30,11 @@ def replay(root):
     locked = json.loads((HERE / "pair_evidence.json").read_text())
     require(receipt["sha256"] == locked["sha256"], "producer identity mismatch")
     for obj in (root / "post_state").glob("*.vo"):
-        if obj.stem not in {"SailGuardPair", "DerivedPair", "TagIdentity", "PlainSave"}:
+        if obj.stem not in {"SailGuardPair", *MODULES}:
             shutil.copyfile(obj, out / obj.name)
     for name in ("SailAlignmentCheck.vo", "SailSize.vo"):
         shutil.copyfile(root / "sequential" / name, out / name)
-    for name in ("PlainSave.v", "TagIdentity.v", "sail/join.sh"):
+    for name in [n + ".v" for n in MODULES[1:]] + ["sail/join.sh"]:
         shutil.copy(HERE / name, out)
     source = (out / "DerivedPair.v").read_text()
     require(source.count("exact T2") == 1, "mutation site")
@@ -45,7 +49,7 @@ grep -F 'translates_to mapping t (high_at (down (sp rs))) d t' negative.log
 """)
     inputs = {p.name: digest(p) for p in sorted(out.iterdir())}
     start = time.monotonic()
-    container(root, "cd /proof/derived_replay; sh reject.sh; sh join.sh DerivedPair PlainSave TagIdentity",
+    container(root, "cd /proof/derived_replay; sh reject.sh; sh join.sh " + " ".join(MODULES),
               "derived_replay/proof.log", 1800)
     receipt.update(image=IMAGE, inputs=inputs, replay_seconds=time.monotonic() - start,
                    audits={p.name: p.read_text() for p in out.glob("*.audit")},

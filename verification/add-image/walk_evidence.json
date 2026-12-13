@@ -1,0 +1,44 @@
+{
+  "image": "ubuntu@sha256:78d4744ead1f5b19b04d0df558ab182a5300903900755e515b2ca4d10eb2044d",
+  "application": "OPEN",
+  "replay": "incremental coqchk",
+  "runs": [
+    {
+      "seconds": 567.6030051249982,
+      "modules": {
+        "DerivedPair": {
+          "source": "9cb2a8fcfe6f5d752580c9a4f802de415294d4af380a16579ec98cb1a24a8479",
+          "audit": "Axioms:\nClassicalDedekindReals.sig_forall_dec\n  : forall P : nat -> Prop,\n    (forall n : nat, {P n} + {~ P n}) ->\n    {n : nat | ~ P n} + {forall n : nat, P n}\n"
+        },
+        "PlainSave": {
+          "source": "737f10556e1fb38313d23da399d5b20d44856478ba164631a35b0e843a274558",
+          "audit": "Axioms:\nClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}\nClassicalDedekindReals.sig_forall_dec\n  : forall P : nat -> Prop,\n    (forall n : nat, {P n} + {~ P n}) ->\n    {n : nat | ~ P n} + {forall n : nat, P n}\nFunctionalExtensionality.functional_extensionality_dep\n  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),\n    (forall x : A, f x = g x) -> f = g\n"
+        },
+        "TagIdentity": {
+          "source": "c0dd748e39df1514e24bac8662424447ef80fe768d82106ae139bfc95f058713",
+          "audit": "Closed under the global context\nClosed under the global context\n"
+        }
+      }
+    },
+    {
+      "modules": {
+        "TagIdentity": {
+          "source": "c0dd748e39df1514e24bac8662424447ef80fe768d82106ae139bfc95f058713",
+          "audit": "Closed under the global context\nClosed under the global context\n"
+        },
+        "CheckedOutput": {
+          "source": "e3d4b248dbb2712cf3f44a1c6312f86c64845bd2dea6d6180d2a993de0f796fa",
+          "audit": "Axioms:\nClassicalDedekindReals.sig_forall_dec\n  : forall P : nat -> Prop,\n    (forall n : nat, {P n} + {~ P n}) ->\n    {n : nat | ~ P n} + {forall n : nat, P n}\nClosed under the global context\nAxioms:\nClassicalDedekindReals.sig_forall_dec\n  : forall P : nat -> Prop,\n    (forall n : nat, {P n} + {~ P n}) ->\n    {n : nat | ~ P n} + {forall n : nat, P n}\n"
+        },
+        "FullAddressProof": {
+          "source": "89ee43764873beec9162c20e6ef05b772c868ee650d1c892f97cf9066e4edfc4",
+          "audit": "Axioms:\nClassicalDedekindReals.sig_forall_dec\n  : forall P : nat -> Prop,\n    (forall n : nat, {P n} + {~ P n}) ->\n    {n : nat | ~ P n} + {forall n : nat, P n}\n"
+        },
+        "SampleWalks": {
+          "source": "e2703186f6f866172f1457679a0917642f89921b6ef4651aa6c6da05be89e6e7",
+          "audit": "Axioms:\nClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}\nClassicalDedekindReals.sig_forall_dec\n  : forall P : nat -> Prop,\n    (forall n : nat, {P n} + {~ P n}) ->\n    {n : nat | ~ P n} + {forall n : nat, P n}\nFunctionalExtensionality.functional_extensionality_dep\n  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),\n    (forall x : A, f x = g x) -> f = g\nAxioms:\nClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}\nClassicalDedekindReals.sig_forall_dec\n  : forall P : nat -> Prop,\n    (forall n : nat, {P n} + {~ P n}) ->\n    {n : nat | ~ P n} + {forall n : nat, P n}\nFunctionalExtensionality.functional_extensionality_dep\n  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),\n    (forall x : A, f x = g x) -> f = g\n"
+        }
+      }
+    }
+  ]
+}

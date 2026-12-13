@@ -310,3 +310,21 @@ permitted answer. This is a property of that stage only.
 | checked_prefix and full_address | Rocq compiled with sig_forall_dec | Replay with TagIdentity and SailAlignmentCheck |
 | walk_ready for both sample words | OPEN | Instantiate parameters from the overflow prefix |
 | TranslateAddress | OPEN | Compose the remaining checks and prove mapping and ordinary_ram |
+
+### Two sample walks and independent replay
+
+All four pending incremental kernel checks exited successfully. The
+[combined records](walk_evidence.json) retain hashes and assumption audits
+for the three-module replay (567.6 seconds including compilation and the
+wrong-translation control) and the four-module walk replay. The separate
+DerivedPair and PlainSave checks also passed. [SampleWalks](SampleWalks.v)
+provides walk_ready for every overflow pair at sample_layout, for each
+plain store descriptor and every state satisfying the candidate prefix.
+sample_full applies FullTranslate at both addresses with the second lookup
+starting from the first cleared file. The replays used retained dependencies.
+
+| Obligation | Status | Next evidence |
+|---|---|---|
+| Conditional derived_pair, descriptor selection, tag identity | Kernel replay passed | Supply concrete translations |
+| sample_walks and sample_full | Kernel replay passed | Prove outer translation checks and backing |
+| Source to observation | OPEN | Both branches and launch contract |
