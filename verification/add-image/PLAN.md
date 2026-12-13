@@ -352,3 +352,44 @@ by clear_twice. The proof of sexec establishes existence only.
 | sample_translations and sample_pair | Conditional, compiled with sig_not_dec, sig_forall_dec and dependent functional extensionality | Derive clean_checks from the constructed state |
 | Replay | Pending | Run replay_derivation.py as above with guard_change retained, read pair_witness_replay/receipt.json |
 | Full theorem | OPEN | All permitted replies, launch, runtime and source composition |
+
+### Teach the raccoons mathematics · first shared premise
+
+meta-spec 8006b9c supplied the [Shen Prolog search](implicants/cubes.shen).
+The hand-transcribed Boolean predicate is motivated by the branch in the
+executable model. Shen enumerated 27 partial assignments and found two
+sufficient alternatives. Dropping each fixed literal has a retained
+[counterexample](clean_cover.json). The Python verifier reconstructed the
+eight-row table. This is finite discovery with human-selected variables
+and a human-written bridge to the model.
+
+[CleanCover](CleanCover.v) proves the equivalence with no Rocq assumptions.
+[HOL Light](hol_cover.txt) independently proved the same Boolean identity
+without hypotheses and rejected deleting one disjunct. The renderers and
+correspondence between kernels are unverified. HOL covers this identity
+only. [CleanModel](CleanModel.v) applies it to the actual executable
+computation for **any** address, then to both reporter writes. profile_pair
+still requires the shared clean_profile. Its audited dependencies include
+sig_not_dec, sig_forall_dec and dependent functional extensionality.
+
+From the repository root, use the locked JIT and an empty output directory.
+The HOL command downloads the pinned Debian ARM64 package set when absent,
+checks its hashes and runs the proof offline.
+
+```sh
+mkdir -p build/cover
+SHEN_JIT="$FENRIR_SHEN_JIT/bin/shen-jit" python3 -B verification/add-image/clean_search.py build/cover
+cmp build/cover/CleanCover.v verification/add-image/CleanCover.v
+cmp build/cover/clean_cover.json verification/add-image/clean_cover.json
+sh verification/add-image/hol_cover.sh build/hol
+```
+
+The incremental replay command above now generates the cover in
+clean_pair_replay. [Obligations](clean_obligations.json) track the next gates.
+
+| Obligation | Evidence | Next gate |
+|---|---|---|
+| Boolean equivalence | Rocq compiled, HOL Light checked | Independent Rocq replay |
+| profile_pair | Conditional, compiled | Derive clean_profile at the reached state |
+| Discovery transfer | Finite proposal checked | Measure reuse on held-out obligations and ordinary caching |
+| Full theorem | OPEN | Preserve all previous acceptance gates |

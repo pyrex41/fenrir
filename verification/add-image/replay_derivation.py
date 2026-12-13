@@ -15,11 +15,12 @@ from toolchain import container, IMAGE
 
 
 MODULES = ("DerivedPair", "PlainSave", "TagIdentity", "CheckedOutput",
-           "FullAddressProof", "SampleWalks", "TranslateChecked", "CheckedWitness", "SamplePair")
+           "FullAddressProof", "SampleWalks", "TranslateChecked", "CheckedWitness", "SamplePair",
+           "CleanCover", "CleanModel")
 
 
 def replay(root):
-    out = root / "pair_witness_replay"
+    out = root / "clean_pair_replay"
     out.mkdir()  # Never accept stale objects or overwrite a prior receipt.
     jit = Path(os.environ["FENRIR_SHEN_JIT"])
     kernel = root / "pair/ShenOSKernel-43.7"
@@ -29,13 +30,18 @@ def replay(root):
     receipt = json.loads(generation)
     locked = json.loads((HERE / "pair_evidence.json").read_text())
     require(receipt["sha256"] == locked["sha256"], "producer identity mismatch")
+    cover_env = dict(os.environ, SHEN_JIT=str(jit.resolve() / "bin/shen-jit"))
+    subprocess.run([sys.executable, "-B", HERE / "clean_search.py", out],
+                   env=cover_env, timeout=40, check=True)
+    for name in ("CleanCover.v", "clean_cover.json"):
+        require(digest(out / name) == digest(HERE / name), "cover drift")
     for obj in (root / "post_state").glob("*.vo"):
         if obj.stem not in {"SailGuardPair", *MODULES}:
             shutil.copyfile(obj, out / obj.name)
     for name in ("SailAlignmentCheck.vo", "SailSize.vo"):
         shutil.copyfile(root / "sequential" / name, out / name)
     shutil.copyfile(root / "guard_change/SailGuardDelta.vo", out / "SailGuardDelta.vo")
-    for name in [n + ".v" for n in MODULES[1:]] + ["sail/join.sh"]:
+    for name in [n + ".v" for n in MODULES[1:] if n != "CleanCover"] + ["sail/join.sh"]:
         shutil.copy(HERE / name, out)
     source = (out / "DerivedPair.v").read_text()
     require(source.count("exact T2") == 1, "mutation site")
@@ -50,8 +56,8 @@ grep -F 'translates_to mapping t (high_at (down (sp rs))) d t' negative.log
 """)
     inputs = {p.name: digest(p) for p in sorted(out.iterdir())}
     start = time.monotonic()
-    container(root, "cd /proof/pair_witness_replay; sh reject.sh; sh join.sh " + " ".join(MODULES),
-              "pair_witness_replay/proof.log", 1800)
+    container(root, "cd /proof/clean_pair_replay; sh reject.sh; sh join.sh " + " ".join(MODULES),
+              "clean_pair_replay/proof.log", 1800)
     receipt.update(image=IMAGE, inputs=inputs, replay_seconds=time.monotonic() - start,
                    audits={p.name: p.read_text() for p in out.glob("*.audit")},
                    status="incremental kernel replay", application="OPEN")

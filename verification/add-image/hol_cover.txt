@@ -1,0 +1,5 @@
+val fenrir_cover : thm =
+                                |- ~y /\ ~z \/ ~x /\ ~z <=> ~(x /\ y \/ z)
+# val fenrir_control : bool = false
+#     |- ~y /\ ~z \/ ~x /\ ~z <=> ~(x /\ y \/ z)
+FENRIR_HOL_PASS
