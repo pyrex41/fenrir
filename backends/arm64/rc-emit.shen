@@ -667,6 +667,12 @@
   I End -> skip where (>= I End)
   I End -> (do (rc.drop-slot ["Tuple" I]) (rc.drop-root-range (+ I 1) End)))
 
+\\ Owned-pointer registers allocated inside a handler body, released on its landing
+\\ exactly as rc.drop-root-range releases the x19 slots.
+(define rc.drop-oreg-range
+  I End -> skip where (>= I End)
+  I End -> (do (rc.drop-slot ["Tuple" oreg (rc.reg-name (- 7 I))]) (rc.drop-oreg-range (+ I 1) End)))
+
 (define rc.handle
   Id Effect Cs Body Env Live ->
     (let Decl (arm.lookup Effect (value mg.*effects*))
@@ -687,9 +693,11 @@
                        (mg.runtime "install_handler")
                        (rc.drop-slot Table))
          RootsBefore (value mg.*roots*)
+         ORegsBefore (value rc.*oregs*)
          Unwind (set mg.*unwind* Landing)
          Value (rc.expr Body Env Live)
          RootsAfter (value mg.*peak*)
+         ORegsAfter (value rc.*oreg-peak*)
          Answer (mg.set-answers Cs (hd Value))
          Restore (set mg.*unwind* Outer)
          Out (rc.slot (hd Value))
@@ -697,13 +705,15 @@
           (arm.lines [(cn "b " (cn Landing "finish")) (cn Landing ":")
                       "stp x0, x1, [sp, #-16]!"])
           (rc.drop-root-range RootsBefore RootsAfter)
+          (rc.drop-oreg-range ORegsBefore ORegsAfter)
           (rc.drop-branch-dead Env (pc.free Body) Live [])
           (arm.lines ["ldp x0, x1, [sp], #16"
                       (make-string "add x2, x20, #~A" Offset) "cmp x1, x2"
                       (cn "b.eq " (cn Landing "finish")) "stp x0, x1, [sp, #-16]!" "ldr x0, [x2]"])
           (mg.runtime "restore_handler")
           (arm.lines ["ldp x0, x1, [sp], #16" (cn "b " Outer) (cn Landing "finish:")])
-          (rc.access "str" "x0" Out)
+          \\ The value passes to fen_finish_handler in x0: a pending clause continuation
+          \\ consumes it, so the frame must not keep a second reference across the call.
           (arm.line (make-string "add x1, x20, #~A" Offset))
           (mg.runtime "finish_handler")
           (arm.line (cn "cbnz x1, " Outer))

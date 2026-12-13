@@ -1,0 +1,14 @@
+\\ The handler body's result passes to the clause continuation, which traps after
+\\ taking it. The frame must not release that result a second time while unwinding.
+\\ The frame ownership check rejects code that keeps the second reference.
+\\ > outcome: Trap Overflow
+(datatype List Nil (Cons I64 List))
+(effect Ask (ask I64 --> I64))
+
+(define build {I64 --> List}
+  n -> (if (= n 0) Nil (Cons n (build (- n 1)))))
+
+(define main {I64 --> List}
+  n -> (handle Ask
+         ((ask x k) -> (let r (resume k x) (Cons (* 9223372036854775807 (+ n 2)) r)))
+         (build (+ (perform Ask ask 3) n))))
