@@ -268,6 +268,17 @@
     },
     "LocateAfterPrefix": {
       "locate_after_prefix": "b2"
+    },
+    "LocationRead": {
+      "slot_read_walk": "b0",
+      "slot_readable": "b1",
+      "read_saved_location": "b0"
+    },
+    "LocationStage": {
+      "serve_source": "b0"
+    },
+    "LocationFinish": {
+      "finish_source": "b0"
     }
   }
 }

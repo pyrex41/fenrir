@@ -170,7 +170,7 @@
       "id": "sample_prefix",
       "source": "PrefixOutput.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "overflowing signed pairs, sample layout and strings preserved from ELF, exact prefix and length at console entry",
       "next": "sample_request"
     },
@@ -204,7 +204,15 @@
       "status": "compiled",
       "kernel": "pending",
       "scope": "after first delivery, instruction 38 reaches the fetch at 39 with the correct base for the saved location slot",
-      "next": "execute the pointer load, prove the byte loop terminates, follow the second call and exit"
+      "next": "location_read"
+    },
+    {
+      "id": "location_read",
+      "source": "LocationFinish.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "aligned read of the saved source pointer under ordinary RAM and slot agreement, with a register update",
+      "next": "connect to instruction 39 and derive slot agreement from reporter execution"
     },
     {
       "id": "execution",

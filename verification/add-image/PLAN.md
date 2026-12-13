@@ -592,7 +592,7 @@ A development trial reduced the wrapper list inside each decode.
 Checking the word equality separately also compiled and kept the
 instruction identity explicit. Retain this latter proof. The trials
 overlapped on one host and do not establish a performance improvement.
-All 49 module audits passed. Independent prefix replay is pending.
+All 49 module audits passed. Independent prefix replay passed with all 184 inherited objects matched.
 
 ## One request, still waiting for an answer
 
@@ -656,3 +656,13 @@ The meta-spec growing cache experiment at c15d028b compared all 255
 nonempty three-bit tables. Permutation grouping saved 176 searches,
 but direct batched search was fastest cold and exact caching fastest
 warm. Keep grouping optional until measured on compiler obligations.
+
+## Reading the source pointer
+
+[LocationRead](LocationRead.v) derives translation and readability for
+the saved pointer slot. [LocationStage](LocationStage.v) selects a plain
+load and [LocationFinish](LocationFinish.v) proves the ordered effects
+through the update of R0. These lemmas require the slot to contain the
+source pointer. Connect that premise to the reporter's store and check
+the instruction against the pinned decoder. Compilation and 65 audits
+passed with 260 mutations rejected. Independent replay is pending.
