@@ -214,3 +214,19 @@ modules, SailSequential.vo and the pinned runner using
 Shen now also rejects a stale intermediate guard. Next establish the
 two translation witnesses and prove that the RAM reply policy exhausts
 the allowed executions. The conditional run alone leaves both open.
+
+### Compiler checker replay · 13 December 2026
+
+All three independent Rocq kernel runs passed for the overflow reporter
+of Fenrir's checked-add example. The seven compiled source files matched
+the checkout byte for byte at `435940b`.
+
+| Replay | Closed reports | Reports with assumptions |
+|---|---:|---:|
+| Sequential save, alignment and size | 9 | 1 |
+| Guard change and second lookup | 1 | 6 |
+| Updated registers and RAM | 4 | 3 |
+
+These counts come from the ordered `Print Assumptions` output. The
+conditional save proof still needs both successful translations for the
+same application execution.
