@@ -681,7 +681,7 @@ The result depends on the delivery contract, including successful RAM.
 Advancing to word 40 and executing the byte loop remain open.
 
 Compilation and 68 module audits passed with 272 mutations rejected.
-Independent replay is pending.
+Independent replay passed with all 204 inherited objects matched.
 
 ## Start the counter and bound every scan
 
@@ -750,3 +750,23 @@ increment and branch. The ordinary successful RAM contract remains.
 
 Rocq compiled all five modules. The 81 audits rejected 324 mutations.
 Independent replay is pending.
+
+## The actual diagnostic in RAM
+
+[ScanIndex](ScanIndex.v) checks every address from the start of the
+linked source string through its terminator. [ScanValues](ScanValues.v)
+derives the translation premises and expected read for each index.
+[ScanInputs](ScanInputs.v) supplies the required string agreement from
+the reporter's earlier writes and the first console reply. This covers
+overflowing signed pairs under the same initial string agreement,
+successful RAM and full-write conditions as the delivery proof.
+
+[ScanOffset](ScanOffset.v) proves that the executable offset calculation
+returns the counter unchanged. [ScanStage](ScanStage.v) identifies the
+indexed instruction's continuation. Next connect the computed address
+to the index theorem, finish the byte register write and prove the
+invariant for both outcomes of word 43. These stages do not yet show
+that the loop completes.
+
+All five modules compiled. The assumption gate verified 86 modules
+and rejected 344 mutations. Independent replay is pending.

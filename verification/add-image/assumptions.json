@@ -346,6 +346,26 @@
     "ScanRead": {
       "octet_dispatch": "b0",
       "read_octet": "b0"
+    },
+    "ScanIndex": {
+      "checked_indices": "b1",
+      "index_facts": "b1"
+    },
+    "ScanValues": {
+      "byte_value": "b1",
+      "index_walk": "b0",
+      "index_read": "b0"
+    },
+    "ScanInputs": {
+      "sample_scan_entry": "b2"
+    },
+    "ScanOffset": {
+      "append_no_bits": "b1",
+      "scan_offset": "b3"
+    },
+    "ScanStage": {
+      "serve_octet": "b0",
+      "indexed_transfer": "b2"
     }
   }
 }

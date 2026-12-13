@@ -218,7 +218,7 @@
       "id": "location_path",
       "source": "LocationPath.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "after_delivery derives the instruction 39 read from the earlier reporter store and preserved RAM, under sample delivery conditions",
       "next": "scan_entry"
     },
@@ -268,6 +268,22 @@
       "status": "compiled",
       "kernel": "pending",
       "scope": "single-byte read under explicit walk, ordinary RAM, value and profile premises, including every successful response",
+      "next": "scan_iteration"
+    },
+    {
+      "id": "scan_inputs",
+      "source": "ScanInputs.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "derive reads at all source string indices through the terminator in post-delivery RAM under the sample delivery contract",
+      "next": "scan_iteration"
+    },
+    {
+      "id": "scan_stage",
+      "source": "ScanStage.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "decode the indexed byte load and select its executable continuation under the alignment and register profile premises",
       "next": "scan_iteration"
     },
     {
