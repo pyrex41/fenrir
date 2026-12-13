@@ -97,3 +97,27 @@ Next bind a separately emitted Shen packet to the frozen values, check
 binder and definition order mutations, and prove the producer correspondence.
 JIT readback, primitive agreement, source translation, boot and architectural
 execution remain open. The framing result is specific to this store.
+
+### Live packet comparison
+
+The independent kernel check for CaptureWire and CapturedProgram passed
+with six closed reports. To extend that run after the first-save stage,
+use the locked toolchain from the repository root with a fresh output
+subdirectory named `live_packet` created by the runner.
+
+```sh
+python3 -B verification/add-image/live_capture.py --from "$out"
+```
+
+[The emitter](packet.shen) reads 37 installed definitions and takes 17
+from the pinned kernel sources. Loading it after readback matters because
+parsing it earlier shifted generated binder names. The [runner](live_capture.py)
+checks the installed and initial JSON digests, renders the binary packet
+as octets and requires Rocq to prove equality with the frozen encoding
+and restoration of the linked Búri store. The corrected packet is 89,265
+bytes with SHA-256 `9c4c70c2e91dcf7cdfef3c7d36e19b5ec022077e4ef4f4e4cac6b9438ae05b3a`.
+The first emitter missed 86 integer tags. Rocq rejected its equality claim.
+
+The comparison covers this measured output. The file-to-Rocq literal
+conversion, installed-definition readback and primitive agreement remain
+trust boundaries. General producer refinement remains open.
