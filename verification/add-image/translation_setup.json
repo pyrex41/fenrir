@@ -1,0 +1,106 @@
+{
+  "assumptions": {
+    "SailBeginTranslation": [
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ]
+    ],
+    "SailContext": [
+      [],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ]
+    ],
+    "SailEntryWidth": [
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ]
+    ],
+    "SailInitWidth": [
+      [],
+      []
+    ],
+    "SailRegime": [
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ]
+    ],
+    "SailWidth": [
+      [],
+      [],
+      []
+    ],
+    "SailWidthCase": [
+      [],
+      [],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ]
+    ]
+  },
+  "coqchk": [
+    "SailRegime",
+    "SailContext",
+    "SailBeginTranslation",
+    "SailWidth",
+    "SailInitWidth",
+    "SailEntryWidth",
+    "SailWidthCase",
+    "Capture"
+  ],
+  "files": {
+    "SailBeginTranslation": "bf3082c74a171e7d9fd06d04c86042de6512c2059b6a4545224b07509d015672",
+    "SailContext": "a9d9d663875ae0b00e3e41af44ebc261ff10db44e4e30b719ed1f3e35fa9ad09",
+    "SailEntryWidth": "34016fd6d3c4aef5676da88041c5dd14d55b9cb59f9a00047e894706956dc3f2",
+    "SailInitWidth": "27353193b8700140759e8bea149f23a2c1c3ed5bb2381cb954743edb2e890790",
+    "SailRegime": "a4e9c3a0bb547f29f61fc60946d3152aaaff4817fd67f6f49151f9c39117a57d",
+    "SailWidth": "5943ce72ad32d873ec762fc31413139d9444d3791e7fc81b227bb159ef727241",
+    "SailWidthCase": "7d8c3818d5ac291be297dcc846b456eff5e7083277d6c3bafedfb9e069e8f6a7"
+  },
+  "format": "fenrir-translation-setup/1",
+  "prior": {
+    "transfer_requests": "f2c638cfbf3538626ba8c1831bbc747b2a6d112577ad8277f8add8c69bfc2e29"
+  },
+  "scope": "Translation prefix and address size checks at first save. Full translation and boot open",
+  "tools": {
+    "sail/join.sh": "a4e0bc2e467ad4f3d5121c58b5160c112ee6b0754b50850156fb4a0aba604e78",
+    "translation_setup.py": "023046fade099ac2ede6b210434a832af82fd4ef6322b3430a96beb6b0c9f01d"
+  }
+}
