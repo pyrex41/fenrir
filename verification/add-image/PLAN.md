@@ -230,3 +230,6 @@ the checkout byte for byte at `435940b`.
 These counts come from the ordered `Print Assumptions` output. The
 conditional save proof still needs both successful translations for the
 same application execution.
+
+See the [compiler checker workplan](WORKPLAN.md) for the next derivation,
+execution dependencies and full theorem acceptance criteria.
