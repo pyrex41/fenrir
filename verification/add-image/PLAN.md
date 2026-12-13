@@ -1,0 +1,75 @@
+# One doughnut from source to exit
+
+**Open as of 13 December 2026.** The [program](pair.fen) has one addition.
+Giving it the largest signed 64-bit number and zero must print 64 ASCII
+bits and exit 0. Giving it one more doughnut must report overflow at
+`pair.fen:3:10` and exit 1. Those two runs illustrate a claim about **every
+signed operand pair** and every permitted execution of the exact Solo5
+ARM64 image. Each execution must finish with the prescribed output, no
+unexpected fault or effect, and no writes outside the allowed regions.
+
+## What the raccoons can already defend
+
+- [Source](Source.v), [capture](Capture.v) and [execution](Run.v) link this
+  small source schema to captured KLambda. Rocq checks that Búri runs the
+  captured Shen driver to the specified answer for all signed pairs, under
+  the [stated assumptions](README.md#source-capture-and-execution), including
+  an unbounded Búri continuation stack. JIT readback and primitive agreement
+  still require justification.
+- [The local application proof](Program.v) checks both outcomes with a host
+  that accepts complete writes. [Arm instruction proofs](SailPair.v) cover
+  the ordinary return and reach the first stack save on overflow from a
+  constructed call state. Saving the return address matters even for a
+  three-line program because the error reporter calls another function.
+- [The memory proof](SailJointMemory.v) tells us which bytes a successful
+  save and reload would preserve. We still need to show the guest can
+  actually access those bytes. A valid local layout can put the stack
+  beyond the physical address range. Keep that counterexample.
+
+## Work in dependency order
+
+1. **Finish the first stack save.** Start at [the parameter request](SailParameters.v).
+   Evaluate `AArch64_S1TTWParamsEL10` for the issued addresses, carry the
+   guard write forward and check size, alignment, permissions and the outer
+   translation checks. Prove both eight-byte translations succeed on a
+   physically backed layout with a concrete witness. Preserve the required
+   registers or pass the updated state on. Keep the [one-bit failure](SailWidth.v)
+   and the out-of-range stack as controls. The initializer's 56-bit write
+   alone says nothing about the width at the call.
+2. **Run the reporter on one memory.** Carry the save's actual post-state
+   through the location write, reload and return. Derive replies from RAM.
+   Prove the saved registers, stack pointer and site are correct and every
+   other byte is preserved outside the specified writes. A changed mapping
+   or overwritten return address must break the result.
+3. **Get there from launch.** Exhibit an SPT launch for each pair. Connect
+   the ELF loader, platform initialization, argument loop, ABI and prologue
+   to the exact registers and memory required above. Include fetch, cycle
+   boundaries, interrupts and permitted external choices. Check that a
+   changed operand move or instruction encoding fails.
+4. **Finish both exits.** Step through printing, logging and termination.
+   Specify the host's full-write and progress obligations, exhibit a host
+   satisfying them and reject a short write. Prove every allowed execution
+   terminates with exactly the specified bytes, status and write footprint.
+5. **Check the whole chain independently.** In parallel with steps 1–4,
+   bind the exact input and locked Shen/JIT 0.16 definitions to Búri,
+   justify translation and primitive behavior, and record residual trust in
+   generated Arm semantics and the host. Compose the source and machine
+   results for the same bytes and operands. Rebuild from retained inputs
+   and run the Rocq kernel check independently. Mutate source, instruction,
+   branch and site separately. Keep the goal open for any missing link.
+
+Use the [evidence matrix and replay instructions](README.md) at each step.
+Shen sequents and THORN can supply derivations for Rocq to reconstruct,
+as in the [ten load-pair rewrites](../theorems/README.md). Keep
+[SMT comparisons](../smt/README.md) as a way to find disagreements.
+A timeout stays UNKNOWN. Neither a receipt audit nor a model comparison
+closes a theorem.
+
+## What becomes reusable
+
+Apply the launch and memory results to the next checked rewrite. Then
+prove one-shot resumption and ownership transfer across normal return,
+cancellation and traps. Use the [five-track evidence matrix](../extensions/README.md)
+to connect those rules to library protocols, both queue implementations,
+synthesized schedules and checked reuse. Keep [whole-VM recovery and peer
+upgrades](../tc1/README.md) separate until their contracts and regressions agree.

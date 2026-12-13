@@ -23,7 +23,7 @@ source observation to five word operations. **Completion depends on
 translation.** The [first save](#the-one-bit-bakery) exposed a bad
 default in our constructed state. We kept that case and checked a separate
 candidate up to the model's request for translation parameters.
-See the [remaining obligations](#next-gates).
+See the [source-to-exit plan](PLAN.md) and the [remaining obligations](#next-gates).
 
 ## Plan and evidence matrix
 

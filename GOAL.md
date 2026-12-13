@@ -10,7 +10,7 @@ The [original kernel campaign](verification/extensions/kernels/README.md) failed
 
 ## Next proof milestone
 
-Track the [checked-add application proofs and remaining obligations](verification/add-image/README.md). The [first stack save](verification/add-image/README.md#the-one-bit-bakery) reaches the translation parameter request on a constructed 56-bit input. Proving successful translation and reaching that state from boot are still open. The complete source-to-image theorem remains open.
+Follow the [source-to-exit plan](verification/add-image/PLAN.md) and track the [checked-add proofs and remaining obligations](verification/add-image/README.md). The [first stack save](verification/add-image/README.md#the-one-bit-bakery) reaches the translation parameter request on a constructed 56-bit input. Proving successful translation and reaching that state from boot are still open. The complete source-to-image theorem remains open.
 
 Prove one complete checked-I64-add program from its exact Fenrir source to the loaded Solo5 ARM64 image. For every signed operand pair under an explicit launch contract, execution must terminate with the mathematical sum when representable or report overflow at the source location otherwise. Exclude unexpected faults, writes and effects. Demonstrate a valid launch state and retain rejected variants.
 
