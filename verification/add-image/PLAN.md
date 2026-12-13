@@ -857,3 +857,21 @@ through both host replies and follow word 48 to the runtime.
 The scan input, stage, decoder and byte result replays passed. Rocq compiled
 the six caller modules. All 108 assumption audits passed and 432 mutations
 were rejected. Independent replay of the caller modules is pending.
+
+### Retained replay inventory
+
+From the Fenrir root with sibling meta-spec at f37ae675, the following
+check covered 32 current sources and 1,593 inherited object copies.
+It assumes an already checked octet base. The stage inventories do not
+establish that compilation or kernel checking succeeded.
+
+```sh
+d=build/add-image/build/final
+python3 -B ../meta-spec/prooflab/incremental/replay_chain.py "$d/octet_replay" verification/add-image \
+ "$d/byte_replay=ScanBranch,ScanDecision,ScanRead,ScanReply,ScanTranslate" \
+ "$d/index_replay=ScanIndex,ScanInputs,ScanOffset,ScanStage,ScanValues" \
+ "$d/decode_replay=ScanDecode" "$d/run_replay=ScanFinish,ScanResult,ScanRun" \
+ "$d/termination_replay=ScanComplete,ScanFetch,ScanFields,ScanIteration,ScanLength,ScanLoop,ScanTrace,ScanTrim" \
+ "$d/site_replay=OverflowStatus,SiteConsole,SiteDelivery,SiteOutput" \
+ "$d/caller_replay=CallerWord,CallerStage,CallerRead,CallerFinish,CallerBytes,CallerDecode"
+```
