@@ -1,0 +1,130 @@
+{
+  "assumptions": {
+    "SailBlankAddress": [
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ]
+    ],
+    "SailCandidate": [
+      [],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ]
+    ],
+    "SailFirstStage": [
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ]
+    ],
+    "SailIssued": [
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ]
+    ],
+    "SailParameters": [
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [],
+      []
+    ],
+    "SailSaveStage": [
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ],
+      [],
+      [],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec",
+        "ClassicalDedekindReals.sig_not_dec",
+        "FunctionalExtensionality.functional_extensionality_dep"
+      ]
+    ],
+    "SailStageOne": [
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ],
+      [],
+      [
+        "ClassicalDedekindReals.sig_forall_dec"
+      ]
+    ]
+  },
+  "coqchk": [
+    "SailIssued",
+    "SailBlankAddress",
+    "SailFirstStage",
+    "SailStageOne",
+    "SailParameters",
+    "SailSaveStage",
+    "SailCandidate",
+    "Capture"
+  ],
+  "files": {
+    "SailBlankAddress": "08900a31759c2233b87c0f0521de5075cb217fc3cb31622360204729638f3f58",
+    "SailCandidate": "0ab33753febf6f6218b0923485ed9ffd639c9983445c64a00d4c38c19251429d",
+    "SailFirstStage": "f0daa27852bb9b22576e639a38fcc03987dc0f1fb3b2e543adc1c13c85925613",
+    "SailIssued": "7eb0e90048ab87cd67a76faa4ccb831b457b8a373833ffe4a48730e4395c3227",
+    "SailParameters": "8affba1e79b8f5451cba2dcd8965bcbba1e021117d0dec9a206e81aacd692355",
+    "SailSaveStage": "e6a50379a4999537b237f1219894b9c9b53bcfad298956c8fdacd7e9a078bffb",
+    "SailStageOne": "7bf84d21bae7338a5131231071393cd73fefac655ef520c433ac41b516cc23ea"
+  },
+  "format": "fenrir-first-save/1",
+  "prior": {
+    "translation_setup": "1558a1486356a20d6e284891dce8a10d77d1c1a77d6e56d3b1d86189c60edc07",
+    "word_memory": "498fdfd51b007085dacbbb9597127a3e71a3c85e941bf17db2a264abda7b49b1"
+  },
+  "scope": "Constructed 56-bit profile through parameter lookup request. Save conditional on translation",
+  "tools": {
+    "first_save.py": "843468b0d775ea2c069aa9f19c3664019866e12e851f4099a21c1b156173f391",
+    "sail/join.sh": "a4e0bc2e467ad4f3d5121c58b5160c112ee6b0754b50850156fb4a0aba604e78"
+  }
+}
