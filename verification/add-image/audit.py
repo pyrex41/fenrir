@@ -21,7 +21,20 @@ STAGES = {
     "access": ("access",),
     "transfer_requests": ("transfer_requests",),
     "request_controls": ("request_controls",),
+    "word_memory": ("word_memory",),
+    "translation_setup": ("translation_setup",),
+    "first_save": ("first_save",),
+    "word_controls": ("word_controls",),
 }
+
+
+# These receipts name Rocq modules. Only the listed generated modules
+# legitimately lack a matching source in the checkout.
+MODULE_STAGES = {
+    "joined", "branch", "architecture", "cycle", "normal", "paths", "transfer",
+    "reporter", "access", "transfer_requests", "word_memory", "translation_setup", "first_save",
+}
+GENERATED = {("cycle", "Packed"), ("cycle", "StepSource"), ("paths", "StepSource")}
 
 
 # Early receipts use a field per prerequisite. Newer ones have a prior map.
@@ -75,8 +88,9 @@ def stage(d, name):
             elif key == "sources":
                 check(HERE/path, digest)
             else:
-                if name in ("joined", "branch", "architecture", "cycle", "normal",
-                            "paths", "transfer", "reporter", "access", "transfer_requests"):
+                if name in MODULE_STAGES:
+                    if (name, path) not in GENERATED:
+                        require((HERE/(path+".v")).is_file(), "missing proof source "+path)
                     path += ".v"
                 check(d/path, digest)
                 # Some files (e.g. the packed executable) are generated.
@@ -84,12 +98,15 @@ def stage(d, name):
                     check(HERE/path, digest)
                 if name == "sail" and path.endswith(".sh"):
                     check(HERE/"sail"/path, digest)
-    if name in ("negative", "request_controls"):
+    if name in ("negative", "request_controls", "word_controls"):
         if name == "negative":
             from negative import check_failure
         else:
-            from request_controls import CASES, check_failure
-            require(data["controls"].keys() == CASES.keys(), "incomplete request controls")
+            if name == "request_controls":
+                from request_controls import CASES, check_failure
+            else:
+                from word_controls import CASES, check_failure
+            require(data["controls"].keys() == CASES.keys(), "incomplete "+name)
         for tag, record in data["controls"].items():
             require(check_failure(d, tag) == record, "changed negative control "+tag)
     for module, expected in data.get("assumptions", {}).items():
