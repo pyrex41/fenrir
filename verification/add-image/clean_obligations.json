@@ -239,6 +239,14 @@
       "next": "scan_iteration"
     },
     {
+      "id": "scan_words",
+      "source": "ScanByteWord.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "decode words 41 through 43 and prove counter update with exact writes and explicit no-wrap bound",
+      "next": "scan_iteration"
+    },
+    {
       "id": "scan_iteration",
       "status": "OPEN",
       "requires": [

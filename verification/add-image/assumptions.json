@@ -306,6 +306,19 @@
       "diagnostic_scan": "b1",
       "reject_stuck": "b1",
       "reject_extra_iteration": "b1"
+    },
+    "ScanByteWord": {
+      "scan_byte_word": "b5"
+    },
+    "ScanWords": {
+      "scan_increment": "b5",
+      "scan_branch": "b5"
+    },
+    "ScanIncrement": {
+      "bump_step": "b5",
+      "bump_safe": "b5",
+      "bump_iff": "b5",
+      "bump_count": "b1"
     }
   }
 }

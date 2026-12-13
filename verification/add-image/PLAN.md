@@ -702,3 +702,16 @@ must exclude the zero.
 Compilation and 72 assumption audits passed with 288 mutations rejected.
 Independent scan replay is running. Earlier request and reply replays
 passed with 188 and 195 inherited objects matched respectively.
+
+## The three loop instructions
+
+[ScanByteWord](ScanByteWord.v) checks the indexed byte read encoding.
+[ScanWords](ScanWords.v) checks the increment and conditional branch.
+[ScanIncrement](ScanIncrement.v) proves the register effects, fetch
+and PC advance of word 42. For a natural index whose successor fits
+in 64 bits, the resulting unsigned value is exactly that successor.
+The arithmetic lemma is closed under the global context.
+
+Rocq compiled these modules. All 75 audits passed with 300 rejected
+mutations. Independent replay is pending. The byte read's memory
+semantics and the two branch outcomes still require separate proofs.
