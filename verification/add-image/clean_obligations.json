@@ -154,7 +154,7 @@
       "id": "sample_output",
       "source": "ReporterOutput.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "post-reporter RAM summary, sample layout, initial ELF string agreement, successful ordinary RAM and full writes",
       "next": "refine the wrapper branch, console calls, indexed byte loop and return to exit using executable instruction semantics"
     },

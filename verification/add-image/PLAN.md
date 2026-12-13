@@ -557,8 +557,8 @@ after scanning. It gives no account of partial output on failure. The
 wrapper calls the prefix writer before the scan. Prove the actual order
 and effects starting at wrapper index 20, through 35–45, then 46–48.
 The full-write contract and initialized RAM still need launch evidence.
-The 41-module assumption gate covers 164 mutations. Independent replay
-of these three additions is pending.
+The three output modules passed incremental kernel replay with the same
+retained proof dependencies as the reporter return.
 
 ## Which way to the printer?
 
