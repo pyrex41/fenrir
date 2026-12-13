@@ -13,6 +13,7 @@
 (load (cn (hd (tl (value arm.*args*))) "/byte-scan.shen"))
 (load (cn (hd (tl (value arm.*args*))) "/perceus.shen"))
 (load (cn (hd (tl (value arm.*args*))) "/hotpath.shen"))
+(load (cn (hd (tl (value arm.*args*))) "/ownership.shen"))
 (load (cn (hd (tl (value arm.*args*))) "/rc-emit.shen"))
 (define arm.compile-file
   [Input Output Entry Exports Operations Profile Kind] ->
@@ -22,7 +23,10 @@
   [Input Output Entry Exports Operations Profile Kind Memory Proposals] ->
     (arm.compile-file [Input Output Entry Exports Operations Profile Kind Memory Proposals "legacy"])
   [Input Output Entry Exports Operations Profile Kind Memory Proposals Reuse] ->
+    (arm.compile-file [Input Output Entry Exports Operations Profile Kind Memory Proposals Reuse "off"])
+  [Input Output Entry Exports Operations Profile Kind Memory Proposals Reuse Ownership] ->
     (let Pairing (set pc.*reuse-path* Reuse)
+         OwnMode (set own.*mode* Ownership)
          Records (set pc.*records* [])
          ScanPath (set scan.*output* Proposals)
          Artifact (json.parse (read-file-as-string Input) [[byte-limit 16777216]])
@@ -40,6 +44,7 @@
          Stream (set arm.*out* (open Output out))
       (do (set arm.*buffer* none)
           (if (and (not Tasks) (and (= Bindings []) (arm.scalar-program? Artifact))) (arm.scalar Artifact) (mg.compile Artifact))
+          (own.finish Output)
           (close Stream)
           (if (element? Reuse ["legacy" "ordinary"]) skip
               (write-to-file Reuse (json.stringify (reverse (value pc.*records*)) [[byte-limit 1048576]]))))))

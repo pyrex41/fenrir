@@ -26,13 +26,22 @@ trap 'rm -rf "$stage"' EXIT
 proposal=$stage/plan.json
 if [ "$mode" = ordinary ]; then proposal=; fi
 operations=${6:-[]}
+# FENRIR_OWNERSHIP_CHECK applies the frame ownership rules of backends/arm64/ownership.shen
+# to the reference-counting code: error (default) rejects the program, warn prints the
+# findings and continues, off skips the check.
+ownership=${FENRIR_OWNERSHIP_CHECK:-error}
+case "$ownership" in
+    error|warn|off) ;;
+    *) echo 'FENRIR_OWNERSHIP_CHECK must be error, warn or off' >&2; exit 2 ;;
+esac
 emit_variant() {
 "$jit/bin/shen-jit" script "$root/backends/arm64/emit.shen" "$jit/lib/" \
     "$root/backends/arm64" "$artifact" "$1" "$entry" "$exports" "$operations" \
-    "$root/spec/native/standalone-v1.json" "$kind" "${FENRIR_MEMORY:-rc}" "$2" "$3" > "$output.log" 2>&1 || {
+    "$root/spec/native/standalone-v1.json" "$kind" "${FENRIR_MEMORY:-rc}" "$2" "$3" "$ownership" > "$output.log" 2>&1 || {
     if [ -s "$1.error" ]; then cat "$1.error" >&2; else tail -8 "$output.log" >&2; fi
     exit 1
 }
+if [ -s "$1.ownership" ]; then sed 's/^/ownership warning: /' "$1.ownership" >&2; fi
 }
 reuse=${FENRIR_REUSE:-legacy}
 case "$reuse" in

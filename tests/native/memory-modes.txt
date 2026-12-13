@@ -51,6 +51,8 @@ tests/native/rc-bytes-borrowed-consume.fen
 tests/native/rc-discontinue-alias-live.fen
 tests/native/rc-discontinue-outer-leak.fen
 tests/native/rc-discontinue-pending-operand.fen
+tests/native/rc-discontinue-register-temp.fen
+tests/native/rc-handler-finish-trap.fen
 tests/native/rc-mutual-tail-alloc.fen
 tests/native/recursive-tuple-specialization.fen
 tests/native/resume-before-perform.fen

@@ -15,6 +15,8 @@ annotated=$(grep -l '^\\\\ > outcome: ' tests/native/*.fen examples/*.fen)
 [ -n "$annotated" ] || { echo 'no annotated programs found' >&2; exit 2; }
 
 status=0
+echo '== frame ownership check cases'
+sh tests/native/test-ownership-check.sh || status=1
 python3 tests/native/test-memory-modes.py || status=1
 for memory in rc gc; do
     echo "== annotated programs, FENRIR_MEMORY=$memory"

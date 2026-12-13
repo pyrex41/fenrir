@@ -1,0 +1,17 @@
+\\ A temporary held in an owned-pointer register inside a handler body is released
+\\ when the handler discontinues, as slots of the root frame are.
+\\ > outcome: Ok 102
+(datatype List Nil (Cons I64 List))
+(effect Stop (stop I64 --> I64))
+
+(define walk {(Tuple List List) --> I64}
+  l keep -> (match l
+              (Nil -> 0)
+              ((Cons h t) -> (if (= h 2) (perform Stop stop h) (+ h (walk t (Cons h keep)))))))
+
+(define build {I64 --> List}
+  n -> (if (= n 0) Nil (Cons n (build (- n 1)))))
+
+(define main {I64 --> I64}
+  n -> (handle Stop ((stop x k) -> (do (discontinue k) (+ x 100)))
+         (walk (build (+ n 5)) Nil)))
