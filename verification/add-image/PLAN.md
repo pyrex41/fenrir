@@ -121,3 +121,19 @@ The first emitter missed 86 integer tags. Rocq rejected its equality claim.
 The comparison covers this measured output. The file-to-Rocq literal
 conversion, installed-definition readback and primitive agreement remain
 trust boundaries. General producer refinement remains open.
+
+### Framing laws and hostile neighbors
+
+[CaptureLaws.v](CaptureLaws.v) proves that every successful raw read
+recovers exactly the consumed prefix and that every value satisfying
+`fits` round-trips with any suffix at sufficient depth. The framed reader
+accepts only canonical payloads and rejects a nonempty suffix for every
+value fitting its depth bound. These are laws of the Rocq codec.
+
+The two full-store controls swap the first two driver definitions or
+change the first formal parameter of `dm.run`. Both decode successfully
+to their changed trees. Both fail the fixed-store check. Development
+compilation produced seven closed reports. For independent replay, copy
+the compiled capture dependencies and this module into a fresh directory
+under the proof root and run `sh join.sh CaptureLaws` with the same
+pinned runner as above. Producer refinement remains open.
