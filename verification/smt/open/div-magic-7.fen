@@ -1,0 +1,4 @@
+\\ The emit keeps this out of the scalar fast path, so the division is the
+\\ reference-counting emitter's constant-divisor sequence.
+(define main {I64 --> I64}
+  n -> (do (emit "n" n) (/ n 7)))

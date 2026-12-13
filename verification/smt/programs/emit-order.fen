@@ -1,0 +1,4 @@
+(define main {I64 --> I64}
+  n -> (do (emit "first" n)
+           (let m (+ n 9223372036854775807)
+             (do (emit "second" m) (- 0 m)))))

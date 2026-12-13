@@ -1,0 +1,2 @@
+(define main {I64 --> I64}
+  n -> (/ n 7))
