@@ -293,3 +293,20 @@ the clean independent rebuild gate OPEN.
 |---|---|---|
 | Decoded descriptor and tag identity | Compiled, kernel replay pending | Use in S1DisabledOutput with actual walk parameters |
 | Both translations | OPEN | Establish attributes, fault result, admissibility and final state |
+
+### Returning from FullTranslate
+
+[CheckedOutput](CheckedOutput.v) follows the actual S1DisabledOutput
+tree through attribute selection, size, alignment, descriptor construction
+and MECID. [FullAddressProof](FullAddressProof.v) composes the stages
+through FullTranslate. The result for walk_ready inputs is a return tree
+with no fault, the original virtual address and its low 56 bits as physical
+address. The stage records exactly the guard update and the cleared file.
+The Resolve constructor requires an inhabited choice and a proof for each
+permitted answer. This is a property of that stage only.
+
+| Obligation | Status | Next evidence |
+|---|---|---|
+| checked_prefix and full_address | Rocq compiled with sig_forall_dec | Replay with TagIdentity and SailAlignmentCheck |
+| walk_ready for both sample words | OPEN | Instantiate parameters from the overflow prefix |
+| TranslateAddress | OPEN | Compose the remaining checks and prove mapping and ordinary_ram |
