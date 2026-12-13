@@ -98,6 +98,9 @@ The developer preview has immutable algebraic data types, exhaustive pattern mat
 | [Framed-log processor](benchmarks/framed-log/README.md) | Decoding and aggregating records that cross input-chunk boundaries. |
 | [Durable jobs](benchmarks/durable/README.md) | Transactional writes, retries, worker restart, and recovery. |
 
+[December 2026 development measurements](docs/history/2026-12-13-performance.md)
+cover HTTP saturation, framed-log aggregation, durable commits and compiler startup.
+
 The core is monomorphic and shares declarations through textual includes. The standalone runtime supports 16 live child tasks. `fenrir profile` prints its limits, and `fenrir check --target TARGET SOURCE` checks whether a program can compile for that target. Durable services and remote peers use their own host runners.
 
 ## What Shen can check

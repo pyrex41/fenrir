@@ -6,6 +6,14 @@ Build the Fenrir Solo5 service and obtain a checked recovery history first.
 sh host/service/check-supervised-recovery.sh fenrir-native-spt
 ```
 
+For the supervised binary worker, run
+`sh host/service/check-supervised-recovery.sh fenrir-fast-spt fresh-commits`.
+This measures 128 sequential submissions. A single worker bypasses the batch
+coordinator. For the ten-worker comparison, follow the
+[concurrent smoke test](../../host/service/README.md#optional-fast-paths).
+Count accepted submissions separately from SQLite commits: a group of
+submissions can share one commit.
+
 Pass the printed recovery directory as the first argument to
 `benchmarks/durable/native/check-mac-recovery.sh`. Run once for each worker
 with the same Solo5 directory. The second argument selects

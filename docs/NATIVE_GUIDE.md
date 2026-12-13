@@ -159,6 +159,26 @@ four application builds with the JavaScript emitters removed. The release
 record identifies the tested package and the commands to repeat these checks.
 [Proof scope](design/SHEN_NATIVE_BACKEND.md#verification) · [Installed checks and measurements](../verification/backend-migration/README.md)
 
+### Build several programs and run several inputs
+
+From the checkout, choose a new output directory and sources with distinct
+basenames. `build-many` loads the Shen frontend and typing definitions once,
+checks each source independently, and shares compatible runtime objects
+within that invocation. It does not cache builds across commands.
+
+```sh
+mkdir -p build
+bin/fenrir build-many --target macos-arm64 -o build/demo-images examples/*.fen
+build/demo-images/recursive-sum --batch 3 5 10
+```
+
+The executable prints `6`, `15`, and `55` on separate lines. `--batch`
+accepts signed I64 inputs on non-task, reference-counted Mac executables
+from either `build` or `build-many`. It preserves emits and results in input
+order and stops at the first trap or invalid argument. Use individual runs
+for task schedules and live clocks. To check both entry modes, run
+`sh tests/native/check-batch-mac.sh`.
+
 ### Inspect a checked optimization
 
 Use a fresh evidence directory for each build. This example compiles and
