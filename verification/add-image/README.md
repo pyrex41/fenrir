@@ -631,18 +631,18 @@ for both frame addresses and any security state argument. Each parameter
 lookup is read-only and returns a 4 KiB granule for every permitted choice.
 The result inherits the real-choice assumption from the undefined fields.
 
-This development proof requires the bounded spill above, the user and
-translation profiles, the label fields and equality of the feature vector
-with the constructed core. Proving those premises together at the save
-remains open. A granule is a parameter, not a successful translation.
+[Feature preservation](SailWalkSave.v) supplies the register premises at
+the first stack save. For every overflowing signed pair the sample layout
+has an identity backing map and reaches the constructed save snapshot.
+Starting at that snapshot, the calculation for each word sets
+`InGuardedPage` to false and reaches the full-address constructor.
+The first memory write and sequential execution of the second word remain
+open. See [the guard theorem](SailWalkGuard.v).
 
-To replay in the pinned proof container, create a fresh `/proof/walk`
-directory. Copy the `.vo` files from `/proof/first_save`, the three linked
-Rocq sources above and `sail/join.sh` there. From that directory run
-
-```sh
-sh join.sh SailRange SailWalkFull SailWalkRequest
-```
+Replay these five modules after the first-save stage with
+`python3 -B verification/add-image/save_parameters.py --from "$out"`.
+The runner invokes the independent kernel checker and audits the ordered
+assumption reports.
 
 ### Next gates
 

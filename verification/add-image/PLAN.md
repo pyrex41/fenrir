@@ -28,7 +28,7 @@ unexpected fault or effect, and no writes outside the allowed regions.
 
 ## Work in dependency order
 
-1. **Finish the first stack save.** Start at [the parameter request](SailParameters.v).
+1. **Finish the first stack save.** Continue from [the guard write on both address calculations](SailWalkGuard.v).
    Evaluate `AArch64_S1TTWParamsEL10` for the issued addresses, carry the
    guard write forward and check size, alignment, permissions and the outer
    translation checks. Prove both eight-byte translations succeed on a
