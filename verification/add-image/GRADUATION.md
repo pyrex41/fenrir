@@ -96,3 +96,44 @@ equivalence of a bounded backwards digit store model to decimal_output.
 The model uses mathematical integers. Its correspondence to the linked
 CNEG, UDIV, MSUB, stores, branches and console write is OPEN. The initial
 four-module recursive replay began before this module was added.
+
+## Decimal local process · 14 December 2026
+
+[decimal_local_process](DecimalGraduation.v) is the current decimal
+composition result. For each I64 pair it supplies a valid launch and a
+full-write host, then quantifies over all valid local layouts, full-write
+hosts and initial scratch values. It combines the source schema, executable
+Búri driver, checked call interpreter, decimal output or complete diagnostic,
+and the quiet exit syscall observation. The environment still requires
+stack_limit P = None. The loaded instruction check in paths_loaded covers
+the success and overflow call paths, including the location setter.
+
+Reproduce with a newly replayed decimal native directory and retained
+compare_option_replay dependencies
+
+```sh
+DOCKER_CONTEXT=orbstack python3 -B verification/add-image/check_decimal.py \
+  build/add-image/build/final build/pair-decimal
+```
+
+The first attempt failed because the draft imported the binary application.
+The corrected proof used a distinct decimal application and the full
+98,808-byte ELF. The first 14 modules and then DecimalGraduation passed
+coqc and coqchk -norec in decimal_l9hoipyg. All 15 sources matched the
+replay generator afterwards. Both top-level proofs printed Closed under
+the global context. The checker rejected the binary receipt.
+
+The wrapper proof checks the 57 words and branch destinations. The
+application still models the parser and formatter by functions. Derive
+their behavior from the instruction semantics, including actual stores
+and writes. Relate the launch to startup and the exit to the returned RAM.
+The local result does not establish universal architectural termination,
+the compiler implementation correspondence or M8. The older binary
+Graduation.v and its replay are separate evidence.
+
+A second combined incremental run in decimal_fbhbvj93 passed all 15
+modules including paths_loaded. The generated controls failed as intended.
+Changing MOV X4,#10 to MOV X4,#9 disagreed with the ELF bytes, changing
+the column to 11 broke diagnostic equality and demanding binary output
+broke the success conclusion. These test the binding and observation
+statements. They do not establish the architectural loop refinement.
