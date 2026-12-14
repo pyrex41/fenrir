@@ -286,3 +286,14 @@ fits the 32-byte allocation ending at that address, within the wider
 64-byte translation window. The same three Sail assumptions remain.
 Establishing that R5, stack allocation, R6 and magnitude at entry from
 the actual prologue and executing the sign and send paths remain open.
+
+### Negative sign store
+
+DecimalMinus and DecimalPrefix passed incremental coqc and coqchk
+-silent -norec in decimal_minus and decimal_writeback respectively.
+Word 34 loads ASCII 45 into R1. Word 35 is the identical pre-decrement
+STRB encoding as word 30. sign_store_fetch checks its own PC and is
+closed under the global context. prefix_minus_exact composes these
+instructions from PC 0x102a80 to 0x102a88 for every suffix of length
+at most 19 under the same store policy and three Sail assumptions.
+The sign test deciding entry into this path is a separate obligation.
