@@ -383,3 +383,17 @@ write boundary. The payload has 1 to 20 bytes. A short write cannot
 produce it. A full-write host produces it exactly once per modeled
 reply and preserves RAM. This host restriction needs separate launch
 justification. The same three Sail assumptions remain.
+
+### Release and exit
+
+The three DecimalRelease modules and six generated modules from
+DecimalRuntimeReturn through DecimalQuietWrapper matched the checked
+sources in decimal_control and decimal_minus. Incremental coqc and
+coqchk -silent -norec passed in both directories. The release now adds
+32, clears R0 and jumps to the decimal wrapper's restore at 0x102ad4.
+The return at 0x102ad8 uses the shared RET semantics with a fetch from
+the decimal image. DecimalQuietWrapper uses the decimal exit projection.
+The projection computes the exit slice with log level zero. Its input
+still needs to be connected to startup. These proofs retain the same
+three Sail assumptions. The combined decimal replay has a 90-minute
+observation budget for the enlarged module set.

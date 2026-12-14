@@ -29,14 +29,25 @@ MODULES = ("DecimalImage", "DecimalPacked", "DecimalLoaded", "DecimalCall",
            "DecimalSignBranch", "DecimalSelect", "DecimalFormatted",
            "DecimalLimit", "DecimalPointer", "DecimalLength", "DecimalCount", "DecimalArguments",
            "DecimalConsoleCall", "DecimalPayload", "DecimalConsoleRoute",
-           "DecimalWriteRequest", "DecimalHostReply", "DecimalSendPayload", "DecimalSend")
+           "DecimalWriteRequest", "DecimalHostReply", "DecimalSendPayload", "DecimalSend",
+           "DecimalReleaseWords", "DecimalReleaseSteps", "DecimalReleasePath",
+           "DecimalRuntimeReturn", "DecimalReturnStatus", "DecimalCallerCompletion",
+           "DecimalQuietScratch", "DecimalExitProjection", "DecimalQuietWrapper")
 
 
 def console_sources():
-    """Reuse the console proofs with decimal ELF fetches at every instruction."""
+    """Specialize console and stack release proofs to the decimal ELF."""
     result = {}
-    for name in ("ConsoleRoute", "WriteRequest", "HostReply", "SendPayload"):
+    for name in ("ConsoleRoute", "WriteRequest", "HostReply", "SendPayload",
+                 "ReleaseWords", "ReleaseSteps", "ReleasePath"):
         source = (HERE / (name + ".v")).read_text()
+        if name.startswith("Release"):
+            source = "Require Import DecimalWords.\n" + source
+            for i in (32, 33, 34):
+                source = source.replace(f"wrapper_word {i}", f"decimal_word {i + 8}")
+            for old, new in (("910103FF", "910083FF"), ("0000000000000040", "0000000000000020"),
+                             ("102A78", "102A98"), ("102A80", "102AA0"), ("102AB4", "102AD4")):
+                source = source.replace(old, new)
         if name == "WriteRequest":
             # The final binary reporter lemma uses a different return address.
             source, marker, _ = source.partition("Lemma prefix_request ")
@@ -48,6 +59,36 @@ def console_sources():
         source = re.sub(r"\bfetched\b", "decimal_fetch", source)
         source = source.replace("Image Application.", "Image DecimalApplication.")
         result["Decimal" + name] = "Require Import DecimalFetch.\nRequire DecimalLoaded.\n" + source
+    return result
+
+
+def return_sources():
+    """Relocate the shared caller restore, return and quiet exit proofs."""
+    result = {}
+    for name in ("RuntimeReturn", "ReturnStatus", "CallerCompletion",
+                 "QuietScratch", "ExitProjection", "QuietWrapper"):
+        source = (HERE / (name + ".v")).read_text()
+        if name == "RuntimeReturn":
+            # The same RET and link register are used in both images.
+            before, marker, tail = source.partition("Definition runtime_return rs last")
+            require(marker, "missing runtime return")
+            source = before.split("Definition runtime_link")[0] + """
+Require Import RuntimeReturn.
+Lemma decimal_ret_word : decimal_word 56 = at_setter 2.
+Proof. reflexivity. Qed.
+""" + marker + tail.replace("wrapper_return_word", "decimal_ret_word")
+        for dep in result:
+            source = re.sub(r"\b" + dep[7:] + r"\b", dep, source)
+        source = re.sub(r"\bExit\b", "DecimalExit", source)
+        source = re.sub(r"\bfragment(_step)?\b", r"decimal_fragment\1", source)
+        source = re.sub(r"\bfetched\b", "decimal_fetch", source)
+        for old, new in (("wrapper_word 47", "decimal_word 55"),
+                         ("wrapper_word 48", "decimal_word 56"),
+                         ("102AB4", "102AD4"), ("102AB8", "102AD8")):
+            source = source.replace(old, new)
+        if name != "QuietScratch":
+            source = "Require Import DecimalFetch DecimalWords RuntimeReturn.\n" + source
+        result["Decimal" + name] = source
     return result
 
 
@@ -84,6 +125,7 @@ def inputs(native):
             source = source.replace("[bits (x+y)]", "[decimal_output (x+y)]")
         result["Decimal" + name] = source
     result.update(console_sources())
+    result.update(return_sources())
     for name in MODULES:
         if name not in result:
             result[name] = (HERE / (name + ".v")).read_text()
@@ -130,7 +172,7 @@ for n in "$@"; do
 done
 """ + "check coqchk -silent " + " ".join("-norec " + n for n in MODULES) + "\n" + controls(work, sources))
     container(root, f"cd /proof/{work.name}; sh check.sh " + " ".join(MODULES),
-              work / "check.log", timeout=1800)
+              work / "check.log", timeout=5400)
     for name, _, _, _, expected in CONTROLS:
         log = (work / (name + ".log")).read_text()
         require("Error:" in log and expected in log, f"wrong failure for {name}")
