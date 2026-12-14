@@ -530,3 +530,23 @@ The incremental decimal_sp runs passed coqc -time -q followed by
 `coqchk -silent -norec DecimalOverflow -norec DecimalOutcome -norec DecimalFromReturn`.
 Early drafts needed SailGuarded.increment and a corrected case split.
 The three Sail assumptions persist. Independent recursive replay is OPEN.
+
+### Arithmetic call and return state
+
+The decimal body begins at 0x102af0. The call at 0x102a44 uses BL
+0x9400002b. DecimalCallEntry.success_from_call starts at the call with
+signed operands in R1 and R0, caller SP, ready A64 registers, the saved
+runtime link and full_write. For an in-range sum it derives returned_pair
+from the decoded arithmetic and normal return, then applies dispatch and
+the decimal continuation through quiet status zero. DecimalCell additionally
+identifies the local cell with the eight-byte RAM value at the slot, given
+returned_pair and unchanged memory on success. The old cell is taken from
+the initial RAM argument. Neither result proves a complete launch.
+
+The decimal_sp incremental coqc and coqchk -silent -norec groups passed
+for DecimalBodyTarget, DecimalBodyBranch, DecimalBodyInvoke, DecimalAddCall,
+then DecimalBodyRoute and DecimalRestore, then DecimalCell, DecimalInRange
+and DecimalCallEntry. Generated inputs matched the checked copies. Early
+drafts exposed numeral scope and missing bitvector and next qualifications.
+The combined driver includes these proofs. The previous source snapshot
+predates the driver change. A fresh combined replay is still pending.

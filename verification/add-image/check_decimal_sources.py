@@ -55,7 +55,7 @@ def preflight(native, replay):
         "format": "fenrir-decimal-preflight/1",
         "join": digest(replay / "join.sh"),
         "driver": {p.name: digest(p) for p in (
-            HERE / "check_decimal.py", HERE / "decimal_scan.py",
+            HERE / "check_decimal.py", HERE / "decimal_scan.py", HERE / "decimal_body.py",
             HERE.parent / "contracts" / "toolchain.py")},
         "native_json": digest(native / "native.json"),
         "sources": {name: hashlib.sha256(text.encode()).hexdigest()
