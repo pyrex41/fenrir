@@ -482,7 +482,7 @@
       "id": "format_bytes",
       "source": "OutputCountdown.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "byte-level 64-pass formatting with a frame outside the output buffer, pending refinement by the actual compiled stores",
       "next": "execution"
     },
@@ -490,7 +490,7 @@
       "id": "checked_paths",
       "source": "CheckedPaths.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "all signed pairs from command readiness and request buffer to either exact in-range return or overflow reporter entry via the executed branch",
       "next": "operand_parser"
     },
@@ -498,7 +498,7 @@
       "id": "parsed_sum",
       "source": "ParsedSum.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "from command readiness and the encoded request to normal return for all signed I64 inputs whose sum fits, via the actual parser and call",
       "next": "operand_parser"
     },
@@ -506,7 +506,7 @@
       "id": "request_end",
       "source": "EndPath.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "word 17 reads the terminator, word 18 falls through and word 19 is fetched with both signed operands intact under command and buffer premises",
       "next": "operand_parser"
     },
@@ -514,7 +514,7 @@
       "id": "signed_operands",
       "source": "SignedPair.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "both compiled loops from command readiness and request buffer through fetch of word 17 with R1 and R0 interpreted as the two signed inputs",
       "next": "operand_parser"
     },
@@ -522,7 +522,7 @@
       "id": "operand_loop",
       "source": "ReadOperand.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "all 64 digit iterations from parser head given request buffer and suffix representing the operand through word 15 entry",
       "next": "operand_parser"
     },
@@ -530,7 +530,7 @@
       "id": "loop_branches",
       "source": "RepeatLink.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "words 14 and 16 select repeat or fallthrough for the given zero flag under readiness and PC premises",
       "next": "operand_parser"
     },
@@ -539,7 +539,7 @@
       "status": "OPEN",
       "requires": [
         "derive points_to_input and request_buffer from actual launch",
-        "independently replay both compiled loops, terminator check, call and arithmetic paths",
+        "retain the replayed parser, terminator, call and arithmetic proofs in the clean source-to-exit replay",
         "carry the actual post-call state and memory into formatting and the overflow reporter"
       ]
     },

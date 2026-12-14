@@ -1222,3 +1222,12 @@ bounds, decoded writes, console output and exit are still open.
 All nine results are closed under the global context. The 194 audits
 rejected 776 mutations. Independent formatter replay is pending.
 The separate prefix pass replay passed with three matching sources.
+
+### Independent replay through arithmetic and the byte formatter
+
+The repeat, operand, sum, paths and format jobs all exited successfully
+after coqchk. All 26 directly compiled source occurrences matched the
+checkout, covering 21 distinct modules. Five operand modules were checked
+again in the sum replay. This verifies the conditional arithmetic split
+and the separate mathematical formatter. These incremental runs inherit
+objects. A full clean replay and the compiled output loop remain open.
