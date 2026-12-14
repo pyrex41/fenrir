@@ -370,7 +370,7 @@
       "id": "wrapper_entry",
       "source": "EntryParser.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "from ready sample call with stack and info pointer through saving the return link to wrapper word one",
       "next": "operand_parser"
     },
@@ -378,7 +378,7 @@
       "id": "request_preserved",
       "source": "EntryBuffer.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "preserve the 129 request bytes and diagnostic strings, and instantiate the overflow proof on the post-save memory",
       "next": "operand_parser"
     },
@@ -404,6 +404,14 @@
       "status": "compiled",
       "kernel": "pending",
       "scope": "wrapper words 2 to 6 after input load, with progress for all choices and a reusable operand initialization from word 4",
+      "next": "operand_parser"
+    },
+    {
+      "id": "digit_load",
+      "source": "DigitFields.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "fetch the first encoded digit after counter setup and any indexed digit under the cursor, request buffer and ordinary memory assumptions",
       "next": "operand_parser"
     },
     {

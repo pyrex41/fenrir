@@ -992,3 +992,17 @@ The independent output-return and entry-word replay passed. The separate
 [ownership replay](../ownership/README.md) checked the same segment
 theorems on arbitrary finite sequences of two-location moves. All 17
 results passed kernel checking and three corrupted models failed.
+
+### Reading one digit
+
+[DigitBounds](DigitBounds.v) proves that every encoded request has 128
+ASCII digits and a zero terminator. [DigitFields](DigitFields.v) connects
+the compiled load at wrapper word 7 to the expected digit at any index
+below 128. Under the request buffer, cursor, sample profile and ordinary
+memory assumptions, the instruction preserves both counters, the pointer
+and both operand registers. The first load follows from the counter setup
+and reaches word 8. The rest of the iteration still needs a proof.
+
+The entry replay passed. Rocq compiled the nine digit modules and all
+146 assumption audits passed with 584 rejected mutations. Independent
+kernel replay of the digit modules is pending.

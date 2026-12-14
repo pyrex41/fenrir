@@ -592,6 +592,46 @@
       "counters_to_digit": "b2",
       "second_operand": "b2",
       "input_to_digit": "b2"
+    },
+    "DigitBounds": {
+      "encoded_digit": "b1",
+      "request_digit": "b1",
+      "request_end": "b1"
+    },
+    "DigitWindow": {
+      "window_facts": "b1",
+      "request_window": "b1"
+    },
+    "DigitWord": {
+      "load_digit": "b5"
+    },
+    "DigitStage": {
+      "serve_digit": "b0"
+    },
+    "DigitRead": {
+      "nth_memory": "b1",
+      "encode_octets": "b1",
+      "request_octet_value": "b1",
+      "command_value": "b1",
+      "command_walk": "b3",
+      "command_octet": "b3"
+    },
+    "DigitFinish": {
+      "finish_digit": "b3",
+      "digit_reply": "b1"
+    },
+    "DigitDecode": {
+      "digit_exact": "b1",
+      "digit_transfer": "b5",
+      "decode_digit": "b5"
+    },
+    "DigitResult": {
+      "digit_run": "b5",
+      "fetch_digit_iff": "b5"
+    },
+    "DigitFields": {
+      "load_fields": "b5",
+      "counters_and_first_byte": "b5"
     }
   }
 }
