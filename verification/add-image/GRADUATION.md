@@ -209,3 +209,10 @@ model matches the decimal output for all signed inputs and preserves
 all memory outside the written suffix, closed under the global context.
 The RAM model update must still be derived from all permitted successful
 architectural replies. No memory reply is assumed by issue_byte.
+
+DecimalByte.store_preserves_suffix passed incremental coqc and coqchk
+-norec with no reported axioms. Explicit unsigned bounds resolved an
+initial arithmetic tactic failure. For a positive cursor and byte-valued
+R1 it relates the actual pre-indexed address and truncated data to the
+one-byte update in DecimalFrame. This is a theorem about the effect of
+that update. Proving Mem_set performs it is still open.
