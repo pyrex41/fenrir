@@ -193,3 +193,19 @@ with quotient in R3 and remainder in R1. This includes clearing the branch
 flag and advancing the PC twice. It uses the three DecimalWords assumptions.
 The next instruction adds ASCII 48. The proof still needs the loop entry
 and the backwards store to establish the formatted bytes in actual RAM.
+
+### ASCII and the pending byte store
+
+The combined decimal_njfpx487 replay passed through DecimalFetch, including
+the three controls. Four further modules passed separate incremental checks
+in decimal_l9hoipyg. DecimalAscii and DecimalStore establish arithmetic
+through the ASCII addition, then fetch and decode STRB at both the digit
+and sign sites. They report the three DecimalWords assumptions.
+DecimalIssue covers the legal choices and descriptor creation under
+user_branch and labels up to the pending Mem_set and writeback continuation.
+The proof required specializing the fixed opcode fields before the constraint
+choice. It reports sig_forall_dec. DecimalFrame proves the backwards store
+model matches the decimal output for all signed inputs and preserves
+all memory outside the written suffix, closed under the global context.
+The RAM model update must still be derived from all permitted successful
+architectural replies. No memory reply is assumed by issue_byte.
