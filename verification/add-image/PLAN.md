@@ -1243,3 +1243,17 @@ and preserves the quotient, stack pointer and counter. The next proof
 must decrease the index, store the byte, shift the quotient and establish
 the next iteration or exit. All 199 assumption audits passed with 796
 rejected mutations. Incremental kernel replay is pending.
+
+### Preparing a character store
+
+The character replay passed with five matching sources.
+[FormatReady](FormatReady.v) links extraction, ASCII conversion and
+index decrement through fetch of word 26. [FormatByte](FormatByte.v)
+shows that narrowing the character preserves its value and adding its
+index to the stack pointer gives the expected address when the entire
+buffer fits. [FormatUpdate](FormatUpdate.v) proves the resulting
+replace_byte operation extends the suffix and preserves its frame.
+[FormatStoreWord](FormatStoreWord.v) separately decodes the store.
+The executable memory operation still needs refinement to replace_byte.
+All 204 assumption audits passed with 816 mutations rejected. Incremental
+kernel replay of these five modules is pending.

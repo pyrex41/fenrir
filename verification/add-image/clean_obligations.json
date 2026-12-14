@@ -479,10 +479,18 @@
       "next": "operand_parser"
     },
     {
+      "id": "format_update",
+      "source": "FormatUpdate.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "words 23 through 25 prepare the byte and index for the next suffix update under the no-wrap bound, with word 26 decoded separately",
+      "next": "execution"
+    },
+    {
       "id": "format_character",
       "source": "FormatPath.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "words 23 and 24 establish the ASCII digit for the current quotient, preserving the value, stack pointer and count through fetch of word 25",
       "next": "execution"
     },

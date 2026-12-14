@@ -851,6 +851,25 @@
     },
     "FormatPath": {
       "compiled_character": "b5"
+    },
+    "FormatIndex": {
+      "index_word": "b5",
+      "index_step": "b5",
+      "index_safe": "b5"
+    },
+    "FormatReady": {
+      "character_ready": "b5"
+    },
+    "FormatStoreWord": {
+      "output_store_word": "b5"
+    },
+    "FormatByte": {
+      "output_octet_exact": "b1",
+      "output_address": "b1",
+      "output_update": "b1"
+    },
+    "FormatUpdate": {
+      "prepared_update": "b5"
     }
   }
 }
