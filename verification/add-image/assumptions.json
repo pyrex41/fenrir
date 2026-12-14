@@ -734,6 +734,19 @@
     "Countdown": {
       "countdown_progress": "b1",
       "countdown_rejects_stuck": "b1"
+    },
+    "ParserSuffix": {
+      "completes_next": "b1",
+      "completes_first": "b1",
+      "completes_second": "b1",
+      "completes_done": "b1"
+    },
+    "ParserInvariant": {
+      "prefix_done": "b1",
+      "prefix_initial": "b1"
+    },
+    "PrefixPass": {
+      "prefix_pass": "b5"
     }
   }
 }

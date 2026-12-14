@@ -1110,3 +1110,16 @@ including the negative result for a stuck final pass. Application to
 the actual parser requires the branch semantics and the loop invariant.
 The 170 assumption audits rejected 680 mutations. Independent incremental
 replay of these three modules in Fenrir is pending.
+
+### Preserving the unread suffix
+
+[ParserSuffix](ParserSuffix.v) states that consuming the unread input
+from the current prefix still yields the original operand and tail.
+It proves initialization at offsets 0 and 64, one-step preservation and
+the exact result at zero remaining digits. [ParserInvariant](ParserInvariant.v)
+relates this statement to the cursor, counters, accumulator and PC.
+[PrefixPass](PrefixPass.v) checks every permitted path through words
+7–13 from that invariant, deriving the next prefix state and zero flag
+before the branch. The branch and countdown induction remain separate.
+All 173 audits passed with 692 mutations rejected. Independent incremental
+replay of these modules is pending.

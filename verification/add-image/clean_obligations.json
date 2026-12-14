@@ -471,6 +471,14 @@
       "next": "operand_parser"
     },
     {
+      "id": "prefix_pass",
+      "source": "PrefixPass.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "given the invariant for n+1 remaining digits, words 7 through 13 establish the prefix state for n, advance to word 14 and signal whether n is zero",
+      "next": "operand_parser"
+    },
+    {
       "id": "operand_parser",
       "status": "OPEN",
       "requires": [
