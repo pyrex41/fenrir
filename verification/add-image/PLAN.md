@@ -1510,3 +1510,16 @@ The two superseded scratch jobs were stopped. No new axioms were
 required. The 281-module audit rejected 1,124 mutations. Independent
 replay is queued after LevelPair. The projection still assumes fresh
 spill history and does not execute the full architectural exit path.
+
+### Compute the quiet update from the linked handler
+
+QuietSetter replaces a supplied store with five local steps from
+the matched option. The loaded image supplies each instruction and
+the writable mapping. All bytes outside the cell are unchanged.
+Skipping the move with argument two leaves level two. A store with a
+different source register falls outside this slice.
+
+SetterEntry proves the conditional handoff and exhibits a witness.
+The witness does not execute the startup gap. Option matching, startup
+preservation and architectural refinement remain open. Both modules
+compiled and 283 audits rejected 1,132 mutations. Replay is pending.

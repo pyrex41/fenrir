@@ -479,6 +479,14 @@
       "next": "operand_parser"
     },
     {
+      "id": "setter_entry",
+      "source": "SetterEntry.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "five fetched quiet setter instructions in a local slice, with explicit intervening startup assumptions",
+      "next": "execution"
+    },
+    {
       "id": "read_log",
       "source": "ReadLog.v",
       "status": "compiled",

@@ -1183,6 +1183,19 @@
       "read_level": "b2",
       "success_memory_exit": "b2",
       "error_memory_exit": "b2"
+    },
+    "QuietSetter": {
+      "linked_setter": "b1",
+      "other_level": "b1",
+      "skipped_move_rejected": "b1",
+      "wrong_source_register": "b1",
+      "skipped_move_level": "b1",
+      "setter_frame": "b1"
+    },
+    "SetterEntry": {
+      "setter_to_entry": "b1",
+      "after_setter": "b5",
+      "setter_contract_inhabited": "b1"
     }
   }
 }

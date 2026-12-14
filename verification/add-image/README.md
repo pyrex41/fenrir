@@ -101,7 +101,7 @@ formatter and reporter memory frames. [ErrorLevel](ErrorLevel.v)
 tracks both diagnostic writes. [ReadLog](ReadLog.v) uses that returned
 RAM for the caller reload and supplies its four-byte level to the exit
 interpreter for either status. This remains a projected exit sequence.
-Startup setter execution and the architectural exit load remain open.
+The full architectural setter and exit load remain open.
 
 Both paths still need launch justification, intervening machine steps
 and refinement of the host and exit models. The
@@ -292,8 +292,14 @@ host accepts a syscall.
 command-line summary consumes the quiet option and separator and proves that
 the remaining bytes are the request. The log level in the file is 2. At
 that level the exit code branches out of the quiet path. Startup must set it
-to 0. Rocq checks the flag spelling, setter words and target cell. Execution
-of the command-line parser and the rest of the SPT bootstrap is still open.
+to 0. [QuietSetter](QuietSetter.v) fetches and executes the five linked
+instructions from the option handler through its return in a local
+register slice. It derives the four-byte update, checks the writable
+mapping and preserves every other byte. [SetterEntry](SetterEntry.v)
+connects this result to the wrapper if intervening startup preserves
+those bytes and establishes the other entry facts. A witness satisfies
+these conditions. Execution of the option parser, intervening SPT
+bootstrap and full architectural refinement remain open.
 The [process receipt](process.json) records the local result.
 
 ### What the Arm checks mean
