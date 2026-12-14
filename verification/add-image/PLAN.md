@@ -1257,3 +1257,16 @@ replace_byte operation extends the suffix and preserves its frame.
 The executable memory operation still needs refinement to replace_byte.
 All 204 assumption audits passed with 816 mutations rejected. Incremental
 kernel replay of these five modules is pending.
+
+### Issuing a character store
+
+The FormatUpdate replay passed with five matching sources.
+[UnsignedIndex](UnsignedIndex.v) generalizes the index reasoning from
+the input scanner to any register with an exact 64-bit read.
+[FormatIssue](FormatIssue.v) follows the decoded store through the stack
+check and descriptor choices. [FormatRequest](FormatRequest.v) connects
+the resulting Mem_set request to the suffix and frame invariant for
+every digit index below 64. This requires a ready state, aligned stack,
+and a buffer that fits. Translation, the RAM reply and loop continuation
+remain open. All 207 module audits passed with 828 mutations rejected.
+Incremental kernel replay of the three new modules is pending.

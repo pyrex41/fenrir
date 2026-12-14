@@ -479,10 +479,18 @@
       "next": "operand_parser"
     },
     {
+      "id": "format_request",
+      "source": "FormatRequest.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "words 23 through 26 reach the exact Mem_set request whose single-byte update extends the output suffix under alignment and no-wrap premises",
+      "next": "execution"
+    },
+    {
       "id": "format_update",
       "source": "FormatUpdate.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "words 23 through 25 prepare the byte and index for the next suffix update under the no-wrap bound, with word 26 decoded separately",
       "next": "execution"
     },

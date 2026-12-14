@@ -870,6 +870,15 @@
     },
     "FormatUpdate": {
       "prepared_update": "b5"
+    },
+    "UnsignedIndex": {
+      "unsigned_index": "b3"
+    },
+    "FormatIssue": {
+      "issue_character": "b2"
+    },
+    "FormatRequest": {
+      "prepared_request": "b2"
     }
   }
 }
