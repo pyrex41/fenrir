@@ -297,3 +297,18 @@ closed under the global context. prefix_minus_exact composes these
 instructions from PC 0x102a80 to 0x102a88 for every suffix of length
 at most 19 under the same store policy and three Sail assumptions.
 The sign test deciding entry into this path is a separate obligation.
+
+### Formatter entry
+
+DecimalBuffer, DecimalCursor, DecimalSaveSign, DecimalSetup and
+DecimalReserve passed incremental coqc and coqchk -silent -norec in
+decimal_writeback and decimal_minus. The checked cursor decoder uses
+destination X5 and source SP with sp0 derived from ready_at. The
+initial draft reversed the operands and omitted sp0.
+
+reserve_exact proves progress and the postcondition for every execution
+of words 21 through 24 starting at 0x102a4c with SP_EL0 = caller_slot.
+The resulting SP_EL0 is 32 bytes below the caller slot. R5 equals the
+slot, R4 is ten, and R6 and R0 both contain the incoming result at
+0x102a5c. The same three Sail assumptions remain. The preceding return
+and success branch still need to establish this entry state.
