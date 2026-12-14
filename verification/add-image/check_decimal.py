@@ -7,7 +7,7 @@ import tempfile
 
 from decimal_body import body_sources
 from decimal_options import option_sources
-from decimal_parser import PARSER, parser_sources
+from decimal_parser import PARSER, parser_sources, answered_parser
 from decimal_reporter import reporter_sources
 from decimal_scan import STAGES, scan_sources
 from decimal_spill import spill_sources, site_sources, helper_sources, reload_sources
@@ -58,8 +58,11 @@ MODULES = ("DecimalImage", "DecimalPacked", "DecimalLoaded", "DecimalCall",
            "DecimalQuietCompare", "DecimalQuietSetter", "DecimalOptionRun",
            "DecimalClassified", "DecimalFinalFrame", "DecimalMust",
            "DecimalMustStartup", "DecimalRuns", "DecimalMustReporter",
-           "DecimalRamPaths", "DecimalMatchedPaths",
-           "DecimalMustDigit", "DecimalMustWrite", "DecimalReplies", "DecimalAnsweredStartup")
+           "DecimalRamPaths",
+           "DecimalMustDigit", "DecimalMustWrite", "DecimalReplies", "DecimalAnsweredStartup",
+           "DecimalAnsweredParser", "DecimalAnsweredCall", "DecimalAnsweredExit",
+           "DecimalSuccessRun", "DecimalDiagnosticRun", "DecimalTerminal",
+           "DecimalReporterRun", "DecimalCallRun", "DecimalExecution", "DecimalMatchedPaths")
 
 
 def diagnostic_calls(words):
@@ -179,6 +182,7 @@ def inputs(native):
     result.update(scan_sources())
     result.update(body_sources())
     result.update(parser_sources())
+    result["DecimalAnsweredParser"] = answered_parser()
     result.update(option_sources())
     result.update(reporter_sources())
     for generate in (spill_sources, site_sources, helper_sources, reload_sources):
@@ -190,6 +194,13 @@ def inputs(native):
 
 
 CONTROLS = (
+    ("WrongRAMReply", "DecimalReplies", "r : mword 56)) = bv_unsigned w",
+     "r : mword 56)) = bv_unsigned w + 1", "bv_unsigned w + 1"),
+    ("WrongReadPosition", "DecimalMustDigit", "    t = digit_final (mark_pair 633 rs) (request_octet x y i)",
+     "    t = digit_final (mark_pair 633 rs) (request_octet x y (S i))",
+     "request_octet x y (S i)"),
+    ("WrongByteUpdate", "DecimalMustWrite", r"    t = stored_state rs /\ out = update_byte ram rs.",
+     r"    t = stored_state rs /\ out = ram.", "stored_state rs ∧ out = ram"),
     ("WrongScan", "DecimalScanEntry", "0000000000102AB4", "0000000000102A94",
      'HexString.Raw.to_N "0000000000102A94"'),
     ("WrongDivisor", "DecimalWrapper", "0xd2800144", "0xd2800124",

@@ -7,10 +7,33 @@ integers. The target covers all 2¹²⁸ input pairs. Each pair must admit a
 launch, and every permitted execution must terminate with the exact output
 and exit status, without unexpected writes, effects or faults.
 
-| Example inputs | Required observation | What Rocq has checked so far |
+## What happens when the program runs?
+
+| Inputs | Expected output | Exit status |
 | --- | --- | --- |
-| `-7` and `2` | Print `-5` and exit 0 | For every in-range sum, [the proof from the wrapper call](https://github.com/pyrex41/fenrir/blob/master/verification/add-image/DecimalCallEntry.v) derives the result and follows the modeled decimal output and exit path, given prepared registers, a saved return address and full console writes. |
-| `9223372036854775807` and `1` | Report overflow at `pair.fen:3:10` and exit 1 | For every overflowing sum, [the call reaches the reporter](https://github.com/pyrex41/fenrir/blob/master/verification/add-image/DecimalToReporter.v). A [separate proof](https://github.com/pyrex41/fenrir/blob/master/verification/add-image/DecimalOverflow.v) covers both diagnostic writes and exit under its entry conditions. Connecting the reporter’s stack save, source location update and return remains open. |
+| `-7` and `2` | `-5` | 0 |
+| `-1` and `1` | `0` | 0 |
+| `9223372036854775807` and `1` | Overflow diagnostic pointing to `pair.fen:3:10` | 1 |
+
+The proof starts at the call to a small piece of code that reads the
+arguments and invokes addition. We call it the **wrapper**. Imagine
+pausing there with the arguments in memory and the registers already
+set up. What could happen next?
+
+[The wrapper model](https://github.com/pyrex41/fenrir/blob/master/verification/add-image/DecimalExecution.v)
+follows both numbers from memory through the parser and arithmetic.
+On success it follows the loop that prints the digits. On overflow it
+tracks the saved registers, the location of the failing expression and
+both diagnostic writes. The model chooses a branch by following the
+instructions. The proof checks the output bytes, return value and exit
+observation for every completed run in this model.
+
+## Why is the full proof still open?
+
+We have to show how the real guest reaches that starting state. We also
+need to show that the model covers every permitted execution, including
+the possibility of a fault or a program that never returns. The current
+proof assumes successful memory operations and complete console writes.
 
 The console assumption matters. Maude found a case where the console
 accepts zero bytes and the program still exits successfully.
@@ -19,8 +42,8 @@ example to short replies in the model.
 
 The [proof dashboard](https://github.com/pyrex41/fenrir/blob/master/verification/add-image/GRADUATION.md) tracks the
 remaining work. We still need to connect executable Shen semantics and the
-compiler to this image, show how launch and parsing establish the call
-conditions, and cover every permitted machine execution. The latest
+compiler to this image, justify the memory and host assumptions, and check
+that every permitted run terminates without unintended effects. The latest
 fragments passed incremental checks using existing dependencies. Fresh
 independent replay and review of the complete theorem are pending.
 

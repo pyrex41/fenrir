@@ -16,6 +16,26 @@ illustrative. The input is two signed words. Neither raccoon is an axiom.
 Búri semantics of the captured Shen driver, a local process model, and
 selected instruction fragments of the linked Solo5 binary.
 
+## Current decimal program
+
+The [guide](../../docs/guide/verification.md) explains the experiment.
+[DecimalExecution](DecimalExecution.v) starts at the wrapper call with a
+prepared register file and the command in memory. The model reads the
+operands, performs checked addition and returns after printing either
+decimal digits or the diagnostic. [DecimalMatchedPaths](DecimalMatchedPaths.v)
+compares these observations with the source interpreter.
+
+The [dashboard](GRADUATION.md) separates incremental checks from independent
+qualification. The main gaps are compiler correspondence, reaching the
+prepared state from boot, and proving that the model accounts for all
+permitted executions, effects and faults.
+
+## Earlier binary output experiment
+
+The following parser and formatter results refer to a different image.
+It prints a fixed width string of bits. For zero the decimal program must
+print just `0`, so the two output specifications are different.
+
 The [compiled parser](SignedPair.v) starts with the command pointer ready
 and a correctly encoded request in memory. It reads both operands over
 128 digit iterations. The [call proof](AddLink.v) checks the terminator

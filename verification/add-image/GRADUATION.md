@@ -6,19 +6,19 @@ must terminate without unexpected writes, faults or effects. Success
 requires exact decimal output and status zero. Overflow requires the
 complete diagnostic including pair.fen:3:10 and status one.
 
-[matched_source_paths](DecimalMatchedPaths.v) compares the interpreter
-and local application with a wrapper path classified by the arithmetic
-overflow flag. For every signed pair the status, output chunks and
-dispatch slot agree. The quiet log level is preserved. The interpreter
-has an unbounded stack and the host completes each write.
+[matched_source_paths](DecimalMatchedPaths.v) compares the source interpreter
+and the local application with [wrapper_run](DecimalExecution.v). This
+relation takes a host, registers and memory. Its definition contains no
+expected sum, status or output. From a prepared state, the proof constructs
+a completed run for every signed pair. All completed modeled runs agree
+on the bytes, status register, projected exit, location cell and log level.
 
-[Startup](DecimalMustStartup.v) now threads the saved return address and
-command pointer through the first two decoded wrapper instructions.
-[The response policy](DecimalMust.v) considers every legal choice and
-successful flat RAM reply. It still needs a proof that the launch and
-memory environment enforce those replies. The dispatch memory is a
-computed expression. Identifying it with the actual memory on every
-execution, connecting the compiler and proving boot reachability remain open.
+The interpreter uses an unbounded stack. The model assumes complete host
+writes and successful flat memory replies. It uses instruction fragments,
+an abstract console and an exit projection. A relation on completed runs
+cannot alone exclude divergent, stuck or faulting executions. Prove boot
+reachability, connect the compiler, justify environmental assumptions
+and account for every permitted prefix before claiming closure.
 
 ## Dependency graph
 
@@ -26,10 +26,10 @@ execution, connecting the compiler and proving boot reachability remain open.
 | --- | --- | --- |
 | M1, M7 | DecimalMatchedPaths links the local source result and both modeled continuations from the prepared wrapper. Prove reachability and universal architectural termination. | Terra 1, coordinator |
 | M2 → M7 | Source.exact_source and Program.local_program cover the fixed schema. Link executable Shen and compiler to the loaded image. | Terra 2 |
-| M3 → M4 | DecimalPrepared constructs the post-option state and DecimalEndPath derives signed operands. Prove actual startup and quiet-option reachability. | Sol 1, Terra 3 |
-| M4 → M5, M6 | startup_must covers the save and input read. Derive continuous permitted steps including environmental responses and exit. | Sol 4, Sol 5 |
-| M5 → M7 | DecimalAtWrapper derives the modeled success observation from a prepared wrapper. Establish boot reachability and architectural coverage of the formatter. | Sol 2 |
-| M6 → M7 | DecimalReporterEnd derives returned_pair after the setter and reload. Connect the full diagnostic path to every permitted execution. | Sol 3 |
+| M3 → M4 | DecimalAnsweredStartup and the generated answered_checked_request derive the signed operands from a prepared state. Prove actual startup and quiet-option reachability. | Sol 1, Terra 3 |
+| M4 → M5, M6 | DecimalExecution composes the completed wrapper paths. Derive continuous permitted steps including environmental responses and exit. | Sol 4, Sol 5 |
+| M5 → M7 | DecimalSuccessRun covers the digit loop through the projected exit. Establish boot reachability and architectural coverage of the formatter. | Sol 2 |
+| M6 → M7 | DecimalReporterRun and DecimalDiagnosticRun connect the reporter, scan and exit. Connect the full diagnostic path to every permitted execution. | Sol 3 |
 | M7 → M8 | Fresh replay, transitive assumptions, semantic negative controls and independent review remain open. | Sol 6, Terra 4 |
 
 ## Review and replay
@@ -732,3 +732,47 @@ with those reply conditions. The startup call and PC updates retain their
 fragment definitions. Incremental compilation and nonrecursive object
 checks passed for both modules. The initial register file, host responses,
 address mappings and arrival from boot still need justification.
+
+## From the prepared call to the projected exit
+
+[wrapper_run](DecimalExecution.v) composes four relations. The witness
+includes the actual intermediate registers and memory at each boundary.
+
+1. [Startup](DecimalAnsweredStartup.v) calls the wrapper, saves the link and
+   reads the input pointer. The byte reads in [the generated
+   parser](decimal_parser.py) use the same Búri reply policy for both
+   operands and the trailing zero. If a read changed memory, read_reply
+   would allow any next register state. The uniqueness argument uses the
+   proof of unchanged memory for each reply. The first generator attempt
+   omitted load_fields and failed to typecheck against the new relation.
+2. [Arithmetic](DecimalCallRun.v) uses the fetched instruction after the
+   shared opening to rule out a competing branch. [The reporter](DecimalReporterRun.v)
+   passes the actual registers and memory between its spill, location store,
+   reload and two returns.
+3. [Terminal execution](DecimalTerminal.v) uses distinct first instructions
+   to separate success and diagnostic delivery. On success the loop may
+   stop only when its branch permits it. On failure the diagnostic scan
+   recovers the bytes through the terminating zero.
+4. [The return](DecimalAnsweredExit.v) reads the saved link from the output
+   memory. The result includes the exact concatenated bytes, R0 and the
+   observation of the quiet exit slice. The final slot and log level match
+   the application. This is a projection of exit behavior.
+
+Terra 4 reviewed the modeled composition. There is no independent sign-off
+on the full theorem. The next proof must account for permitted prefixes,
+including fault and environmental behavior outside these fragments.
+The reachability and executable source correspondence gates remain open.
+
+The three new mutation checks ran against retained imports. WrongRAMReply
+changed the read value by one, WrongReadPosition selected the following
+byte and WrongByteUpdate claimed the store left RAM unchanged. Rocq rejected
+each at the corresponding equality. These tests supplement the image,
+site and output controls. The running frozen replay of 88a48ac contains
+only the earlier controls.
+
+Incremental `coqc -time -q` and `coqchk -silent -norec` checks passed for
+the ten changed modules from DecimalAnsweredParser through DecimalMatchedPaths
+in the 209-module manifest. Fresh export and verification agreed on source
+hashes, order and retained imports. Both execution_result and
+matched_source_paths report sig_not_dec, sig_forall_dec and
+functional_extensionality_dep. The checks trust the retained dependencies.

@@ -45,7 +45,8 @@ Fenrir is a **developer preview**. The [example applications](docs/guide/applica
 include an HTTP service, a log processor and a worker that recovers after a crash.
 
 Our first compiler proof follows [a three-line addition program](verification/add-image/pair.fen)
-from source to a Solo5 executable. We have checked the arithmetic and parts
-of both output paths. Proving that every permitted run produces the right
-output and terminates is still open. [Read the proof overview](docs/guide/verification.md)
+from source to a Solo5 executable. Starting with the arguments in memory,
+we can follow the model through addition to printed digits or an overflow
+message. We still need to prove that the real program reaches that starting
+point and that every permitted run terminates with the right output. [Read the proof overview](docs/guide/verification.md)
 or [follow the current work](verification/add-image/GRADUATION.md).

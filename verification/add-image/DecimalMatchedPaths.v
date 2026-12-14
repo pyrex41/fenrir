@@ -4,7 +4,7 @@ Require Import Link CheckedAdd AddFlag DecimalImage DecimalCall Run DecimalLoade
   DecimalRequest DecimalApplication DecimalSourceData DecimalSource DecimalProgram
   DecimalExit DecimalDigits DecimalWrapper DecimalProcess DecimalGraduation.
 Require Import WrapperSeed DecimalPrepared DecimalPaths DecimalClassified.
-Require Import DecimalFinalFrame DecimalMustStartup DecimalRamPaths.
+Require Import DecimalFinalFrame DecimalMustStartup DecimalRamPaths DecimalAnsweredCall DecimalExecution.
 Require Segment DecimalEndPath EntryMemory armv9_types.
 Require QuietMemory FrameBytes DecimalQuietCopy DecimalQuietSetter DecimalOptionRam DecimalOptionRun.
 Open Scope Z_scope.
@@ -39,6 +39,9 @@ Theorem matched_source_paths P W respond tick (w:W) x y :
         (DecimalEndPath.parse_checked (EntryMemory.link_ram ram))
         (ram_call write x y ram status chunks))
       wrapper_registers /\
+    status = pair_status x y /\ chunks = pair_chunks x y /\
+    wrapper_result write wrapper_registers ram status chunks level cell /\
+    parsed_runs x y ram write /\
     FrameBytes.load 8 (dispatch_memory x y ram) slot = cell /\
     ((~ I64 (x+y) /\ observe v = Some (expected overflow "unwind") /\
       status = 1 /\ chunks = [prefix;site] /\ List.concat chunks = diagnostic /\
@@ -65,10 +68,11 @@ Proof.
   exists a,b,c,n,v,level,status,chunks,cell.
   split;[exact A|]. split;[exact B|]. split;[exact Init|].
   split;[exact R|]. split;[exact Args|]. split;[exact App|]. split;[exact Exit|].
-  split.
-  - rewrite dispatch_level. destruct Ready as (_&_&_&Level&_).
-    unfold ram. rewrite Level. rewrite parse_request in Args. now injection Args.
-  - assert (Sync:status = pair_status x y /\ chunks = pair_chunks x y /\
+  assert (Log:QuietMemory.log_level (dispatch_memory x y ram) = level).
+  { rewrite dispatch_level. destruct Ready as (_&_&_&Level&_).
+    unfold ram. rewrite Level. rewrite parse_request in Args. now injection Args. }
+  split;[exact Log|].
+  assert (Sync:status = pair_status x y /\ chunks = pair_chunks x y /\
       FrameBytes.load 8 (dispatch_memory x y ram) slot = cell).
   { rewrite Slot. unfold pair_status,pair_chunks.
     destruct Verdict as [(Bad&_&Status&Chunks&_&Cell)|(Good&_&Status&Chunks&Cell)].
@@ -79,6 +83,10 @@ Proof.
   destruct Sync as (Status&Chunks&Cell).
   rewrite <- Status, <- Chunks in Paths.
   split;[exact Paths|]. split;[exact (wrapper_ram_paths write x y ram status chunks wrapper_registers X Y Paths)|].
+  split;[exact Status|]. split;[exact Chunks|].
+  split.
+  { rewrite Status,Chunks,<- Log,<- Cell. exact (execution_result x y ram write X Y F Ready). }
+  split;[exact (answer_to_call x y ram write X Y F Ready)|].
   exact (conj Cell Verdict).
 Qed.
 Print Assumptions matched_source_paths.
