@@ -90,7 +90,7 @@ MODULES = ("DerivedPair", "PlainSave", "TagIdentity", "CheckedOutput",
            "QuietMove", "SetterCall", "SetterPath", "SetterPage", "SetterProjection",
            "OptionReturn", "LevelWord", "FourWrite", "LevelStore",
            "IssueLevel", "LevelStage", "AfterLevel", "SetterFragments", "WidthRun",
-           "LevelExecution")
+           "LevelExecution", "DispatchWords", "DispatchPath")
 
 
 def replay(root):
@@ -104,6 +104,13 @@ def replay(root):
     receipt = json.loads(generation)
     locked = json.loads((HERE / "pair_evidence.json").read_text())
     require(receipt["sha256"] == locked["sha256"], "producer identity mismatch")
+    subprocess.run([sys.executable, "-B", HERE / "test_dispatch.py",
+                    jit.resolve() / "bin/shen-jit", root / "pair/image"],
+                   timeout=60, check=True)
+    receipt["dispatch_inputs"] = {f.name: digest(f) for f in (
+        root / "pair/image", HERE / "dispatch.py", HERE / "dispatch.shen",
+        HERE / "test_dispatch.py", HERE / "ScanIncrement.v", HERE / "ScanBranch.v",
+        HERE / "ScanDecision.v")}
     cover_env = dict(os.environ, SHEN_JIT=str(jit.resolve() / "bin/shen-jit"))
     subprocess.run([sys.executable, "-B", HERE / "clean_search.py", out],
                    env=cover_env, timeout=40, check=True)

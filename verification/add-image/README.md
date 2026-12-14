@@ -797,3 +797,30 @@ execution returns exactly `set_level ram 0` and projects to the local
 option return on that RAM. The store uses the actual request. The
 register-only fragments leave RAM unchanged by construction. This
 does not cover failures, boot, or the intervening machine cycles.
+
+### Rediscover the quiet dispatch
+
+From this directory with the retained final proof root in `ROOT` and
+the locked Shen/JIT 0.16 installation in `FENRIR_SHEN_JIT`, run
+
+```sh
+python3 -B test_dispatch.py "$FENRIR_SHEN_JIT/bin/shen-jit" "$ROOT/pair/image"
+python3 -B dispatch.py "$FENRIR_SHEN_JIT/bin/shen-jit" "$ROOT/pair/image" "$ROOT/DispatchWords.v"
+cmp DispatchWords.v "$ROOT/DispatchWords.v"
+```
+
+The hypothesis is that the scan loop's conditional branch and pointer
+advance proofs transfer to a parser path with different registers,
+offsets and control flow. Given a 66-word window ending at the setter,
+Shen enumerates incoming self-adds and searches their predecessors for
+a taken 32-bit nonzero branch. The search budget is 15 seconds per run.
+Unsupported instruction families are skipped. Zero or multiple matches
+leave the unique candidate unknown. This search makes no claim about
+all paths into the handler.
+
+One match used W0 at 0x101e98 and advanced X19 by 13 at 0x101ea4.
+Changing the target by four bytes or the destination register removed
+the match. The renderer specializes ScanIncrement, ScanBranch and
+ScanDecision. Rocq must still establish both fetches, decode, effects
+and endpoint equations. The generated text and the search are untrusted.
+This is a template reuse experiment. It has no held-out timing baseline.

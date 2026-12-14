@@ -1270,6 +1270,19 @@
       "setter_execution_exact": "b2",
       "reject_stale_level": "b2",
       "reject_wrong_width": "b1"
+    },
+    "DispatchWords": {
+      "advance_decode": "b5",
+      "dispatch_decode": "b5",
+      "cursor_bump_step": "b5",
+      "cursor_bump_safe": "b5",
+      "cursor_bump_iff": "b5",
+      "dispatch_safe": "b5",
+      "dispatch_step": "b5",
+      "dispatch_decide_iff": "b5"
+    },
+    "DispatchPath": {
+      "whitespace_exact": "b2"
     }
   }
 }

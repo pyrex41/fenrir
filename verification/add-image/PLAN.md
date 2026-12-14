@@ -1605,3 +1605,17 @@ immediate addition words. Specialize the scan proof patterns and check
 the resulting fetch, state and PC equations with Rocq. Then compose
 with LevelExecution. Keep the isspace result and earlier string
 comparison as explicit premises until their code has been verified.
+
+DispatchWords and DispatchPath compiled. The former uses existing b5
+assumptions and the latter b2. All 300 source-matched module audits
+passed and 1,200 mutations were rejected. The reproduction and search
+limits are in README.md. Replay now regenerates the candidate and runs
+the two search mutations. Incremental kernel replay is pending in
+dispatch_replay with the retained LevelExecution dependencies and
+`sh join.sh DispatchWords DispatchPath`.
+
+The new starting PC is 0x101e98 with ready_at, A64 encoding and nonzero
+low W0. The proof obtains both the existence and the universal projection
+of successful fragment executions. Next derive that test from the
+classifier at 0x101960 on the separator byte. The preceding command
+comparison, byte load, call, launch state and host policies remain open.
