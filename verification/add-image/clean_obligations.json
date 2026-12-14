@@ -479,6 +479,14 @@
       "next": "operand_parser"
     },
     {
+      "id": "parsed_site",
+      "source": "ParsedSite.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "reporter readiness through ordered save and diagnostic location store under successful RAM",
+      "next": "execution"
+    },
+    {
       "id": "wrapper_overflow",
       "source": "WrapperOverflow.v",
       "status": "compiled",
@@ -522,7 +530,7 @@
       "id": "parsed_request",
       "source": "SendResult.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "compiled in-range path from ready command through the console request, with exact bytes under full_write and short writes distinguished",
       "next": "execution"
     },

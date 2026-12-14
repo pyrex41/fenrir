@@ -1107,6 +1107,18 @@
     "WrapperOverflow": {
       "reporter_decode": "b5",
       "wrapper_overflow": "b5"
+    },
+    "ReporterWalks": {
+      "ready_store_walk": "b3",
+      "reporter_mark": "b1",
+      "reporter_walks": "b3"
+    },
+    "ParsedSave": {
+      "parsed_save": "b5"
+    },
+    "ParsedSite": {
+      "parsed_to_site": "b5",
+      "parsed_site": "b5"
     }
   }
 }

@@ -1426,3 +1426,17 @@ The eight-module ParsedBuffer kernel replay passed with matching sources. The au
 The original report_start conclusion retained only selected registers and the fetched word. ReporterReady reuses selected_ready and the route characterization to prove readiness for every outcome. WrapperOverflow derives the alignment and decode premises from that state. The saved word and diagnostic strings remain available for the continuation.
 
 Both modules compiled. The 263-module assumption audit rejected 1,052 mutations. Independent replay is pending. Next instantiate the two word walks and all_words from reporter_ready without assuming the candidate execution.
+
+### Derive the reporter stores from parsed readiness
+
+The earlier sample proof needed a candidate execution. The general
+ready_store_walk lemma instead takes the address facts and ready_at.
+ReporterWalks instantiates it for each word using the updated state for
+the second. ParsedSave discharges all_words and ParsedSite continues
+through the location store. The first attempt used the initial profile
+where profile_checks required the updated one. ready_clear supplies it.
+
+Rocq compiled the three modules and 266 audits rejected 1,064 mutations.
+Their replay is pending. The five-module result request replay passed
+with matching sources. Next connect helper return and reload to the
+parsed state. Successful RAM replies remain an explicit policy.

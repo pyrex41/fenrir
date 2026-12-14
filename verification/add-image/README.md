@@ -62,8 +62,10 @@ The latter result specifies the entry registers and fetched word.
 [ReporterReady](ReporterReady.v) also preserves the execution profile
 through the overflow branch. [WrapperOverflow](WrapperOverflow.v)
 uses it to decode the reporter's first save from the parsed state.
-The two writes following this decode still need to be composed with
-the reporter proof.
+[ReporterWalks](ReporterWalks.v) derives the two store walks from
+that readiness. [ParsedSave](ParsedSave.v) accounts for both writes
+in order under the successful RAM policy. [ParsedSite](ParsedSite.v)
+continues to the source-location store.
 
 The [earlier call theorem](SailPair.v) starts at a constructed state.
 The [reporter and diagnostic writes](OutputReturn.v) have separate
