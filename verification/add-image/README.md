@@ -55,6 +55,11 @@ into the parser, so the caller's return address follows from that write.
 The constructed state and full-write witness establish consistency at
 this boundary. Reachability from Solo5 launch remains open.
 
+[WrapperChecked](WrapperChecked.v) uses the same construction for all
+signed pairs. It preserves the diagnostic strings through the caller
+save and reaches either the normal return or the reporter entry.
+The latter result specifies the entry registers and fetched word.
+
 The [earlier call theorem](SailPair.v) starts at a constructed state.
 The [reporter and diagnostic writes](OutputReturn.v) have separate
 layout, memory and host assumptions. We still need to connect those

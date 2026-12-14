@@ -479,6 +479,14 @@
       "next": "operand_parser"
     },
     {
+      "id": "wrapper_checked",
+      "source": "WrapperChecked.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "all I64 pairs from the constructed wrapper call through arithmetic dispatch with both diagnostic strings preserved at parser entry",
+      "next": "execution"
+    },
+    {
       "id": "wrapper_success",
       "source": "WrapperSuccess.v",
       "status": "compiled",
@@ -514,7 +522,7 @@
       "id": "parsed_buffer",
       "source": "ParsedBuffer.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "every signed pair with in-range sum progresses from command_ready and request_buffer through arithmetic and the entire formatter to the exact output buffer under successful RAM",
       "next": "execution"
     },

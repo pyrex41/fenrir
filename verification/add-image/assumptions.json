@@ -1095,6 +1095,10 @@
     "WrapperSuccess": {
       "wrapper_success": "b5",
       "constructed_success": "b5"
+    },
+    "WrapperChecked": {
+      "wrapper_strings": "b1",
+      "wrapper_checked": "b5"
     }
   }
 }
