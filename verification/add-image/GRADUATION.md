@@ -14,7 +14,7 @@ complete diagnostic including pair.fen:3:10 and status one.
 | M2 → M7 | Source.exact_source and Program.local_program cover the fixed schema. Link executable Shen and compiler to the loaded image. | Terra 2 |
 | M3 → M4 | Request.placement, register_order and sample_layout. Connect startup through option parsing to wrapper entry. | Sol 1, Terra 3 |
 | M4 → M5, M6 | WrapperPair.wrapper_pair covers fragments. Derive continuous permitted steps including environmental responses and exit. | Sol 4, Sol 5 |
-| M5 → M7 | SuccessExit covers binary output. Resolve the incompatible decimal requirement. | Sol 2 |
+| M5 → M7 | The separate decimal image has a checked formatter from success entry through sign selection. Connect the actual return, console and exit steps. | Sol 2 |
 | M6 → M7 | Connect reporter RAM and both writes to the same exit trace. | Sol 3 |
 | M7 → M8 | Fresh replay, transitive assumptions, semantic negative controls and independent review remain open. | Sol 6, Terra 4 |
 
@@ -330,3 +330,28 @@ zero selects the correct half of CSNEG. The low word of the negation
 represents the unsigned magnitude even for the minimum signed value.
 The initial proof attempted to reason about an unrestricted Sail bit,
 including BU. The checked proof derives that bit from a boolean.
+
+### Continuous formatter
+
+DecimalPrepare, DecimalEntry, DecimalSignWord, DecimalTestFields,
+DecimalSignBranch, DecimalSelect and DecimalFormatted passed incremental
+coqc and coqchk -silent -norec across decimal_control, decimal_minus
+and decimal_writeback. The sources match the checked copies. The final
+theorem reports the same three Sail assumptions as DecimalWords.
+The first sign branch attempt timed out at the observer and the
+container later exited 1. Unrestricted reduction of the decoder fields
+used over 5 GiB and was stopped. Checking the five fields separately
+and using the resulting execution equation succeeded. Rocq rejected
+recursion through a conjunction projection in continue_loop. Destructing
+the successor evidence first exposed the structural decrease.
+
+formatter_from_success starts at 0x102a4c with a ready A64 state,
+SP_EL0 at caller_slot and the encoded signed result in R0. It proves
+progress through words 21–26 and termination of every modeled digit
+loop, followed by sign selection and an optional minus store. At
+0x102a88 the suffix contains exactly decimal_output z. RAM outside
+the allocated 32 bytes is unchanged. This is a memory postcondition.
+It does not establish a console observation. Carry SP_EL0 through the
+loop before proving the length passed to the console. Launch through
+success entry, coverage of arbitrary permitted execution prefixes and
+the separate overflow and exit obligations remain open.

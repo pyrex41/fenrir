@@ -24,7 +24,9 @@ MODULES = ("DecimalImage", "DecimalPacked", "DecimalLoaded", "DecimalCall",
            "DecimalBranch", "DecimalTurn", "DecimalCommit", "DecimalEmit",
            "DecimalLoop", "DecimalMagnitudeLoop", "DecimalMinus", "DecimalPrefix",
            "DecimalBuffer", "DecimalCursor", "DecimalSaveSign", "DecimalSetup", "DecimalReserve",
-           "DecimalCompare", "DecimalNegate", "DecimalSignBit", "DecimalFlags", "DecimalAbsolute")
+           "DecimalCompare", "DecimalNegate", "DecimalSignBit", "DecimalFlags", "DecimalAbsolute",
+           "DecimalPrepare", "DecimalEntry", "DecimalSignWord", "DecimalTestFields",
+           "DecimalSignBranch", "DecimalSelect", "DecimalFormatted")
 
 
 def inputs(native):
