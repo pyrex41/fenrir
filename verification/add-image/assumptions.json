@@ -476,6 +476,46 @@
     },
     "EntryWord": {
       "save_caller": "b5"
+    },
+    "EntryCall": {
+      "startup_decode": "b5",
+      "startup_call_safe": "b5",
+      "startup_call_step": "b5",
+      "call_wrapper_iff": "b5"
+    },
+    "EntryStage": {
+      "link_transfer": "b2",
+      "serve_link": "b0"
+    },
+    "EntryMemory": {
+      "caller_writable": "b1",
+      "link_walk": "b0",
+      "saved_link_bytes": "b1",
+      "save_keeps_strings": "b1"
+    },
+    "EntryWrite": {
+      "execute_save": "b0"
+    },
+    "EntryDecode": {
+      "decode_save": "b2"
+    },
+    "EntryPath": {
+      "start_wrapper": "b2",
+      "first_save": "b2"
+    },
+    "EntryParser": {
+      "advance_save": "b1",
+      "startup_to_parser": "b2"
+    },
+    "EntryBuffer": {
+      "before_slot_bytes": "b1",
+      "preserved_request": "b1",
+      "runtime_on_saved_memory": "b2"
+    },
+    "EntryControls": {
+      "different_link": "b1",
+      "stale_link": "b1",
+      "blank_stack": "b1"
     }
   }
 }

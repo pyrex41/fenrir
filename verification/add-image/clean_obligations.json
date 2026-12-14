@@ -367,10 +367,35 @@
       "next": "overflow_exit"
     },
     {
+      "id": "wrapper_entry",
+      "source": "EntryParser.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "from ready sample call with stack and info pointer through saving the return link to wrapper word one",
+      "next": "operand_parser"
+    },
+    {
+      "id": "request_preserved",
+      "source": "EntryBuffer.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "preserve the 129 request bytes and diagnostic strings, and instantiate the overflow proof on the post-save memory",
+      "next": "operand_parser"
+    },
+    {
+      "id": "operand_parser",
+      "status": "OPEN",
+      "requires": [
+        "derive the command pointer from the incoming information block",
+        "prove both compiled loops, terminator check and call for each signed operand pair",
+        "relate actual argument registers, stack, memory and control state to both checked-add paths"
+      ]
+    },
+    {
       "id": "overflow_exit",
       "status": "OPEN",
       "requires": [
-        "derive saved link and sample call state from wrapper entry",
+        "connect startup to the runtime call, the compiled parser to the checked addition state, and preserve memory across the intervening instructions",
         "derive process exit and the complete observable trace"
       ]
     },

@@ -904,3 +904,25 @@ return replays passed. Adding runtime_replay=RuntimeReturn,RuntimeStatus
 to the inventory above checked 34 sources and 1,840 inherited objects.
 The 112 module audits rejected 448 mutations. Independent replay of the
 two new modules is pending.
+
+### From the runtime call to the input parser
+
+[EntryParser](EntryParser.v) starts at the linked runtime call with a
+ready register profile, A64 encoding, sample stack and information pointer.
+It checks the call, derives the link, proves the wrapper saves that link
+in ordinary RAM and reaches word 1 with the information pointer intact.
+[EntryBuffer](EntryBuffer.v) preserves the 129 request bytes and proves the
+abstract parser still returns both signed operands. The downstream overflow
+proof now accepts this post-save RAM without an extra saved-link premise.
+[EntryControls](EntryControls.v) checks a wrong value, an adjacent write
+and a missing save on blank memory.
+
+The two segments share a memory value. Proving that wrapper words 1 to
+19 actually connect them remains open. Begin with the information block
+load, then prove the two 64-bit loops, terminator test and call. Establish
+a relation on the registers the callee reads, since the parser can leave
+different scratch values from the candidate state. Startup before the
+call and exit after return remain open.
+
+Rocq compiled nine modules. The 121 module audits rejected 484 mutations.
+Independent replay is pending.
