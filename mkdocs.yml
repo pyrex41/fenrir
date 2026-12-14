@@ -1,0 +1,28 @@
+site_name: Fenrir
+site_description: Learn Fenrir, a functional language for ARM64
+repo_url: https://github.com/pyrex41/fenrir
+edit_uri: edit/master/docs/guide/
+docs_dir: docs/guide
+site_dir: build/guide
+theme:
+  name: material
+  font: false
+  palette:
+    primary: teal
+    accent: deep orange
+  features:
+    - navigation.footer
+    - content.code.copy
+nav:
+  - Guide: index.md
+  - Learn Fenrir:
+      - First program: start.md
+      - Functions and data: functions.md
+      - Effects and handlers: effects.md
+      - Tasks and channels: tasks.md
+      - Applications: applications.md
+  - Inside Fenrir:
+      - Compiler: compiler.md
+      - Verification: verification.md
+      - Project status: status.md
+  - Reference: reference.md
