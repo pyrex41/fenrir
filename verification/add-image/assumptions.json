@@ -1283,6 +1283,20 @@
     },
     "DispatchPath": {
       "whitespace_exact": "b2"
+    },
+    "SpaceCover": {
+      "space_cover": "b1"
+    },
+    "SpaceSlice": {
+      "classifier_fields": "b1",
+      "wrapped_shift": "b1",
+      "space_exact": "b1",
+      "separator_selected": "b1",
+      "byte_tests_blind": "b1",
+      "reject_spurious": "b1"
+    },
+    "SpaceDispatch": {
+      "classifier_dispatch": "b2"
     }
   }
 }

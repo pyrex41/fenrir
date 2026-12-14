@@ -587,6 +587,33 @@
       "next": "execution"
     },
     {
+      "id": "space_cover",
+      "source": "SpaceCover.v",
+      "sha256": "293fe67c8b177cef9ea041298accb989e71cdb7acdb6544912b69f27d70d63ad",
+      "status": "compiled",
+      "kernel": "incremental replay pending",
+      "scope": "Shen proposal for the finite byte table, definition only",
+      "next": "execution"
+    },
+    {
+      "id": "space_slice",
+      "source": "SpaceSlice.v",
+      "sha256": "a8f4c99e0b17869760df9fa1c677caae832e0d20e596a89df07a0e0071ec6e14",
+      "status": "compiled",
+      "kernel": "incremental replay pending",
+      "scope": "linked local flag calculation for all unsigned 32-bit inputs, wrong extension at 256 rejected",
+      "next": "execution"
+    },
+    {
+      "id": "space_dispatch",
+      "source": "SpaceDispatch.v",
+      "sha256": "62e1edc7ff34c32a7e52b0343441300f46e1c466e8f49884f156bc903c66459a",
+      "status": "compiled",
+      "kernel": "incremental replay pending",
+      "scope": "successful path assuming ready A64 classifier return and correspondence to local result",
+      "next": "execution"
+    },
+    {
       "id": "setter_projection",
       "source": "SetterProjection.v",
       "status": "compiled",

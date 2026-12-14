@@ -824,3 +824,31 @@ the match. The renderer specializes ScanIncrement, ScanBranch and
 ScanDecision. Rocq must still establish both fetches, decode, effects
 and endpoint equations. The generated text and the search are untrusted.
 This is a template reuse experiment. It has no held-out timing baseline.
+
+### Discover and verify the whitespace predicate
+
+The five linked words beginning at 0x101960 encode CMP, SUB, CCMP,
+CSET and RET. SpaceSlice projects the flags needed by LS. Equality at
+the initial CMP causes CCMP NE to supply zero flags. Otherwise carry
+and zero describe the unsigned comparison after wrapping subtraction.
+The projection checks the return encoding and leaves control transfer
+to the architectural proof.
+
+With the same ROOT and FENRIR_SHEN_JIT as above, set PYTHONPATH to
+the prooflab directory of meta-spec at 821d1e76 or a compatible revision.
+Use a fresh output directory.
+
+```sh
+out=$(mktemp -d)
+SHEN_JIT="$FENRIR_SHEN_JIT/bin/shen-jit" python3 -B classify.py "$ROOT/pair/image" "$out"
+cmp "$out/SpaceCover.v" SpaceCover.v
+cmp "$out/classifier.json" classifier.json
+```
+
+The table is limited to bytes. Seven refinements of a 32-step budget
+identified 9 through 13 and 32. The last counterexample, 14, splits
+the hull. SpaceSlice checks the resulting predicate for every unsigned
+32-bit value. Adding 256 passes all byte tests and fails the theorem.
+SpaceDispatch still requires equality between the local result and
+the returned register. No full Arm execution is inferred from the
+interval search. The retained Rocq sources check without meta-spec.

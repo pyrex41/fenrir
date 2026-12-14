@@ -1632,3 +1632,17 @@ The setter_fragments_replay wait and driver both exited 0. IssueLevel,
 LevelStage, AfterLevel and SetterFragments matched registered source
 digests and all seven assumption reports. This incremental check does
 not yet cover LevelExecution or DispatchPath.
+
+Meta-spec 821d1e76 discovered the interval union recorded in classifier.json.
+The classifier generator reproduced the trace and proposition byte for
+byte. SpaceCover and SpaceSlice are closed. SpaceDispatch uses b2.
+The superseded symbolic computation trial was stopped. The replacement
+proves the concrete fetch first and uses arithmetic on the remaining
+symbolic input. The audit rejected the obsolete trial source. Using
+setter_fragments_audit, dispatch_audit and space_trial, all 303 module
+audits passed and 1,212 mutations were rejected.
+
+Replay in space_replay runs the generator then sail/join.sh with
+SpaceCover SpaceSlice SpaceDispatch against dispatch_replay dependencies.
+Kernel status remains pending. Next discharge the returned-register
+premise by relating the four flag operations and RET to the Arm model.
