@@ -1034,3 +1034,16 @@ The request buffer and command readiness remain premises. Rocq compiled
 the three modules. All 149 assumption audits passed and rejected 596
 mutations. Independent incremental kernel replay is pending. Next prove
 the comparison and show that valid bits continue into accumulation.
+
+### Valid bit comparison
+
+[BitTest](BitTest.v) decodes words 9 and 10. [BitFlags](BitFlags.v)
+proves the comparison result for arbitrary R4 and checks the ordered
+writes to SEE and four PSTATE fields. [BitDecision](BitDecision.v)
+derives the two allowed carry and zero flag pairs for binary inputs.
+[BitBranch](BitBranch.v) proves fallthrough for those pairs under
+user_branch, including its profiling premise. These are separate
+instruction proofs. Fetch, PC advancement and preservation of the
+profile between them still need composition before claiming word 11.
+Rocq compiled all four. The 153 module audits rejected 612 mutations.
+Independent incremental replay is pending.

@@ -644,6 +644,22 @@
     "BitFields": {
       "unbias_fields": "b5",
       "first_binary_digit": "b5"
+    },
+    "BitTest": {
+      "compare_bit": "b5",
+      "high_bit": "b5"
+    },
+    "BitFlags": {
+      "compare_step": "b5",
+      "compare_safe": "b5"
+    },
+    "BitBranch": {
+      "fallthrough": "b5",
+      "fallthrough_safe": "b5"
+    },
+    "BitDecision": {
+      "comparison_flags": "b1",
+      "comparison_result": "b5"
     }
   }
 }
