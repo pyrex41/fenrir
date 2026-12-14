@@ -1123,3 +1123,12 @@ relates this statement to the cursor, counters, accumulator and PC.
 before the branch. The branch and countdown induction remain separate.
 All 173 audits passed with 692 mutations rejected. Independent incremental
 replay of these modules is pending.
+
+### Both loop branches
+
+[RepeatStep](RepeatStep.v) checks the ordered writes and execution of
+both conditional branches. [RepeatLink](RepeatLink.v) ties the result
+to the linked addresses and PC advancement. [OuterCount](OuterCount.v)
+preserves the parsed operand while decrementing the pair count.
+All 176 audits passed with 704 rejected mutations. Independent kernel
+replay is pending.

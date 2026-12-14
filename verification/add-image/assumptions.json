@@ -747,6 +747,19 @@
     },
     "PrefixPass": {
       "prefix_pass": "b5"
+    },
+    "RepeatStep": {
+      "repeat_digit_safe": "b5",
+      "repeat_digit_step": "b5",
+      "repeat_operand_safe": "b5",
+      "repeat_operand_step": "b5"
+    },
+    "RepeatLink": {
+      "repeat_run_digit": "b5",
+      "repeat_run_operand": "b5"
+    },
+    "OuterCount": {
+      "outer_decrement": "b5"
     }
   }
 }
