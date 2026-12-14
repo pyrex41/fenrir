@@ -1777,3 +1777,19 @@ independent formulation shares the mathematical intent of
 statements is manual. HOL Light does not establish Rocq's low_signed
 reduction, execution or compiler correspondence. No comparative speed
 claim follows from this run.
+
+### Relay performance merge review, December 14, 2026
+
+Incremental kernel replay passed for SeparatorWord, SeparatorStage,
+SeparatorRun and SeparatorPath in separator_replay and for CompareOption
+in compare_option_replay. Their sources and assumption reports matched
+again after the local merge at 15dd1b1. These were incremental checks.
+
+The merged frontend reproduced the locked pair with native.py --replay.
+The artifact, typing evidence, assembly, operand binding, linked image
+and model runs matched byte for byte. Shen and Solo5 agreed on ten cases.
+Derivation hashes matched with seven controls. The dispatch tests and
+319 retained module audits passed. This check covers the single-source
+emit-proof route. Repeated compilation in one Shen process and repeated
+execution in one macOS RC process require separate state isolation proofs.
+The relay journal and SQLite batching are outside the pair execution.

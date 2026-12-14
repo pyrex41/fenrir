@@ -717,7 +717,7 @@
       "source": "SeparatorWord.v",
       "sha256": "a6c0e1b9d0e78643ea18b071010c1bb84c5d4f34375ecf8490c12beb467ddb15",
       "status": "compiled",
-      "kernel": "incremental replay pending",
+      "kernel": "incremental replay passed",
       "scope": "Arm decoder for the linked parser load selected by the Shen path search",
       "next": "execution"
     },
@@ -726,7 +726,7 @@
       "source": "SeparatorStage.v",
       "sha256": "9ad4aec6a90bee1462090a0fb667eeea847f98ed8a1382393b3654d0c6840dcf",
       "status": "compiled",
-      "kernel": "incremental replay pending",
+      "kernel": "incremental replay passed",
       "scope": "generated load issue, register update and response equivalence",
       "next": "execution"
     },
@@ -735,7 +735,7 @@
       "source": "SeparatorRun.v",
       "sha256": "ec49bd8b0a44977f1097eb609ce2c0c50e1029d06e63043230af96b5a39f3d82",
       "status": "compiled",
-      "kernel": "incremental replay pending",
+      "kernel": "incremental replay passed",
       "scope": "exact successful load execution for every checked window and matching byte",
       "next": "execution"
     },
@@ -744,7 +744,7 @@
       "source": "SeparatorPath.v",
       "sha256": "dbf22ec6ceb27f21e4c02641fecdc6ac91b5ab3da11b191c4d4f67c42b17c801",
       "status": "compiled",
-      "kernel": "incremental replay pending",
+      "kernel": "incremental replay passed",
       "scope": "all-choice progress from the argument separator to classifier and setter, arbitrary changed byte and stale-space rejection",
       "next": "execution"
     },
@@ -753,7 +753,7 @@
       "source": "CompareOption.v",
       "sha256": "84c3d7bbe81b8f7abc42eed1c5f5ddac280184120c3350b282ab709e1cb0c2fa",
       "status": "compiled",
-      "kernel": "incremental replay pending",
+      "kernel": "incremental replay passed",
       "scope": "Bounded comparison against a nonzero reference window and the quiet argument prefix. Linked comparison execution and stack initialization remain open.",
       "next": "execution"
     },
