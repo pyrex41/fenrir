@@ -95,7 +95,8 @@ MODULES = ("DerivedPair", "PlainSave", "TagIdentity", "CheckedOutput",
            "SpaceDecode", "SpaceReturn",
            "SpaceArithmetic", "SpaceConditional",
            "SpaceCall", "SpacePath", "SpaceChain", "SpaceSequence", "SpaceInvoke",
-           "ArgumentBytes", "WindowRead")
+           "ArgumentBytes", "WindowRead",
+           "SeparatorWord", "SeparatorStage", "SeparatorRun", "SeparatorPath")
 
 
 def replay(root):
@@ -116,10 +117,16 @@ def replay(root):
         root / "pair/image", HERE / "dispatch.py", HERE / "dispatch.shen",
         HERE / "test_dispatch.py", HERE / "ScanIncrement.v", HERE / "ScanBranch.v",
         HERE / "ScanDecision.v", HERE / "return_instance.py", HERE / "OptionReturn.v",
-        HERE / "SetterCall.v", HERE / "classify.py")}
+        HERE / "SetterCall.v", HERE / "classify.py", HERE / "separator.py",
+        HERE / "DigitWord.v", HERE / "DigitStage.v", HERE / "DigitFinish.v",
+        HERE / "DigitDecode.v", HERE / "DigitResult.v")}
     subprocess.run([sys.executable, "-B", HERE / "return_instance.py", root / "pair/image",
                     out / "SpaceReturn.v", out / "SpaceCall.v"], timeout=30, check=True)
-    for generated in ("SpaceReturn.v", "SpaceCall.v"):
+    subprocess.run([sys.executable, "-B", HERE / "separator.py", jit.resolve() / "bin/shen-jit",
+                    root / "pair/image", out], timeout=30, check=True)
+    instances = ("SpaceReturn.v", "SpaceCall.v", "SeparatorWord.v",
+                 "SeparatorStage.v", "SeparatorRun.v")
+    for generated in instances:
         require(digest(out / generated) == digest(HERE / generated), generated + " drift")
     cover_env = dict(os.environ, SHEN_JIT=str(jit.resolve() / "bin/shen-jit"))
     subprocess.run([sys.executable, "-B", HERE / "clean_search.py", out],
@@ -134,7 +141,8 @@ def replay(root):
     for name in ("SailAlignmentCheck.vo", "SailSize.vo"):
         shutil.copyfile(root / "sequential" / name, out / name)
     shutil.copyfile(root / "guard_change/SailGuardDelta.vo", out / "SailGuardDelta.vo")
-    for name in [n + ".v" for n in MODULES[1:] if n not in {"CleanCover", "SpaceCover", "SpaceReturn", "SpaceCall"}] + ["sail/join.sh"]:
+    generated_files = {"CleanCover.v", "SpaceCover.v", *instances}
+    for name in [n + ".v" for n in MODULES[1:] if n + ".v" not in generated_files] + ["sail/join.sh"]:
         shutil.copy(HERE / name, out)
     source = (out / "DerivedPair.v").read_text()
     require(source.count("exact T2") == 1, "mutation site")

@@ -22,7 +22,7 @@ def window_offset(image):
     raise ValueError("missing parser window")
 
 
-def discover(jit, image):
+def discover(jit, image, *, loads=False):
     lock = json.loads((HERE / "pair_evidence.json").read_text())["sha256"]
     if hashlib.sha256(jit.read_bytes()).hexdigest() != lock["shen-jit"]:
         raise ValueError("Shen/JIT identity")
@@ -32,7 +32,7 @@ def discover(jit, image):
         (path/"window.json").write_text(json.dumps([ENTRY, GOAL, words]))
         subprocess.run([jit, "script", HERE/"dispatch.shen", jit.parent.parent/"lib"],
                        cwd=path, check=True, timeout=15)
-        return json.loads((path/"dispatch.json").read_text())
+        return json.loads((path/("loads.json" if loads else "dispatch.json")).read_text())
 
 
 def render(candidate):

@@ -1359,6 +1359,25 @@
       "window_walk": "b3",
       "window_octet": "b3",
       "separator_octet": "b3"
+    },
+    "SeparatorWord": {
+      "load_separator": "b5"
+    },
+    "SeparatorStage": {
+      "serve_separator": "b0",
+      "finish_separator": "b0",
+      "separator_reply": "b1"
+    },
+    "SeparatorRun": {
+      "separator_transfer": "b5",
+      "decode_separator": "b5",
+      "separator_run": "b5",
+      "fetch_separator_iff": "b5"
+    },
+    "SeparatorPath": {
+      "argument_dispatch": "b5",
+      "changed_separator": "b5",
+      "stale_space_rejected": "b5"
     }
   }
 }

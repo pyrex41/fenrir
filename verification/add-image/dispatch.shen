@@ -29,3 +29,29 @@
                 (disp.paths (json.integer T) Es Es)))
 (write-to-file "dispatch.json"
  (json.stringify (disp.solve (json.parse (read-file-as-string "window.json") [])) []))
+
+\\ Join a load and call with the later guard and pointer advance.
+(define disp.loads
+  _ _ _ _ [] -> []
+  PC G B D [[P W] [Q Call] | Rest] ->
+    [[P W B D G] | (disp.loads PC G B D Rest)]
+    where (and (= (+ P 8) PC)
+               (= (shen-jit.bit-and W 4290772992) 960495616)
+               (= (disp.field W 992 32) B)
+               (= (disp.field W 4193280 1024) D)
+               (= (shen-jit.bit-and W 31) G)
+               (= (shen-jit.bit-and Call 4227858432) 2483027968))
+  PC G B D [_ | Rest] -> (disp.loads PC G B D Rest))
+
+(define disp.number
+  _ [] -> []
+  P [W | Ws] -> [[P (json.integer W)] | (disp.number (+ P 4) Ws)])
+(define disp.prefix
+  _ [] -> []
+  Rows [[[PC G _] [_ B D _]] | More] ->
+    (append (disp.loads PC G B D Rows)
+            (disp.prefix Rows More)))
+(define disp.propose
+  [P T Ws] -> (disp.prefix (disp.number (json.integer P) Ws) (disp.solve [P T Ws])))
+(write-to-file "loads.json"
+ (json.stringify (disp.propose (json.parse (read-file-as-string "window.json") [])) []))

@@ -891,3 +891,36 @@ the separator at offset 13 equals 32. WindowRead derives the one-byte
 read stage from readiness, a plain load descriptor, the checked address
 and the contents of memory. The construction does not claim that SPT
 places the arguments at this address or preserves them through startup.
+
+### Transfer the digit proof to another byte load
+
+Given the same parser window and goal as the whitespace experiment,
+Shen joins the nonzero branch and pointer advance with a preceding
+byte load and call. It requires the same base register and displacement
+as the pointer advance. It also requires the destination to match the
+tested register. This is a heuristic for selecting a proof template.
+The call can change the register, so the classifier needs its own proof.
+
+The candidate selects X19, offset 13 and W0. The digit template used
+X2, zero and W4. The renderer specializes the word, access, reply,
+decode and execution proofs. Its generalization to a checked address
+window and arbitrary byte is a manual change to the template. Only
+the parameter search runs in Shen. The candidate is checked against
+the linked image in the fetched-instruction theorem.
+
+To reproduce the proposal, run the following with the retained image
+and locked JIT. The search examines 66 words with a 15 second timeout.
+The tests change each of the two registers, displacement, access width
+and following call separately. Each change must remove the candidate.
+The trial tests transfer on a known example. No held-out performance
+or learning improvement is inferred.
+
+```sh
+out=$(mktemp -d)
+python3 -B separator.py "$FENRIR_SHEN_JIT/bin/shen-jit" "$ROOT/pair/image" "$out"
+for f in SeparatorWord.v SeparatorStage.v SeparatorRun.v
+do
+    cmp "$f" "$out/$f" || exit 1
+done
+python3 -B test_dispatch.py "$FENRIR_SHEN_JIT/bin/shen-jit" "$ROOT/pair/image"
+```

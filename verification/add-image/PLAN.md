@@ -1725,3 +1725,20 @@ from the linked words and independently check the generated result.
 Test changed addressing and register choices. Require progress and an
 exact endpoint for every successful byte response before composing
 with space_invoke. Keep the argument placement premise explicit.
+
+Shen selected one incoming load and call in the retained parser window.
+The generated DigitStage specialization required a qualified read
+constructor and the original import order. The three generated sources
+reproduce exactly and five independent path mutations removed the
+candidate. SeparatorPath proves progress from 0x101e90 under ready A64,
+X19 at arg_base and arg_bytes, through classifier return to the successful
+setter path. changed_separator quantifies over every replacement byte.
+stale_space_rejected excludes an old space in R0 after reading 14.
+The remaining reachability premise is the earlier comparison and its
+branch to 0x101e90, with the pointer and argument bytes preserved.
+
+The 318-module audit rejected 1,272 mutations. The additions use b0,
+b1 and b5. Incremental replay in separator_replay combines the
+space_invoke_replay objects and the two argument_bytes_replay objects,
+regenerates the three templates and runs sail/join.sh with SeparatorWord,
+SeparatorStage, SeparatorRun and SeparatorPath. Replay remains pending.

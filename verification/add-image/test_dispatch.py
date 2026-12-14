@@ -44,7 +44,26 @@ def check_call(image):
     print("call and return reproduced, target and opcode mutations distinguished")
 
 
+def check_load(jit, image):
+    from separator import generate
+    from tempfile import TemporaryDirectory
+    with TemporaryDirectory() as tmp:
+        generate(jit, image, Path(tmp))
+        for name in ("SeparatorWord.v", "SeparatorStage.v", "SeparatorRun.v"):
+            if (Path(tmp)/name).read_bytes() != (HERE/name).read_bytes():
+                raise ValueError(name+" generation drift")
+    # Change the destination, base, offset, access size and the following call.
+    start = window_offset(image) + 0x101e90 - ENTRY
+    for bit in (0, 5, 10, 30, 63):
+        altered = bytearray(image)
+        altered[start+bit//8] ^= 1 << (bit % 8)
+        if discover(jit, altered, loads=True):
+            raise ValueError(f"load mutation accepted at bit {bit}")
+    print("three load modules reproduced, five path mutations rejected")
+
+
 if __name__ == "__main__":
     image = Path(sys.argv[2]).read_bytes()
     check_dispatch(Path(sys.argv[1]).resolve(), image)
     check_call(image)
+    check_load(Path(sys.argv[1]).resolve(), image)
