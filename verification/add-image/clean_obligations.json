@@ -450,7 +450,7 @@
       "id": "digit_path",
       "source": "DigitPath.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "words 7 through 12 for either operand under the request buffer and prefix invariant, through fetch of word 13 with cursor advanced and counters preserved",
       "next": "operand_parser"
     },
@@ -476,6 +476,14 @@
       "status": "compiled",
       "kernel": "pending",
       "scope": "given the invariant for n+1 remaining digits, words 7 through 13 establish the prefix state for n, advance to word 14 and signal whether n is zero",
+      "next": "operand_parser"
+    },
+    {
+      "id": "parsed_sum",
+      "source": "ParsedSum.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "from command readiness and the encoded request to normal return for all signed I64 inputs whose sum fits, via the actual parser and call",
       "next": "operand_parser"
     },
     {

@@ -1165,3 +1165,17 @@ the call instruction separately. Both the route and accumulation
 kernel replays passed with seven matching direct sources. The 186
 assumption audits rejected 744 mutations. Independent replay of these
 new modules is pending.
+
+### From the encoded request to a representable sum
+
+The compiler check for [pair.fen](pair.fen) now composes the parser
+with the existing arithmetic proof. [AddLink](AddLink.v) derives the
+callee preconditions from the actual call and the model's branch
+reset. [ParsedSum](ParsedSum.v) uses normal_return on that state.
+Given command readiness, the encoded request and a representable sum,
+the normal path exists and every such return has the mathematical sum,
+the success indicator, the expected stack pointer and return address.
+This result stops before formatting or process exit. It leaves launch,
+overflow and full execution coverage open. The cursor replay passed
+with all three sources matching. All 188 audits passed with 752 rejected
+mutations. The combined twelve-module replay is pending.

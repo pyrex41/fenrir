@@ -798,6 +798,14 @@
     "AddEntry": {
       "addition_safe": "b5",
       "addition_step": "b5"
+    },
+    "AddLink": {
+      "add_link": "b5",
+      "ready_entry": "b1",
+      "enter_compiled_add": "b5"
+    },
+    "ParsedSum": {
+      "parsed_sum": "b5"
     }
   }
 }
