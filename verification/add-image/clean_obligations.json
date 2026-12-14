@@ -479,6 +479,14 @@
       "next": "operand_parser"
     },
     {
+      "id": "success_exit",
+      "source": "SuccessExit.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "ready command through console delivery and successful wrapper return under full_write, saved link and successful RAM, with a quiet-mode exit slice observation",
+      "next": "execution"
+    },
+    {
       "id": "parsed_delivery",
       "source": "ResultDelivery.v",
       "status": "compiled",

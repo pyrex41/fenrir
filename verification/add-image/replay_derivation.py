@@ -74,7 +74,8 @@ MODULES = ("DerivedPair", "PlainSave", "TagIdentity", "CheckedOutput",
            "FormatBranchWord", "FormatBranch", "OutputDecision", "OutputTurn", "WriteShift", "FormatLoop", "BufferReady",
            "SuccessReady", "ParsedReady", "SuccessBranch", "OutputAllocate", "OutputCount", "BufferSteps", "PrepareSum", "ParsedBuffer",
            "ResultWords", "ResultSteps", "ResultCallPath", "SendPayload", "SendResult",
-           "RetainSecond", "ResultFrame", "WrapperReturn", "ResultDelivery")
+           "RetainSecond", "ResultFrame", "WrapperReturn", "ResultDelivery",
+           "ReturnStatus", "CallerCompletion", "QuietScratch", "ExitProjection", "QuietWrapper", "ReleaseWords", "ReleaseSteps", "RecoverSlot", "ReleasePath", "SuccessExit")
 
 
 def replay(root):

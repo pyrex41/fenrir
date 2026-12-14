@@ -38,8 +38,13 @@ compiled parser, addition and formatter to the exact buffer for the sum.
 to the write request. [ResultDelivery](ResultDelivery.v) proves delivery
 of all 64 characters and return to word 32 under the modeled full-write
 contract. A short write cannot produce the same observation.
-The saved caller word is preserved. Stack restoration, status selection
-and exit still need to be connected to this result.
+The saved caller word is preserved. [SuccessExit](SuccessExit.v) follows
+the return through stack restoration, selection of status zero and the
+caller reload. [ExitProjection](ExitProjection.v) passes the returned
+registers to the linked-code [quiet exit slice](Exit.v). The slice
+starts with an empty spill history and assumes log level zero. Proving
+startup selects that level and relating the slice to full machine
+execution remain open.
 
 The [earlier call theorem](SailPair.v) starts at a constructed state.
 The [reporter and diagnostic writes](OutputReturn.v) have separate

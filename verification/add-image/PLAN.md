@@ -1382,3 +1382,22 @@ All 246 assumption audits passed with 984 mutations rejected. The
 joined parser and formatter replay recompiled with matching audits.
 Independent kernel verification remains pending for the combined
 results. Delivery replay is queued behind the request objects.
+
+### Returning zero after delivery
+
+[ReleasePath](ReleasePath.v) checks words 32–34, using equality with
+the already decoded word 3 for status zero. [RecoverSlot](RecoverSlot.v)
+recovers the saved caller address from the formatter base. The shared
+[CallerCompletion](CallerCompletion.v) supplies the actual load execution
+as well as its staged contract for every choice and successful RAM reply.
+[SuccessExit](SuccessExit.v) composes these results with the in-range path.
+
+[QuietScratch](QuietScratch.v) proves the quiet exit observation for
+arbitrary incoming scratch registers and carry, for status zero or one.
+[ExitProjection](ExitProjection.v) takes these values, PC and relative
+stack depth from the actual return state. This uses the existing exit
+slice with a fresh spill history and log level zero. Startup must still
+establish quiet mode. Full Sail correspondence for that slice remains open.
+
+All 256 audits passed with 1,024 mutations rejected. Independent replay
+of these ten modules is running.

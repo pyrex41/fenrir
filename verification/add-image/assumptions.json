@@ -1042,6 +1042,44 @@
       "sum_after_reply": "b5",
       "result_delivery": "b5",
       "parsed_delivery": "b5"
+    },
+    "ReturnStatus": {
+      "advance_with_status": "b2"
+    },
+    "CallerCompletion": {
+      "wrapper_completion": "b2"
+    },
+    "QuietScratch": {
+      "quiet_scratch": "b1"
+    },
+    "ExitProjection": {
+      "exit_from_status": "b1",
+      "quiet_continuation": "b2"
+    },
+    "QuietWrapper": {
+      "quiet_wrapper_ready": "b2"
+    },
+    "ReleaseWords": {
+      "release_buffer_word": "b5",
+      "return_zero_word": "b1",
+      "join_exit_word": "b5"
+    },
+    "ReleaseSteps": {
+      "release_step": "b5",
+      "release_safe": "b5",
+      "exit_jump_step": "b5",
+      "exit_jump_safe": "b5"
+    },
+    "RecoverSlot": {
+      "recover_caller_slot": "b1"
+    },
+    "ReleasePath": {
+      "release_progress": "b5"
+    },
+    "SuccessExit": {
+      "release_to_zero": "b5",
+      "complete_sum": "b5",
+      "parsed_success_exit": "b5"
     }
   }
 }
