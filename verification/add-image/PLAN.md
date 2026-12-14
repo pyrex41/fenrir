@@ -1023,3 +1023,14 @@ agreed. The independently replayed ParserGap definition matches.
 Keep this for explaining candidate elimination. The grammar and feature
 choice remain manual, and this experiment establishes no speedup or
 proof of the remaining compiled loop instructions.
+
+### From an ASCII digit to a bit
+
+[Unbias](Unbias.v) decodes wrapper word 8. [BitStep](BitStep.v) checks
+both valid input bytes and the permitted register writes. [BitFields](BitFields.v)
+proves progress for every allowed result through fetch of word 9 and
+composes the first conversion with counter setup and the byte load.
+The request buffer and command readiness remain premises. Rocq compiled
+the three modules. All 149 assumption audits passed and rejected 596
+mutations. Independent incremental kernel replay is pending. Next prove
+the comparison and show that valid bits continue into accumulation.

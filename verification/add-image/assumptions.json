@@ -632,6 +632,18 @@
     "DigitFields": {
       "load_fields": "b5",
       "counters_and_first_byte": "b5"
+    },
+    "Unbias": {
+      "unbias_word": "b5"
+    },
+    "BitStep": {
+      "bit_step_0": "b5",
+      "bit_step_1": "b5",
+      "bit_safe": "b5"
+    },
+    "BitFields": {
+      "unbias_fields": "b5",
+      "first_binary_digit": "b5"
     }
   }
 }
