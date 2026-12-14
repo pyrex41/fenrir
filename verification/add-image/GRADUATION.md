@@ -1,0 +1,67 @@
+# Checked addition dashboard · 14 December 2026
+
+**OPEN.** The target ranges over all signed I64 pairs. Each pair must
+admit a launch of the actual compiled pair.fen. Every permitted execution
+must terminate without unexpected writes, faults or effects. Success
+requires exact decimal output and status zero. Overflow requires the
+complete diagnostic including pair.fen:3:10 and status one.
+
+## Dependency graph
+
+| Stage | Evidence and missing proof | Owner |
+| --- | --- | --- |
+| M1, M7 | Graduation.v combines local process and wrapper claims. Still need a single execution relation connecting both, with universal termination. | Terra 1, coordinator |
+| M2 → M7 | Source.exact_source and Program.local_program cover the fixed schema. Link executable Shen and compiler to the loaded image. | Terra 2 |
+| M3 → M4 | Request.placement, register_order and sample_layout. Connect startup through option parsing to wrapper entry. | Sol 1, Terra 3 |
+| M4 → M5, M6 | WrapperPair.wrapper_pair covers fragments. Derive continuous permitted steps including environmental responses and exit. | Sol 4, Sol 5 |
+| M5 → M7 | SuccessExit covers binary output. Resolve the incompatible decimal requirement. | Sol 2 |
+| M6 → M7 | Connect reporter RAM and both writes to the same exit trace. | Sol 3 |
+| M7 → M8 | Fresh replay, transitive assumptions, semantic negative controls and independent review remain open. | Sol 6, Terra 4 |
+
+## Review and replay
+
+The historical checkpoint af30007 records incremental evidence only. No
+independently qualified application commit exists. See assumptions.json
+for prior module reports. The local process requires an unbounded stack
+profile and full host writes. The constructed wrapper state needs a proof
+of reachability from launch. A host witness alone cannot establish these
+environmental guarantees.
+
+Terra 4 rejected the first statement because an arbitrary execution record
+could exclude faults by construction and the theorem assumed its conclusion.
+The first compile attempt failed on imports and syntax. Redundant drafts
+were removed. No clean_obligations.json entry has been closed by this work.
+
+For inputs (0,0), native.py and Application.report_good specify 64 ASCII
+zeroes. Canonical decimal zero has one byte. Changing the statement to
+decimal alone would contradict the retained success path.
+
+## Incremental results
+
+The four current sources matched the copies compiled with the locked
+Coq toolchain in build/add-image/build/final. An additional coqchk pass
+using -norec on each new module exited zero. This trusts the retained
+dependency objects. ParserBridge and StoreBridge are closed under the
+global context. Graduation and DispatchBridge report sig_not_dec,
+sig_forall_dec and functional_extensionality_dep. Independent justification
+of that inventory is pending.
+
+* graduation_process gives a valid sample layout, host existence and both
+  quiet_process and wrapper_pair results for every full-write host. The
+  abstract observation still needs to be derived from the actual final RAM.
+* ParserBridge derives parse and register order from request_buffer.
+* StoreBridge preserves the input pointer, request and diagnostic strings
+  across the quiet log update and saved link.
+* DispatchBridge establishes existence and uniqueness of the dispatch
+  successor given branch mode, PC and instruction encoding.
+
+The zero counterexample is retained in native.json, runs[0]. All eight
+source hashes matched on this review. No fresh guest execution is claimed.
+
+For a recursive check of these modules against the retained build, run
+from the checkout root with the Docker context containing the pinned
+Ubuntu image. This stronger replay remains pending.
+
+```sh
+DOCKER_CONTEXT=orbstack python3 -B verification/add-image/check_graduation.py build/add-image/build/final
+```

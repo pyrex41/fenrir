@@ -1,7 +1,12 @@
 (* A small, reusable composition boundary for the command-line option
    dispatch.  The branch selector is taken from the machine register, so
    this lemma does not predict the branch from a source-level input. *)
-Require Import DispatchWords.
+Require Import SailStdpp.Base.
+Require Import armv9_types armv9 BuriArm.BuriArmSeq BuriArm.BuriArmPC.
+Require Import SailStep BuriArm.BuriArmAdds SailCall SailArithmetic SailTarget SailNext SailRetry SailOpening.
+From stdpp.bitvector Require Import definitions tactics.
+Require Import SailLegal SailReturnPath BuriArm.BuriArmDecode SailTrap SailFetch SailRoute SailSuccess.
+Require Import WrapperSelect SailSite SailCheckMark ScanBranch DispatchWords.
 
 Import Defs.
 Open Scope Z.
@@ -34,7 +39,8 @@ Proof.
   exists (pc_after
     (dispatch_result (test_byte (register_lookup R0 rs))
       (clear_branch rs))).
-  apply (option_dispatch_iff rs _ U P E).
+  apply (proj2 (option_dispatch_iff rs _ U P E)). reflexivity.
+Qed.
 
 Theorem option_dispatch_deterministic rs :
   user_branch rs ->

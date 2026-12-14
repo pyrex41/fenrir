@@ -1,11 +1,16 @@
 (* First composition step for the checked-addition graduation theorem. *)
-Require Import Process LaunchBridge SourceBridge.
+Require Import SailBoundaries StartupBind WrapperRam WrapperSeed WrapperPair.
+Require Import Link CheckedAdd AddFlag Image Call Run Loaded Request Application
+  SourceData Source Program Exit Process.
 Open Scope Z_scope.
 Theorem graduation_process
     P W respond tick (w:W) x y flags scratch old :
   stack_limit P = None -> I64 x -> I64 y ->
-  exists l write,
-    valid l x y /\ full_write write /\
+  let l := sample_layout x y in
+  valid l x y /\ (exists host, full_write host) /\
+  forall write, full_write write ->
+    wrapper_continues (checked_command_result write x y) x y
+      (wrapper_ram x y) wrapper_registers /\
     exists a b c n v level status chunks cell,
       represents a x /\ represents b y /\
       recognize source_bytes = Some (t "3",t "7") /\
@@ -22,15 +27,15 @@ Theorem graduation_process
         status = 0 /\ chunks = [bits (x+y)] /\ cell = old)).
 Proof.
   intros Profile X Y.
-  destruct (launch_exists x y) as (l & L).
-  destruct host_exists as (write & W).
-  destruct (quiet_process P W respond tick w x y l write 0 0 0
-              Profile X Y L W)
+  intro l. assert (L : valid l x y) by exact (proj1 (two_views x y)).
+  split; [exact L|]. split; [exact host_exists|].
+  intros write Full. split; [exact (wrapper_pair write x y Full X Y)|].
+  destruct (quiet_process P W respond tick w x y l write flags scratch old
+              Profile X Y L Full)
     as (a&b&c&n&v&level&status&chunks&cell&A&B&Init&Run&Args&App&Exit&Result).
-  exists l,write. split; [exact L|]. split; [exact W|].
   exists a,b,c,n,v,level,status,chunks,cell.
-  repeat split; try assumption.
-  exact (proj1 source_artifact_exact).
+  split; [exact A|]. split; [exact B|]. split; [exact (proj1 exact_source)|].
+  split; [exact Init|]. split; [exact Run|]. split; [exact Args|].
+  split; [exact App|]. split; [exact Exit|]. exact Result.
 Qed.
 Print Assumptions graduation_process.
-

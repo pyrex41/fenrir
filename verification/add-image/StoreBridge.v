@@ -5,7 +5,8 @@
    preservation results so callers can carry one invariant across the setter
    and the saved-link transition.
 *)
-Require Import QuietMemory EntryBuffer InputRead EntryMemory.
+Require Import Link CheckedAdd AddFlag FrameBytes DiagnosticBytes QuietMemory EntryBuffer InputRead EntryMemory.
+Open Scope Z_scope.
 
 Definition quiet_memory_invariant (x y:Z) (m:memory) : Prop :=
   points_to_input m /\ request_buffer x y m /\ strings m.
@@ -30,8 +31,9 @@ Proof.
   destruct H as (Pointer&Buffer&Strings).
   split.
   - exact (keep_input_pointer m Pointer).
-  - exact (proj1 (preserved_request x y m X Y Buffer)).
-  - exact (save_keeps_strings m Strings).
+  - split.
+    + exact (proj1 (preserved_request x y m X Y Buffer)).
+    + exact (save_keeps_strings m Strings).
 Qed.
 Print Assumptions quiet_link_preserves.
 
