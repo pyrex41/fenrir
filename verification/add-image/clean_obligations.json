@@ -654,7 +654,7 @@
       "source": "SpaceCall.v",
       "sha256": "cb3e2190ff3be509c2398a58686923ca0fc8623d9ac674ee7bf42f028fab799c",
       "status": "compiled",
-      "kernel": "incremental replay pending",
+      "kernel": "incremental replay passed",
       "scope": "classifier BL decode, exact step and write policy at the separator call",
       "next": "execution"
     },
@@ -663,7 +663,7 @@
       "source": "SpacePath.v",
       "sha256": "22013ec85138105c69071731f608e7ca9fb28f529e2d0bb821b99abe63eca4c4",
       "status": "compiled",
-      "kernel": "incremental replay pending",
+      "kernel": "incremental replay passed",
       "scope": "readiness through NZCV changes and progress from fetched fragment facts",
       "next": "execution"
     },
@@ -672,7 +672,7 @@
       "source": "SpaceChain.v",
       "sha256": "22ba842ecb25148cffa3ed6165124d6df8004b02dc8904b6d1462c5f11bb5f23",
       "status": "compiled",
-      "kernel": "incremental replay pending",
+      "kernel": "incremental replay passed",
       "scope": "ASCII space CMP advances with Z set and input preserved",
       "next": "execution"
     },
@@ -681,7 +681,7 @@
       "source": "SpaceSequence.v",
       "sha256": "fe0f5b4f635a815d4eec70b4fb56c0264b64a29a9992947a8fd3a717a74dfe4d",
       "status": "compiled",
-      "kernel": "incremental replay pending",
+      "kernel": "incremental replay passed",
       "scope": "ASCII space classifier all-choice progress through RET, local correspondence and setter result",
       "next": "execution"
     },
@@ -690,7 +690,7 @@
       "source": "SpaceInvoke.v",
       "sha256": "9a56bec62607c13a2a8d9abf46f4e49af20ef4c5343ff9f196d741a65c126237",
       "status": "compiled",
-      "kernel": "incremental replay pending",
+      "kernel": "incremental replay passed",
       "scope": "from ready A64 BL with R0=32 through classifier return and successful setter projection",
       "next": "execution"
     },
@@ -699,7 +699,7 @@
       "source": "ArgumentBytes.v",
       "sha256": "b888be80adb346c8243f4ebde2365496b466d60c06b511c7a8318389168fb979",
       "status": "compiled",
-      "kernel": "incremental replay pending",
+      "kernel": "incremental replay passed",
       "scope": "explicit contiguous arguments with prefix at 0x130ff2, request and separator for signed pairs",
       "next": "execution"
     },
@@ -708,7 +708,7 @@
       "source": "WindowRead.v",
       "sha256": "2863e8e026bc120b49dd03590d71452a5de43083d59a36ed67a449cde7ab6983",
       "status": "compiled",
-      "kernel": "incremental replay pending",
+      "kernel": "incremental replay passed",
       "scope": "one-byte read stage at a checked window and its separator instance",
       "next": "execution"
     },

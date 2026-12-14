@@ -1742,3 +1742,10 @@ b1 and b5. Incremental replay in separator_replay combines the
 space_invoke_replay objects and the two argument_bytes_replay objects,
 regenerates the three templates and runs sail/join.sh with SeparatorWord,
 SeparatorStage, SeparatorRun and SeparatorPath. Replay remains pending.
+
+On December 14, 2026, incremental kernel replay passed for SpaceCall,
+SpacePath, SpaceChain, SpaceSequence and SpaceInvoke in space_invoke_replay
+and for ArgumentBytes and WindowRead in argument_bytes_replay. The seven
+retained sources match the registered digests and assumption reports.
+The concrete argument layout remains a model witness. Establishing that
+startup supplies and preserves it remains open.
