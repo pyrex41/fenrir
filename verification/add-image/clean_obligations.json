@@ -479,6 +479,14 @@
       "next": "operand_parser"
     },
     {
+      "id": "quiet_entry",
+      "source": "QuietEntry.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "arbitrary suitable wrapper state and quiet argument summary with concrete log-cell update preserved through caller save",
+      "next": "execution"
+    },
+    {
       "id": "wrapper_pair",
       "source": "WrapperPair.v",
       "status": "compiled",
@@ -514,7 +522,7 @@
       "id": "wrapper_overflow",
       "source": "WrapperOverflow.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "all overflowing I64 pairs from the constructed wrapper call to reporter save decode with readiness, diagnostic strings and caller word",
       "next": "execution"
     },

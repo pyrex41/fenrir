@@ -1152,6 +1152,21 @@
     "WrapperPair": {
       "wrapper_pair": "b5",
       "one_host_all_pairs": "b5"
+    },
+    "EntryFacts": {
+      "any_entry_pair": "b5"
+    },
+    "QuietMemory": {
+      "initial_level": "b1",
+      "level_readback": "b1",
+      "level_bytes": "b1",
+      "level_preserves": "b1",
+      "saved_level": "b1"
+    },
+    "QuietEntry": {
+      "quiet_initialized": "b1",
+      "default_rejected": "b1",
+      "quiet_pairs": "b5"
     }
   }
 }

@@ -88,6 +88,16 @@ both operands. The checked overflow flag selects the branch, with
 `AddFlag.flag_correct` justifying the choice. The starting point is
 the constructed wrapper call, with the input bytes supplied in RAM.
 
+[EntryFacts](EntryFacts.v) generalizes both outcomes to any register
+state and RAM satisfying the stated entry conditions. The original
+memory witness still contains log level two. [QuietMemory](QuietMemory.v)
+proves that updating the four-byte log cell to zero preserves the input
+pointer, request and diagnostics. [QuietEntry](QuietEntry.v) relates
+the resulting memory to the quiet argument summary and rules out the
+unmodified witness. The caller save preserves the new level. Execution
+of the startup setter and preservation through to the exit load still
+need proof.
+
 Both paths still need launch justification, intervening machine steps
 and refinement of the host and exit models. The
 [register](clean_obligations.json) distinguishes

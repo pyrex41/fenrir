@@ -1473,3 +1473,17 @@ Rocq compiled both proofs. The audit covered 274 modules and rejected
 1,096 mutations. The combined replay is pending. Independent replays
 of the four-module wrapper success and five-module checked dispatch
 groups passed with matching sources.
+
+### Separate the entry contract from the constructed witness
+
+EntryFacts derives both paths from the register profile, call arguments
+and live input and diagnostic regions. QuietMemory checks the baseline
+log level in wrapper_ram is two. QuietEntry proves the unchanged witness
+fails the quiet contract and that a four-byte store of zero satisfies
+it for every signed pair. This uses the command summary. Next trace the
+level through both output paths and justify the setter from startup.
+
+Rocq compiled three modules. All 277 assumption audits passed and
+rejected 1,108 mutations. Independent replay is pending. The earlier
+two-module reporter readiness and decode replay passed with matching
+sources.
