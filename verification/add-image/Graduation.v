@@ -30,6 +30,7 @@ Proof.
   exists l,write. split; [exact L|]. split; [exact W|].
   exists a,b,c,n,v,level,status,chunks,cell.
   repeat split; try assumption.
+  exact (proj1 source_artifact_exact).
 Qed.
 Print Assumptions graduation_process.
 
