@@ -21,7 +21,8 @@ MODULES = ("DecimalImage", "DecimalPacked", "DecimalLoaded", "DecimalCall",
            "DecimalTen", "DecimalQuotient", "DecimalRemainder", "DecimalPair",
            "DecimalFetch", "DecimalAscii", "DecimalFrame", "DecimalStore", "DecimalIssue",
            "DecimalByte", "DecimalReply", "DecimalWrite", "DecimalMove", "DecimalInduction",
-           "DecimalBranch", "DecimalTurn")
+           "DecimalBranch", "DecimalTurn", "DecimalCommit", "DecimalEmit",
+           "DecimalLoop", "DecimalMagnitudeLoop")
 
 
 def inputs(native):

@@ -260,3 +260,29 @@ PC from the quotient moved into R2. The initial proof left the branch
 flag lookup unreduced. Explicit boolean reduction before a second
 register simplification discharged it. The same three Sail assumptions
 remain. These results cover the two control instructions only.
+
+### Continuous magnitude loop
+
+DecimalCommit, DecimalEmit and DecimalLoop passed incremental coqc and
+coqchk -silent -norec in decimal_writeback. The initial store composition
+exited unsuccessfully after the outer observer timed out. Explicit decoder
+arguments and local opacity kept reduction bounded. The subsequent error
+exposed the modulo 256 in FrameBytes.store. The proof now uses the byte
+range to identify that store with the OutputRun update.
+
+Each body_step threads registers and RAM through UDIV, MSUB, ADD, STRB,
+MOV and CBNZ. loop_complete proves progress and inductive termination for
+every successor of this relation. It preserves the original R6 and proves
+the accumulated suffix and frame up to the sign test. The relation uses
+DecimalLoaded for instruction fetch and OutputRun for successful stores.
+An independent architectural execution still needs a refinement proof
+covering all permitted choices and excluding faults and divergent prefixes.
+
+DecimalMagnitudeLoop also passed incremental coqc and coqchk -silent
+-norec in decimal_writeback. magnitude_loop discharges the store_digits
+premise for every I64 value, with at most 19 magnitude bytes. Its initial
+R5 is caller_slot. allocated_suffix shows the frame for up to 20 bytes
+fits the 32-byte allocation ending at that address, within the wider
+64-byte translation window. The same three Sail assumptions remain.
+Establishing that R5, stack allocation, R6 and magnitude at entry from
+the actual prologue and executing the sign and send paths remain open.
