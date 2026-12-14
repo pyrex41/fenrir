@@ -1071,3 +1071,16 @@ This discharges one iteration's arithmetic under its input invariant.
 Establishing that invariant on every visit still requires the cursor
 update, counter decrement, loop branches and induction.
 All 160 audits passed with 640 rejected mutations. Independent incremental replay is pending.
+
+### One digit from memory through cursor advancement
+
+[CursorStep](CursorStep.v) proves the decoded increment reaches offset
+i+1 whenever i is below 128, including the transition to the terminator.
+[CursorFields](CursorFields.v) preserves the accumulator result and
+[DigitPath](DigitPath.v) composes words 7 through 12 with progress
+for every allowed choice. For either operand, the input byte at i
+determines the new prefix and its gap. The previous operand and both
+counters survive through fetch of word 13. This is conditional on the
+request buffer, profile and prefix bound. Loop control and induction
+are still open. All 163 assumption audits passed with 652 rejected
+mutations. Independent incremental replay is pending.

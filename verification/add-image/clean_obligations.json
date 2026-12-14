@@ -447,6 +447,14 @@
       "next": "operand_parser"
     },
     {
+      "id": "digit_path",
+      "source": "DigitPath.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "words 7 through 12 for either operand under the request buffer and prefix invariant, through fetch of word 13 with cursor advanced and counters preserved",
+      "next": "operand_parser"
+    },
+    {
       "id": "operand_parser",
       "status": "OPEN",
       "requires": [

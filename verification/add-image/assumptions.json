@@ -686,6 +686,19 @@
     },
     "AppendFields": {
       "append_fields": "b5"
+    },
+    "CursorStep": {
+      "cursor_word": "b5",
+      "cursor_exec": "b5",
+      "cursor_safe": "b5",
+      "cursor_step_iff": "b5",
+      "cursor_successor": "b1"
+    },
+    "CursorFields": {
+      "append_and_advance": "b5"
+    },
+    "DigitPath": {
+      "read_and_advance": "b5"
     }
   }
 }
