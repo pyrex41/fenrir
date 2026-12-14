@@ -1420,3 +1420,9 @@ successful RAM replies and the overflow reporter remains open.
 WrapperChecked proves the command and pointer stores leave both image strings intact. The same wrapper call now reaches checked dispatch for every signed pair. The overflow endpoint is report_start. Next derive the reporter preconditions from the parsed state.
 
 The eight-module ParsedBuffer kernel replay passed with matching sources. The audit caught a stale comment after the wrapper headers changed. Recompiling all five wrapper modules restored source identity. All 261 assumption audits passed and rejected 1,044 mutations. Kernel replay of the new wrapper proofs is pending.
+
+### Carry readiness into the overflow reporter
+
+The original report_start conclusion retained only selected registers and the fetched word. ReporterReady reuses selected_ready and the route characterization to prove readiness for every outcome. WrapperOverflow derives the alignment and decode premises from that state. The saved word and diagnostic strings remain available for the continuation.
+
+Both modules compiled. The 263-module assumption audit rejected 1,052 mutations. Independent replay is pending. Next instantiate the two word walks and all_words from reporter_ready without assuming the candidate execution.

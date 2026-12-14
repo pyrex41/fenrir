@@ -59,6 +59,11 @@ this boundary. Reachability from Solo5 launch remains open.
 signed pairs. It preserves the diagnostic strings through the caller
 save and reaches either the normal return or the reporter entry.
 The latter result specifies the entry registers and fetched word.
+[ReporterReady](ReporterReady.v) also preserves the execution profile
+through the overflow branch. [WrapperOverflow](WrapperOverflow.v)
+uses it to decode the reporter's first save from the parsed state.
+The two writes following this decode still need to be composed with
+the reporter proof.
 
 The [earlier call theorem](SailPair.v) starts at a constructed state.
 The [reporter and diagnostic writes](OutputReturn.v) have separate

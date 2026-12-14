@@ -479,6 +479,14 @@
       "next": "operand_parser"
     },
     {
+      "id": "wrapper_overflow",
+      "source": "WrapperOverflow.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "all overflowing I64 pairs from the constructed wrapper call to reporter save decode with readiness, diagnostic strings and caller word",
+      "next": "execution"
+    },
+    {
       "id": "wrapper_checked",
       "source": "WrapperChecked.v",
       "status": "compiled",

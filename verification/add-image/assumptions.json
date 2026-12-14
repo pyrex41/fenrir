@@ -1099,6 +1099,14 @@
     "WrapperChecked": {
       "wrapper_strings": "b1",
       "wrapper_checked": "b5"
+    },
+    "ReporterReady": {
+      "routed_ready": "b5",
+      "parsed_reporter_ready": "b5"
+    },
+    "WrapperOverflow": {
+      "reporter_decode": "b5",
+      "wrapper_overflow": "b5"
     }
   }
 }
