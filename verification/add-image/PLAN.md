@@ -1440,3 +1440,9 @@ Rocq compiled the three modules and 266 audits rejected 1,064 mutations.
 Their replay is pending. The five-module result request replay passed
 with matching sources. Next connect helper return and reload to the
 parsed state. Successful RAM replies remain an explicit policy.
+
+### Connect parsed overflow to reporter return
+
+WrapperReport uses the actual parser continuation. ParsedHelper proves the memory frame outside the saved pair and location slot. ParsedReload reads back the saved words. ParsedReport restores the caller state and returns the message address. Next connect this return to the diagnostic writer without reintroducing candidate entry.
+
+The four modules compiled and independent replay is pending. The audit verified 270 modules and rejected 1,080 mutations. The earlier four-module in-range delivery replay passed with matching sources. Launch and host behavior remain open.

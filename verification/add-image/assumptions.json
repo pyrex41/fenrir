@@ -1119,6 +1119,18 @@
     "ParsedSite": {
       "parsed_to_site": "b5",
       "parsed_site": "b5"
+    },
+    "ParsedHelper": {
+      "parsed_helper": "b5"
+    },
+    "ParsedReload": {
+      "parsed_reload": "b5"
+    },
+    "ParsedReport": {
+      "parsed_report": "b5"
+    },
+    "WrapperReport": {
+      "wrapper_report": "b5"
     }
   }
 }

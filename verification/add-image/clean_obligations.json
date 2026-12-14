@@ -479,6 +479,14 @@
       "next": "operand_parser"
     },
     {
+      "id": "wrapper_report",
+      "source": "WrapperReport.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "constructed wrapper call through reporter return for every overflowing pair under successful RAM",
+      "next": "execution"
+    },
+    {
       "id": "parsed_site",
       "source": "ParsedSite.v",
       "status": "compiled",
@@ -522,7 +530,7 @@
       "id": "parsed_delivery",
       "source": "ResultDelivery.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "every in-range pair from a ready command and request reaches the exact modeled console write and resumes at word 32 under full_write with the caller slot preserved",
       "next": "execution"
     },

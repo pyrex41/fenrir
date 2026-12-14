@@ -66,9 +66,15 @@ uses it to decode the reporter's first save from the parsed state.
 that readiness. [ParsedSave](ParsedSave.v) accounts for both writes
 in order under the successful RAM policy. [ParsedSite](ParsedSite.v)
 continues to the source-location store.
+[WrapperReport](WrapperReport.v) composes the parser with the
+[helper](ParsedHelper.v), [reload](ParsedReload.v) and
+[reporter return](ParsedReport.v) for every overflowing pair.
+It restores the stack, link and error code and returns the message
+address. The helper preserves bytes outside the saved pair and
+source-location slot.
 
 The [earlier call theorem](SailPair.v) starts at a constructed state.
-The [reporter and diagnostic writes](OutputReturn.v) have separate
+The [diagnostic writes](OutputReturn.v) have separate
 layout, memory and host assumptions. We still need to connect those
 proofs to the parser's actual state, justify the initial request from
 launch, and follow both paths through observable
