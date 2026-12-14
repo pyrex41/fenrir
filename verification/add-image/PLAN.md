@@ -1559,3 +1559,17 @@ output_run admits only byte writes. Generalize the width while preserving
 the byte contract, invert the successful reply, and feed the very same
 returned RAM and registers into increment and return. Reject a stale RAM
 projection and a wrong-width write. Startup reachability remains open.
+
+### Lift endpoint equivalences through successful writes
+
+WidthRun generalizes the stage and inversion arguments from OutputRun
+over a fixed request width and a supplied memory update. Its width_exact
+lemma proves both directions for a supplied endpoint proposition. The
+forward direction covers all admitted choices. The converse uses the
+inhabited choice premise of stage. Existing byte proofs remain unchanged.
+The update function still needs a concrete instantiation from the actual
+request address and value. No RAM policy is justified by this lemma.
+
+The retained width_trial compile closed five assumption reports and
+the 297-module audit rejected 1,188 mutations. Replay WidthRun after
+the setter modules with sail/join.sh. Independent replay remains pending.

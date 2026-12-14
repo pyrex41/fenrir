@@ -551,6 +551,15 @@
       "next": "execution"
     },
     {
+      "id": "width_run",
+      "source": "WidthRun.v",
+      "sha256": "ae380abfc878be6f92ab2b1267c2e22ea1bb410d0cffadef75c48ad323c5bec2",
+      "status": "compiled",
+      "kernel": "incremental replay pending",
+      "scope": "lift an endpoint equivalence through a stage for a fixed write width and explicit RAM update function",
+      "next": "execution"
+    },
+    {
       "id": "setter_projection",
       "source": "SetterProjection.v",
       "status": "compiled",

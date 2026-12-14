@@ -1256,6 +1256,13 @@
     "SetterFragments": {
       "tail_ready": "b2",
       "setter_fragments": "b2"
+    },
+    "WidthRun": {
+      "width_model": "b1",
+      "width_invert": "b1",
+      "width_stage": "b1",
+      "width_only": "b1",
+      "width_exact": "b1"
     }
   }
 }
