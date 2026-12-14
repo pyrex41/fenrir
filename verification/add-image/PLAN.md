@@ -1664,3 +1664,13 @@ and RET. Its linked call theorem checks the actual target. This still
 requires the call's effects to establish the link. The generated source
 reproduced exactly. The 305-module audit rejected 1,220 mutations.
 The decoder and return proofs await joint replay with the arithmetic.
+
+SpaceArithmetic proves CMP produces NZCV 0110 and SUB produces 23
+from zero-extended 32. SpaceConditional proves CCMP writes zero flags
+given Z set and CSET returns one given carry clear, with sampling idle.
+Each effect is an equivalence for sexec with a separate permitted-write
+proof. All eight reports match b5. The 307-module audit rejected 1,228
+mutations. Joint incremental replay is pending in space_effects_replay
+with space_replay dependencies and sail/join.sh in the order SpaceDecode,
+SpaceReturn, SpaceArithmetic, SpaceConditional. Next prove preservation
+of readiness across the flag changes and progress of all five fragments.

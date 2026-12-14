@@ -632,6 +632,24 @@
       "next": "execution"
     },
     {
+      "id": "space_arithmetic",
+      "source": "SpaceArithmetic.v",
+      "sha256": "957d6d19ced4157080e7657f31f3b71afb7c8b0d64f0c999071c461f36431cf6",
+      "status": "compiled",
+      "kernel": "incremental replay pending",
+      "scope": "exact Arm CMP and SUB effects and permitted writes with zero-extended ASCII space input",
+      "next": "execution"
+    },
+    {
+      "id": "space_conditional",
+      "source": "SpaceConditional.v",
+      "sha256": "470e651a01eb1e95a352445771e825f2f317f5863a511700e9f0e3d710ac4a34",
+      "status": "compiled",
+      "kernel": "incremental replay pending",
+      "scope": "Arm CCMP with Z set and CSET with carry clear under idle sampling",
+      "next": "execution"
+    },
+    {
       "id": "setter_projection",
       "source": "SetterProjection.v",
       "status": "compiled",

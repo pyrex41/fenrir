@@ -1309,6 +1309,18 @@
       "space_safe_return": "b5",
       "space_return_iff": "b5",
       "space_linked_call": "b1"
+    },
+    "SpaceArithmetic": {
+      "cmp_effect": "b5",
+      "cmp_policy": "b5",
+      "sub_effect": "b5",
+      "sub_policy": "b5"
+    },
+    "SpaceConditional": {
+      "ccmp_effect": "b5",
+      "ccmp_policy": "b5",
+      "cset_effect": "b5",
+      "cset_policy": "b5"
     }
   }
 }
