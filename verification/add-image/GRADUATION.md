@@ -12,7 +12,7 @@ complete diagnostic including pair.fen:3:10 and status one.
 | --- | --- | --- |
 | M1, M7 | DecimalFromReturn links source and both modeled continuations at returned_pair. Prove reachability and universal architectural termination. | Terra 1, coordinator |
 | M2 → M7 | Source.exact_source and Program.local_program cover the fixed schema. Link executable Shen and compiler to the loaded image. | Terra 2 |
-| M3 → M4 | Request.placement, register_order and sample_layout. Connect startup through option parsing to wrapper entry. | Sol 1, Terra 3 |
+| M3 → M4 | DecimalPrepared constructs the post-option state and DecimalEndPath derives signed operands. Prove actual startup and quiet-option reachability. | Sol 1, Terra 3 |
 | M4 → M5, M6 | WrapperPair.wrapper_pair covers fragments. Derive continuous permitted steps including environmental responses and exit. | Sol 4, Sol 5 |
 | M5 → M7 | DecimalCallEntry derives the modeled success observation from the prepared call. Establish those inputs from launch and parsing. | Sol 2 |
 | M6 → M7 | DecimalToReporter reaches reporter entry from the prepared call. DecimalOverflow joins both writes and scan through quiet release. Derive the reporter RAM and link from the executed setter and reload. | Sol 3 |
@@ -22,8 +22,7 @@ complete diagnostic including pair.fen:3:10 and status one.
 
 At dcd0a36, the in-range and overflow call proofs passed incremental
 `coqc -time -q` and `coqchk -silent -norec` checks with retained imports.
-The decimal parser generator, DecimalParsed and reporter specializations
-are checkpointed drafts outside the replay manifest. The call proofs
+At that checkpoint the parser and reporter specializations were still drafts. The call proofs
 start with operands already in registers at PC 0x102a44.
 
 The historical checkpoint af30007 records incremental evidence only. No
@@ -569,3 +568,19 @@ be connected to these fragments. DecimalLinkStrings passed both commands
 separately and its assumption report is closed under the global context.
 It preserves the loaded decimal header and site across the entry link save.
 The full replay and independent audit remain OPEN.
+
+### Decimal parser and prepared state
+
+The first decimal parser run failed at DecimalEndPath.checked_request.
+SignedPair.compiled_operands expected the original InputAdvance.command_ready.
+Specializing SignedPair and rebuilding EndLoad and EndPath fixed the mismatch.
+The first 31 generated files matched the first run exactly. All 34 generated
+modules passed incremental `coqc -time -q` and one grouped `coqchk -silent`
+with `-norec` for each module. DecimalStartup, DecimalMemory and DecimalPrepared
+also passed individual incremental compilation and object checks.
+
+DecimalStartup passes each state reached after the wrapper store and input
+read to a continuation. DecimalPrepared.prepared_pair gives a concrete
+register and memory witness for all I64 pairs, including the request,
+decimal strings, and quiet parse result. This builds a state after option
+handling. Proving the runtime reaches that state from launch is OPEN.

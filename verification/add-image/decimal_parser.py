@@ -10,7 +10,7 @@ PARSER = (
     "DigitFields", "BitFields", "CompareRoute", "ToAccumulator", "AppendFields",
     "CursorFields", "DigitPath", "CountLink", "CountResult", "ParserInvariant",
     "PrefixPass", "RepeatLink", "PassLoop", "OuterCount", "ReadOperand",
-    "PairBranch", "ParsePair", "EndLoad", "EndPath",
+    "PairBranch", "ParsePair", "SignedPair", "EndLoad", "EndPath",
 )
 
 
