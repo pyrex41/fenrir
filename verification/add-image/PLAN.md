@@ -1712,3 +1712,16 @@ covered 314 modules and rejected 1,256 mutations. Incremental replay
 is running in argument_bytes_replay with space_replay dependencies
 and sh join.sh ArgumentBytes WindowRead. Still open is the LDRB
 execution from X19 through the returned byte into space_invoke.
+
+space_effects_replay returned successfully for SpaceDecode, SpaceReturn,
+SpaceArithmetic and SpaceConditional. Source digests and assumption
+reports matched. Composition from the classifier call remains under review.
+
+### Transfer the digit-load proof to the separator
+
+Hypothesis. The proof of the operand digit load can be specialized to
+a different destination, base and displacement. Infer those parameters
+from the linked words and independently check the generated result.
+Test changed addressing and register choices. Require progress and an
+exact endpoint for every successful byte response before composing
+with space_invoke. Keep the argument placement premise explicit.

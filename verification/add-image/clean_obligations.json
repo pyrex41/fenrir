@@ -618,7 +618,7 @@
       "source": "SpaceDecode.v",
       "sha256": "c93b0ecd914085ec24bf5a16f0e31235358107d5fc53a32c8b96dccc0f4e9d96",
       "status": "compiled",
-      "kernel": "incremental replay pending",
+      "kernel": "incremental replay passed",
       "scope": "Arm decode equations for CMP, SUB, CCMP and CSET on the linked classifier words",
       "next": "execution"
     },
@@ -627,7 +627,7 @@
       "source": "SpaceReturn.v",
       "sha256": "9aefeafe469d929791cf89479cb96bd6c8d9f75ef289bf4f3674c2c6528103a6",
       "status": "compiled",
-      "kernel": "incremental replay pending",
+      "kernel": "incremental replay passed",
       "scope": "linked classifier call target and return fragment given direct execution and correct link",
       "next": "execution"
     },
@@ -636,7 +636,7 @@
       "source": "SpaceArithmetic.v",
       "sha256": "957d6d19ced4157080e7657f31f3b71afb7c8b0d64f0c999071c461f36431cf6",
       "status": "compiled",
-      "kernel": "incremental replay pending",
+      "kernel": "incremental replay passed",
       "scope": "exact Arm CMP and SUB effects and permitted writes with zero-extended ASCII space input",
       "next": "execution"
     },
@@ -645,7 +645,7 @@
       "source": "SpaceConditional.v",
       "sha256": "470e651a01eb1e95a352445771e825f2f317f5863a511700e9f0e3d710ac4a34",
       "status": "compiled",
-      "kernel": "incremental replay pending",
+      "kernel": "incremental replay passed",
       "scope": "Arm CCMP with Z set and CSET with carry clear under idle sampling",
       "next": "execution"
     },
