@@ -1758,3 +1758,22 @@ closed (b1). The comparison is a mathematical specification. Its linked
 implementation, the stack copy and the startup pointer remain open.
 The existing wrapper info slot points at the operand suffix. The combined
 startup witness must also account for how the option prefix is supplied.
+
+### Independent signed overflow check, December 14, 2026
+
+Run `sh verification/add-image/hol_cover.sh build/hol add` from the
+repository root. The default mode still replays the Boolean cover.
+The pinned HOL Light package set checked [the arithmetic](hol_add.ml)
+with no hypotheses remaining. The [transcript](hol_add.txt) includes
+both signed wrap boundaries and zero. A proposed zero result for
+MAX + 1 failed the representative premise as expected.
+
+For signed operands and any in-range representative differing from their
+sum by zero or one modulus in either direction, sign overflow is equivalent
+to a sum outside the signed range. Separate lemmas cover representatives
+throughout the possible sum range and equality when the sum fits. This
+independent formulation shares the mathematical intent of
+[flag_correct](../preservation/AddFlag.v). The translation between
+statements is manual. HOL Light does not establish Rocq's low_signed
+reduction, execution or compiler correspondence. No comparative speed
+claim follows from this run.
