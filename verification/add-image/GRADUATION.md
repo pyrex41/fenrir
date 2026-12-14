@@ -88,3 +88,11 @@ runs. The executable differs. The longer wrapper moves fenrir_entry,
 Lposition10 and fen_set_location by 32 bytes. Re-establish the image
 and instruction proofs for those addresses before using them for M5 or M6.
 Graduation.v still refers to the original binary profile.
+
+DecimalDigits.v passed coqc and coqchk -norec against retained dependencies.
+The signed_digits_exact and format_signed_exact results are closed under
+the global context. They prove reconstruction, the 20-byte bound and the
+equivalence of a bounded backwards digit store model to decimal_output.
+The model uses mathematical integers. Its correspondence to the linked
+CNEG, UDIV, MSUB, stores, branches and console write is OPEN. The initial
+four-module recursive replay began before this module was added.

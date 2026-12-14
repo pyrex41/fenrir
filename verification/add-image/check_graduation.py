@@ -8,7 +8,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "contracts"))
 from toolchain import container, sha
 
-MODULES = ("ParserBridge", "StoreBridge", "DispatchBridge", "Graduation")
+MODULES = ("DecimalDigits", "ParserBridge", "StoreBridge", "DispatchBridge", "Graduation")
 
 
 def check(root):
