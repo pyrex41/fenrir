@@ -468,3 +468,16 @@ diagnostic_calls. Their proof tokens matched the incrementally checked
 drafts after comment and whitespace normalization. Replay of the exact
 generated files together with all dependencies is pending. The two writes
 still need the intervening site-pointer load and byte scan on this image.
+
+### Two diagnostic writes
+
+DecimalReport passed incremental coqc -time -q and coqchk -silent
+-norec DecimalReport in decimal_sp. The first draft needed explicit R30
+simplification for the console links. report_header now takes a ready
+state at 0x102aa4 through the exact 15-byte write to the resume point
+0x102ab0 with the same stack and RAM. report_location takes the site
+pointer and length at 0x102acc through the exact 46-byte write and
+status-one quiet path. Both quantify over every modeled round and
+construct progress under full_write. The intermediate load and loop
+must still establish the second theorem's entry conditions. The site
+address changed from 0x102b08 to 0x102b28 in the decimal ELF.

@@ -37,7 +37,7 @@ MODULES = ("DecimalImage", "DecimalPacked", "DecimalLoaded", "DecimalCall",
            "DecimalWriteAll", "DecimalSuccessDispatch", "DecimalConsoleRound",
            "DecimalHeaderPointer", "DecimalHeaderLength", "DecimalHeaderCall",
            "DecimalSiteCall", "DecimalOne", "DecimalStrings", "DecimalHeaderEntry",
-           "DecimalFailureExit")
+           "DecimalFailureExit", "DecimalReport")
 
 
 def diagnostic_calls(words):
