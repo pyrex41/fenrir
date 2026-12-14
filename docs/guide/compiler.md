@@ -18,6 +18,23 @@ Running both lets you compare the events they produce, as in the
 2. **Run the rules or build an executable.** Two independent Shen implementations read the validated program. The model executes its rules one step at a time. The compiler selects ARM64 instructions and emits assembly. The target toolchain assembles and links that code with the C runtime to produce a Mac executable or a Solo5 guest image. The standalone profile specifies the entry point and resource limits. [Models](https://github.com/pyrex41/fenrir/tree/master/models/tc1) · [Compiler](https://github.com/pyrex41/fenrir/tree/master/backends/arm64) · [Runtime](https://github.com/pyrex41/fenrir/tree/master/runtime/native) · [Execution profile](https://github.com/pyrex41/fenrir/blob/master/spec/native/standalone-v1.json)
 3. **Compare executions.** Gleipnir explores bounded sets of programs and schedules, checks observations against the model, and retains counterexamples for replay. The harness also runs deliberately broken implementations to check whether its tests can detect the difference. [Gleipnir harness](https://github.com/pyrex41/fenrir/blob/master/harness/README.md)
 
+## Why prove a program as small as addition?
+
+Imagine asking Fenrir to print the sum of `-1` and `1`. The arithmetic gives
+zero. What if the host accepts **zero bytes** when the program tries to
+print the digit? You could see a successful exit and an empty screen.
+
+That case turned up in a [Maude model of host replies](https://github.com/pyrex41/fenrir/blob/master/verification/add-image/check_host_replies.py).
+It explains why our current proof assumes the host writes every requested
+byte. The other branch matters too. Adding one to the largest signed
+64-bit integer should report overflow and point to `pair.fen:3:10`.
+
+We use Rocq to check proofs about [this one program](https://github.com/pyrex41/fenrir/blob/master/verification/add-image/pair.fen).
+Connecting its source to every allowed run of the compiled image is
+[still in progress](https://github.com/pyrex41/fenrir/blob/master/verification/add-image/GRADUATION.md).
+For a different question, [our TLA+ model](https://github.com/pyrex41/fenrir/blob/master/verification/tc1/RemoteEffect.tla)
+explores what happens when a request to another task arrives twice.
+
 ## Where the ideas come from
 
 - **Koka** is the main language influence. Its effect types make a function’s interactions with its environment visible in its type. Fenrir’s current frontend infers a finite set of effects for each function. [Koka language book](https://koka-lang.github.io/koka/doc/book.html)

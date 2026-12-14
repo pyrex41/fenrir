@@ -6,23 +6,28 @@ must terminate without unexpected writes, faults or effects. Success
 requires exact decimal output and status zero. Overflow requires the
 complete diagnostic including pair.fen:3:10 and status one.
 
-The strongest current result is
-[decimal_source_paths](DecimalSourcePaths.v). For each signed pair it
-constructs the quiet wrapper state and uses the same output chunks and
-status for the local interpreter result, application and wrapper stages.
-It assumes an unbounded interpreter stack and full host writes. The
-mathematical case split comes from the local application theorem.
-Boot reachability, actual compiler correspondence, final memory identity
-and coverage of all permitted machine executions remain open.
+[matched_source_paths](DecimalMatchedPaths.v) compares the interpreter
+and local application with a wrapper path classified by the arithmetic
+overflow flag. For every signed pair the status, output chunks and
+dispatch slot agree. The quiet log level is preserved. The interpreter
+has an unbounded stack and the host completes each write.
+
+[Startup](DecimalMustStartup.v) now threads the saved return address and
+command pointer through the first two decoded wrapper instructions.
+[The response policy](DecimalMust.v) considers every legal choice and
+successful flat RAM reply. It still needs a proof that the launch and
+memory environment enforce those replies. The dispatch memory is a
+computed expression. Identifying it with the actual memory on every
+execution, connecting the compiler and proving boot reachability remain open.
 
 ## Dependency graph
 
 | Stage | Evidence and missing proof | Owner |
 | --- | --- | --- |
-| M1, M7 | DecimalSourcePaths links the local source result and both modeled continuations from the prepared wrapper. Prove reachability and universal architectural termination. | Terra 1, coordinator |
+| M1, M7 | DecimalMatchedPaths links the local source result and both modeled continuations from the prepared wrapper. Prove reachability and universal architectural termination. | Terra 1, coordinator |
 | M2 → M7 | Source.exact_source and Program.local_program cover the fixed schema. Link executable Shen and compiler to the loaded image. | Terra 2 |
 | M3 → M4 | DecimalPrepared constructs the post-option state and DecimalEndPath derives signed operands. Prove actual startup and quiet-option reachability. | Sol 1, Terra 3 |
-| M4 → M5, M6 | WrapperPair.wrapper_pair covers fragments. Derive continuous permitted steps including environmental responses and exit. | Sol 4, Sol 5 |
+| M4 → M5, M6 | startup_must covers the save and input read. Derive continuous permitted steps including environmental responses and exit. | Sol 4, Sol 5 |
 | M5 → M7 | DecimalAtWrapper derives the modeled success observation from a prepared wrapper. Establish boot reachability and architectural coverage of the formatter. | Sol 2 |
 | M6 → M7 | DecimalReporterEnd derives returned_pair after the setter and reload. Connect the full diagnostic path to every permitted execution. | Sol 3 |
 | M7 → M8 | Fresh replay, transitive assumptions, semantic negative controls and independent review remain open. | Sol 6, Terra 4 |
@@ -664,3 +669,14 @@ The local comparison and quiet_to_prepared reports are closed under the
 global context. The byte copy, selection of the call, creation of the
 stack frame, intervening runtime calls, publication of the pointer and
 the caller register state still need continuous architectural execution.
+
+## Matching observations and wrapper startup
+
+Incremental `coqc -time -q` and `coqchk -silent -norec` passed with retained
+imports for DecimalClassified, DecimalFinalFrame, DecimalMust,
+DecimalMustStartup and DecimalMatchedPaths. The manifest order and
+retained source comparisons passed for the newly listed files.
+The four DecimalMust reports are closed under the global context.
+The composed theorem reports sig_not_dec, sig_forall_dec and
+functional_extensionality_dep. These results do not qualify the full
+application. The separate replay of 88a48ac predates these changes.
