@@ -479,6 +479,14 @@
       "next": "operand_parser"
     },
     {
+      "id": "format_shift",
+      "source": "ShiftPath.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "compiled word 27 computes the quotient for the next output position, preserves the index and stack, and fetches the branch",
+      "next": "execution"
+    },
+    {
       "id": "character_written",
       "source": "CharacterWritten.v",
       "status": "compiled",

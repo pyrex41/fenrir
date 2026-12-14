@@ -1301,3 +1301,15 @@ through fetch of word 27 for every valid index at the sample buffer.
 The shift, loop branch, initialization and justification of successful RAM
 at launch remain open. All 217 audits passed with 868 mutations rejected.
 Independent incremental replay of these six modules is pending.
+
+### Advancing the formatter quotient
+
+[ShiftDecode](ShiftDecode.v) checks the two masks used by the compiled
+bitfield operation. [ShiftMath](ShiftMath.v) proves for arbitrary n and
+unsigned (n+1)-bit inputs that discarding the rotated high bit computes
+division by two. All three arithmetic results are closed under the
+global context. [ShiftPath](ShiftPath.v) links this result to word 27 and
+fetch of word 28. The loop decision and induction remain open.
+
+All 222 audits passed with 888 mutations rejected. The five new modules
+await independent incremental kernel replay.

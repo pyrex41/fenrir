@@ -922,6 +922,25 @@
     },
     "CharacterWritten": {
       "character_written": "b2"
+    },
+    "FormatShiftWord": {
+      "shift_word": "b5"
+    },
+    "ShiftDecode": {
+      "shift_masks": "b1",
+      "shift_decode": "b5"
+    },
+    "ShiftStep": {
+      "shift_step": "b5",
+      "shift_safe": "b5"
+    },
+    "ShiftMath": {
+      "shift_projection": "b1",
+      "rotate_drop_high": "b1",
+      "shift_value": "b1"
+    },
+    "ShiftPath": {
+      "next_quotient": "b5"
     }
   }
 }
