@@ -479,6 +479,14 @@
       "next": "operand_parser"
     },
     {
+      "id": "read_log",
+      "source": "ReadLog.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "projected exit reads log level from final write memory for either status under the existing quiet contract",
+      "next": "execution"
+    },
+    {
       "id": "level_pair",
       "source": "LevelPair.v",
       "status": "compiled",

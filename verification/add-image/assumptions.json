@@ -1178,6 +1178,11 @@
     },
     "LevelPair": {
       "level_pair": "b5"
+    },
+    "ReadLog": {
+      "read_level": "b2",
+      "success_memory_exit": "b2",
+      "error_memory_exit": "b2"
     }
   }
 }

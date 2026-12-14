@@ -98,8 +98,10 @@ unmodified witness. The caller save preserves the new level.
 [LevelPair](LevelPair.v) follows the cell through the final modeled
 console reply on both paths. [OutputLevel](OutputLevel.v) uses the
 formatter and reporter memory frames. [ErrorLevel](ErrorLevel.v)
-tracks both diagnostic writes. Startup setter execution and the
-architectural exit load remain open.
+tracks both diagnostic writes. [ReadLog](ReadLog.v) uses that returned
+RAM for the caller reload and supplies its four-byte level to the exit
+interpreter for either status. This remains a projected exit sequence.
+Startup setter execution and the architectural exit load remain open.
 
 Both paths still need launch justification, intervening machine steps
 and refinement of the host and exit models. The

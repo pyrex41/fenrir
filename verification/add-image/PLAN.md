@@ -1499,3 +1499,14 @@ Rocq compiled the three modules. The audit checked 280 modules and
 rejected 1,120 mutations. Independent replay is pending. Both the
 reporter stores and reporter return groups passed independent replay
 with matching sources.
+
+### Feed returned memory to the exit projection
+
+ReadLog passes the level from the same memory as the caller reload to
+Exit.exit_run. The direct conversion attempt exceeded a 300-second
+budget. Refining the continuation and reusing the previous observation
+with the interpreter opaque to tactics compiled in about 30 seconds.
+The two superseded scratch jobs were stopped. No new axioms were
+required. The 281-module audit rejected 1,124 mutations. Independent
+replay is queued after LevelPair. The projection still assumes fresh
+spill history and does not execute the full architectural exit path.
