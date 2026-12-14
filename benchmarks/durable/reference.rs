@@ -79,10 +79,15 @@ fn handle(packet: &[u8]) -> Option<String> {
     let delivery = matches!(opcode, 1 | 4);
     match (reply, body) {
         (false, []) => Some(transaction(tenant, key, digest, delivery)),
-        (true, [kind, recorded, receipt @ ..])
-            if !delivery && receipt.len() == 40 && *kind <= 1 =>
+        (true, [kind, fields @ ..])
+            if !delivery && *kind <= 1 && (fields.len() == 41 || (*kind == 1 && fields.len() == 48)) =>
         {
-            if *kind == 1 && digest != *recorded {
+            let (recorded, receipt) = fields.split_at(fields.len() - 40);
+            let old = match recorded {
+                [byte] => i64::from(*byte),
+                bytes => i64::from_be_bytes(bytes.try_into().unwrap()),
+            };
+            if *kind == 1 && i64::from(digest) != old {
                 return Some(data(
                     "Response",
                     "Conflict",

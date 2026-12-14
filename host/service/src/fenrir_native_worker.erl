@@ -54,8 +54,10 @@ run({P, Batch}, Scope, Cmd) ->
 
 reply_packet({data,<<"Reply">>,<<"Committed">>,[Receipt]}) ->
     <<0,0,(receipt(Receipt))/binary>>;
-reply_packet({data,<<"Reply">>,<<"Recorded">>,[{int,Old},Receipt]}) ->
+reply_packet({data,<<"Reply">>,<<"Recorded">>,[{int,Old},Receipt]}) when Old >= 0, Old =< 255 ->
     <<1,Old,(receipt(Receipt))/binary>>;
+reply_packet({data,<<"Reply">>,<<"Recorded">>,[{int,Old},Receipt]}) ->
+    <<1,Old:64/signed-big,(receipt(Receipt))/binary>>;
 reply_packet({data,<<"Reply">>,<<"Applied">>,[]}) -> <<2>>;
 reply_packet({data,<<"Reply">>,<<"Skipped">>,[]}) -> <<3>>.
 

@@ -133,14 +133,20 @@ outcome service_commit(fen_object *transaction) {
     if (packet_size <= body || packet[0] != 2) return abort;
     for (unsigned i = 0; i < request_size; ++i) if (packet[i+1] != request[i]) return abort;
     unsigned kind = packet[body];
-    if ((request[0] == 0 || request[0] == 3) && kind < 2 && packet_size == body + 42) {
+    /* Recorded may refer to an existing I64 outside the byte command domain.
+     * Keep accepting the short form; both end in five I64 receipt fields. */
+    if ((request[0] == 0 || request[0] == 3) && kind < 2 &&
+        (packet_size == body + 42 || (kind == 1 && packet_size == body + 49))) {
+        size_t start = packet_size - 40;
+        uintptr_t digest = 0;
+        for (size_t j = body + 1; j < start; ++j) digest = (digest << 8) | packet[j];
         for (unsigned i = 0; i < 5; ++i) {
             uintptr_t value = 0;
-            for (unsigned j = 0; j < 8; ++j) value = (value << 8) | packet[body+2+8*i+j];
+            for (unsigned j = 0; j < 8; ++j) value = (value << 8) | packet[start+8*i+j];
             receipt.fields[i] = value;
         }
         reply.tag = kind ? TAG_Reply_Recorded : TAG_Reply_Committed;
-        reply.fields[0] = kind ? packet[body+1] : (uintptr_t)&receipt;
+        reply.fields[0] = kind ? digest : (uintptr_t)&receipt;
         reply.fields[1] = (uintptr_t)&receipt;
     } else if ((kind == 2 || kind == 3) && packet_size == body + 1) {
         reply.tag = kind == 2 ? TAG_Reply_Applied : TAG_Reply_Skipped;
