@@ -354,7 +354,7 @@
       "id": "output_return",
       "source": "OutputReturn.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "compose both host replies, scan and return for sample overflow under initial saved link, strings and full writes",
       "next": "overflow_exit"
     },
@@ -362,7 +362,7 @@
       "id": "entry_word",
       "source": "EntryWord.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "decode wrapper word zero as a pre-indexed save of the link",
       "next": "overflow_exit"
     },
@@ -448,9 +448,9 @@
         "live Shen correspondence",
         "emitted move correspondence"
       ],
-      "source": "../ownership/JoinProof.v",
-      "kernel": "five closed theorems replayed",
-      "scope": "finite ownership join and two-location transfer, three negative controls"
+      "source": "../ownership/TransferPath.v",
+      "kernel": "17 closed theorems replayed across join, segment and path modules",
+      "scope": "two-location joins and arbitrary finite transfer sequences in the model, three rejected mutations"
     },
     {
       "id": "learning",

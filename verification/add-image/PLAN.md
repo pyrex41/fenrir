@@ -987,3 +987,8 @@ Next prove a single iteration of words 7 to 14 using the byte read,
 ASCII check, shift and counter semantics. Lift it through 64 iterations
 and then both operands. Relate the resulting registers to ParserGap and
 justify the final terminator test and call.
+
+The independent output-return and entry-word replay passed. The separate
+[ownership replay](../ownership/README.md) checked the same segment
+theorems on arbitrary finite sequences of two-location moves. All 17
+results passed kernel checking and three corrupted models failed.

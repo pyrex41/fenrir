@@ -27,12 +27,21 @@ meta-spec prooflab/implicants at 6e8e2224. No sibling checkout is required.
 
 The second command repeats generation, compiles in a fresh directory and
 runs coqchk. The independent specification orders empty and full below
-either, with untracked above all states. The five closed results cover
+either, with untracked above all states. The first five closed results cover
 least upper bounds, move eligibility, transfer through a join, exclusion
 of a second move in the same direction and conservation of full locations.
 A corrupted merge fails the bound theorem. Keeping the source full after
 filling the destination fails conservation. Leaving both locations as
 they started fails exclusion of a second move.
+
+[TransferPath](TransferPath.v) adds six results using the six shared
+segment theorems from meta-spec 1eeab690. For every finite direction
+list, the joined state accepts exactly when both inputs accept. Every
+accepted list has an execution. Every completed execution preserves
+the number of full locations. Two successive moves in the same direction
+are impossible. The proof uses the same progress judgment as the input
+parser in [CounterPath](../add-image/CounterPath.v). All 17 results are
+checked in one fresh replay.
 
 This is a theorem about generated Boolean definitions and a separately
 specified two-location move. Its connection to live Shen uses exhaustive
