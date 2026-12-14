@@ -51,7 +51,8 @@ MODULES = ("DecimalImage", "DecimalPacked", "DecimalLoaded", "DecimalCall",
            "DecimalMaterialize", "DecimalResume", "DecimalLinkStrings",
            *("Decimal" + n for n in PARSER), "DecimalStartup", "DecimalMemory",
            "DecimalPrepared", "DecimalParsed", "DecimalAtWrapper",
-           "DecimalSpill", "DecimalStoreSite", "DecimalHelperReturn", "DecimalReload")
+           "DecimalSpill", "DecimalStoreSite", "DecimalHelperReturn", "DecimalReload",
+           "DecimalReporterEnd", "DecimalPaths", "DecimalSourcePaths")
 
 
 def diagnostic_calls(words):
@@ -223,7 +224,7 @@ for n in "$@"; do
 done
 """ + "check coqchk -silent " + " ".join("-norec " + n for n in MODULES) + "\n" + controls(work, sources))
     container(root, f"cd /proof/{work.name}; sh check.sh " + " ".join(MODULES),
-              work / "check.log", timeout=5400)
+              work / "check.log", timeout=14400)
     for name, _, _, _, expected in CONTROLS:
         log = (work / (name + ".log")).read_text()
         require("Error:" in log and expected in log, f"wrong failure for {name}")

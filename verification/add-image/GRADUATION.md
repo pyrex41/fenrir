@@ -6,16 +6,25 @@ must terminate without unexpected writes, faults or effects. Success
 requires exact decimal output and status zero. Overflow requires the
 complete diagnostic including pair.fen:3:10 and status one.
 
+The strongest current result is
+[decimal_source_paths](DecimalSourcePaths.v). For each signed pair it
+constructs the quiet wrapper state and uses the same output chunks and
+status for the local interpreter result, application and wrapper stages.
+It assumes an unbounded interpreter stack and full host writes. The
+mathematical case split comes from the local application theorem.
+Boot reachability, actual compiler correspondence, final memory identity
+and coverage of all permitted machine executions remain open.
+
 ## Dependency graph
 
 | Stage | Evidence and missing proof | Owner |
 | --- | --- | --- |
-| M1, M7 | DecimalFromReturn links source and both modeled continuations at returned_pair. Prove reachability and universal architectural termination. | Terra 1, coordinator |
+| M1, M7 | DecimalSourcePaths links the local source result and both modeled continuations from the prepared wrapper. Prove reachability and universal architectural termination. | Terra 1, coordinator |
 | M2 → M7 | Source.exact_source and Program.local_program cover the fixed schema. Link executable Shen and compiler to the loaded image. | Terra 2 |
 | M3 → M4 | DecimalPrepared constructs the post-option state and DecimalEndPath derives signed operands. Prove actual startup and quiet-option reachability. | Sol 1, Terra 3 |
 | M4 → M5, M6 | WrapperPair.wrapper_pair covers fragments. Derive continuous permitted steps including environmental responses and exit. | Sol 4, Sol 5 |
 | M5 → M7 | DecimalAtWrapper derives the modeled success observation from a prepared wrapper. Establish boot reachability and architectural coverage of the formatter. | Sol 2 |
-| M6 → M7 | DecimalToReporter reaches reporter entry from the prepared call. DecimalOverflow joins both writes and scan through quiet release. Derive the reporter RAM and link from the executed setter and reload. | Sol 3 |
+| M6 → M7 | DecimalReporterEnd derives returned_pair after the setter and reload. Connect the full diagnostic path to every permitted execution. | Sol 3 |
 | M7 → M8 | Fresh replay, transitive assumptions, semantic negative controls and independent review remain open. | Sol 6, Terra 4 |
 
 ## Review and replay
@@ -619,3 +628,14 @@ word_ok predicate still uses the earlier image layout for global writes.
 DecimalStoreSite.decimal_slot_bytes checks the corresponding decimal
 segment permission and initial byte at each of the eight slot addresses.
 This is local stage evidence. Architectural coverage remains OPEN.
+
+### Source and wrapper observations
+
+Incremental `coqc -time -q` passed for DecimalReporterEnd, DecimalPaths and
+DecimalSourcePaths, followed by `coqchk -silent -norec DecimalReporterEnd -norec DecimalPaths -norec DecimalSourcePaths`.
+The final assumption report lists sig_not_dec, sig_forall_dec and
+functional_extensionality_dep. Terra 4 reviewed the statement and
+confirmed that reporter_end is derived from report_start. The local
+verdict selects a case of the modeled observation. This leaves universal
+machine coverage open. The decimal replay budget is now four hours for
+182 modules, object checking and negative controls.
