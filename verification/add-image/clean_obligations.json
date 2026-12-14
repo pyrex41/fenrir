@@ -479,6 +479,14 @@
       "next": "operand_parser"
     },
     {
+      "id": "format_loop",
+      "source": "BufferReady.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "all 64 compiled iterations progress from formatter entry under successful RAM, reach word 29 and leave exactly Request.bits in the buffer with the exterior frame preserved",
+      "next": "execution"
+    },
+    {
       "id": "format_shift",
       "source": "ShiftPath.v",
       "status": "compiled",
@@ -506,7 +514,7 @@
       "id": "format_request",
       "source": "FormatRequest.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "words 23 through 26 reach the exact Mem_set request whose single-byte update extends the output suffix under alignment and no-wrap premises",
       "next": "execution"
     },

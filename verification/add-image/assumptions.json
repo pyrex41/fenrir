@@ -941,6 +941,31 @@
     },
     "ShiftPath": {
       "next_quotient": "b5"
+    },
+    "FormatBranchWord": {
+      "format_branch": "b5"
+    },
+    "FormatBranch": {
+      "format_branch_safe": "b5",
+      "format_branch_step": "b5"
+    },
+    "OutputDecision": {
+      "test_remaining_correct": "b1",
+      "output_again_iff": "b5"
+    },
+    "OutputTurn": {
+      "output_turn": "b2"
+    },
+    "WriteShift": {
+      "write_shift_progress": "b2"
+    },
+    "FormatLoop": {
+      "format_iteration": "b2",
+      "compiled_format": "b2"
+    },
+    "BufferReady": {
+      "readback_exact": "b1",
+      "compiled_buffer": "b2"
     }
   }
 }

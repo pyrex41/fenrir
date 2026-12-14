@@ -1313,3 +1313,21 @@ fetch of word 28. The loop decision and induction remain open.
 
 All 222 audits passed with 888 mutations rejected. The five new modules
 await independent incremental kernel replay.
+
+### The 64-digit formatter loop
+
+The FormatRequest incremental replay passed with all three sources matching.
+[WriteShift](WriteShift.v) connects a write to the next quotient.
+[OutputTurn](OutputTurn.v) selects word 23 for a positive count and
+word 29 for zero. [FormatLoop](FormatLoop.v) applies the same
+[Countdown](Countdown.v) induction as the input parser, checked byte
+for byte against meta-spec's prooflab/composition/Countdown.v. Each
+iteration requires progress and covers every admitted successor.
+[BufferReady](BufferReady.v) proves the exact byte list read at the
+stack pointer, including leading zeroes and negative values modulo 2^64.
+
+Rocq compilation passed. All 229 module audits passed with 916 mutations
+rejected. Independent replay of the seven new modules is pending.
+The theorem assumes formatter entry and successful ordinary RAM. Still
+connect words 20–22 from normal return, words 29 onward to console and
+exit, and justify the memory policy from launch.

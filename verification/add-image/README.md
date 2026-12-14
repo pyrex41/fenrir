@@ -23,11 +23,19 @@ and derives the actual function entry state. The [in-range proof](ParsedSum.v)
 returns the mathematical sum. On overflow, [the parser and arithmetic
 proof](ParsedOverflow.v) reaches the first reporter instruction.
 
+The [compiled formatter](FormatLoop.v) starts with the result in R0,
+64 in R2 and the sample output buffer allocated. Under the successful
+RAM policy it completes 64 iterations, reaches the next instruction
+with a zero counter and preserves memory outside the buffer.
+[Reading those bytes](BufferReady.v) yields exactly the 64 binary
+characters specified by `Request.bits`. Connecting the arithmetic return
+to these entry conditions and delivering the bytes to the console remain open.
+
 The [earlier call theorem](SailPair.v) starts at a constructed state.
 The [reporter and diagnostic writes](OutputReturn.v) have separate
 layout, memory and host assumptions. We still need to connect those
 proofs to the parser's actual state, justify the initial request from
-launch, prove success formatting, and follow both paths through observable
+launch, and follow both paths through observable
 output and exit. The [register](clean_obligations.json) distinguishes
 Rocq compilation from independent kernel replay.
 See the [source-to-exit plan](PLAN.md) and the [remaining obligations](#next-gates).
