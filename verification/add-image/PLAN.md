@@ -1009,3 +1009,17 @@ kernel replay of the digit modules passed. The input, counter and digit
 jobs each exited successfully after coqchk. All 25 directly compiled
 sources matched the checkout, including ParserGap. These incremental
 runs reuse earlier objects. A clean full replay remains open.
+
+### Can Shen select enough examples to rediscover the parser bound?
+
+Run `python3 -B verification/add-image/discover_gap.py` with the locked
+SHEN_JIT 0.16 and sibling meta-spec. Compare exhaustive fitting on six
+prefix observations against starting with none and retaining the first
+counterexample to each surviving candidate. Each search has 125 forms
+and a 15 second timeout. Shen selected (1,0,2), (1,1,1), (2,0,4).
+Exhaustive refitting on those three alone and on all six gave the same
+unique rule, twice the gap minus the digit. All 1,016 held-out cases
+agreed. The independently replayed ParserGap definition matches.
+Keep this for explaining candidate elimination. The grammar and feature
+choice remain manual, and this experiment establishes no speedup or
+proof of the remaining compiled loop instructions.

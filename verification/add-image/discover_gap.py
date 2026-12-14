@@ -15,8 +15,14 @@ def observation(p, d):
 
 
 rows = [observation(p, d) for p in ("", "0", "1") for d in "01"]
-rule = affine.discover(rows)
-if rule is None:
+baseline = affine.discover(rows)
+rule, cuts = affine.learn(rows)
+if rule is None or baseline is None:
+    raise SystemExit("UNKNOWN")
+if rule != baseline:
+    raise SystemExit("refinement disagrees with exhaustive search")
+print(f"Shen selected {len(cuts)} counterexamples: {cuts}")
+if affine.discover(cuts) != rule:
     raise SystemExit("UNKNOWN")
 a, b, c = rule
 held = 0
