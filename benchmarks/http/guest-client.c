@@ -1,14 +1,16 @@
-// One in-flight call under the server's router lock. Both ARM64 endpoints are little-endian.
+// One in-flight call per guest. Both ARM64 endpoints are little-endian.
 #include "heap.h"
 #include <errno.h>
 #include <unistd.h>
 #include <stdlib.h>
 
 typedef struct { fen_object *result; uintptr_t status; } outcome;
+static _Thread_local int in_fd, out_fd = STDOUT_FILENO;
+void guest_select(int input, int output) { in_fd = input; out_fd = output; }
 static void transfer(int writing, void *buffer, size_t n) {
     char *p = buffer;
     while (n) {
-        ssize_t count = writing ? write(STDOUT_FILENO, p, n) : read(STDIN_FILENO, p, n);
+        ssize_t count = writing ? write(out_fd, p, n) : read(in_fd, p, n);
         if (count < 0 && errno == EINTR) continue;
         if (count <= 0) _Exit(2);
         p += count;
@@ -16,7 +18,7 @@ static void transfer(int writing, void *buffer, size_t n) {
     }
 }
 outcome http_response(fen_object *args) {
-    static fen_object reply;
+    static _Thread_local fen_object reply;
     fen_object *head = (fen_object *)args->fields[0];
     uint32_t frame[] = {(uint32_t)head->fields[0], (uint32_t)args->fields[1]};
     transfer(1, frame, sizeof frame);

@@ -39,6 +39,9 @@ process.stdout.write(signatureDigest({class:"remote", name:"Ledger", operations:
 ')
 echo "signature digest $digest"
 export FENRIR_SIGNATURE_DIGEST="$digest"
+mkdir "$out/journal"
+ERL_CRASH_DUMP="$out/journal/erl_crash.dump" RUN_DIR="$out/journal" FENRIR_PEER_VERSION=1 FENRIR_STUB_SCRIPT=vm1 \
+    erl -noshell -pa "$ebin" -run fenrir_regress journal
 
 fail=0
 echo "---- vm loss ----"

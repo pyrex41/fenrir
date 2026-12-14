@@ -5,7 +5,41 @@
 %% fenrir_relay, fenrir_journal and fenrir_wire are the modules under test.
 %% There is no xfail marker in this repository; the runner exits 1.
 -module(fenrir_regress).
--export([vm_phase1/0, vm_phase2/0, upgrade/0, replay_key/0, bad_signature/0]).
+-export([vm_phase1/0, vm_phase2/0, upgrade/0, replay_key/0, bad_signature/0, journal/0]).
+
+journal() ->
+    Dir = run_dir(),
+    write_images(Dir),
+    {ok, _} = application:ensure_all_started(fenrir_supervisor),
+    ok = fenrir_relay:assemble((system(Dir))#{supervisor_restarts := 1}),
+    step([<<"issue">>, <<"caller">>, <<"peer">>, <<"7">>]),
+    Key = {<<"caller">>, <<"peer">>, <<"7">>},
+    Tag = {<<"caller">>, 1},
+    {Saved = #{issued := #{Key := true}, attempts := #{Tag := {open, Seq}}}, false} = fenrir_journal:take(),
+    %% Add older history before recovery. The next update must not send
+    %% those entries back to the journal or overwrite them on resolution.
+    Older = lists:seq(1, 10000),
+    Issued = maps:from_list([{{<<"old">>, <<"peer">>, I}, true} || I <- Older]),
+    Attempts = maps:from_list([{{<<"old">>, I}, closed} || I <- Older]),
+    ok = fenrir_journal:put(maps:without([issued, attempts, log], Saved), false, [],
+                            #{issued => Issued, attempts => Attempts}),
+    step([<<"supervisor-restart">>]),
+    #{issued := All, handed := All} = sys:get_state(fenrir_relay),
+    10001 = map_size(All),
+    Relay = whereis(fenrir_relay),
+    1 = erlang:trace(Relay, true, [send]),
+    step([<<"timeout">>]),
+    erlang:trace(Relay, false, [send]),
+    receive
+        {trace, Relay, send, {'$gen_call', _, {update, Base, false, [_], Delta}}, _} ->
+            [] = maps:keys(maps:with([issued, attempts, handed, log, net], Base)),
+            Delta = #{attempts => #{Tag => {timed_out, Seq}}},
+            io:format("journal base and delta: ~p words~n", [erts_debug:flat_size({Base, Delta})])
+    after 5000 -> error(no_journal_update)
+    end,
+    {#{issued := All, attempts := Final, log := [_,_,_]}, false} = fenrir_journal:take(),
+    Final = Attempts#{Tag => {timed_out, Seq}},
+    erlang:halt(0).
 
 vm_phase1() ->
     Dir = run_dir(),

@@ -1,6 +1,9 @@
 /* ISC: freely use/copy/modify/distribute; AS IS without warranty or liability.
  * Wire format version 4: encoding and strict decoding. See wire.h. No I/O. */
 #include "wire.h"
+#if defined(__ARM_FEATURE_CRC32) && defined(__AARCH64EL__)
+#include <arm_acle.h>
+#endif
 static void put16(uint8_t *p,uint16_t v) {p[0]=(uint8_t)v;p[1]=(uint8_t)(v>>8);}
 static void put32(uint8_t *p,uint32_t v) {for(unsigned i=0;i<4;i++)p[i]=(uint8_t)(v>>(8*i));}
 static void put64(uint8_t *p,uint64_t v) {for(unsigned i=0;i<8;i++)p[i]=(uint8_t)(v>>(8*i));}
@@ -9,10 +12,21 @@ static uint32_t get32(const uint8_t *p) {uint32_t v=0;for(unsigned i=0;i<4;i++)v
 static uint64_t get64(const uint8_t *p) {uint64_t v=0;for(unsigned i=0;i<8;i++)v|=(uint64_t)p[i]<<(8*i);return v;}
 uint32_t frw_crc32(const uint8_t *bytes,size_t count) {
     uint32_t crc=0xffffffffu;
+#if defined(__ARM_FEATURE_CRC32) && defined(__AARCH64EL__)
+    /* IEEE CRC32, not CRC32C. Wire payloads need not be word aligned. */
+    while(count>=8){
+        uint64_t word;
+        __builtin_memcpy(&word,bytes,sizeof word);
+        crc=__crc32d(crc,word);
+        bytes+=8;count-=8;
+    }
+    for(size_t i=0;i<count;i++)crc=__crc32b(crc,bytes[i]);
+#else
     for(size_t i=0;i<count;i++){
         crc^=bytes[i];
         for(unsigned k=0;k<8;k++)crc=(crc>>1)^(0xedb88320u&(0u-(crc&1u)));
     }
+#endif
     return ~crc;
 }
 static void seal(uint8_t block[FRW_BLOCK]) {put32(block+24,0);put32(block+24,frw_crc32(block,FRW_BLOCK));}

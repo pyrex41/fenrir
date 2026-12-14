@@ -5,6 +5,7 @@
 %% decimal I64, lowercase hex). from_json/1 takes a term decoded by json:decode/1 and
 %% fails closed on anything that is not a canonical value.
 -module(fenrir_value).
+-export([decode_packet/1]).
 -export([encode/1, from_json/1, decode/1]).
 
 -define(MIN, -9223372036854775808).
@@ -21,6 +22,22 @@ encode({data, T, C, Vs}) ->
     iolist_to_binary(["[\"data\",\"", T, "\",\"", C, "\"", [[$,, encode(V)] || V <- Vs], "]"]).
 
 decode(Bin) -> from_json(json:decode(Bin)).
+
+%% FV1: bounded native handler values. No external term decoding or atom creation.
+decode_packet(Bin) when byte_size(Bin) =< 2043 ->
+    {Value, <<>>} = packet(Bin, 0),
+    Value.
+
+packet(<<$i, I:64/signed, Rest/binary>>, _) -> {{int, I}, Rest};
+packet(<<$t, Rest/binary>>, _) -> {{bool, true}, Rest};
+packet(<<$f, Rest/binary>>, _) -> {{bool, false}, Rest};
+packet(<<$b, N, B:N/binary, Rest/binary>>, _) -> {{bytes, B}, Rest};
+packet(<<$d, M, T:M/binary, N, C:N/binary, Count, Rest/binary>>, Depth)
+  when Depth =< 32, Count =< 8, M =< 64, N =< 64 ->
+    name(T), name(C),
+    {Fields, Tail} = lists:mapfoldl(fun(_, B) -> packet(B, Depth+1) end,
+                                    Rest, lists:seq(1, Count)),
+    {{data, T, C, Fields}, Tail}.
 
 from_json([<<"unit">>]) -> unit;
 from_json([<<"bool">>, B]) when is_boolean(B) -> {bool, B};

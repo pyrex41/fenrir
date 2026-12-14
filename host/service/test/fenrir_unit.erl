@@ -20,7 +20,8 @@ run(ConfigFile, Mode) ->
               fenrir_report_test:tests(Root), [t(N, F) || {N, F} <- fenrir_a4_unit:tests(C)]],
     Extra = case Mode of
                 full -> [image_manifest(C), identity(C), guest_authority(C)];
-                host_only -> [[t(store_lost_commit_ack, fun() -> lost_commit_ack(C) end)]]
+                host_only -> [[t(store_lost_commit_ack, fun() -> lost_commit_ack(C) end),
+                               t(batch_lost_commit_ack, fun() -> batch_lost_ack(C) end)]]
             end,
     Tests = lists:append(Common ++ Extra),
     Failed = [T || T = {_, false, _} <- Tests],
@@ -284,7 +285,69 @@ store(C) ->
          {always_finish_unconditional_applied, [{0, tx(0, always(), [w(<<"Finish">>, [i(9), {bool, true}])])}], reply(<<"Applied">>)},
          {stage_job_of_does_not_allocate, [{0, tx(0, always(), [w(<<"StageJobOf">>, [i(3)])])}, {0, sub(0, 0, 0)}], committed(receipt(0, 0, 0, 0, 0))},
          {malformed_tx_aborted, [{0, d(<<"Tx">>, <<"Tx">>, [])}], {aborted, malformed_tx}}],
-    [t(store_fixture_teardown, fun() -> store_fixture_teardown(C) end)]
+    [t(store_fixture_teardown, fun() -> store_fixture_teardown(C) end),
+     t(group_write_failure, fun() ->
+         with_store(C, "group-failure", normal, fun(_) ->
+             {reply, _} = commit(0, sub(0, 1, 1)),
+             Before = fenrir_store:snapshot(),
+             Duplicate = tx(0, always(), [w(<<"StageJob">>, []),
+                 w(<<"PutReport">>, [i(0), {bytes, <<0>>}]), w(<<"RecordKey">>, [i(1), i(0)])]),
+             {aborted, {sql_error, submit_writes, constraint, _, _}} = commit(0, Duplicate),
+             Before = fenrir_store:snapshot(),
+             commit(0, sub(0, 2, 0)) =:= committed(receipt(0, 2, 0, 1, 1))
+         end)
+     end),
+     t(queued_batches, fun() ->
+         with_store(C, "queued-batches", normal, fun(_) ->
+             {ok, P} = fenrir_batch:start_link(),
+             try
+                 ok = sys:suspend(P),
+                 {_, Syncs} = fenrir_store:io_counters(),
+                 Calls = [{T,K,gen_server:send_request(P, {{tenant,T},sub(T,K,1)})}
+                          || {T,K} <- [{0,J} || J <- lists:seq(0,10)] ++ [{1,0},{1,1}]],
+                 ok = sys:resume(P),
+                 [begin
+                      Expected = committed(receipt(T,K,1,K,K)),
+                      {reply, Expected} = gen_server:wait_response(Id, 5000)
+                  end || {T,K,Id} <- Calls],
+                 {_, After} = fenrir_store:io_counters(),
+                 13 = length(fenrir_store:pending_jobs()),
+                 After - Syncs < 13
+             after
+                 catch sys:resume(P),
+                 gen_server:stop(P)
+             end
+         end)
+     end),
+     t(atomic_batch, fun() ->
+         with_store(C, "batch", normal, fun(Db) ->
+             Batch = fun(Txs) -> fenrir_store:commit_batch({tenant, 0}, Txs) end,
+             A = sub(0, 1, 1), B = sub(0, 2, 0),
+             {aborted, invalid_batch} = Batch([]),
+             {aborted, invalid_batch} = Batch(lists:duplicate(11, A)),
+             {aborted, unauthorized_scope} = Batch([A, sub(1, 0, 0)]),
+             {aborted, malformed_tx} = Batch([A, invalid]),
+             Collision = tx(0, always(), [w(<<"StageJobOf">>, [i(0)])]),
+             {aborted, {sql_error, stage_job_of, _, _, _}} = Batch([A, Collision]),
+             [[[], [], [], 0], [[], [], [], 0]] = fenrir_store:snapshot(),
+             {reply, [First, Replay, Second]} = Batch([A, A, B]),
+             {reply, First} = committed(receipt(0, 1, 1, 0, 0)),
+             {reply, Replay} = commit(0, A),
+             {reply, Second} = committed(receipt(0, 2, 0, 1, 1)),
+             [{0,0,0},{0,1,1}] = fenrir_store:pending_jobs(),
+             Finish = tx(0, pending(0), [w(<<"Finish">>, [i(0), {bool, true}])]),
+             {reply, [Applied, Skipped]} = Batch([Finish, Finish]),
+             {reply, Applied} = reply(<<"Applied">>),
+             {reply, Skipped} = reply(<<"Skipped">>),
+             [{0,1,1}] = fenrir_store:pending_jobs(),
+             {ok, P} = fenrir_sqlite:open(Db),
+             try
+                 {rows, [[1,1]]} = fenrir_sqlite:exec(P,
+                     "SELECT report,id FROM jobs INDEXED BY jobs_pending WHERE status='pending'"),
+                 true
+             after fenrir_sqlite:close(P) end
+         end)
+     end)]
     ++ [t({store_contract, N}, fun() ->
             with_store(C, atom_to_list(N), normal,
                        fun(_) -> Rs = [commit(T, X) || {T, X} <- Txs], {lists:last(Rs) =:= Want, Rs} end)
@@ -343,6 +406,37 @@ measured_commit_io(C, Mutant) ->
     end).
 
 %% Project observed store operations to model events. The test restarts the store directly.
+batch_lost_ack(C) ->
+    Db = filename:join([maps:get(out, C), "unit", "batch-lost-ack.db"]),
+    fenrir_drive:fresh_db(Db),
+    Opts = #{db => Db, tenants => 2},
+    Txs = [sub(0, 1, 1), sub(0, 2, 0)],
+    {ok, Pid} = fenrir_store:start_link(Opts),
+    unlink(Pid),
+    Ref = monitor(process, Pid),
+    try
+        ok = fenrir_faults:arm(s3_before_commit, lose_ack, 1),
+        {indeterminate, {port_died, commit, {lost_commit_ack, 137}}} =
+            fenrir_store:commit_batch({tenant, 0}, Txs),
+        receive {'DOWN', Ref, process, Pid, sqlite_port_died} -> ok
+        after 5000 -> error(batch_store_did_not_stop) end
+    after
+        fenrir_faults:disarm(),
+        case is_process_alive(Pid) of true -> gen_server:stop(Pid); false -> ok end
+    end,
+    {ok, Restarted} = fenrir_store:start_link(Opts),
+    try
+        [{0,0,0},{0,1,1}] = fenrir_store:pending_jobs(),
+        Before = fenrir_store:snapshot(),
+        {reply, [{data, <<"Reply">>, <<"Recorded">>, [{int,1}, A]},
+                 {data, <<"Reply">>, <<"Recorded">>, [{int,0}, B]}]} =
+            fenrir_store:commit_batch({tenant, 0}, Txs),
+        A = receipt(0, 1, 1, 0, 0),
+        B = receipt(0, 2, 0, 1, 1),
+        Before = fenrir_store:snapshot(),
+        true
+    after gen_server:stop(Restarted) end.
+
 lost_commit_ack(C) ->
     Db = filename:join([maps:get(out, C), "unit", "lost-ack.db"]),
     fenrir_drive:fresh_db(Db),

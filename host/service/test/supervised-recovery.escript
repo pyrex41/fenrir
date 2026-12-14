@@ -8,8 +8,20 @@ main([Image, Launcher, Out, Implementation, Mode]) ->
     false = filelib:is_file(Db),
     fenrir_faults:init(),
     {Tokens, Bindings} = fenrir_authority:campaign_credentials(2),
-    {ok, Sup} = fenrir_service_sup:start_link(#{image => Image, launcher => Launcher,
-        db => Db, tenants => 2, submit_credentials => Bindings, console_dir => Out}),
+    Config = #{image => Image, launcher => Launcher,
+        db => Db, tenants => 2, submit_credentials => Bindings, console_dir => Out},
+    Service = case Implementation of
+        "fenrir-fast-spt" ->
+            Guest = os:getenv("FENRIR_NATIVE_SERVICE_IMAGE"),
+            Tender = filename:join(os:getenv("FENRIR_SOLO5"), "bin/solo5-spt"),
+            {ok, G} = file:read_file(Guest),
+            {ok, T} = file:read_file(Tender),
+            Config#{native => #{image => Guest, tender => Tender,
+                                image_sha256 => crypto:hash(sha256, G),
+                                tender_sha256 => crypto:hash(sha256, T), batch => true}};
+        _ -> Config
+    end,
+    {ok, Sup} = fenrir_service_sup:start_link(Service),
     unlink(Sup),
     try
         ok = select_worker(Implementation),
@@ -363,6 +375,10 @@ select_worker("fenrir") -> ok;
 select_worker("fenrir-native-mac") -> replace_worker(fenrir_port_reference);
 select_worker("c-native-spt") -> replace_worker(fenrir_port_reference);
 select_worker("fenrir-native-spt") -> replace_worker(fenrir_port_reference);
+select_worker("fenrir-fast-spt") ->
+    undefined = whereis(fenrir_batch),
+    {_, false} = sys:get_state(w1),
+    ok;
 select_worker("nim") -> replace_worker(fenrir_port_reference);
 select_worker("rust") -> replace_worker(fenrir_port_reference);
 select_worker("erlang") -> replace_worker(fenrir_erlang_reference);

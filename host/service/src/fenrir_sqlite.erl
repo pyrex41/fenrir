@@ -2,6 +2,7 @@
 %% host/service/c_src/fenrir_sqlite_port.c. The caller owns the port (it is linked to
 %% the process that opens it). No storage decision is made here.
 -module(fenrir_sqlite).
+-export([submit_writes/5]).
 -export([open/1, open/2, exec/2, exec/3, arm/3, counters/1, vfs_time/1, close/1, os_pid/1, port_program/0]).
 
 -define(TIMEOUT, 30000).
@@ -32,8 +33,17 @@ os_pid(Port) ->
 %%                          | {port_died, Status}
 exec(Port, Sql) -> exec(Port, Sql, []).
 exec(Port, Sql, Params) ->
+    call(Port, [$E, statement(Sql, Params)]).
+
+statement(Sql, Params) ->
     S = unicode:characters_to_binary(Sql),
-    call(Port, <<$E, (byte_size(S)):32, S/binary, (length(Params)):16, (<< <<(param(P))/binary>> || P <- Params >>)/binary>>).
+    <<(byte_size(S)):32, S/binary, (length(Params)):16, (<< <<(param(P))/binary>> || P <- Params >>)/binary>>.
+
+submit_writes(Port, T, N, {D, Payload}, {K, Digest}) ->
+    call(Port, [$G,
+        statement("INSERT INTO reports VALUES (?1, ?2, ?3, ?4)", [T, N, D, {blob, Payload}]),
+        statement("INSERT INTO request_keys VALUES (?1, ?2, ?3, ?1, ?2, ?3, ?4, ?4)", [T, K, Digest, N]),
+        statement("UPDATE tenants SET next = ?2 WHERE tenant = ?1", [T, N + 1])]).
 
 %% Kind: write | sync | after_statement | before_statement | after_commit.
 arm(Port, Kind, N) when is_integer(N), N >= 1 ->

@@ -40,6 +40,7 @@ case $command in
     FENRIR_REQUIRE_SHEN_TYPING=1
     set -- emit-proof "$file" "$module" "$3" "$4" ;;
   emit) [ $# -eq 3 ] || usage; set -- emit "$file" "$module" "$3" ;;
+  emit-many) [ $((($# - 1) % 3)) -eq 0 ] || usage ;;
   run-artifact)
     case $# in 2) set -- run-artifact "$file" "$fuel" ;; 3) set -- run-artifact "$file" "$fuel" "$3" ;; 4) set -- run-artifact "$file" "$fuel" "$3" "$4" ;; *) usage ;; esac ;;
   *) usage ;;

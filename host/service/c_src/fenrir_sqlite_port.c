@@ -182,7 +182,9 @@ static void answer_error(int primary, int extended, const char *msg) {
 }
 static void answer_ok(void) { out_reset(); out_u8('K'); out_send(); }
 
-static void exec_request(void) {
+/* In a write group only the final success is reported. The first error
+ * ends the group; the host still owns BEGIN, rollback and COMMIT. */
+static int exec_request(int grouped) {
     uint32_t n; unsigned k;
     if (!take_u32(&n) || req_at + n > req_n) _exit(2);
     const char *sql = (const char *)req + req_at; req_at += n;
@@ -190,7 +192,7 @@ static void exec_request(void) {
     if (fault_before_stmt > 0 && --fault_before_stmt == 0) die();
     sqlite3_stmt *st = 0;
     int rc = sqlite3_prepare_v2(db, sql, (int)n, &st, 0);
-    if (rc != SQLITE_OK) { answer_error(rc & 255, sqlite3_extended_errcode(db), sqlite3_errmsg(db)); return; }
+    if (rc != SQLITE_OK) { answer_error(rc & 255, sqlite3_extended_errcode(db), sqlite3_errmsg(db)); return 0; }
     for (unsigned i = 1; i <= k; i++) {
         unsigned char tag; if (!take(&tag, 1)) _exit(2);
         if (tag == 'n') sqlite3_bind_null(st, (int)i);
@@ -214,7 +216,7 @@ static void exec_request(void) {
         if (rc != SQLITE_ROW) {
             int ext = sqlite3_extended_errcode(db);
             answer_error(rc & 255, ext, sqlite3_errmsg(db));
-            sqlite3_finalize(st); free(rows); return;
+            sqlite3_finalize(st); free(rows); return 0;
         }
         size_t mark = out_used; out_reset();
         for (int c = 0; c < cols; c++) {
@@ -238,8 +240,12 @@ static void exec_request(void) {
         die();
     }
     if (fault_after_stmt > 0 && --fault_after_stmt == 0) die();
-    out_reset(); out_u8('R'); out_u32(count); out_u16((unsigned)cols); out_bytes(rows ? rows : (unsigned char *)"", rows_n); out_send();
+    if (grouped && cols) _exit(2);
+    if (!grouped) {
+        out_reset(); out_u8('R'); out_u32(count); out_u16((unsigned)cols); out_bytes(rows ? rows : (unsigned char *)"", rows_n); out_send();
+    }
     free(rows);
+    return 1;
 }
 
 int main(void) {
@@ -262,7 +268,17 @@ int main(void) {
             else { sqlite3_extended_result_codes(db, 1); writes = syncs = 0; answer_ok(); }
             break;
         }
-        case 'E': if (!db) _exit(2); exec_request(); break;
+        case 'E': if (!db) _exit(2); exec_request(0); break;
+        case 'G': {
+            if (!db || sqlite3_get_autocommit(db)) _exit(2);
+            unsigned i;
+            for (i = 0; i < 3 && exec_request(1); ++i) {}
+            if (i == 3) {
+                if (req_at != req_n) _exit(2);
+                answer_ok();
+            }
+            break;
+        }
         case 'F': {
             unsigned char kind; uint32_t n;
             if (!take(&kind, 1) || !take_u32(&n) || n < 1) _exit(2);

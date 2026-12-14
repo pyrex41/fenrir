@@ -44,13 +44,17 @@ proc handle(p: string): JsonNode =
     let reply = p[body].ord
     if p.len == body+1 and reply in 2..3:
       return data("Response", if command == 1: "Delivered" else: "Refused")
-    if p.len == body+42 and command == 0 and reply in 0..1:
-      if reply == 1 and digest != p[body+1].ord:
+    if command == 0 and reply in 0..1 and
+        (p.len == body+42 or (reply == 1 and p.len == body+49)):
+      let first = p.len - 40
+      var old: uint64 = 0
+      for j in body+1..<first: old = (old shl 8) or uint64(p[j].ord)
+      if reply == 1 and uint64(digest) != old:
         return data("Response", "Conflict", integer(tenant), integer(key))
       var receipt = data("Receipt", "Receipt")
       for i in 0..<5:
         var word: uint64 = 0
-        for j in 0..<8: word = (word shl 8) or uint64(p[body + 2 + 8*i + j].ord)
+        for j in 0..<8: word = (word shl 8) or uint64(p[first + 8*i + j].ord)
         receipt.add integer(cast[int64](word))
       return data("Response", "Accepted", receipt)
   raise newException(ValueError, "invalid reference command")

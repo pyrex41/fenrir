@@ -46,18 +46,45 @@ init(Opts) ->
 
 init_image(Opts = #{a4_pin := Pin, image := Path}) ->
     case fenrir_a4_image:load(Path, handler_v2, Pin) of
-        {ok, _} -> {ok, Opts#{boots => 0}};
+        {ok, Bundle} -> init_launch(Opts, Bundle);
         {error, E} -> {stop, E}
     end;
 init_image(Opts = #{a4_v1_pin := Pin, image := Path}) ->
     case fenrir_a4_image:load(Path, handler_v1, Pin) of
-        {ok, _} -> {ok, Opts#{boots => 0}};
+        {ok, Bundle} -> init_launch(Opts, Bundle);
         {error, E} -> {stop, E}
     end;
 init_image(Opts) ->
     case check_image(maps:get(image, Opts)) of
         {ok, Image} -> {ok, Opts#{image_info => Image, boots => 0}};
         {error, E} -> {stop, E}
+    end.
+
+%% A separate owner keeps with_launch's cleanup live even on worker kill.
+init_launch(#{reuse_launch := true, a4_launch_dir := Dir} = Opts, Bundle) ->
+    Worker = self(),
+    {Owner, Ref} = spawn_monitor(fun() ->
+        Monitor = monitor(process, Worker),
+        fenrir_a4_image:with_launch(Bundle, Dir, fun(I) ->
+            Worker ! {self(), ready, I},
+            receive {'DOWN', Monitor, process, Worker, _} -> ok end
+        end)
+    end),
+    receive
+        {Owner, ready, I} -> {ok, Opts#{boots => 0, launch_owner => Owner, image_info => I}};
+        {'DOWN', Ref, process, Owner, _} -> {stop, a4_launch_copy_failed}
+    end;
+init_launch(Opts, _) -> {ok, Opts#{boots => 0}}.
+
+with_handler(#{launch_owner := Owner, image_info := I}, _, _, _, _, Run) ->
+    case is_process_alive(Owner) of
+        true -> Run(I);
+        false -> {refused, a4_launch_owner_lost}
+    end;
+with_handler(_, Path, Role, Pin, Parent, Run) ->
+    case fenrir_a4_image:load(Path, Role, Pin) of
+        {ok, Bundle} -> fenrir_a4_image:with_launch(Bundle, Parent, Run);
+        {error, Why} -> {refused, Why}
     end.
 
 %% The image descriptor, the image and tender identities, and the capability manifest.
@@ -92,13 +119,9 @@ same_sha(File, Want, What) ->
 handle_call({run, Scope, Request}, _From, S = #{a4_pin := Pin, image := Path, a4_launch_dir := Parent}) ->
     Result = case fenrir_store:handler_in_force(Pin) of
         ok ->
-            case fenrir_a4_image:load(Path, handler_v2, Pin) of
-                {ok, Bundle} ->
-                    fenrir_a4_image:with_launch(Bundle, Parent, fun(I) ->
-                        run_handler(Scope, Request, S#{image_info => I, request => Request})
-                    end);
-                {error, Why} -> {refused, Why}
-            end;
+            with_handler(S, Path, handler_v2, Pin, Parent, fun(I) ->
+                run_handler(Scope, Request, S#{image_info => I, request => Request})
+            end);
         {refused, Why} -> {refused, Why};
         busy -> {refused, phase_check_busy};
         {aborted, Why} -> {refused, Why}
@@ -107,13 +130,9 @@ handle_call({run, Scope, Request}, _From, S = #{a4_pin := Pin, image := Path, a4
 handle_call({run, Scope, Request}, _From, S = #{a4_v1_pin := Pin, image := Path, a4_launch_dir := Parent}) ->
     Result = case fenrir_store:routing_phase() of
         {ok, Phase} when Phase =:= v1; element(1, Phase) =:= prepared ->
-            case fenrir_a4_image:load(Path, handler_v1, Pin) of
-                {ok, Bundle} ->
-                    fenrir_a4_image:with_launch(Bundle, Parent, fun(I) ->
-                        run_handler(Scope, Request, S#{image_info => I})
-                    end);
-                {error, Why} -> {refused, Why}
-            end;
+            with_handler(S, Path, handler_v1, Pin, Parent, fun(I) ->
+                run_handler(Scope, Request, S#{image_info => I})
+            end);
         _ -> {refused, version_not_in_force}
     end,
     {reply, Result, S#{boots := maps:get(boots, S) + 1}};
@@ -143,6 +162,8 @@ run_migration(Path, Id, Pin, Opts = #{migration_token := Token, a4_launch_dir :=
     end.
 
 handle_cast(_, S) -> {noreply, S}.
+handle_info({'DOWN', _, process, Owner, _}, S = #{launch_owner := Owner}) ->
+    {stop, a4_launch_owner_lost, S};
 handle_info(_, S) -> {noreply, S}.
 terminate(_, _) -> ok.
 

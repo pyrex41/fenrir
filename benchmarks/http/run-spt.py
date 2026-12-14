@@ -8,7 +8,7 @@ import sys
 import time
 
 
-def main(directory, port, memory_mib, single_guest_cpu=False, cidfile=None, guest_cpu=None):
+def main(directory, port, memory_mib, single_guest_cpu=False, cidfile=None, guest_cpu=None, guests=1):
     image = os.getenv("FENRIR_SOLO5_IMAGE", "fenrir-track1-solo5:38e0c348be23-arm64")
     cpu = 0 if single_guest_cpu else guest_cpu
     cpu_options = [f"--cpuset-cpus={cpu}"] if cpu is not None else []
@@ -20,21 +20,28 @@ def main(directory, port, memory_mib, single_guest_cpu=False, cidfile=None, gues
                *cpu_options, *identity_options, "-v", f"{directory.resolve()}:/guest:ro", "--entrypoint", "sh", image, "-ec",
                check + f"exec /opt/solo5-install/bin/solo5-spt --mem={memory_mib} --net:input=@0 --net:output=@2 "
                "/guest/http.spt --solo5:quiet 2>&1 1>/dev/null"]
-    with subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE) as guest:
-        try:
-            with subprocess.Popen([directory / "ingress", port], stdin=guest.stdout,
-                                  stdout=guest.stdin) as ingress:
-                guest.stdout.close()
-                guest.stdin.close()
-                try:
-                    while ingress.poll() is None and guest.poll() is None:
-                        time.sleep(0.1)
-                    return ingress.returncode if ingress.returncode is not None else 2
-                finally:
-                    if ingress.poll() is None:
-                        ingress.terminate()
-                    ingress.wait(timeout=5)
-        finally:
+    pool = []
+    ingress = None
+    try:
+        for _ in range(guests):
+            pool.append(subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE))
+        extra = [stream.fileno() for g in pool[1:] for stream in (g.stdout, g.stdin)]
+        ingress = subprocess.Popen([directory / "ingress", port, *map(str, extra)],
+                                   stdin=pool[0].stdout, stdout=pool[0].stdin, pass_fds=extra)
+        for guest in pool:
+            guest.stdout.close()
+            guest.stdin.close()
+        while ingress.poll() is None and all(g.poll() is None for g in pool):
+            time.sleep(0.1)
+        return ingress.returncode if ingress.returncode is not None else 2
+    finally:
+        if ingress is not None:
+            if ingress.poll() is None:
+                ingress.terminate()
+            ingress.wait(timeout=5)
+        for guest in pool:
+            guest.stdin.close()
+            guest.stdout.close()
             try:
                 guest.wait(timeout=5)
             except subprocess.TimeoutExpired:
@@ -54,12 +61,15 @@ if __name__ == "__main__":
     affinity.add_argument("--single-guest-cpu", action="store_true")
     affinity.add_argument("--guest-cpu", type=int)
     parser.add_argument("--cidfile", type=Path)
+    parser.add_argument("--guests", type=int, default=1, choices=range(1, 65))
     args = parser.parse_args()
+    if args.cidfile and args.guests != 1:
+        parser.error("--cidfile requires a single guest")
     if args.guest_cpu is not None and args.guest_cpu < 0:
         parser.error("guest CPU must be nonnegative")
     if args.memory_mib < 1:
         parser.error("guest memory must be positive")
     try:
-        sys.exit(main(args.directory, args.port, args.memory_mib, args.single_guest_cpu, args.cidfile, args.guest_cpu))
+        sys.exit(main(args.directory, args.port, args.memory_mib, args.single_guest_cpu, args.cidfile, args.guest_cpu, args.guests))
     except KeyboardInterrupt:
         sys.exit(0)

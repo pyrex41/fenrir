@@ -98,6 +98,9 @@ The developer preview has immutable algebraic data types, exhaustive pattern mat
 | [Framed-log processor](benchmarks/framed-log/README.md) | Decoding and aggregating records that cross input-chunk boundaries. |
 | [Durable jobs](benchmarks/durable/README.md) | Transactional writes, retries, worker restart, and recovery. |
 
+[December 2026 development measurements](docs/history/2026-12-13-performance.md)
+cover HTTP saturation, framed-log aggregation, durable commits and compiler startup.
+
 The core is monomorphic and shares declarations through textual includes. The standalone runtime supports 16 live child tasks. `fenrir profile` prints its limits, and `fenrir check --target TARGET SOURCE` checks whether a program can compile for that target. Durable services and remote peers use their own host runners.
 
 ## What Shen can check
@@ -154,6 +157,23 @@ Nix puts the CLI at `./result/bin/fenrir`. Use it to compile the example into an
 ./result/bin/fenrir build --target macos-arm64 examples/recursive-sum.fen -o ./sum
 ./sum 10
 ```
+
+On macOS ARM64, compile a set of programs into a new directory with one
+toolchain lookup, one Shen frontend process and shared runtime objects.
+Each source is independently elaborated and validated before lowering.
+Output names must be distinct. The process and its scratch files last
+only for this invocation.
+
+```sh
+bin/fenrir build-many --target macos-arm64 -o build/examples examples/*.fen
+build/examples/recursive-sum --batch 3 5 10
+```
+
+This prints `6`, `15`, and `55` on separate lines. `--batch` runs signed
+integer inputs in order in one process, including each program's normal
+emits. It stops on the first invalid input or trap. It is available for
+non-task reference-counted Mac executables from `build` or `build-many`.
+Task schedules and live-clock suffixes require individual runs.
 
 To reproduce the cancellation check above, run the same file through the model and the Mac runtime. Both emit only `after` and finish with `42`.
 

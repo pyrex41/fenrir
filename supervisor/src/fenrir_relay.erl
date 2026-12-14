@@ -109,7 +109,7 @@ init([]) ->
             %% the messages in flight are gone. Every request id issued so far
             %% counts as handed over from here on.
             Handed = case defect(<<"forgetful-supervisor-restart">>, S) of
-                         true -> [];
+                         true -> #{};
                          false -> maps:get(issued, S)
                      end,
             {ok, S#{handed => Handed, net => [], incarnations := maps:get(incarnations, S) + 1}};
@@ -121,10 +121,11 @@ handle_call(ready, _From, S) -> {reply, ok, S};
 handle_call(_, _From, S = #{broken := true}) -> {reply, {error, relay_died_outside_a_step}, S};
 handle_call(Request, From, S0) ->
     {reply, Reply, Updated} = call(Request, From, S0),
-    S = maps:remove(new_entries, Updated),
+    S = maps:without([new_entries, journal_changes], Updated),
     Planned = case Reply of {restart, _} -> true; _ -> false end,
-    Snapshot = maps:without([handed, net, log], S),
-    ok = fenrir_journal:put(Snapshot, Planned, maps:get(new_entries, Updated, [])),
+    Snapshot = maps:without([handed, net, log, issued, attempts], S),
+    ok = fenrir_journal:put(Snapshot, Planned, maps:get(new_entries, Updated, []),
+                            maps:get(journal_changes, Updated, #{})),
     {reply, Reply, S}.
 
 %% Both processes keep newest-first histories. Only copy this call's prefix
@@ -434,7 +435,7 @@ start_members(Spec = #{members := Members, connections := Edges, defects := Defe
     S = Base#{assembled := true, pids => Pids, order => Order, edges => Edges, defects => Defects,
               kinds => maps:from_list([{maps:get(name, M), maps:get(kind, M)} || M <- Members]),
               members => maps:from_list([{N, #{status => down, pending => none, inbox => [], next => idle}} || N <- Order]),
-              net => [], handed => [], issued => [], tags => maps:from_list([{N, 1} || N <- Order]), attempts => #{},
+              net => [], handed => #{}, issued => #{}, tags => maps:from_list([{N, 1} || N <- Order]), attempts => #{},
               budget => {maps:get(crashes, Spec), maps:get(duplicates, Spec), maps:get(supervisor_restarts, Spec)}, log => [],
               acts => #{}, kill_in_act => [], incarnations => 1, in_commit => []},
     boot_all(Order, S).
@@ -524,7 +525,7 @@ enabled_steps(S = #{order := Order, members := Members, net := Net, budget := {C
                %% handed over. Whether the peer is up or down does not matter.
                [{timeout, Tag}] ++
                [{not_delivered, Tag} || defect(<<"not-delivered-after-handover">>, S)
-                                            orelse not lists:member({Name, Peer, Rid}, maps:get(handed, S))];
+                                            orelse not maps:is_key({Name, Peer, Rid}, maps:get(handed, S))];
            _ -> []
        end || Name <- Order]),
     Crash = [{crash, Name} || Name <- Order, Up(Name), Crashes > 0],
@@ -598,27 +599,36 @@ outcome(Name, Seq, Code, Value, S) ->
         {error, Reason} -> {error, {outcome, Name, Reason}}
     end.
 
-resolved(Name, Tag, Fate, S = #{attempts := Attempts}) ->
-    M = member(Name, S),
-    set_member(Name, M#{pending := none, next := unknown}, S#{attempts := Attempts#{Tag := Fate}}).
+%% Both indexes grow across calls. Keep only the final value for each
+%% changed key, including multiple caller deaths in one observation.
+indexed(Index, Key, Value, S) ->
+    Changes = maps:get(journal_changes, S, #{}),
+    Delta = maps:get(Index, Changes, #{}),
+    S#{Index := maps:put(Key, Value, maps:get(Index, S)),
+       journal_changes => Changes#{Index => Delta#{Key => Value}}}.
 
-take_step({issue, Name, Peer, Rid}, S = #{tags := Tags, net := Net, attempts := Attempts}) ->
+resolved(Name, Tag, Fate, S) ->
+    M = member(Name, S),
+    set_member(Name, M#{pending := none, next := unknown}, indexed(attempts, Tag, Fate, S)).
+
+take_step({issue, Name, Peer, Rid}, S = #{tags := Tags, net := Net}) ->
     M = #{next := {request, Peer, Rid, Argument, Seq}} = member(Name, S),
     N = maps:get(Name, Tags),
     Tag = {Name, N},
     S1 = set_member(Name, M#{pending := {Tag, Peer, Rid, Seq}, next := waiting}, S),
+    S2 = indexed(issued, {Name, Peer, Rid}, true, S1),
+    S3 = indexed(attempts, Tag, {open, Seq}, S2),
     {ok, label({issue, Name, Peer, Rid}),
-     S1#{tags := Tags#{Name := N + 1}, net := lists:sort([{req, Tag, Name, Peer, Rid, Argument} | Net]),
-         issued := lists:usort([{Name, Peer, Rid} | maps:get(issued, S)]),
-         attempts := Attempts#{Tag => {open, Seq}}}};
-take_step({refuse, Name, Peer, Rid}, S = #{tags := Tags, attempts := Attempts}) ->
+     S3#{tags := Tags#{Name := N + 1}, net := lists:sort([{req, Tag, Name, Peer, Rid, Argument} | Net])}};
+take_step({refuse, Name, Peer, Rid}, S = #{tags := Tags}) ->
     %% The backstop behind the start-time check: nothing is put in flight.
     M = #{next := {request, Peer, Rid, _, Seq}} = member(Name, S),
     N = maps:get(Name, Tags),
     case outcome(Name, Seq, not_delivered, none, S) of
         ok ->
             S1 = set_member(Name, M#{pending := none, next := unknown}, S),
-            {ok, label({refuse, Name, Peer, Rid}), S1#{tags := Tags#{Name := N + 1}, attempts := Attempts#{{Name, N} => closed}}};
+            {ok, label({refuse, Name, Peer, Rid}),
+             indexed(attempts, {Name, N}, closed, S1#{tags := Tags#{Name := N + 1}})};
         {error, Reason} -> {error, Reason, S}
     end;
 take_step({finish, Name}, S) ->
@@ -629,7 +639,7 @@ take_step({finish, Name}, S) ->
 take_step({deliver, Message = {req, Tag, Caller, Peer, Rid, Argument}}, S = #{net := Net, handed := Handed}) ->
     %% The hand-over is recorded before the request is written to the peer's
     %% inbox: from here on the supervisor cannot know whether the peer acted.
-    S1 = S#{net := Net -- [Message], handed := lists:usort([{Caller, Peer, Rid} | Handed])},
+    S1 = S#{net := Net -- [Message], handed := Handed#{{Caller, Peer, Rid} => true}},
     Payload = case Argument of
                   {Operation, read} -> fenrir_wire:call_payload(Caller, Operation, read);
                   {Operation, Value} -> fenrir_wire:call_payload(Caller, Operation, binary_to_integer(Rid), Value)
@@ -835,14 +845,14 @@ await_tail(Name, Entry = {_, Caller, Rid, _, _}, Before, S, Deadline, Patience) 
 %% is lost: its position, the perform it was suspended in, the requests handed
 %% to it and not acted on. Nothing else changes: not its durable store, not
 %% another member, nothing in flight.
-crashed(Name, S = #{attempts := Attempts}) ->
+crashed(Name, S) ->
     M = member(Name, S),
-    Attempts1 = case M of
-                    #{pending := {Tag, _, _, _}} -> Attempts#{Tag := orphaned};
-                    _ -> Attempts
-                end,
+    S1 = case M of
+             #{pending := {Tag, _, _, _}} -> indexed(attempts, Tag, orphaned, S);
+             _ -> S
+         end,
     {ok, label({crash, Name}),
-     set_member(Name, M#{status := down, pending := none, inbox := [], next := idle}, S#{attempts := Attempts1})}.
+     set_member(Name, M#{status := down, pending := none, inbox := [], next := idle}, S1)}.
 
 %% Up as far as the relay knows, but its OS process has exited, and not as a
 %% caller whose program ran to its end.

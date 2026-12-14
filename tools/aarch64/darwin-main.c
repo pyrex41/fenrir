@@ -11,7 +11,7 @@ extern struct outcome fenrir_entry(int64_t argument);
 extern const char *fen_trap_location;
 extern const char *fen_schedule_request;
 extern void fen_print_result(uintptr_t value);
-#ifdef FEN_RC_CHECK
+#if defined(FEN_RC_CHECK) || defined(FEN_BATCH_ENTRY)
 extern void fen_drop_result(uintptr_t value);
 extern size_t fen_live_objects(void);
 #endif
@@ -26,18 +26,14 @@ static void wait_ns(uint64_t ns) {
     nanosleep(&delay, NULL);
 }
 
-int main(int argc, char **argv) {
-    if (argc != 2) {
-        fputs("expected one signed I64 argument\n", stderr);
-        return 2;
-    }
+static int run(const char *arg, int batch) {
     // The Solo5 entry point and the CLI accept decimal digits with an optional minus.
-    const char *digits = argv[1] + (argv[1][0] == '-');
+    const char *digits = arg + (arg[0] == '-');
     if (*digits < '0' || *digits > '9') return 2;
     char *end;
     errno = 0;
-    int64_t input = strtoimax(argv[1], &end, 10);
-    if (errno || end == argv[1]) return 2;
+    int64_t input = strtoimax(arg, &end, 10);
+    if (errno || end == arg || (batch && *end)) return 2;
     if (*end == '@') fen_schedule_request = end + 1;
     else if (strcmp(end, "!live") == 0) {
         fen_host_clock = monotonic_ns;
@@ -64,7 +60,10 @@ int main(int argc, char **argv) {
     }
     fen_print_result((uintptr_t)result.value);
     putchar('\n');
-#ifdef FEN_RC_CHECK
+#if defined(FEN_RC_CHECK) || defined(FEN_BATCH_ENTRY)
+#ifndef FEN_RC_CHECK
+    if (!batch) return 0;
+#endif
     fen_drop_result((uintptr_t)result.value);
     if (fen_live_objects() != 0) {
         fprintf(stderr, "rc leak on return: %zu live objects\n", fen_live_objects());
@@ -72,4 +71,21 @@ int main(int argc, char **argv) {
     }
 #endif
     return 0;
+}
+
+int main(int argc, char **argv) {
+#ifdef FEN_BATCH_ENTRY
+    if (argc > 2 && strcmp(argv[1], "--batch") == 0) {
+        for (int i = 2; i < argc; ++i) {
+            int status = run(argv[i], 1);
+            if (status) return status;
+        }
+        return 0;
+    }
+#endif
+    if (argc != 2) {
+        fputs("expected one signed I64 argument\n", stderr);
+        return 2;
+    }
+    return run(argv[1], 0);
 }

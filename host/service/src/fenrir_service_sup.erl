@@ -14,6 +14,7 @@
 %% check fails: fenrir_manifest is run here first, before any child is started, and
 %% again by each worker before it would boot a tender.
 -module(fenrir_service_sup).
+-export([start_native/2]).
 -behaviour(supervisor).
 -export([start_link/1, init/1, worker_sup_init/1, prepare/2, cut_over/2]).
 
@@ -23,6 +24,22 @@ start_link(Config) ->
         {error, _} = E -> E
     end.
 
+start_checked(#{native := _, a4 := _}) -> {error, native_a3_only};
+start_checked(#{native := #{image := Guest, tender := Tender, image_sha256 := G,
+                            tender_sha256 := T} = Native, tenants := 2} = Config) ->
+    Count = maps:get(workers, Config, 1),
+    case is_integer(Count) andalso Count >= 1 andalso Count =< 64 andalso
+         is_boolean(maps:get(batch, Native, false)) andalso
+         maps:get(mutant, Config, normal) =:= normal andalso
+         native_manifest(Config) andalso pinned(Guest, G) andalso pinned(Tender, T) of
+        true ->
+            %% Each worker has at most one outstanding transaction. A sole
+            %% worker cannot form a batch, even with many clients queued.
+            Effective = Native#{batch => Count > 1 andalso maps:get(batch, Native, false)},
+            supervisor:start_link({local, ?MODULE}, ?MODULE, {top, Config#{native := Effective}});
+        false -> {error, invalid_native_config}
+    end;
+start_checked(#{native := _}) -> {error, invalid_native_config};
 start_checked(Config = #{a4 := #{operator := Operator, handler := Handler, launch_dir := Dir}}) ->
     Count = maps:get(workers, Config, 1),
     Mutant = maps:get(mutant, Config, normal),
@@ -44,6 +61,30 @@ start_checked(Config) ->
         {error, E} -> {error, E}
     end.
 
+native_manifest(#{image := Descriptor}) ->
+    case fenrir_worker:check_image(Descriptor) of
+        {ok, #{<<"artifact_sha256">> := <<"a1b54d060a2f579b2321cd269cbc95790a390752e059382436d7f277f7b9cfc1">>}} -> true;
+        _ -> false
+    end;
+native_manifest(_) -> false.
+
+start_native(Name, #{native := #{image := Image, tender := Tender, image_sha256 := G,
+                                 tender_sha256 := T} = Native} = Config) ->
+    case native_manifest(Config) andalso pinned(Image, G) andalso pinned(Tender, T) of
+        true ->
+            Args = ["-c", "exec \"$1\" --mem=32 --net:ctlin=@0 --net:ctlout=@2 \"$2\" --solo5:quiet 2>&1 1>/dev/null",
+                    "native-spt", Tender, Image],
+            fenrir_native_worker:start_link(Name, #{launcher => "/bin/sh", args => Args,
+                                                    batch => maps:get(batch, Native, false)});
+        false -> {error, native_pin_mismatch}
+    end.
+
+pinned(Path, Digest) ->
+    case file:read_file(Path) of
+        {ok, Bytes} -> crypto:hash(sha256, Bytes) =:= Digest;
+        _ -> false
+    end.
+
 init({top, Config}) ->
     Ns = lists:seq(1, maps:get(workers, Config, 1)),
     V1 = [list_to_atom("w" ++ integer_to_list(I)) || I <- Ns],
@@ -55,9 +96,13 @@ init({top, Config}) ->
             {#{v1 => V1, v2 => V2}, Store0#{maintenance_operator => Operator}};
         error -> {V1, Store0}
     end,
+    Batch = case Config of
+        #{native := #{batch := true}} -> [#{id => fenrir_batch, start => {fenrir_batch, start_link, []}}];
+        _ -> []
+    end,
     Children =
         [#{id => fenrir_holder, start => {fenrir_holder, start_link, []}},
-         #{id => fenrir_store, start => {fenrir_store, start_link, [Store]}},
+         #{id => fenrir_store, start => {fenrir_store, start_link, [Store]}}] ++ Batch ++ [
          #{id => fenrir_worker_sup, type => supervisor,
            start => {supervisor, start_link, [{local, fenrir_worker_sup}, ?MODULE, {workers, Workers, Config}]}},
          #{id => fenrir_front, start => {fenrir_front, start_link, [Workers, maps:get(submit_credentials, Config)]}},
@@ -69,6 +114,7 @@ init({workers, Workers, Config}) -> worker_sup_init({Workers, Config}).
 worker_sup_init({#{v1 := V1, v2 := V2},
                  Config = #{a4 := #{handler := Handler, launch_dir := Dir}, a4_v2 := {P2, Domain}}}) ->
     Base = #{launcher => maps:get(launcher, Config), a4_launch_dir => Dir,
+             reuse_launch => maps:get(reuse_launch, maps:get(a4, Config), false),
              console_dir => maps:get(console_dir, Config, "/tmp")},
     V2Specs = bank(v2, V2, Base#{image => Handler, a4_pin => P2}),
     case fenrir_store:routing_phase() of
@@ -86,6 +132,10 @@ worker_sup_init({#{v1 := V1, v2 := V2},
         {ok, _} -> error(durable_image_pin_mismatch);
         _ -> error(durable_phase_unavailable)
     end;
+worker_sup_init({Workers, #{native := _, image := _} = Config}) ->
+    Launch = maps:with([native, image], Config),
+    {ok, {worker_strategy(),
+          [#{id => W, start => {?MODULE, start_native, [W, Launch]}} || W <- Workers]}};
 worker_sup_init({Workers, Config}) ->
     Opts = #{image => maps:get(image, Config), launcher => maps:get(launcher, Config),
              console_dir => maps:get(console_dir, Config, "/tmp")},

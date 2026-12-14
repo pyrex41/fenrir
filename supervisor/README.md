@@ -1,5 +1,13 @@
 # The supervisor between images
 
+For AArch64 guests on CPUs with the CRC32 extension, pass `--arm-crc` to
+`node tools/solo5/remote-build.mjs` to accelerate the wire checksum. This
+sets `arm_crc` in `build.json` and requires CRC32 support on the executing
+CPU. Omit the flag for portable guests. Both use wire version 4. After
+entering a receive, the guest polls for up to 2 ms before sleeping between
+reads; the OTP member retries an unchanged outbox up to 128 times before
+sleeping. This trades CPU time during short waits for lower reply latency.
+
 Erlang/OTP implementation of the supervisor's part of remote perform. The
 contract is [spec/tc1/EFFECTS.md](../spec/tc1/EFFECTS.md) §12; the model is
 [models/tc1/remote-system.shen](../models/tc1/remote-system.shen). First
@@ -132,6 +140,12 @@ fenrir_supervisor (application)
 fenrir_run     who chooses the next step: a schedule, a seed, or the clock
 fenrir_main    command line
 ```
+
+The relay sends the journal new log entries and changed `issued` and
+`attempts` keys together with the remaining restart state in one synchronous
+call. The journal merges these changes locally. Restart reads the full
+indexes and history once. Both processes retain them in memory; the journal
+does not survive VM loss.
 
 OTP restarts one thing here, the relay, and only as a step of the contract.
 Restarting an image is the step `restart`, taken and logged by the relay; OTP
