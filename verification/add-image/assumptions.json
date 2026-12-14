@@ -898,6 +898,30 @@
       "result_window": "b1",
       "result_store": "b3",
       "result_digit": "b3"
+    },
+    "OutputRun": {
+      "output_model": "b1",
+      "output_invert": "b1",
+      "output_stage": "b1",
+      "output_only": "b1"
+    },
+    "StoreReturn": {
+      "idle_return": "b1",
+      "stage_three": "b1",
+      "finish_store": "b0"
+    },
+    "DecodeOutput": {
+      "decode_output": "b2",
+      "output_exact": "b2"
+    },
+    "PutCharacter": {
+      "put_character_iff": "b2"
+    },
+    "SegmentLift": {
+      "lift_progress": "b1"
+    },
+    "CharacterWritten": {
+      "character_written": "b2"
     }
   }
 }

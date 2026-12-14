@@ -479,6 +479,14 @@
       "next": "operand_parser"
     },
     {
+      "id": "character_written",
+      "source": "CharacterWritten.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "compiled words 23 through 26 progress from the loop invariant to the next suffix and fetch word 27 under successful byte RAM at the sample buffer",
+      "next": "execution"
+    },
+    {
       "id": "result_store",
       "source": "ResultStore.v",
       "status": "compiled",

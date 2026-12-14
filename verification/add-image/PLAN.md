@@ -1286,3 +1286,18 @@ All 211 module audits passed with 844 mutations rejected. Incremental
 kernel replay is pending. Composition with the decoded instruction's
 continuation, the loop and launch justification for ordinary RAM remain
 open. Existence of a successful reply does not require the host to supply it.
+
+### One compiled character, including the continuation
+
+[OutputRun](OutputRun.v) threads RAM through each successful byte write
+using the request fields and projects to model execution. [StoreReturn](StoreReturn.v)
+checks the trailing register read. [DecodeOutput](DecodeOutput.v) proves
+an equivalence for the final registers and RAM. [PutCharacter](PutCharacter.v)
+adds fetch and increment. [SegmentLift](SegmentLift.v) carries an unchanged
+companion state through every step of a segment, preserving progress.
+[CharacterWritten](CharacterWritten.v) uses this to compose words 23–26
+through fetch of word 27 for every valid index at the sample buffer.
+
+The shift, loop branch, initialization and justification of successful RAM
+at launch remain open. All 217 audits passed with 868 mutations rejected.
+Independent incremental replay of these six modules is pending.
