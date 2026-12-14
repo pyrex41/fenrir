@@ -479,6 +479,14 @@
       "next": "operand_parser"
     },
     {
+      "id": "result_store",
+      "source": "ResultStore.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "single-byte Mem_set reaches ordinary RAM for all 64 sample buffer positions and the successful update extends the suffix, conditional on ready state and a plain store descriptor",
+      "next": "execution"
+    },
+    {
       "id": "format_request",
       "source": "FormatRequest.v",
       "status": "compiled",

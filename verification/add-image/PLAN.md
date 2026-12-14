@@ -1270,3 +1270,19 @@ every digit index below 64. This requires a ready state, aligned stack,
 and a buffer that fits. Translation, the RAM reply and loop continuation
 remain open. All 207 module audits passed with 828 mutations rejected.
 Incremental kernel replay of the three new modules is pending.
+
+### One digit reaches RAM
+
+[ByteDispatch](ByteDispatch.v) and [ByteWrite](ByteWrite.v) trace Mem_set
+through the executable translation. [ByteReply](ByteReply.v) binds the
+updated RAM to the physical address and value in the actual write event.
+It exhibits a successful reply and retains the model's error continuation.
+[ResultStore](ResultStore.v) checks every address in the 64 bytes below
+the sample caller slot. For each index, result_digit connects the write
+event to the next suffix and frame under the ready state, base, index,
+digit and descriptor premises.
+
+All 211 module audits passed with 844 mutations rejected. Incremental
+kernel replay is pending. Composition with the decoded instruction's
+continuation, the loop and launch justification for ordinary RAM remain
+open. Existence of a successful reply does not require the host to supply it.

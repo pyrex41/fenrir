@@ -879,6 +879,25 @@
     },
     "FormatRequest": {
       "prepared_request": "b2"
+    },
+    "ByteDispatch": {
+      "deliver_byte_event": "b1",
+      "store_dispatch": "b0",
+      "byte_translation": "b0"
+    },
+    "ByteReply": {
+      "store_possible": "b1",
+      "store_response": "b1"
+    },
+    "ByteWrite": {
+      "stage_then": "b1",
+      "stage_after_reads": "b1",
+      "write_octet": "b0"
+    },
+    "ResultStore": {
+      "result_window": "b1",
+      "result_store": "b3",
+      "result_digit": "b3"
     }
   }
 }

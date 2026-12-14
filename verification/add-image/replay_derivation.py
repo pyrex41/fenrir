@@ -67,7 +67,8 @@ MODULES = ("DerivedPair", "PlainSave", "TagIdentity", "CheckedOutput",
            "OutputDigit", "OutputFrame", "OutputCountdown",
            "FormatWords", "FormatMask", "FormatStep", "FormatValue", "FormatPath",
            "FormatIndex", "FormatReady", "FormatStoreWord", "FormatByte", "FormatUpdate",
-           "UnsignedIndex", "FormatIssue", "FormatRequest")
+           "UnsignedIndex", "FormatIssue", "FormatRequest",
+           "ByteDispatch", "ByteReply", "ByteWrite", "ResultStore")
 
 
 def replay(root):
