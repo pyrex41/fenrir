@@ -479,6 +479,14 @@
       "next": "operand_parser"
     },
     {
+      "id": "parsed_buffer",
+      "source": "ParsedBuffer.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "every signed pair with in-range sum progresses from command_ready and request_buffer through arithmetic and the entire formatter to the exact output buffer under successful RAM",
+      "next": "execution"
+    },
+    {
       "id": "format_loop",
       "source": "BufferReady.v",
       "status": "compiled",
@@ -506,7 +514,7 @@
       "id": "result_store",
       "source": "ResultStore.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "single-byte Mem_set reaches ordinary RAM for all 64 sample buffer positions and the successful update extends the suffix, conditional on ready state and a plain store descriptor",
       "next": "execution"
     },

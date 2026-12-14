@@ -966,6 +966,42 @@
     "BufferReady": {
       "readback_exact": "b1",
       "compiled_buffer": "b2"
+    },
+    "SuccessReady": {
+      "ready_add_flags": "b1",
+      "selected_ready": "b1",
+      "successful_ready": "b5"
+    },
+    "ParsedReady": {
+      "signed_residue": "b1",
+      "parsed_ready": "b5"
+    },
+    "SuccessBranch": {
+      "success_step": "b5",
+      "success_safe": "b5"
+    },
+    "OutputAllocate": {
+      "allocate_word": "b5",
+      "allocate_step": "b5",
+      "allocate_safe": "b5"
+    },
+    "OutputCount": {
+      "decode_OutputCount": "b5",
+      "step_OutputCount": "b5",
+      "safe_OutputCount": "b5"
+    },
+    "BufferSteps": {
+      "choose_success_iff": "b5",
+      "reserve_buffer_iff": "b5",
+      "set_width_iff": "b5"
+    },
+    "PrepareSum": {
+      "caller_allocation": "b1",
+      "prepare_sum": "b5"
+    },
+    "ParsedBuffer": {
+      "to_formatter_progress": "b5",
+      "parsed_buffer": "b5"
     }
   }
 }

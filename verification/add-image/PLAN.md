@@ -1331,3 +1331,20 @@ rejected. Independent replay of the seven new modules is pending.
 The theorem assumes formatter entry and successful ordinary RAM. Still
 connect words 20–22 from normal return, words 29 onward to console and
 exit, and justify the memory policy from launch.
+
+### From both operands to the exact result buffer
+
+The ResultStore replay passed with all four sources matching.
+[SuccessReady](SuccessReady.v) proves that the actual arithmetic flags,
+branch and return preserve readiness. [ParsedReady](ParsedReady.v) ties
+the signed sum to its unsigned residue. [PrepareSum](PrepareSum.v)
+derives the stack base and initial counter from the three compiled
+instructions after return. [ParsedBuffer](ParsedBuffer.v) composes this
+with the parser and the 64-iteration loop under the same RAM policy.
+
+For all in-range sums the result is Request.bits (x+y) at the returned
+stack pointer, with the exterior frame preserved. No console output
+or launch is assumed to follow from those bytes. The next step is
+words 29–31 and the write request. All 237 audits passed with 948
+mutations rejected. Replay of the eight modules is queued behind
+compilation of the loop dependencies.

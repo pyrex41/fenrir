@@ -28,8 +28,13 @@ The [compiled formatter](FormatLoop.v) starts with the result in R0,
 RAM policy it completes 64 iterations, reaches the next instruction
 with a zero counter and preserves memory outside the buffer.
 [Reading those bytes](BufferReady.v) yields exactly the 64 binary
-characters specified by `Request.bits`. Connecting the arithmetic return
-to these entry conditions and delivering the bytes to the console remain open.
+characters specified by `Request.bits`.
+
+[ParsedBuffer](ParsedBuffer.v) now derives the formatter's entry conditions
+from the normal arithmetic return. For every signed pair whose sum fits,
+the proof goes from a ready command and encoded request through the
+compiled parser, addition and formatter to the exact buffer for the sum.
+The next instruction prepares the console pointer. Delivery remains open.
 
 The [earlier call theorem](SailPair.v) starts at a constructed state.
 The [reporter and diagnostic writes](OutputReturn.v) have separate
