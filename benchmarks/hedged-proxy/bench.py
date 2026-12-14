@@ -30,7 +30,6 @@ def run(binary, n):
 
 def main():
     env = os.environ.copy()
-    env.setdefault("FENRIR_SHEN_JIT", "/nix/store/aadrw7ifpaqxlqz66ibk3j99nl88p1pj-shen-jit-0.16")
     with tempfile.TemporaryDirectory() as tmp:
         fen = os.path.join(tmp, "proxy-rc")
         cbin = os.path.join(tmp, "proxy-c")

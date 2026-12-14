@@ -55,7 +55,6 @@ def main():
     trials = int(sys.argv[3]) if len(sys.argv) > 3 else 5
 
     env = os.environ.copy()
-    env.setdefault("FENRIR_SHEN_JIT", "/nix/store/aadrw7ifpaqxlqz66ibk3j99nl88p1pj-shen-jit-0.16")
     nginx = subprocess.check_output(["which", "nginx"], text=True).strip()
     ng_ver = subprocess.check_output([nginx, "-v"], stderr=subprocess.STDOUT, text=True).strip().split("/")[-1]
 

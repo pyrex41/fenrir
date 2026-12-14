@@ -5,6 +5,14 @@ The model runs the language rules. The compiler builds a native executable.
 Running both lets you compare the events they produce, as in the
 [cancellation example](tasks.md#can-a-cancelled-child-still-produce-an-event).
 
+Fenrir uses Shen/JIT 0.18 to run the frontend and model. The Nix flake
+selects this version automatically. If you set `FENRIR_SHEN_JIT`, point it
+at the installation directory containing `bin/shen-jit` and `lib/`.
+
+Older proof records identify the exact executable used for each run.
+A matching compiler output on 0.18 lets us compare results, but those
+records still describe the original run.
+
 | Step | Example question |
 | --- | --- |
 | Check the source | Does every arm of a match return the same type? |

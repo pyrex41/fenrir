@@ -42,7 +42,6 @@ def timed(argv):
 
 def main():
     env = os.environ.copy()
-    env.setdefault("FENRIR_SHEN_JIT", "/nix/store/aadrw7ifpaqxlqz66ibk3j99nl88p1pj-shen-jit-0.16")
     koka = subprocess.run(["which", "koka"], capture_output=True, text=True).stdout.strip()
     koka_ver = ""
     if koka:

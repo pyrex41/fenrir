@@ -418,10 +418,6 @@ def run_suite(name, binary):
 
 def main():
     env_rc = os.environ.copy()
-    env_rc["FENRIR_SHEN_JIT"] = env_rc.get(
-        "FENRIR_SHEN_JIT",
-        "/nix/store/aadrw7ifpaqxlqz66ibk3j99nl88p1pj-shen-jit-0.16",
-    )
     with tempfile.TemporaryDirectory() as tmp:
         fenrir_rc = os.path.join(tmp, "kv-fenrir-rc")
         fenrir_gc = os.path.join(tmp, "kv-fenrir-gc")

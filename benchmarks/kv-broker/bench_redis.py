@@ -59,7 +59,6 @@ def trial(name, load, start, proto):
 
 def main():
     env = os.environ.copy()
-    env.setdefault("FENRIR_SHEN_JIT", "/nix/store/aadrw7ifpaqxlqz66ibk3j99nl88p1pj-shen-jit-0.16")
     redis = subprocess.check_output(["which", "redis-server"], text=True).strip()
     redis_ver = subprocess.check_output([redis, "--version"], text=True).split()[2]
     memcached = subprocess.check_output(["which", "memcached"], text=True).strip()

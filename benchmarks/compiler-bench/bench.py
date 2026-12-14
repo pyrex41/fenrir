@@ -38,10 +38,6 @@ def run_once(binary, iters, depth):
 
 def main():
     env = os.environ.copy()
-    env["FENRIR_SHEN_JIT"] = env.get(
-        "FENRIR_SHEN_JIT",
-        "/nix/store/aadrw7ifpaqxlqz66ibk3j99nl88p1pj-shen-jit-0.16",
-    )
     iters, depth, trials = 2000, 9, 7
 
     with tempfile.TemporaryDirectory() as tmp:
