@@ -312,3 +312,21 @@ The resulting SP_EL0 is 32 bytes below the caller slot. R5 equals the
 slot, R4 is ten, and R6 and R0 both contain the incoming result at
 0x102a5c. The same three Sail assumptions remain. The preceding return
 and success branch still need to establish this entry state.
+
+The frozen 8b4b952 check in decimal_sg7xtocq passed all 38 modules
+through DecimalMagnitudeLoop and rejected WrongDivisor, WrongOutput
+and WrongSite. It used the existing compare_option_replay dependencies.
+This result predates the minus path and stack setup.
+
+### Comparison and magnitude
+
+DecimalCompare, DecimalNegate, DecimalSignBit, DecimalFlags and
+DecimalAbsolute passed incremental coqc and coqchk -silent -norec
+in decimal_minus. The decoder proofs for CMP and CSNEG retain the
+three Sail assumptions. The flag and magnitude arithmetic proofs are
+closed under the global context. CSNEG uses SPESampleInFlight = false.
+The CMP result has N equal to bit 63 and V clear, so comparison with
+zero selects the correct half of CSNEG. The low word of the negation
+represents the unsigned magnitude even for the minimum signed value.
+The initial proof attempted to reason about an unrestricted Sail bit,
+including BU. The checked proof derives that bit from a boolean.
