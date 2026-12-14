@@ -1025,6 +1025,23 @@
     "SendResult": {
       "buffer_request": "b5",
       "parsed_request": "b5"
+    },
+    "RetainSecond": {
+      "retain_second": "b1"
+    },
+    "ResultFrame": {
+      "load_above": "b1",
+      "request_frame": "b5"
+    },
+    "WrapperReturn": {
+      "sum_ret": "b5",
+      "sum_safe_return": "b5",
+      "return_to_wrapper": "b5"
+    },
+    "ResultDelivery": {
+      "sum_after_reply": "b5",
+      "result_delivery": "b5",
+      "parsed_delivery": "b5"
     }
   }
 }

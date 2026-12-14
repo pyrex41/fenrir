@@ -34,7 +34,12 @@ characters specified by `Request.bits`.
 from the normal arithmetic return. For every signed pair whose sum fits,
 the proof goes from a ready command and encoded request through the
 compiled parser, addition and formatter to the exact buffer for the sum.
-The next instruction prepares the console pointer. Delivery remains open.
+[SendResult](SendResult.v) follows the pointer, length and console call
+to the write request. [ResultDelivery](ResultDelivery.v) proves delivery
+of all 64 characters and return to word 32 under the modeled full-write
+contract. A short write cannot produce the same observation.
+The saved caller word is preserved. Stack restoration, status selection
+and exit still need to be connected to this result.
 
 The [earlier call theorem](SailPair.v) starts at a constructed state.
 The [reporter and diagnostic writes](OutputReturn.v) have separate

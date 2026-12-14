@@ -1365,3 +1365,20 @@ Request.bits (x+y) from the ready command. Full delivery requires
 Application.full_write. Return and exit remain separate obligations.
 All 242 module audits passed with 968 mutations rejected. Independent
 replay of the five new modules is pending.
+
+### Successful delivery and return from the console
+
+[RetainSecond](RetainSecond.v) preserves the companion state across
+an already proved lifted segment. [ResultFrame](ResultFrame.v) uses
+this to keep all loads starting at the saved caller address unchanged.
+[WrapperReturn](WrapperReturn.v) covers the success and two diagnostic
+return sites. [ResultDelivery](ResultDelivery.v) proves that every
+in-range pair reaches a write of the specified 64 characters and resumes
+at word 32 with count 64. It quantifies over every admitted write and
+exhibits a completing write under Application.full_write. This is
+a modeled console contract. Launch, restoration and exit remain open.
+
+All 246 assumption audits passed with 984 mutations rejected. The
+joined parser and formatter replay recompiled with matching audits.
+Independent kernel verification remains pending for the combined
+results. Delivery replay is queued behind the request objects.

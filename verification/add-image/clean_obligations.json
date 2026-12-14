@@ -479,6 +479,14 @@
       "next": "operand_parser"
     },
     {
+      "id": "parsed_delivery",
+      "source": "ResultDelivery.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "every in-range pair from a ready command and request reaches the exact modeled console write and resumes at word 32 under full_write with the caller slot preserved",
+      "next": "execution"
+    },
+    {
       "id": "parsed_request",
       "source": "SendResult.v",
       "status": "compiled",
