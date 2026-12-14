@@ -591,7 +591,7 @@
       "source": "SpaceCover.v",
       "sha256": "293fe67c8b177cef9ea041298accb989e71cdb7acdb6544912b69f27d70d63ad",
       "status": "compiled",
-      "kernel": "incremental replay pending",
+      "kernel": "incremental replay passed",
       "scope": "Shen proposal for the finite byte table, definition only",
       "next": "execution"
     },
@@ -600,7 +600,7 @@
       "source": "SpaceSlice.v",
       "sha256": "a8f4c99e0b17869760df9fa1c677caae832e0d20e596a89df07a0e0071ec6e14",
       "status": "compiled",
-      "kernel": "incremental replay pending",
+      "kernel": "incremental replay passed",
       "scope": "linked local flag calculation for all unsigned 32-bit inputs, wrong extension at 256 rejected",
       "next": "execution"
     },
@@ -609,7 +609,7 @@
       "source": "SpaceDispatch.v",
       "sha256": "62e1edc7ff34c32a7e52b0343441300f46e1c466e8f49884f156bc903c66459a",
       "status": "compiled",
-      "kernel": "incremental replay pending",
+      "kernel": "incremental replay passed",
       "scope": "successful path assuming ready A64 classifier return and correspondence to local result",
       "next": "execution"
     },
@@ -692,6 +692,24 @@
       "status": "compiled",
       "kernel": "incremental replay pending",
       "scope": "from ready A64 BL with R0=32 through classifier return and successful setter projection",
+      "next": "execution"
+    },
+    {
+      "id": "argument_bytes",
+      "source": "ArgumentBytes.v",
+      "sha256": "b888be80adb346c8243f4ebde2365496b466d60c06b511c7a8318389168fb979",
+      "status": "compiled",
+      "kernel": "incremental replay pending",
+      "scope": "explicit contiguous arguments with prefix at 0x130ff2, request and separator for signed pairs",
+      "next": "execution"
+    },
+    {
+      "id": "window_read",
+      "source": "WindowRead.v",
+      "sha256": "2863e8e026bc120b49dd03590d71452a5de43083d59a36ed67a449cde7ab6983",
+      "status": "compiled",
+      "kernel": "incremental replay pending",
+      "scope": "one-byte read stage at a checked window and its separator instance",
       "next": "execution"
     },
     {

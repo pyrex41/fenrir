@@ -1704,3 +1704,11 @@ reply proofs for the separator load. Compose with space_invoke.
 dispatch_replay passed for DispatchWords and DispatchPath. The driver
 exited successfully, both source hashes matched, and the nine reports
 matched policy. This confirms the conditional dispatch portion only.
+
+space_replay passed for SpaceCover, SpaceSlice and SpaceDispatch with
+matching source hashes and reports. ArgumentBytes compiled with all five
+reports closed. WindowRead compiled with three b3 reports. The audit
+covered 314 modules and rejected 1,256 mutations. Incremental replay
+is running in argument_bytes_replay with space_replay dependencies
+and sh join.sh ArgumentBytes WindowRead. Still open is the LDRB
+execution from X19 through the returned byte into space_invoke.

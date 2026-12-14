@@ -880,3 +880,14 @@ It also rejects an invalid call opcode and an altered RET. The
 generator does not establish reachability or validate the instructions
 between sites. The fragment theorems retain the immutable code view,
 successful RAM policy and explicit readiness and encoding premises.
+
+### Argument memory witness
+
+ArgumentBytes places the 13 bytes of the option and one ASCII space at
+0x130ff2 through 0x130fff. The modeled request still begins at 0x131000.
+For every signed input pair the resulting 143 bytes equal Process.arguments,
+including the final zero. For any memory satisfying that byte equality,
+the separator at offset 13 equals 32. WindowRead derives the one-byte
+read stage from readiness, a plain load descriptor, the checked address
+and the contents of memory. The construction does not claim that SPT
+places the arguments at this address or preserves them through startup.

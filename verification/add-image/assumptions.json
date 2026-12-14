@@ -1347,6 +1347,18 @@
     "SpaceInvoke": {
       "space_call_iff": "b2",
       "space_invoke": "b2"
+    },
+    "ArgumentBytes": {
+      "option_frame": "b1",
+      "suffix_unchanged": "b1",
+      "prefix_suffix": "b1",
+      "argument_witness": "b1",
+      "separator_byte": "b1"
+    },
+    "WindowRead": {
+      "window_walk": "b3",
+      "window_octet": "b3",
+      "separator_octet": "b3"
     }
   }
 }
