@@ -816,6 +816,21 @@
     "CheckedPaths": {
       "parsed_checked_paths": "b5",
       "parsed_result_exists": "b5"
+    },
+    "OutputDigit": {
+      "output_digit_next": "b1",
+      "encode_position": "b1",
+      "output_extraction": "b1"
+    },
+    "OutputFrame": {
+      "suffix_empty": "b1",
+      "suffix_store": "b1",
+      "suffix_complete": "b1"
+    },
+    "OutputCountdown": {
+      "emit_progress": "b1",
+      "format_sum": "b1",
+      "wrong_direction": "b1"
     }
   }
 }

@@ -474,9 +474,17 @@
       "id": "prefix_pass",
       "source": "PrefixPass.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "given the invariant for n+1 remaining digits, words 7 through 13 establish the prefix state for n, advance to word 14 and signal whether n is zero",
       "next": "operand_parser"
+    },
+    {
+      "id": "format_bytes",
+      "source": "OutputCountdown.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "byte-level 64-pass formatting with a frame outside the output buffer, pending refinement by the actual compiled stores",
+      "next": "execution"
     },
     {
       "id": "checked_paths",

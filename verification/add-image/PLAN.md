@@ -1192,3 +1192,33 @@ This does not yet establish a diagnostic, process exit or progress
 outside the modeled segments. The counter link replay passed with three
 matching sources. All 191 audits passed with 764 mutations rejected.
 Independent replay of the combined theorem is queued after sum_replay.
+
+### A PaperLib idea for the success formatter
+
+Hypothesis. A positional digit invariant can relate the right shifts in
+[request.S](request.S) to individual memory addresses. The baseline
+Request.print_digits only proves equality of lists.
+
+Retrieval. In the sibling meta-spec prooflab/catalogue/imports directory
+run `python3 -B search.py --kind module digits --limit 5`, then
+`python3 -B search.py --kind module digit_mul_pow_add --limit 1`.
+The first hit in both searches was Google DeepMind's pinned
+[PaperLib Digits](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/NumericalAnalysis/QuasiMonteCarlo/Digits.lean#L38-L139).
+We used the quotient and remainder representation of a digit and the
+idea of separating high and low positions. The catalogue is lexical.
+We inspected one Lean module and proved the specialization independently
+in Rocq. No Lean theorem or axiom is imported.
+
+Result. [OutputDigit](OutputDigit.v) identifies byte width-1-j with
+the ASCII digit extracted after j shifts. [OutputFrame](OutputFrame.v)
+shows each store preserves the suffix and all untouched memory.
+[OutputCountdown](OutputCountdown.v) applies meta-spec's induction
+rule to obtain all 64 bytes of bits z for every integer z and arbitrary
+initial memory. A first write at offset zero instead of 63 fails the
+invariant for input one. Keep this invariant for instruction refinement.
+The address arithmetic here uses mathematical integers. Actual stack
+bounds, decoded writes, console output and exit are still open.
+
+All nine results are closed under the global context. The 194 audits
+rejected 776 mutations. Independent formatter replay is pending.
+The separate prefix pass replay passed with three matching sources.
