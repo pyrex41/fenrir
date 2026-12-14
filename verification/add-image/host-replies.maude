@@ -1,0 +1,28 @@
+--- Count abstraction of decimal.S after formatting or overflow dispatch.
+--- -1 represents all negative replies, which deliver the empty prefix.
+mod DECIMAL-HOST is
+  protecting INT .
+  sort State .
+  ops start trap : -> State .
+  op number : Nat -> State .
+  op sending : Nat Int -> State .
+  op header : Int -> State .
+  op site : Int Int -> State .
+  --- requested number length (0 means trap), first reply, second reply, status
+  op done : Nat Int Int Nat -> State .
+  var N : Nat .
+  vars A B : Int .
+  rl start => number(20) .
+  rl start => trap .
+  crl number(N) => number(N - 1) if N > 1 .
+  rl number(N) => sending(N, N) .
+  crl sending(N, A) => sending(N, A - 1) if A >= 0 .
+  rl sending(N, A) => done(N, A, 0, 0) .
+  rl trap => header(15) .
+  crl header(A) => header(A - 1) if A >= 0 .
+  rl header(A) => site(A, 46) .
+  crl site(A, B) => site(A, B - 1) if B >= 0 .
+  rl site(A, B) => done(0, A, B, 1) .
+endm
+search start =>! S:State .
+quit

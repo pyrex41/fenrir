@@ -397,3 +397,30 @@ The projection computes the exit slice with log level zero. Its input
 still needs to be connected to startup. These proofs retain the same
 three Sail assumptions. The combined decimal replay has a 90-minute
 observation budget for the enlarged module set.
+
+### Decimal success and host response boundary
+
+The incremental decimal_sp replay passed coqc -time -q for DecimalObserve.v
+and DecimalSuccess.v followed by coqchk -silent -norec DecimalObserve
+-norec DecimalSuccess with the same three Sail foundations. Starting at
+0x102a4c with an I64 result in R0, ready state, A64 encoding, caller SP
+and saved runtime link, decimal_success proves progress and termination
+of the modeled loop, exact decimal bytes under full_write and progress
+through the quiet zero exit. DecimalDispatch, DecimalReturn and DecimalTotal
+also have individual compiled objects. The last defines an inhabited,
+universal choice and successful byte-write judgment. The combined replay
+is pending. Launch reachability, overflow composition and coverage of all
+permitted architectural prefixes remain OPEN.
+
+Run the bounded host check from the repository root with
+`nix --extra-experimental-features 'nix-command flakes' shell .#maude -c python3 verification/add-image/check_host_replies.py build/graduation-decimal-2/image`.
+Maude 3.5.1 exhausted 1,066 terminal cases for the manually modeled
+decimal.S calls. The script checks the image and wrapper hashes and
+compares the entire terminal set with independent enumeration. Decimal
+lengths range from 1 through 20. Overflow requests 15 then 46 bytes.
+Negative replies form one class. Only 21 cases deliver all bytes.
+The other 1,045 include a zero-byte reply for decimal zero with status
+zero and a complete header followed by an error with status one and no
+location. This supports retaining full_write. The abstraction assumes
+each call returns, tracks only counts and status, and provides no
+architectural or liveness proof. No Maude dependency enters kernel replay.
