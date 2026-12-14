@@ -6,8 +6,16 @@ must terminate without unexpected writes, faults or effects. Success
 requires exact decimal output and status zero. Overflow requires the
 complete diagnostic including pair.fen:3:10 and status one.
 
-[matched_source_paths](DecimalMatchedPaths.v) compares the source interpreter
-and the local application with [wrapper_run](DecimalExecution.v). This
+[captured_live](DecimalLive.v) connects a captured interpreter run to
+[wrapper_run](DecimalExecution.v) after the heap initializer returns.
+It accepts every register state meeting the return contract and every
+memory preserving the command pointer, command bytes, log level and two
+diagnostic strings. It derives wrapper readiness from the next loaded
+instruction. The proof allows the runtime to modify the heap fields and
+stack outside those ranges.
+
+The underlying [matched_source_paths](DecimalMatchedPaths.v) proof
+compares the source interpreter and the local application. The wrapper
 relation takes a host, registers and memory. Its definition contains no
 expected sum, status or output. From a prepared state, the proof constructs
 a completed run for every signed pair. All completed modeled runs agree
@@ -24,7 +32,7 @@ and account for every permitted prefix before claiming closure.
 
 | Stage | Evidence and missing proof | Owner |
 | --- | --- | --- |
-| M1, M7 | DecimalMatchedPaths links the local source result and both modeled continuations from the prepared wrapper. Prove reachability and universal architectural termination. | Terra 1, coordinator |
+| M1, M7 | DecimalLive links captured input to both modeled branches from heap return. Prove reachability and universal architectural termination. | Terra 1, coordinator |
 | M2 → M7 | Source.exact_source and Program.local_program cover the fixed schema. Link executable Shen and compiler to the loaded image. | Terra 2 |
 | M3 → M4 | DecimalAnsweredStartup and the generated answered_checked_request derive the signed operands from a prepared state. Prove actual startup and quiet-option reachability. | Sol 1, Terra 3 |
 | M4 → M5, M6 | DecimalExecution composes the completed wrapper paths. Derive continuous permitted steps including environmental responses and exit. | Sol 4, Sol 5 |
@@ -836,3 +844,30 @@ the already checked boot and formatter objects. The heap-return witness
 is closed and the step to wrapper readiness uses the three assumptions
 listed above. The witness establishes consistency of that intermediate
 state. Reachability through runtime initialization remains open.
+
+### Runtime memory at heap return
+
+[DecimalRuntimeFrame](DecimalRuntimeFrame.v) transports readiness to any
+memory preserving the five wrapper read ranges. It proves preservation
+for the three modeled heap-field stores and for stores entirely above
+the command buffer or between the pointer and the buffer. The frame
+allows changes elsewhere. It cannot establish an absence of unexpected
+writes. [DecimalFrameControls](DecimalFrameControls.v) proves that a
+different pointer stored one word too early violates the frame, as does
+clearing the command pointer when it points at the request.
+
+[DecimalLive](DecimalLive.v) uses that later RAM for the move, parser,
+digit termination and wrapper observations. The arithmetic verdict and
+source configuration stay fixed across the quantified memories and
+registers. Success preserves the live diagnostic cell. Overflow sets it
+to the message address.
+
+All three additions passed incremental kernel checking with retained
+imports. Fresh readback and all eleven capture proof sources matched the
+checked stages. The assumption reports matched the declared policy.
+The store range lemma and both controls are closed. The move through
+live RAM and captured_live use the same three assumptions listed above.
+Terra 4 reviewed the composition and identified no circularity. The
+outstanding runtime obligation is to derive heap_return and runtime_frame
+for the actual same execution starting at the image entry. The independent
+clean replay of the complete theorem remains open.
