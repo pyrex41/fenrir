@@ -9,6 +9,7 @@ from decimal_body import body_sources
 from decimal_parser import PARSER, parser_sources
 from decimal_reporter import reporter_sources
 from decimal_scan import STAGES, scan_sources
+from decimal_spill import spill_sources, site_sources, helper_sources, reload_sources
 from pack import pack
 from source_data import data
 
@@ -49,7 +50,8 @@ MODULES = ("DecimalImage", "DecimalPacked", "DecimalLoaded", "DecimalCall",
            "DecimalInRange", "DecimalCallEntry", "DecimalToReporter",
            "DecimalMaterialize", "DecimalResume", "DecimalLinkStrings",
            *("Decimal" + n for n in PARSER), "DecimalStartup", "DecimalMemory",
-           "DecimalPrepared", "DecimalParsed", "DecimalAtWrapper")
+           "DecimalPrepared", "DecimalParsed", "DecimalAtWrapper",
+           "DecimalSpill", "DecimalStoreSite", "DecimalHelperReturn", "DecimalReload")
 
 
 def diagnostic_calls(words):
@@ -170,6 +172,8 @@ def inputs(native):
     result.update(body_sources())
     result.update(parser_sources())
     result.update(reporter_sources())
+    for generate in (spill_sources, site_sources, helper_sources, reload_sources):
+        result.update(generate())
     for name in MODULES:
         if name not in result:
             result[name] = (HERE / (name + ".v")).read_text()

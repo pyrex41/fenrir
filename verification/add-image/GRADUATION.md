@@ -600,3 +600,22 @@ Incremental `coqc -time -q` passed for DecimalParsed and DecimalAtWrapper.
 retained imports. Both assumption reports contain sig_not_dec,
 sig_forall_dec and functional_extensionality_dep. No independent full
 replay is claimed.
+
+### Reporter save, source location and return
+
+The incremental decimal_sp runs passed `coqc -time -q` for DecimalSpill,
+DecimalStoreSite, DecimalHelperReturn and DecimalReload, and
+`coqchk -silent` with `-norec` for each of those modules. Generated sources
+match the driver. The helper proof originally unfolded the old fetch
+definition during simplification. That run was stopped and the corrected
+decimal fetch passed. A naming conflict in the store proof was resolved
+by qualifying TotalEffects.total.
+
+The proof now takes the parsed reporter entry conditions, accounts for
+the two-word spill, materializes the relocated message and stores its
+pointer, follows the helper return and reloads the saved pair. The final
+return lemma preserves readiness and instruction encoding. The shared
+word_ok predicate still uses the earlier image layout for global writes.
+DecimalStoreSite.decimal_slot_bytes checks the corresponding decimal
+segment permission and initial byte at each of the eight slot addresses.
+This is local stage evidence. Architectural coverage remains OPEN.
