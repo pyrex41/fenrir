@@ -1084,3 +1084,16 @@ counters survive through fetch of word 13. This is conditional on the
 request buffer, profile and prefix bound. Loop control and induction
 are still open. All 163 assumption audits passed with 652 rejected
 mutations. Independent incremental replay is pending.
+
+### The two loop counters
+
+The comparison replay passed and all four directly replayed sources
+matched the checkout. [CountWords](CountWords.v) and [CountStep](CountStep.v)
+decode the two decrements and check the ordered writes for R3 and R6.
+[CountMath](CountMath.v) proves the predecessor and zero test for every
+positive 64-bit value using the executable arithmetic. The finite case
+analysis covers just the four one-bit flags. [CountResult](CountResult.v)
+connects those facts to both decoded instructions. The proof still needs
+the linked fetches, both conditional branches and loop induction.
+All 167 assumption audits passed with 668 rejected mutations.
+Independent replay of the decrement modules is pending.

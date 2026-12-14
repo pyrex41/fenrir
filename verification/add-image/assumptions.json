@@ -699,6 +699,26 @@
     },
     "DigitPath": {
       "read_and_advance": "b5"
+    },
+    "CountWords": {
+      "bit_count_down": "b5",
+      "pair_count_down": "b5"
+    },
+    "CountStep": {
+      "count_exec_3": "b5",
+      "count_safe_3": "b5",
+      "count_exec_6": "b5",
+      "count_safe_6": "b5"
+    },
+    "CountMath": {
+      "decrement_value": "b1",
+      "zero_position": "b1",
+      "decrement_zero": "b1"
+    },
+    "CountResult": {
+      "count_flags_zero": "b1",
+      "counter_result_3": "b5",
+      "counter_result_6": "b5"
     }
   }
 }

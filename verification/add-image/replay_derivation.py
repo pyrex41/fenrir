@@ -54,7 +54,8 @@ MODULES = ("DerivedPair", "PlainSave", "TagIdentity", "CheckedOutput",
            "BitTest", "BitFlags", "BitBranch", "BitDecision",
            "ReadyFlags", "CompareRoute", "ToAccumulator", "AppendWord", "AppendStep",
            "AppendMath", "AppendFields",
-           "CursorStep", "CursorFields", "DigitPath")
+           "CursorStep", "CursorFields", "DigitPath",
+           "CountWords", "CountStep", "CountMath", "CountResult")
 
 
 def replay(root):
