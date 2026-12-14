@@ -1674,3 +1674,20 @@ mutations. Joint incremental replay is pending in space_effects_replay
 with space_replay dependencies and sail/join.sh in the order SpaceDecode,
 SpaceReturn, SpaceArithmetic, SpaceConditional. Next prove preservation
 of readiness across the flag changes and progress of all five fragments.
+
+SpaceCall, SpacePath, SpaceChain, SpaceSequence and SpaceInvoke compiled.
+The generated BL and RET instances reproduce. Changing the BL target
+changes both proofs and changing either opcode fails site selection.
+The new reports use existing b1, b2 and b5 blocks. The 312-module audit
+rejected 1,248 mutations. Incremental kernel replay is pending under
+space_invoke_replay using the preceding space_effects_replay objects
+and sail/join.sh in the module order above.
+
+At 0x101e94, space_invoke takes readiness, A64 and the zero-extended
+separator byte 32. It proves progress of every classifier step for
+all choices, including the actual call and return. Every resulting
+state agrees with linked_space on 32 and admits the successful setter
+path with the exact projected result. The earlier correspondence premise
+is discharged for this separator. Next bind the LDRB at 0x101e90 to
+the byte at X19 + 13. Establish its value from the command layout
+and preserve the other state through the earlier option comparison.

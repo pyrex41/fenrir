@@ -852,3 +852,31 @@ the hull. SpaceSlice checks the resulting predicate for every unsigned
 SpaceDispatch still requires equality between the local result and
 the returned register. No full Arm execution is inferred from the
 interval search. The retained Rocq sources check without meta-spec.
+
+### Architectural check for the ASCII space case
+
+The local classification theorem covers all unsigned 32-bit inputs.
+The Arm proof specializes to the zero-extended byte 32. The exact
+register effects show CMP sets NZCV to 0110, SUB writes 23 without
+changing Z, CCMP takes its fallback and clears the flags, and CSET
+writes one. SpacePath proves readiness survives flag changes.
+SpaceChain and SpaceSequence use Segment progress through the fetched
+instructions and RET. This derives the returned-register premise of
+SpaceDispatch for this input.
+
+The call and return generator reuses SetterCall and OptionReturn.
+Run from this directory with a fresh output directory and the
+retained proof root.
+
+```sh
+python3 -B return_instance.py "$ROOT/pair/image" "$out/SpaceReturn.v" "$out/SpaceCall.v"
+cmp SpaceReturn.v "$out/SpaceReturn.v"
+cmp SpaceCall.v "$out/SpaceCall.v"
+python3 -B test_dispatch.py "$FENRIR_SHEN_JIT/bin/shen-jit" "$ROOT/pair/image"
+```
+
+The mutation test changes the BL target and checks for proof drift.
+It also rejects an invalid call opcode and an altered RET. The
+generator does not establish reachability or validate the instructions
+between sites. The fragment theorems retain the immutable code view,
+successful RAM policy and explicit readiness and encoding premises.

@@ -650,6 +650,51 @@
       "next": "execution"
     },
     {
+      "id": "space_call",
+      "source": "SpaceCall.v",
+      "sha256": "cb3e2190ff3be509c2398a58686923ca0fc8623d9ac674ee7bf42f028fab799c",
+      "status": "compiled",
+      "kernel": "incremental replay pending",
+      "scope": "classifier BL decode, exact step and write policy at the separator call",
+      "next": "execution"
+    },
+    {
+      "id": "space_path",
+      "source": "SpacePath.v",
+      "sha256": "22013ec85138105c69071731f608e7ca9fb28f529e2d0bb821b99abe63eca4c4",
+      "status": "compiled",
+      "kernel": "incremental replay pending",
+      "scope": "readiness through NZCV changes and progress from fetched fragment facts",
+      "next": "execution"
+    },
+    {
+      "id": "space_chain",
+      "source": "SpaceChain.v",
+      "sha256": "22ba842ecb25148cffa3ed6165124d6df8004b02dc8904b6d1462c5f11bb5f23",
+      "status": "compiled",
+      "kernel": "incremental replay pending",
+      "scope": "ASCII space CMP advances with Z set and input preserved",
+      "next": "execution"
+    },
+    {
+      "id": "space_sequence",
+      "source": "SpaceSequence.v",
+      "sha256": "fe0f5b4f635a815d4eec70b4fb56c0264b64a29a9992947a8fd3a717a74dfe4d",
+      "status": "compiled",
+      "kernel": "incremental replay pending",
+      "scope": "ASCII space classifier all-choice progress through RET, local correspondence and setter result",
+      "next": "execution"
+    },
+    {
+      "id": "space_invoke",
+      "source": "SpaceInvoke.v",
+      "sha256": "9a56bec62607c13a2a8d9abf46f4e49af20ef4c5343ff9f196d741a65c126237",
+      "status": "compiled",
+      "kernel": "incremental replay pending",
+      "scope": "from ready A64 BL with R0=32 through classifier return and successful setter projection",
+      "next": "execution"
+    },
+    {
       "id": "setter_projection",
       "source": "SetterProjection.v",
       "status": "compiled",

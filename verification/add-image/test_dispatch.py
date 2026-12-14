@@ -23,5 +23,28 @@ def check_dispatch(jit, image):
     print("linked path reproduced, changed target and destination rejected")
 
 
+def check_call(image):
+    from return_instance import call_instance, instantiate
+    args = (0x101e94, 0x101970, "space")
+    for render_site, name in [(call_instance, "SpaceCall"), (instantiate, "SpaceReturn")]:
+        expected = (HERE/(name+".v")).read_text()
+        if render_site(image, *args) != expected:
+            raise ValueError(name+" generation drift")
+        for address, mask in [(args[0], 1), (args[0]+3, 128), (args[1], 1)]:
+            altered = bytearray(image)
+            altered[window_offset(image)+address-ENTRY] ^= mask
+            try:
+                result = render_site(altered, *args)
+            except ValueError as exc:
+                if address == args[0] or str(exc) != "expected linked BL and RET":
+                    raise
+            else:
+                if address != args[0] or result == expected:
+                    raise ValueError(name+" mutation indistinguishable")
+    print("call and return reproduced, target and opcode mutations distinguished")
+
+
 if __name__ == "__main__":
-    check_dispatch(Path(sys.argv[1]).resolve(), Path(sys.argv[2]).read_bytes())
+    image = Path(sys.argv[2]).read_bytes()
+    check_dispatch(Path(sys.argv[1]).resolve(), image)
+    check_call(image)

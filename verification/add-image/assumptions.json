@@ -1321,6 +1321,32 @@
       "ccmp_policy": "b5",
       "cset_effect": "b5",
       "cset_policy": "b5"
+    },
+    "SpaceCall": {
+      "space_call_decode": "b5",
+      "space_call_safe": "b5",
+      "space_call_step": "b5"
+    },
+    "SpacePath": {
+      "flags_ready": "b1",
+      "fragment_progress": "b2"
+    },
+    "SpaceChain": {
+      "space_fall": "b1",
+      "cmp_progress": "b5"
+    },
+    "SpaceSequence": {
+      "sub_progress": "b5",
+      "ccmp_progress": "b5",
+      "cset_progress": "b5",
+      "ret_progress": "b5",
+      "bind_head": "b1",
+      "classifier_progress": "b5",
+      "space_to_setter": "b5"
+    },
+    "SpaceInvoke": {
+      "space_call_iff": "b2",
+      "space_invoke": "b2"
     }
   }
 }
