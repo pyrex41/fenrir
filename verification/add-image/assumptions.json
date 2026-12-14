@@ -777,6 +777,27 @@
     "SignedPair": {
       "parsed_signed": "b1",
       "compiled_operands": "b5"
+    },
+    "EndWords": {
+      "end_load_same": "b1",
+      "end_test_word": "b5",
+      "add_call_word": "b5"
+    },
+    "EndLoad": {
+      "end_run": "b5",
+      "terminator_zero": "b1"
+    },
+    "EndTest": {
+      "end_safe": "b5",
+      "end_step": "b5"
+    },
+    "EndPath": {
+      "check_end_run": "b5",
+      "checked_request": "b5"
+    },
+    "AddEntry": {
+      "addition_safe": "b5",
+      "addition_step": "b5"
     }
   }
 }

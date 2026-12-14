@@ -1154,3 +1154,14 @@ at fetch of word 17. This requires command readiness and the request
 buffer. It does not include the terminator load, call or launch proof.
 All 181 audits passed with 724 rejected mutations. Independent kernel
 replay of the five operand modules is queued after the branch replay.
+
+### The request terminator
+
+[EndWords](EndWords.v) proves the terminator load has the same encoding
+as the digit load. [EndLoad](EndLoad.v) applies the byte semantics at
+offset 128. [EndPath](EndPath.v) composes the parser, zero byte read
+and branch through fetch of the call. [AddEntry](AddEntry.v) checks
+the call instruction separately. Both the route and accumulation
+kernel replays passed with seven matching direct sources. The 186
+assumption audits rejected 744 mutations. Independent replay of these
+new modules is pending.

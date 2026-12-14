@@ -434,7 +434,7 @@
       "id": "digit_route",
       "source": "ToAccumulator.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "every valid bit at word 9 reaches fetch of word 11 with parser registers preserved, including the first bit from command readiness and request buffer",
       "next": "operand_parser"
     },
@@ -442,7 +442,7 @@
       "id": "digit_append",
       "source": "AppendFields.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "word 11 implements the discovered gap recurrence for valid prefixes shorter than 64 bits and reaches word 12 with cursor and counters preserved",
       "next": "operand_parser"
     },
@@ -476,6 +476,14 @@
       "status": "compiled",
       "kernel": "pending",
       "scope": "given the invariant for n+1 remaining digits, words 7 through 13 establish the prefix state for n, advance to word 14 and signal whether n is zero",
+      "next": "operand_parser"
+    },
+    {
+      "id": "request_end",
+      "source": "EndPath.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "word 17 reads the terminator, word 18 falls through and word 19 is fetched with both signed operands intact under command and buffer premises",
       "next": "operand_parser"
     },
     {
