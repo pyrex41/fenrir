@@ -183,3 +183,13 @@ The older recursive replay graduation_srnjop62 finished with exit zero
 for ParserBridge, StoreBridge, DispatchBridge and Graduation, including
 their retained dependencies. This is binary-profile evidence. It does
 not qualify the decimal application or a clean build.
+
+DecimalFetch.digit_pair_exact passed incremental coqc and coqchk -norec.
+The first attempt needed the register lookup law to establish the cleared
+branch flag. Given A64 mode, PC 0x102a64 and R4 equal to ten, the two
+instructions fetched from the decimal PT_LOAD view admit an execution.
+Every execution in this fragment reaches the same state at 0x102a6c
+with quotient in R3 and remainder in R1. This includes clearing the branch
+flag and advancing the PC twice. It uses the three DecimalWords assumptions.
+The next instruction adds ASCII 48. The proof still needs the loop entry
+and the backwards store to establish the formatted bytes in actual RAM.
