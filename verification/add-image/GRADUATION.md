@@ -137,3 +137,17 @@ Changing MOV X4,#10 to MOV X4,#9 disagreed with the ELF bytes, changing
 the column to 11 broke diagnostic equality and demanding binary output
 broke the success conclusion. These test the binding and observation
 statements. They do not establish the architectural loop refinement.
+
+### Architectural decimal refinement
+
+DecimalWords and DecimalDivision passed separate incremental coqc and
+coqchk -norec checks in decimal_l9hoipyg. The replay command above now
+includes both. DecimalWords checks the Sail decodes of the magnitude,
+unsigned division and multiply-subtract words at wrapper indices 26–28.
+DecimalDivision proves that Sail's real quotient rounded toward zero equals
+Z.div for nonnegative dividends and positive divisors. The former reports
+sig_forall_dec, sig_not_dec and dependent functional extensionality. The
+latter reports sig_forall_dec and dependent functional extensionality.
+These come through the Sail and real number libraries and require review.
+Next derive the register updates for every permitted choice of Sail's
+undefined intermediate value, then connect the stores to store_digits.
