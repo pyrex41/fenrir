@@ -6,6 +6,7 @@ import sys
 import tempfile
 
 from decimal_body import body_sources
+from decimal_reporter import reporter_sources
 from decimal_scan import STAGES, scan_sources
 from pack import pack
 from source_data import data
@@ -44,7 +45,8 @@ MODULES = ("DecimalImage", "DecimalPacked", "DecimalLoaded", "DecimalCall",
            "DecimalPreserve", "DecimalOverflow", "DecimalOutcome", "DecimalFromReturn",
            "DecimalCell", "DecimalBodyTarget", "DecimalBodyBranch", "DecimalBodyInvoke",
            "DecimalAddCall", "DecimalBodyRoute", "DecimalRestore",
-           "DecimalInRange", "DecimalCallEntry", "DecimalToReporter")
+           "DecimalInRange", "DecimalCallEntry", "DecimalToReporter",
+           "DecimalMaterialize", "DecimalResume", "DecimalLinkStrings")
 
 
 def diagnostic_calls(words):
@@ -163,6 +165,7 @@ def inputs(native):
     result.update(return_sources())
     result.update(scan_sources())
     result.update(body_sources())
+    result.update(reporter_sources())
     for name in MODULES:
         if name not in result:
             result[name] = (HERE / (name + ".v")).read_text()

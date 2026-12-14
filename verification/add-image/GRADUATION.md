@@ -556,3 +556,16 @@ and DecimalCallEntry. Generated inputs matched the checked copies. Early
 drafts exposed numeral scope and missing bitvector and next qualifications.
 The combined driver includes these proofs. The previous source snapshot
 predates the driver change. A fresh combined replay is still pending.
+
+### Decimal reporter instruction relocation
+
+The incremental decimal_sp checks ran `coqc -time -q` for DecimalMaterialize
+and DecimalResume and then `coqchk -silent -norec DecimalMaterialize -norec DecimalResume`.
+Both passed with retained imports. The generated sources match the replay
+driver byte for byte. Materialization decodes the changed low address word
+0x912ca000 and relocated helper call. The return fragments cover the
+helper return and final return. The spill, slot write and reload must still
+be connected to these fragments. DecimalLinkStrings passed both commands
+separately and its assumption report is closed under the global context.
+It preserves the loaded decimal header and site across the entry link save.
+The full replay and independent audit remain OPEN.
