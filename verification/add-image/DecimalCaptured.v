@@ -3,7 +3,7 @@
 Require Import Link CheckedAdd DecimalSourceData DecimalSource DecimalProgram
   CaptureWire LivePacket LiveInitial DecimalImage DecimalApplication DecimalLoaded
   DecimalDigits DecimalGraduation DecimalPrepared WrapperSeed DecimalMatchedPaths
-  DecimalExecution DecimalProgress DecimalFinite Run.
+  DecimalExecution DecimalProgress DecimalFinite DecimalBootMove DecimalBootJoin Run.
 Require DecimalQuietCopy DecimalOptionRun DecimalQuietSetter DecimalOptionRam.
 Open Scope Z_scope.
 
@@ -32,6 +32,11 @@ Theorem captured_wrapper P W respond tick (w:W) x y :
   forall s, handler = Some s ->
   let ram := DecimalOptionRam.publish_input (DecimalQuietSetter.contents s) in
   decimal_prepared x y ram wrapper_registers /\
+  (exists before, heap_return before) /\
+  (forall before, heap_return before ->
+    (exists initial, decimal_boot_move_instr before initial) /\
+    forall initial, decimal_boot_move_instr before initial ->
+      decimal_prepared x y ram initial) /\
   forall write, full_write write ->
   exists a b c n v level status chunks cell,
     represents a x /\ represents b y /\
@@ -56,6 +61,8 @@ Proof.
   destruct (All a0 b0 r) as (Run&After).
   split;[exact Run|]. intros s H ram.
   destruct (After s H) as (Ready&Exec). split;[exact Ready|].
+  split;[exact heap_return_inhabited|].
+  split;[intros before Heap;exact (heap_to_wrapper x y a0 b0 r s before X Y H Heap)|].
   intros write Full.
   destruct (Exec write false 0 Full)
     as (a&b&c&n&v&level&status&chunks&cell&A&B&From&K&_&_&_&_&_&_&_&_&_&Each&_&_&Verdict).

@@ -818,3 +818,21 @@ run byte for byte. Mutating any one of those kernel files was rejected.
 This discharges readback identity within the captured interpreter model.
 The JIT capture boundary, the correctness of production compilation, native
 boot, and coverage of faulting and incomplete architectural runs remain open.
+
+### From heap return to the wrapper
+
+[DecimalBootMove](DecimalBootMove.v) checks the loaded move at 0x1000e8,
+including its Sail decode, permitted register writes and successor.
+[DecimalBootJoin](DecimalBootJoin.v) proves that the heap-return register
+contract is inhabited. For every state satisfying it, the move can run
+and every successor satisfies the wrapper contract on the published RAM.
+The input pointer comes from X20. No assumption about the old X0 remains.
+The capture theorem exposes this step before quantifying over prepared
+wrapper states.
+
+The two boot modules passed incremental kernel checking together. A fresh
+capture then checked the updated DecimalCaptured and DecimalOperands with
+the already checked boot and formatter objects. The heap-return witness
+is closed and the step to wrapper readiness uses the three assumptions
+listed above. The witness establishes consistency of that intermediate
+state. Reachability through runtime initialization remains open.

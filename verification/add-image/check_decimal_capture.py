@@ -14,6 +14,7 @@ from sail import AXIOMS
 from toolchain import container
 
 REPORTS = {"CaptureWire": [[]] * 5, "LivePacket": [[], []], "LiveInitial": [[]],
+           "DecimalBootMove": [AXIOMS] * 3, "DecimalBootJoin": [[], AXIOMS],
            "DecimalFinite": [AXIOMS], "DecimalCaptured": [[], AXIOMS],
            "DecimalOperands": [[], []]}
 
@@ -73,7 +74,8 @@ def prepare(base, native, replay, compare):
     require(actual == sha(JIT / "bin/shen-jit"), "JIT changed during capture")
     initial = read(out / "initial.json")
     (out / "LiveInitial.v").write_text(render_initial(initial))
-    for name in ("CaptureWire.v", "DecimalFinite.v", "DecimalCaptured.v", "DecimalOperands.v"):
+    for name in ("CaptureWire.v", "DecimalBootMove.v", "DecimalBootJoin.v",
+                 "DecimalFinite.v", "DecimalCaptured.v", "DecimalOperands.v"):
         shutil.copyfile(HERE / name, out / name)
     prefix, marker, _ = (HERE / "sail/join.sh").read_text().partition('for n in "$@"; do')
     require(marker, "unexpected checker template")
