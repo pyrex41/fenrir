@@ -151,3 +151,16 @@ latter reports sig_forall_dec and dependent functional extensionality.
 These come through the Sail and real number libraries and require review.
 Next derive the register updates for every permitted choice of Sail's
 undefined intermediate value, then connect the stores to store_digits.
+
+DecimalUdiv.divide_ten passed coqc and coqchk -norec after correcting a
+missing bitvector import. It uses reaches_bind and any_int to cover every
+legal undefined-integer choice in the Sail division operation. Given R4
+equal to 10, the residual operation is X_set of the low 64 quotient bits
+to R3. The proof reports sig_forall_dec and dependent functional
+extensionality. The actual write, PC increment and establishment of R4
+from the linked immediate remain open. The three architectural modules
+have separate incremental evidence pending a combined run.
+
+Terra 4 found no circular dependency in the local composition on review
+of 480ba93 and 6d37b5b. The reviewer confirmed that the local model still
+leaves architectural execution and compiler correspondence open.
