@@ -28,6 +28,7 @@ Theorem turn_exact rs :
     register_lookup R2 last = register_lookup R3 rs /\
     register_lookup R4 last = register_lookup R4 rs /\
     register_lookup R5 last = register_lookup R5 rs /\
+    register_lookup SP_EL0 last = register_lookup SP_EL0 rs /\
     register_lookup R6 last = register_lookup R6 rs.
 Proof.
   intros R E P.

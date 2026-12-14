@@ -31,6 +31,7 @@ Theorem magnitude_loop z ram rs :
   register_lookup _PC rs = digit_pc true ->
   register_lookup R4 rs = Ox"000000000000000A" ->
   uint (register_lookup R5 rs) = uint caller_slot ->
+  uint (register_lookup SP_EL0 rs) = uint caller_slot - 32 ->
   uint (register_lookup R2 rs) = signed_magnitude z ->
   exists bs,
     (if z <? 0 then 45::bs else bs) = decimal_output z /\
@@ -38,7 +39,7 @@ Theorem magnitude_loop z ram rs :
     terminates loop_state body_step take_loop
       (finished_digits ram (register_lookup R6 rs) bs) (rs,ram).
 Proof.
-  intros I R E P T C V. pose proof (format_signed_exact z I) as Exact.
+  intros I R E P T C Stack V. pose proof (format_signed_exact z I) as Exact.
   unfold format_signed in Exact.
   destruct (store_digits 19 (signed_magnitude z) []) as [bs|] eqn:D; [|discriminate].
   injection Exact as Bytes. exists bs. split; [exact Bytes|]. split.
@@ -47,7 +48,7 @@ Proof.
     unfold looping,loop_at. cbn [fst snd].
     split; [exact R|]. split; [exact E|]. split; [exact P|].
     split; [exact T|]. split; [reflexivity|]. split; [exact V|].
-    rewrite C. unfold suffix_frame,buffer_end,result_base. cbn [List.length].
+    split; [exact Stack|]. rewrite C. unfold suffix_frame,buffer_end,result_base. cbn [List.length].
     split; [lia|]. split; [intros i H;lia|auto].
 Qed.
 Print Assumptions magnitude_loop.

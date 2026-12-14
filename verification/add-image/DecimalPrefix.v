@@ -30,6 +30,7 @@ Theorem prefix_minus_exact rs ram initial bs :
   forall out last, prefix_minus rs ram out last ->
     ready_at last /\ register_lookup __ThisInstrEnc last = __A64 /\
     register_lookup _PC last = Ox"0000000000102A88" /\
+    register_lookup SP_EL0 last = register_lookup SP_EL0 rs /\
     suffix_frame initial out buffer_end (uint (register_lookup R5 last)) (45::bs).
 Proof.
   intros R E P L Frame. set (m := decimal_minus_next rs).
@@ -49,6 +50,7 @@ Proof.
     destruct (All final t Step) as (->&Post). rewrite Value in Post.
     unfold byte_next,pc_next,stored_state,write_cursor,clear_guard,store_mark,mark_pair,reset,clear_branch.
     split; [preserve_ready;exact Ready|]. split; [simplify_regs;exact Enc|].
-    split; [simplify_regs;rewrite PC;reflexivity|exact Post].
+    split; [simplify_regs;rewrite PC;reflexivity|].
+    split; [unfold m,decimal_minus_next,pc_next,minus_state,reset,clear_branch; simplify_regs;reflexivity|exact Post].
 Qed.
 Print Assumptions prefix_minus_exact.

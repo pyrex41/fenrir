@@ -41,6 +41,7 @@ Theorem enter_digits_exact rs z :
     register_lookup _PC last = Ox"0000000000102A64" /\
     register_lookup R4 last = Ox"000000000000000A" /\
     register_lookup R5 last = caller_slot /\
+    uint (register_lookup SP_EL0 last) = uint caller_slot - 32 /\
     uint (register_lookup R6 last) = z mod 18446744073709551616 /\
     uint (register_lookup R2 last) = signed_magnitude z.
 Proof.
@@ -58,13 +59,13 @@ Proof.
     exists (cneg_next (cmp_next a)),a,(cmp_next a).
     split; [exact A|]. rewrite (cmp_loaded _ _ Pa Ea),(Steps a A). auto.
   - intros last (m&b&M&B&N).
-    destruct (All m M) as (Rm&Em&Pm&T&C&Sign&X&_).
+    destruct (All m M) as (Rm&Em&Pm&T&C&Sign&X&Stack).
     apply (cmp_loaded _ _ Pm Em) in B. subst b. apply (Steps m M) in N. subst last.
     split.
     + unfold cneg_next,pc_next,magnitude_state,reset,clear_branch. preserve_ready. apply cmp_ready. exact Rm.
     + pose proof (cneg_value m z I ltac:(now rewrite X)) as Mag.
-      do 5 (split; [unfold cneg_next,cmp_next,pc_next,magnitude_state,clear_branch,decimal_compared,reset;
-        simplify_regs;rewrite ?Em,?Pm,?T,?C,?Sign,?U;reflexivity|]).
+      do 6 (split; [unfold cneg_next,cmp_next,pc_next,magnitude_state,clear_branch,decimal_compared,reset;
+        simplify_regs;rewrite ?Em,?Pm,?T,?C,?Sign,?Stack,?U;reflexivity|]).
       exact Mag.
 Qed.
 Print Assumptions enter_digits_exact.

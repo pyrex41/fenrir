@@ -18,6 +18,7 @@ Definition send_ready z initial (s:loop_state) :=
   let rs := fst s in
   ready_at rs /\ register_lookup __ThisInstrEnc rs = __A64 /\
   register_lookup _PC rs = Ox"0000000000102A88" /\
+  uint (register_lookup SP_EL0 rs) = uint caller_slot - 32 /\
   suffix_frame initial (snd s) buffer_end (uint (register_lookup R5 rs)) (decimal_output z) /\
   (forall a, a < uint caller_slot - 32 \/ uint caller_slot <= a ->
     snd s a = initial a).
@@ -32,21 +33,23 @@ Theorem formatted z ram rs :
   register_lookup _PC rs = digit_pc true ->
   register_lookup R4 rs = Ox"000000000000000A" ->
   uint (register_lookup R5 rs) = uint caller_slot ->
+  uint (register_lookup SP_EL0 rs) = uint caller_slot - 32 ->
   uint (register_lookup R2 rs) = signed_magnitude z ->
   uint (register_lookup R6 rs) = z mod 18446744073709551616 ->
   terminates loop_state body_step take_loop (finish_sign z ram) (rs,ram).
 Proof.
-  intros I R E P T C V Sign.
-  destruct (magnitude_loop z ram rs I R E P T C V) as (bs&Bytes&Length&Loop).
+  intros I R E P T C Stack V Sign.
+  destruct (magnitude_loop z ram rs I R E P T C Stack V) as (bs&Bytes&Length&Loop).
   eapply continue_loop; [|exact Loop].
-  intros [mid mem] (Rm&Em&Pm&_&Sm&_&Frame). cbn [fst snd] in *.
+  intros [mid mem] (Rm&Em&Pm&_&Sm&_&Sp&Frame). cbn [fst snd] in *.
   unfold finish_sign. cbn [fst snd].
   rewrite <- Sm in Sign.
   destruct (sign_exact mid mem ram bs z I Sign Rm Em Pm Length Frame) as (Progress&All).
   split; [exact Progress|]. intros out last Run.
-  destruct (All out last Run) as (Rl&El&Pl&F). rewrite Bytes in F.
-  exact (conj Rl (conj El (conj Pl (conj F
-    (proj2 (allocated_suffix _ _ _ _ F (proj2 (signed_digits_exact z I)))))))).
+  destruct (All out last Run) as (Rl&El&Pl&SpLast&F). rewrite Bytes in F.
+  rewrite <- SpLast in Sp.
+  exact (conj Rl (conj El (conj Pl (conj Sp (conj F
+    (proj2 (allocated_suffix _ _ _ _ F (proj2 (signed_digits_exact z I))))))))).
 Qed.
 Print Assumptions formatted.
 
@@ -64,8 +67,8 @@ Proof.
   intros I U R E P S.
   destruct (enter_digits_exact rs z I U R E P S) as (Progress&All).
   split; [exact Progress|]. intros first Run.
-  destruct (All first Run) as (Ready&Enc&PC&Ten&Cursor&Sign&Value).
+  destruct (All first Run) as (Ready&Enc&PC&Ten&Cursor&Stack&Sign&Value).
   apply formatted; [exact I|exact Ready|exact Enc|exact PC|exact Ten|
-    now rewrite Cursor|exact Value|exact Sign].
+    now rewrite Cursor|exact Stack|exact Value|exact Sign].
 Qed.
 Print Assumptions formatter_from_success.

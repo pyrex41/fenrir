@@ -28,7 +28,8 @@ Lemma ascii_preserves rs mid :
   ready_at mid /\ register_lookup __ThisInstrEnc mid = __A64 /\
   register_lookup R5 mid = register_lookup R5 rs /\
   register_lookup R4 mid = register_lookup R4 rs /\
-  register_lookup R6 mid = register_lookup R6 rs.
+  register_lookup SP_EL0 mid = register_lookup SP_EL0 rs /\
+    register_lookup R6 mid = register_lookup R6 rs.
 Proof.
   intros R P E T (q&Pair&Step).
   destruct (proj2 (digit_pair_exact rs P E T) q Pair) as (State&PC&_).
@@ -37,7 +38,7 @@ Proof.
     simplify_regs. exact E. }
   apply (ascii_loaded _ _ PC Enc) in Step. rewrite Step,State.
   unfold ascii_next,ascii_state,after_rem,after_div,pc_next,subtracted,divided,reset,clear_branch.
-  split; [preserve_ready;exact R|]. simplify_regs. auto.
+  split; [preserve_ready;exact R|]. simplify_regs. auto 8.
 Qed.
 
 Theorem emit_digit_exact rs ram initial bs :
@@ -52,6 +53,7 @@ Theorem emit_digit_exact rs ram initial bs :
     ready_at last /\ register_lookup _PC last = Ox"0000000000102A74" /\
     register_lookup __ThisInstrEnc last = __A64 /\
     register_lookup R4 last = Ox"000000000000000A" /\
+    register_lookup SP_EL0 last = register_lookup SP_EL0 rs /\
     register_lookup R6 last = register_lookup R6 rs /\
     uint (register_lookup R3 last) = u / 10 /\
     suffix_frame initial out buffer_end (uint (register_lookup R5 last))
@@ -66,7 +68,7 @@ Proof.
     destruct (proj1 (byte_committed m initial ram bs Ready Enc Fetch L ltac:(lia) Frame))
       as (out&last&Write). exists out,last,m. auto.
   - intros out last (mid&A&W) u.
-    destruct (ascii_preserves rs mid R P E T A) as (Ready&Enc&Cursor&Ten&Sign).
+    destruct (ascii_preserves rs mid R P E T A) as (Ready&Enc&Cursor&Ten&Stack&Sign).
     destruct (All mid A) as (Fetch&Q&D&Bound).
     destruct (proj2 (digit_ascii_exact rs P E T) mid A) as (PC&_).
     rewrite <- Cursor in Frame.
@@ -78,6 +80,7 @@ Proof.
     split; [simplify_regs;rewrite PC;reflexivity|].
     split; [simplify_regs;exact Enc|].
     split; [simplify_regs;now rewrite Ten|].
+    split; [simplify_regs;exact Stack|].
     split; [simplify_regs;exact Sign|].
     split; [simplify_regs;exact Q|exact Post].
 Qed.

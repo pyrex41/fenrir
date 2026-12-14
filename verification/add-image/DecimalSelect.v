@@ -28,6 +28,7 @@ Lemma select_sign rs z :
   (exists t, decimal_sign_instr rs t) /\
   forall t, decimal_sign_instr rs t ->
     ready_at t /\ register_lookup __ThisInstrEnc t = __A64 /\
+    register_lookup SP_EL0 t = register_lookup SP_EL0 rs /\
     register_lookup R5 t = register_lookup R5 rs /\
     register_lookup _PC t = if z <? 0 then Ox"0000000000102A80" else Ox"0000000000102A88".
 Proof.
@@ -56,25 +57,26 @@ Theorem sign_exact rs ram initial bs z :
   forall out last, choose_sign rs ram out last ->
     ready_at last /\ register_lookup __ThisInstrEnc last = __A64 /\
     register_lookup _PC last = Ox"0000000000102A88" /\
+    register_lookup SP_EL0 last = register_lookup SP_EL0 rs /\
     suffix_frame initial out buffer_end (uint (register_lookup R5 last))
       (if z <? 0 then 45::bs else bs).
 Proof.
   intros I V R E P L F.
   destruct (select_sign rs z I V R E P) as ((t&T)&All).
   split.
-  - destruct (All t T) as (Rt&Et&C&Pt). rewrite <- C in F.
+  - destruct (All t T) as (Rt&Et&_&C&Pt). rewrite <- C in F.
     destruct (z <? 0).
     + destruct (proj1 (prefix_minus_exact t ram initial bs Rt Et Pt L F)) as (out&last&M).
       exists out,last,t. split; [exact T|right;auto].
     + exists ram,t,t. split; [exact T|left;auto].
   - intros out last (mid&Branch&Next).
-    destruct (All mid Branch) as (Rm&Em&C&Pm). rewrite <- C in F.
+    destruct (All mid Branch) as (Rm&Em&Stack&C&Pm). rewrite <- C in F.
     assert (Ne : (Ox"0000000000102A80":mword 64) <> Ox"0000000000102A88")
       by (vm_compute;congruence).
-    destruct (z <? 0); destruct Next as [(A&->&->)|(A&Move)].
+    rewrite <- Stack. destruct (z <? 0); destruct Next as [(A&->&->)|(A&Move)].
     + exfalso. apply Ne. now rewrite <- Pm.
     + exact (proj2 (prefix_minus_exact mid ram initial bs Rm Em Pm L F) out last Move).
-    + exact (conj Rm (conj Em (conj Pm F))).
+    + exact (conj Rm (conj Em (conj Pm (conj eq_refl F)))).
     + exfalso. apply Ne. now rewrite <- A.
 Qed.
 Print Assumptions sign_exact.

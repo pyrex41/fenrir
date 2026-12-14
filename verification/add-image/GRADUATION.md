@@ -355,3 +355,12 @@ It does not establish a console observation. Carry SP_EL0 through the
 loop before proving the length passed to the console. Launch through
 success entry, coverage of arbitrary permitted execution prefixes and
 the separate overflow and exit obligations remain open.
+
+### Stack preservation
+
+The eight modules from DecimalTurn and DecimalEmit through DecimalFormatted
+were strengthened and rechecked in decimal_sp using coqc and coqchk
+-silent -norec. enter_digits_exact derives the allocated SP. Both branch
+outcomes, all iterations and the optional prefix preserve it. send_ready
+now retains SP_EL0 = caller_slot minus 32 as an unsigned equality.
+No additional premise is required by formatter_from_success.
