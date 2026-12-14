@@ -57,7 +57,8 @@ MODULES = ("DecimalImage", "DecimalPacked", "DecimalLoaded", "DecimalCall",
            "DecimalQuietCopy", "DecimalOptionMatch", "DecimalOptionRam",
            "DecimalQuietCompare", "DecimalQuietSetter", "DecimalOptionRun",
            "DecimalClassified", "DecimalFinalFrame", "DecimalMust",
-           "DecimalMustStartup", "DecimalMatchedPaths")
+           "DecimalMustStartup", "DecimalRuns", "DecimalMustReporter",
+           "DecimalRamPaths", "DecimalMatchedPaths")
 
 
 def diagnostic_calls(words):

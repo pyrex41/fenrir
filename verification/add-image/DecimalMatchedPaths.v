@@ -4,7 +4,7 @@ Require Import Link CheckedAdd AddFlag DecimalImage DecimalCall Run DecimalLoade
   DecimalRequest DecimalApplication DecimalSourceData DecimalSource DecimalProgram
   DecimalExit DecimalDigits DecimalWrapper DecimalProcess DecimalGraduation.
 Require Import WrapperSeed DecimalPrepared DecimalPaths DecimalClassified.
-Require Import DecimalFinalFrame DecimalMustStartup.
+Require Import DecimalFinalFrame DecimalMustStartup DecimalRamPaths.
 Require Segment DecimalEndPath EntryMemory armv9_types.
 Require QuietMemory FrameBytes DecimalQuietCopy DecimalQuietSetter DecimalOptionRam DecimalOptionRun.
 Open Scope Z_scope.
@@ -37,7 +37,7 @@ Theorem matched_source_paths P W respond tick (w:W) x y :
     must_startup ram
       (Segment.progresses armv9_types.regstate
         (DecimalEndPath.parse_checked (EntryMemory.link_ram ram))
-        (observed_call write x y (EntryMemory.link_ram ram) status chunks))
+        (ram_call write x y ram status chunks))
       wrapper_registers /\
     FrameBytes.load 8 (dispatch_memory x y ram) slot = cell /\
     ((~ I64 (x+y) /\ observe v = Some (expected overflow "unwind") /\
@@ -78,7 +78,7 @@ Proof.
       * now repeat split. }
   destruct Sync as (Status&Chunks&Cell).
   rewrite <- Status, <- Chunks in Paths.
-  split;[exact Paths|]. split;[exact (startup_must x y _ _ _ (proj2 Paths))|].
+  split;[exact Paths|]. split;[exact (wrapper_ram_paths write x y ram status chunks wrapper_registers X Y Paths)|].
   exact (conj Cell Verdict).
 Qed.
 Print Assumptions matched_source_paths.

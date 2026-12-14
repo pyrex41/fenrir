@@ -680,3 +680,27 @@ The four DecimalMust reports are closed under the global context.
 The composed theorem reports sig_not_dec, sig_forall_dec and
 functional_extensionality_dep. These results do not qualify the full
 application. The separate replay of 88a48ac predates these changes.
+
+## Dispatch memory and Sail traces
+
+[wrapper_ram_paths](DecimalRamPaths.v) gives both branches the same
+dispatch memory expression used to check the application slot. The normal
+branch retains the saved link RAM as the argument to dispatch. On overflow
+[reporter_must](DecimalMustReporter.v) threads the spill, location store
+and reload through the decoded instructions. Their final memory must equal
+the reporter's computed bytes. The intervening register fragments and
+parser still use the existing segment relations.
+
+[all_ram_traces](DecimalRuns.v) gives a witness for each successful
+universal instruction judgment. Every modeled run satisfies its postcondition
+and has a matching pure Sail trace with sequential register reads.
+The trace theorem is closed under the global context. Terra 4 reviewed
+the composition and identified the remaining coverage obligation.
+The actual environment must justify the allowed RAM replies and legal
+choices. A register-consistent Sail trace alone permits arbitrary memory
+answers. No application commit has passed independent qualification.
+
+Incremental compilation and nonrecursive object checks passed for
+DecimalRuns, DecimalMustReporter, DecimalRamPaths and the revised
+DecimalMatchedPaths with retained imports. Manifest ordering and retained
+source comparison passed. The composed assumption report is unchanged.
