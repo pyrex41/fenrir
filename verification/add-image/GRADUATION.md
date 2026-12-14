@@ -10,12 +10,12 @@ complete diagnostic including pair.fen:3:10 and status one.
 
 | Stage | Evidence and missing proof | Owner |
 | --- | --- | --- |
-| M1, M7 | Graduation.v combines local process and wrapper claims. Still need a single execution relation connecting both, with universal termination. | Terra 1, coordinator |
+| M1, M7 | DecimalFromReturn links source and both modeled continuations at returned_pair. Prove reachability and universal architectural termination. | Terra 1, coordinator |
 | M2 → M7 | Source.exact_source and Program.local_program cover the fixed schema. Link executable Shen and compiler to the loaded image. | Terra 2 |
 | M3 → M4 | Request.placement, register_order and sample_layout. Connect startup through option parsing to wrapper entry. | Sol 1, Terra 3 |
 | M4 → M5, M6 | WrapperPair.wrapper_pair covers fragments. Derive continuous permitted steps including environmental responses and exit. | Sol 4, Sol 5 |
-| M5 → M7 | The separate decimal image has a checked formatter from success entry through sign selection. Connect the actual return, console and exit steps. | Sol 2 |
-| M6 → M7 | Connect reporter RAM and both writes to the same exit trace. | Sol 3 |
+| M5 → M7 | DecimalSuccessDispatch reaches the modeled quiet exit from a classified success return. Connect the parser, call and arithmetic result. | Sol 2 |
+| M6 → M7 | DecimalOverflow joins both writes and scan through quiet release. Derive the reporter RAM and link from the executed setter and reload. | Sol 3 |
 | M7 → M8 | Fresh replay, transitive assumptions, semantic negative controls and independent review remain open. | Sol 6, Terra 4 |
 
 ## Review and replay
@@ -509,3 +509,24 @@ detected source drift, object drift, reversed order, duplication and
 omission. A matching snapshot only establishes equality to that snapshot.
 Its provenance, the imported Sail libraries and fresh recursive replay
 remain independent requirements.
+
+### Conditional source and continuation agreement
+
+The latest conditional result is DecimalFromReturn.decimal_process_from_return.
+For each signed I64 pair, given returned_pair and the local model's stack
+and host conditions, the same status and chunks appear in the source
+process specification and in returned_outcome after every modeled
+dispatch. The overflows use all_scans with a decreasing NUL-terminated
+trace and an exact concatenation of both console chunks. The in-range
+case uses terminates for the decimal loop. Neither judgment proves that
+the authored relations cover every permitted architectural execution.
+
+The proof assumes ready registers at 0x102a48 with the correct flag,
+caller SP and saved link, plus either the reduced result or the two
+diagnostic regions and pointer in RAM. It does not establish their
+reachability, the local application's RAM identity or a concrete
+process launch. Terra 4 found no circularity and flagged those gaps.
+The incremental decimal_sp runs passed coqc -time -q followed by
+`coqchk -silent -norec DecimalOverflow -norec DecimalOutcome -norec DecimalFromReturn`.
+Early drafts needed SailGuarded.increment and a corrected case split.
+The three Sail assumptions persist. Independent recursive replay is OPEN.
