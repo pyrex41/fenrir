@@ -44,7 +44,7 @@ MODULES = ("DecimalImage", "DecimalPacked", "DecimalLoaded", "DecimalCall",
            "DecimalPreserve", "DecimalOverflow", "DecimalOutcome", "DecimalFromReturn",
            "DecimalCell", "DecimalBodyTarget", "DecimalBodyBranch", "DecimalBodyInvoke",
            "DecimalAddCall", "DecimalBodyRoute", "DecimalRestore",
-           "DecimalInRange", "DecimalCallEntry")
+           "DecimalInRange", "DecimalCallEntry", "DecimalToReporter")
 
 
 def diagnostic_calls(words):
