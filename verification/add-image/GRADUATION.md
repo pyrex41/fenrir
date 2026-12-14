@@ -704,3 +704,31 @@ Incremental compilation and nonrecursive object checks passed for
 DecimalRuns, DecimalMustReporter, DecimalRamPaths and the revised
 DecimalMatchedPaths with retained imports. Manifest ordering and retained
 source comparison passed. The composed assumption report is unchanged.
+
+## Instruction-level input and output
+
+[argument_read](DecimalMustDigit.v) covers a selected bit position or the
+terminating byte under the request buffer and cursor premises. Every
+modeled RAM run gives the exact digit register and unchanged memory.
+[formatter_write](DecimalMustWrite.v) gives the exact stored state and
+updated byte memory for a valid formatter address. Both include existence.
+Incremental compilation and nonrecursive object checks passed with
+retained imports. A proof for each instruction under its local premises
+still needs composition over the parser and formatting loops.
+
+## Búri execution replies
+
+[answered_all](DecimalReplies.v) relates an instruction proof to the
+upstream sequential execution relation. It constructs a run and proves
+the postcondition for every result with legal choices and successful
+flat memory replies. The reply condition leaves other events unrestricted.
+The instruction proof excludes unsupported events. The report is closed
+under the global context.
+
+[prepared_runs](DecimalAnsweredStartup.v) establishes existence and
+universal continuation from the prepared wrapper. The input load consumes
+the memory produced by the link store. Both are decoded Sail operations
+with those reply conditions. The startup call and PC updates retain their
+fragment definitions. Incremental compilation and nonrecursive object
+checks passed for both modules. The initial register file, host responses,
+address mappings and arrival from boot still need justification.
