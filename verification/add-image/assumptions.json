@@ -679,6 +679,13 @@
     "AppendStep": {
       "append_step": "b5",
       "append_safe": "b5"
+    },
+    "AppendMath": {
+      "shift_prefix": "b1",
+      "append_gap": "b5"
+    },
+    "AppendFields": {
+      "append_fields": "b5"
     }
   }
 }

@@ -52,7 +52,8 @@ MODULES = ("DerivedPair", "PlainSave", "TagIdentity", "CheckedOutput",
            "DigitBounds", "DigitWindow", "DigitWord", "DigitStage", "DigitRead", "DigitFinish", "DigitDecode", "DigitResult", "DigitFields",
            "Unbias", "BitStep", "BitFields",
            "BitTest", "BitFlags", "BitBranch", "BitDecision",
-           "ReadyFlags", "CompareRoute", "ToAccumulator", "AppendWord", "AppendStep")
+           "ReadyFlags", "CompareRoute", "ToAccumulator", "AppendWord", "AppendStep",
+           "AppendMath", "AppendFields")
 
 
 def replay(root):

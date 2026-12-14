@@ -439,6 +439,14 @@
       "next": "operand_parser"
     },
     {
+      "id": "digit_append",
+      "source": "AppendFields.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "word 11 implements the discovered gap recurrence for valid prefixes shorter than 64 bits and reaches word 12 with cursor and counters preserved",
+      "next": "operand_parser"
+    },
+    {
       "id": "operand_parser",
       "status": "OPEN",
       "requires": [

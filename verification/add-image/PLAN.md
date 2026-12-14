@@ -1058,3 +1058,16 @@ the first iteration from command readiness and request buffer.
 [AppendStep](AppendStep.v) separately checks the accumulator instruction
 and its permitted writes. All 158 audits passed with 632 rejected
 mutations. Incremental kernel replay is pending.
+
+### Shen's recurrence at the compiled accumulation step
+
+[AppendMath](AppendMath.v) connects the decoded word 11 update to
+ParserGap.gap_step. For any prefix of k bits with 0 ≤ k < 64, the
+shift fits in 64 bits. Appending bit b gives 2a+b and the distance
+to the new exclusive bound is twice the old distance minus b.
+[AppendFields](AppendFields.v) proves progress through fetch of word 12
+and preserves the previous operand, cursor, counters and profile.
+This discharges one iteration's arithmetic under its input invariant.
+Establishing that invariant on every visit still requires the cursor
+update, counter decrement, loop branches and induction.
+All 160 audits passed with 640 rejected mutations. Independent incremental replay is pending.
