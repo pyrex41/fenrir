@@ -20,7 +20,7 @@ MODULES = ("DecimalImage", "DecimalPacked", "DecimalLoaded", "DecimalCall",
            "DecimalWords", "DecimalDivision", "DecimalUdiv",
            "DecimalTen", "DecimalQuotient", "DecimalRemainder", "DecimalPair",
            "DecimalFetch", "DecimalAscii", "DecimalFrame", "DecimalStore", "DecimalIssue",
-           "DecimalByte", "DecimalReply", "DecimalWrite")
+           "DecimalByte", "DecimalReply", "DecimalWrite", "DecimalMove", "DecimalInduction")
 
 
 def inputs(native):

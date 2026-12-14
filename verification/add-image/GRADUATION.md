@@ -234,3 +234,18 @@ one-byte write replies. Its error branch is outside this policy.
 The proof reuses result_store to derive the translation and actual request
 before applying that policy. Justification of this environment for all
 permitted launches remains open.
+
+### Loop control
+
+DecimalMove and DecimalInduction passed separate incremental compiler and
+kernel checks. The first proves the fetched MOV X2,X3 at 0x102a74, with
+the same three assumptions as DecimalWords. The second is closed under
+the global context. It uses induction over the actual formatter fuel and
+an inductive termination judgment that requires progress and covers every
+successor. Rocq rejected an initial non-positive conditional definition.
+The checked version uses implications for both branch outcomes. Applying
+it requires a complete single-iteration proof, including the actual branch.
+
+The decimal_6iz12osg check rejected changed inputs after DecimalIssue was
+strengthened while it was running. Its results are excluded. The follow-up
+run decimal_fkm3adwy uses a frozen archive of 7cd94f6.
