@@ -479,6 +479,14 @@
       "next": "operand_parser"
     },
     {
+      "id": "setter_projection",
+      "source": "SetterProjection.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "first three fetched Arm fragments agree with the quiet setter register slice at the store",
+      "next": "execution"
+    },
+    {
       "id": "setter_entry",
       "source": "SetterEntry.v",
       "status": "compiled",

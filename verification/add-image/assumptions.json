@@ -1196,6 +1196,31 @@
       "setter_to_entry": "b1",
       "after_setter": "b5",
       "setter_contract_inhabited": "b1"
+    },
+    "QuietMove": {
+      "decode_QuietMove": "b5",
+      "step_QuietMove": "b5",
+      "safe_QuietMove": "b5",
+      "quiet_move_fetched": "b1"
+    },
+    "SetterCall": {
+      "setter_call_decode": "b5",
+      "setter_call_safe": "b5",
+      "setter_call_step": "b5"
+    },
+    "SetterPath": {
+      "setter_path_iff": "b5",
+      "setter_reached": "b5"
+    },
+    "SetterPage": {
+      "setter_page": "b5",
+      "setter_reg_step": "b5",
+      "setter_reg_safe": "b5",
+      "setter_page_iff": "b5"
+    },
+    "SetterProjection": {
+      "setup_prefix": "b1",
+      "setter_projection": "b5"
     }
   }
 }

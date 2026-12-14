@@ -298,7 +298,10 @@ register slice. It derives the four-byte update, checks the writable
 mapping and preserves every other byte. [SetterEntry](SetterEntry.v)
 connects this result to the wrapper if intervening startup preserves
 those bytes and establishes the other entry facts. A witness satisfies
-these conditions. Execution of the option parser, intervening SPT
+these conditions. [SetterProjection](SetterProjection.v) proves that
+the first three fetched Arm fragments reach exactly the local slice's
+projected registers at the store. The final store and return still use
+the local interpreter. Execution of the option parser, intervening SPT
 bootstrap and full architectural refinement remain open.
 The [process receipt](process.json) records the local result.
 

@@ -1523,3 +1523,16 @@ SetterEntry proves the conditional handoff and exhibits a witness.
 The witness does not execute the startup gap. Option matching, startup
 preservation and architectural refinement remain open. Both modules
 compiled and 283 audits rejected 1,132 mutations. Replay is pending.
+
+### Refine the quiet setter prefix
+
+QuietMove and SetterCall decode the zero argument and linked call.
+SetterPath proves existence and the exact endpoint for every permitted
+fragment execution under the direct and encoding premises. SetterPage
+and SetterProjection carry this through page formation and compare
+the projected state with three local interpreter steps. The last two
+steps still use the local interpreter. Next refine the four-byte store
+and return, retaining the explicit option-handler entry premises.
+
+Rocq compiled five modules. The audit checked 288 modules and rejected
+1,152 mutations. Independent replay is pending.
