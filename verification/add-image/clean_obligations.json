@@ -483,7 +483,7 @@
       "source": "OptionReturn.v",
       "sha256": "d673b7d3271ad503914de645d307262c7bd64c880e2069fcda0cef7509f8d038",
       "status": "compiled",
-      "kernel": "incremental replay pending",
+      "kernel": "incremental replay passed",
       "scope": "return fragment under the option link and instruction premises",
       "next": "execution"
     },
@@ -492,7 +492,7 @@
       "source": "LevelWord.v",
       "sha256": "e9c59924fa7b849f66d95d8f370f22146e43321840f78529693ae8cc22143afc",
       "status": "compiled",
-      "kernel": "incremental replay pending",
+      "kernel": "incremental replay passed",
       "scope": "decode the linked four-byte logging store",
       "next": "execution"
     },
@@ -501,7 +501,7 @@
       "source": "FourWrite.v",
       "sha256": "61406470f75eecb1ffc3c3163531620ab768433a0d58caa4456b951c18d40ea1",
       "status": "compiled",
-      "kernel": "incremental replay pending",
+      "kernel": "incremental replay passed",
       "scope": "four-byte request and a successful sexec witness",
       "next": "execution"
     },
@@ -510,7 +510,7 @@
       "source": "LevelStore.v",
       "sha256": "b75f5967460445c7b1b184ceafded4dc6d84eeedefb195ce9e920a3ece58d37d",
       "status": "compiled",
-      "kernel": "incremental replay pending",
+      "kernel": "incremental replay passed",
       "scope": "stage the logging store at the checked cell window",
       "next": "execution"
     },

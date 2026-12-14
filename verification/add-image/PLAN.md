@@ -1593,3 +1593,15 @@ b2 block and reject_wrong_width is closed. The source-matched audit
 covered 298 modules and rejected 1,192 mutations. Incremental replay
 is pending in level_execution_replay with the pinned toolchain and
 `sh join.sh WidthRun LevelExecution` after SetterFragments.
+
+The four_write_replay Docker wait returned 0. OptionReturn, LevelWord,
+FourWrite and LevelStore match their registered digests and each audit
+matches policy. This incremental check reused earlier dependencies.
+
+### Discover the whitespace path
+
+Search backwards from the setter over linked compare-and-branch and
+immediate addition words. Specialize the scan proof patterns and check
+the resulting fetch, state and PC equations with Rocq. Then compose
+with LevelExecution. Keep the isspace result and earlier string
+comparison as explicit premises until their code has been verified.
