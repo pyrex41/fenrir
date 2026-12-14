@@ -216,3 +216,21 @@ initial arithmetic tactic failure. For a positive cursor and byte-valued
 R1 it relates the actual pre-indexed address and truncated data to the
 one-byte update in DecimalFrame. This is a theorem about the effect of
 that update. Proving Mem_set performs it is still open.
+
+### Decimal memory response
+
+The decimal_writeback incremental build strengthened DecimalIssue to
+plain_gpr using plain_access, then rechecked DecimalByte. DecimalReply
+and DecimalWrite passed coqc and coqchk -norec. An initial ambiguous
+write_reg exception type required an explicit M unit annotation.
+The response proof reports sig_forall_dec. The decoder proof reports
+the three assumptions listed for DecimalWords.
+
+decimal_write_exact establishes the exact updated RAM and R5 for all
+OutputRun executions of the STRB decoder under ready_at and an address
+in the existing 64-byte result window. It also proves existence by the
+reverse implication. OutputRun permits legal choices and successful
+one-byte write replies. Its error branch is outside this policy.
+The proof reuses result_store to derive the translation and actual request
+before applying that policy. Justification of this environment for all
+permitted launches remains open.

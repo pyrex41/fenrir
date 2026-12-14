@@ -1,7 +1,7 @@
 Require Import SailStdpp.Base.
 Require Import armv9_types armv9 BuriArm.BuriArmSeq BuriArm.BuriArmAdds.
 Require Import SailReadOnly SailPrefix SailStage SailDescriptor SailLabels
-  SailIssue SailTarget DecimalStore.
+  SailIssue SailTarget SailAlignmentCheck DecimalStore.
 Import Defs.
 Open Scope Z.
 
@@ -16,7 +16,7 @@ Definition pending_byte rs d : M unit :=
   if b then SPESampleGeneralPurposeLoadStore tt else returnM tt.
 
 Definition store_request initial rs (m:Mon unit) :=
-  rs = initial /\ exists d, descriptor_ok MemOp_STORE d /\ m = pending_byte rs d.
+  rs = initial /\ exists d, plain_gpr MemOp_STORE d /\ m = pending_byte rs d.
 
 Lemma issue_byte rs :
   user_branch rs -> labels rs ->
@@ -37,7 +37,7 @@ Proof.
   apply Inspect.
   assert (EL : ProcState_EL (register_lookup PSTATE rs) = EL0)
     by (destruct U as (_&_&_&_&_&_&E&_);exact E).
-  rewrite EL. eapply stage_bind; [exact (descriptor rs MemOp_STORE U L)|]. intros d D.
+  rewrite EL. eapply stage_bind; [exact (plain_access rs MemOp_STORE U L)|]. intros d D.
   assert (Base : reads rs (fun v => v = register_lookup R5 rs) (X_read 5 64)).
   { apply Lookup. apply Returns. apply subrange_full_64. }
   eapply stage_bind; [apply Base|]. intros base ->.
