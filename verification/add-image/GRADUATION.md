@@ -496,3 +496,16 @@ memory reply boundaries remain. DecimalFailureDispatch and
 DecimalAfterHeader passed the same incremental checks. DecimalPreserve
 proves string and link preservation conditional on the spill and slot
 frame and is closed under the global context.
+
+### Replay input comparison
+
+Before an incremental replay, run
+`python3 -B verification/add-image/check_decimal_sources.py build/graduation-decimal-2 build/add-image/build/final/compare_option_replay --export build/decimal-inputs.json`
+from the checkout root. Retain the snapshot separately and repeat with
+`--verify` in place of `--export` to compare the generated sources,
+module ordering, native receipt, driver and inherited proof objects.
+An export and comparison passed at de84219. Local fixture controls
+detected source drift, object drift, reversed order, duplication and
+omission. A matching snapshot only establishes equality to that snapshot.
+Its provenance, the imported Sail libraries and fresh recursive replay
+remain independent requirements.
