@@ -1131,6 +1131,23 @@
     },
     "WrapperReport": {
       "wrapper_report": "b5"
+    },
+    "ReportStages": {
+      "extend_branch": "b5",
+      "extend_prefix": "b5",
+      "extend_request": "b5",
+      "extend_delivery": "b5",
+      "extend_scan_entry": "b5",
+      "extend_output": "b5",
+      "extend_runtime": "b5"
+    },
+    "ErrorCompletion": {
+      "error_completion": "b5",
+      "extend_error_exit": "b5"
+    },
+    "WrapperError": {
+      "parsed_diagnostics": "b5",
+      "wrapper_error": "b5"
     }
   }
 }

@@ -73,12 +73,17 @@ It restores the stack, link and error code and returns the message
 address. The helper preserves bytes outside the saved pair and
 source-location slot.
 
-The [earlier call theorem](SailPair.v) starts at a constructed state.
-The [diagnostic writes](OutputReturn.v) have separate
-layout, memory and host assumptions. We still need to connect those
-proofs to the parser's actual state, justify the initial request from
-launch, and follow both paths through observable
-output and exit. The [register](clean_obligations.json) distinguishes
+[ReportStages](ReportStages.v) starts from any qualifying reporter
+return. It follows the prefix write, source-location scan and second
+write. [WrapperError](WrapperError.v) connects these steps to the
+parsed execution for every overflowing pair. Under the full-write
+contract the chunks are exactly the prefix and source location, in
+order. [ErrorCompletion](ErrorCompletion.v) carries status one into
+the quiet exit slice.
+
+Both paths still need launch justification, intervening machine steps
+and refinement of the host and exit models. The
+[register](clean_obligations.json) distinguishes
 Rocq compilation from independent kernel replay.
 See the [source-to-exit plan](PLAN.md) and the [remaining obligations](#next-gates).
 

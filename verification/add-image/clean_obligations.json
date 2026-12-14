@@ -479,6 +479,14 @@
       "next": "operand_parser"
     },
     {
+      "id": "wrapper_error",
+      "source": "WrapperError.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "constructed wrapper through both diagnostic chunks and quiet status one under successful RAM and full_write",
+      "next": "execution"
+    },
+    {
       "id": "wrapper_report",
       "source": "WrapperReport.v",
       "status": "compiled",
@@ -522,7 +530,7 @@
       "id": "success_exit",
       "source": "SuccessExit.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "ready command through console delivery and successful wrapper return under full_write, saved link and successful RAM, with a quiet-mode exit slice observation",
       "next": "execution"
     },

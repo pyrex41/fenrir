@@ -1446,3 +1446,16 @@ parsed state. Successful RAM replies remain an explicit policy.
 WrapperReport uses the actual parser continuation. ParsedHelper proves the memory frame outside the saved pair and location slot. ParsedReload reads back the saved words. ParsedReport restores the caller state and returns the message address. Next connect this return to the diagnostic writer without reintroducing candidate entry.
 
 The four modules compiled and independent replay is pending. The audit verified 270 modules and rejected 1,080 mutations. The earlier four-module in-range delivery replay passed with matching sources. Launch and host behavior remain open.
+
+### Connect the overflow reporter to both diagnostic writes
+
+The seven sample output proofs bundled the candidate execution with
+their stage refinements. ReportStages separates the refinements.
+WrapperError applies them directly to the parsed return. ErrorCompletion
+uses the second write's returned state and preserved caller word to
+derive quiet status one. This still uses the successful RAM policy,
+full_write and a projected exit model.
+
+Rocq compiled the three modules. All 273 audits passed and rejected
+1,092 mutations. Independent replay is pending for the extension.
+The ten-module success exit replay passed with matching sources.

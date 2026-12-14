@@ -80,7 +80,8 @@ MODULES = ("DerivedPair", "PlainSave", "TagIdentity", "CheckedOutput",
            "WrapperChecked",
            "ReporterReady", "WrapperOverflow",
            "ReporterWalks", "ParsedSave", "ParsedSite",
-           "ParsedHelper", "ParsedReload", "ParsedReport", "WrapperReport")
+           "ParsedHelper", "ParsedReload", "ParsedReport", "WrapperReport",
+           "ReportStages", "ErrorCompletion", "WrapperError")
 
 
 def replay(root):
