@@ -249,3 +249,14 @@ it requires a complete single-iteration proof, including the actual branch.
 The decimal_6iz12osg check rejected changed inputs after DecimalIssue was
 strengthened while it was running. Its results are excluded. The follow-up
 run decimal_fkm3adwy uses a frozen archive of 7cd94f6.
+
+The frozen 7cd94f6 replay exited zero through DecimalWrite, including
+the three negative controls. It reused compare_option_replay dependencies.
+DecimalBranch and DecimalTurn subsequently passed incremental coqc and
+coqchk -silent -norec in decimal_control. Their sources match the checked
+copies. The branch proof handles both outcomes at 0x102a78. The turn
+proof preserves readiness and the buffer cursor and determines the next
+PC from the quotient moved into R2. The initial proof left the branch
+flag lookup unreduced. Explicit boolean reduction before a second
+register simplification discharged it. The same three Sail assumptions
+remain. These results cover the two control instructions only.
