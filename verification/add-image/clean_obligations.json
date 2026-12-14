@@ -306,7 +306,7 @@
       "id": "scan_iteration",
       "source": "ScanLoop.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "all iterations of words 41 to 43 under scan_inputs and count_ready, with progress, exact trace and exit count",
       "next": "scan_length"
     },
@@ -314,7 +314,7 @@
       "id": "scan_length",
       "source": "ScanLength.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "word 44 reduces the count from 47 to 46 and reaches fetch of word 45",
       "next": "second_write"
     },
@@ -322,7 +322,7 @@
       "id": "second_write",
       "status": "compiled",
       "source": "SiteOutput.v",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "ordered prefix and 46 source bytes through word 45 under sample layout, strings and full_write",
       "next": "overflow_status"
     },
@@ -330,7 +330,7 @@
       "id": "overflow_status",
       "source": "OverflowStatus.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "word 46 selects one from the second resume state and reaches word 47",
       "next": "overflow_exit"
     },
@@ -338,7 +338,7 @@
       "id": "caller_load",
       "source": "CallerDecode.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "decoded word 47 reloads any saved link at the sample stack slot under ready_at and successful ordinary RAM. CallerBytes proves reporter preservation.",
       "next": "overflow_exit"
     },
@@ -346,15 +346,31 @@
       "id": "runtime_return",
       "source": "RuntimeStatus.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "after delivered_site with the expected saved link, words 46 to 48 return one with the sample stack restored under ordinary RAM",
+      "next": "overflow_exit"
+    },
+    {
+      "id": "output_return",
+      "source": "OutputReturn.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "compose both host replies, scan and return for sample overflow under initial saved link, strings and full writes",
+      "next": "overflow_exit"
+    },
+    {
+      "id": "entry_word",
+      "source": "EntryWord.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "decode wrapper word zero as a pre-indexed save of the link",
       "next": "overflow_exit"
     },
     {
       "id": "overflow_exit",
       "status": "OPEN",
       "requires": [
-        "derive saved link at entry and instantiate exit_after_site through both output replies",
+        "derive saved link and sample call state from wrapper entry",
         "derive process exit and the complete observable trace"
       ]
     },

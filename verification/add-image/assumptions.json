@@ -470,6 +470,12 @@
     "RuntimeStatus": {
       "advance_caller": "b2",
       "exit_after_site": "b2"
+    },
+    "OutputReturn": {
+      "sample_runtime": "b5"
+    },
+    "EntryWord": {
+      "save_caller": "b5"
     }
   }
 }

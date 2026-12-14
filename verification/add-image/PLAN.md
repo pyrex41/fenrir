@@ -889,3 +889,18 @@ replay is pending.
 Next, connect the saved link to wrapper entry and both output replies.
 [Exit](Exit.v) uses a separate register model with a quiet logging premise.
 The handoff does not establish that premise or prove the process exited.
+
+### One execution through both diagnostic calls
+
+[OutputReturn](OutputReturn.v) threads the preserved stack bytes through
+the first reply, the complete scan and the second reply. Under the
+initial saved link, strings, successful ordinary memory and full writes,
+the sample overflow path returns one to the runtime. [EntryWord](EntryWord.v)
+decodes the instruction that should have saved the link. Its execution
+and the intervening input parsing still need a proof.
+
+The iteration, length, site delivery, status, caller reload and runtime
+return replays passed. Adding runtime_replay=RuntimeReturn,RuntimeStatus
+to the inventory above checked 34 sources and 1,840 inherited objects.
+The 112 module audits rejected 448 mutations. Independent replay of the
+two new modules is pending.
