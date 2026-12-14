@@ -953,3 +953,18 @@ dropping the byte and width premises. No speedup claim follows.
 Standalone coqchk replay of ParserGap passed. All six results are closed
 under the global context. The 122 module audits rejected 488 mutations.
 The broader entry and output replays remain separate.
+
+### Reading the input pointer
+
+[InputPath](InputPath.v) composes the runtime call and save with the
+load from the information block. Under the sample profile, ordinary RAM
+and initial pointer premise, execution reaches the fetch of wrapper word
+2 with R2 pointing to the command buffer and the stack at the saved link.
+[InputRead](InputRead.v) shows why the stack write leaves that pointer
+intact. Startup must still establish the pointer and input contents.
+Words 2 to 19 still need architectural proofs.
+
+The 129 module audits rejected 516 mutations. The inventory covering
+the two additional stages outcome_replay and entry_replay checked 45
+sources and 2,340 inherited object copies. Independent kernel replay of
+the seven input modules is pending.

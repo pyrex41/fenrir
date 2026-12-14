@@ -391,10 +391,18 @@
       "next": "operand_parser"
     },
     {
+      "id": "input_pointer",
+      "source": "InputPath.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "from the ready runtime call and points_to_input through the save and pointer load into R2 to fetch of wrapper word two",
+      "next": "operand_parser"
+    },
+    {
       "id": "operand_parser",
       "status": "OPEN",
       "requires": [
-        "derive the command pointer from the incoming information block",
+        "derive points_to_input and request_buffer from actual launch and establish both counter initializations",
         "prove both compiled loops, terminator check and call for each signed operand pair",
         "relate actual argument registers, stack, memory and control state to both checked-add paths"
       ]

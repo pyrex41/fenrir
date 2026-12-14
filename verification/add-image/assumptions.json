@@ -524,6 +524,33 @@
       "parser_registers": "b1",
       "byte_premise_needed": "b1",
       "width_premise_needed": "b1"
+    },
+    "InputWord": {
+      "load_input_pointer": "b5"
+    },
+    "InputStage": {
+      "serve_command": "b0"
+    },
+    "InputRead": {
+      "info_facts": "b1",
+      "info_read_walk": "b0",
+      "info_readable": "b1",
+      "keep_input_pointer": "b1",
+      "read_input_pointer": "b0"
+    },
+    "InputFinish": {
+      "finish_input": "b0"
+    },
+    "InputDecode": {
+      "command_transfer": "b2",
+      "decode_input": "b2"
+    },
+    "InputAdvance": {
+      "advance_input": "b1"
+    },
+    "InputPath": {
+      "input_access": "b2",
+      "startup_to_command": "b2"
     }
   }
 }
