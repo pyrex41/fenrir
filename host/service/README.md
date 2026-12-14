@@ -42,6 +42,16 @@ digests for the native build and tender. The host checks both on worker
 start and restart. The descriptor verifies the source artifact; the operator
 is responsible for associating the native binary with that artifact. Build
 it with `sh benchmarks/durable/native/build-spt.sh FILE fenrir binary`.
+The smoke test loads `fenrir_service.app` and starts the application with
+batching disabled and enabled. It also seeds wider digests through the store
+and checks that a retry with a matching low byte returns a conflict.
+
+The native submit command accepts digests 0 and 1. A `Recorded` reply can
+contain any stored signed I64. Its body is tag 1, a one-byte digest for
+0–255 or an eight-byte big-endian digest otherwise, then five big-endian
+I64 receipt fields. Rebuild the native guest and update its trusted pin
+when upgrading the adapter: older guests accept only the short form.
+
 The persistent worker uses the bounded packet protocol instead of interpreter
 step records. This option requires normal A3, two tenants and 1–64 workers.
 

@@ -4,6 +4,12 @@
 main([Out]) ->
     true = os:putenv("FENRIR_SQLITE_PORT", filename:join(Out, "sqlite-port")),
     true = code:add_patha(filename:join(Out, "ebin")),
+    ok = application:load(fenrir_service),
+    {ok, Modules} = application:get_key(fenrir_service, modules),
+    {ok, Names} = application:get_key(fenrir_service, registered),
+    true = lists:member(fenrir_batch, Names),
+    [begin true = lists:member(M, Modules), {module,M} = code:ensure_loaded(M) end
+     || M <- [fenrir_batch, fenrir_native_worker]],
     fenrir_faults:init(),
     Image = filename:join(Out, "guest/image.json"),
     Tender = filename:join(os:getenv("FENRIR_SOLO5"), "bin/solo5-spt"),
@@ -27,9 +33,10 @@ digest(File) ->
 
 load(Config, Token, Batch) ->
     false = filelib:is_file(maps:get(db, Config)),
-    {ok, Sup} = fenrir_service_sup:start_link(Config),
-    unlink(Sup),
+    ok = application:set_env(fenrir_service, config, Config),
+    {ok, _} = application:ensure_all_started(fenrir_service),
     try
+        Batch = is_pid(whereis(fenrir_batch)),
         Parent = self(),
         {_, Before} = fenrir_store:io_counters(),
         {Us, _} = timer:tc(fun() ->
@@ -44,8 +51,23 @@ load(Config, Token, Batch) ->
         end),
         {_, After} = fenrir_store:io_counters(),
         500 = length(fenrir_store:pending_jobs()),
-        io:format("batch=~p 500 fresh requests: ~p us, ~p syncs~n", [Batch, Us, After-Before])
-    after gen_server:stop(Sup) end.
+        io:format("batch=~p 500 fresh requests: ~p us, ~p syncs~n", [Batch, Us, After-Before]),
+        [wide_digest(Token,K,D) || {K,D} <- [{0,256},{1,-256},{4294967296,9223372036854775552}]],
+        {{accepted, [0,4294967347,1,_,_]}, _} = fenrir_front:submit(Token,4294967347,1,<<1>>),
+        503 = length(fenrir_store:pending_jobs())
+    after application:stop(fenrir_service) end.
+
+%% Seed through the store's wider contract, then retry with the low byte.
+wide_digest(Token,K,D) ->
+    Writes = [{data,<<"Write">>,<<"StageJob">>,[]},
+              {data,<<"Write">>,<<"PutReport">>,[{int,D},{bytes,<<0>>}]},
+              {data,<<"Write">>,<<"RecordKey">>,[{int,K},{int,D}]}],
+    Chain = lists:foldr(fun(W,A) -> {data,<<"Writes">>,<<"Then">>,[W,A]} end,
+                        {data,<<"Writes">>,<<"Done">>,[]}, Writes),
+    Tx = {data,<<"Tx">>,<<"Tx">>,[{data,<<"Cap">>,<<"Tenant">>,[{int,0}]},
+                                  {data,<<"Guard">>,<<"Once">>,[{int,K}]},Chain]},
+    {reply,{data,<<"Reply">>,<<"Committed">>,[_]}} = fenrir_store:commit({tenant,0},Tx),
+    {{conflict,0,K},_} = fenrir_front:submit(Token,K,0,<<0>>).
 
 reuse(Image, Dir, Config) ->
     {ok, Pin} = fenrir_a4_image:admit(Image, handler_v1),

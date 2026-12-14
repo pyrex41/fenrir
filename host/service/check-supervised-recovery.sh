@@ -53,6 +53,7 @@ docker run --rm --platform linux/arm64 --network none "$@" --user "$(id -u):$(id
     mkdir "$OUT/ebin"
     node host/service/tools/build-image.mjs "$OUT/accepted-job.json" "$OUT/guest" 2 2 2 2
     erlc -Wall -Werror -o "$OUT/ebin" host/service/src/*.erl benchmarks/durable/*.erl
+    cp host/service/src/fenrir_service.app.src "$OUT/ebin/fenrir_service.app"
     cc -O2 -Wall -Wextra -Werror host/service/c_src/fenrir_sqlite_port.c -lsqlite3 -o "$OUT/sqlite-port"
     export FENRIR_SQLITE_PORT="$OUT/sqlite-port" ERL_FLAGS="-pa $OUT/ebin"
     if [ "$WORKLOAD" = paced-commits ]; then
