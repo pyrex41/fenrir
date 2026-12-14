@@ -9,16 +9,16 @@ Require Import Link CheckedAdd AddFlag armv9_types Segment SegmentBind WrapperSe
 Require DecimalApplication DecimalLoaded.
 Open Scope Z_scope.
 
-Definition parsed_runs x y ram write :=
-  (exists q out, startup_run wrapper_registers ram q out) /\
-  forall q out, startup_run wrapper_registers ram q out ->
+Definition parsed_runs x y ram write initial :=
+  (exists q out, startup_run initial ram q out) /\
+  forall q out, startup_run initial ram q out ->
     out = link_ram ram /\
     progresses regstate (answered_parse_checked out)
       (ram_call write x y ram (pair_status x y) (pair_chunks x y)) q.
 
-Theorem answer_to_call x y ram write :
+Theorem answer_to_call x y ram write {initial : regstate} :
   I64 x -> I64 y -> DecimalApplication.full_write write ->
-  decimal_prepared x y ram wrapper_registers -> parsed_runs x y ram write.
+  decimal_prepared x y ram initial -> parsed_runs x y ram write initial.
 Proof.
   intros X Y W Ready.
   destruct (prepared_runs x y ram write X Y W Ready) as (Run&All).
@@ -42,4 +42,4 @@ Proof.
     left. split;[exact Good|]. split;[reflexivity|]. split;[reflexivity|].
     exact (success_from_call write x y t _ X Y Good W Call (proj1 (saved_link_bytes ram))).
 Qed.
-Print Assumptions answer_to_call.
+(* Assumptions reported together in DecimalMatchedPaths. *)

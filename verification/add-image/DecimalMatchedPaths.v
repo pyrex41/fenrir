@@ -4,7 +4,7 @@ Require Import Link CheckedAdd AddFlag DecimalImage DecimalCall Run DecimalLoade
   DecimalRequest DecimalApplication DecimalSourceData DecimalSource DecimalProgram
   DecimalExit DecimalDigits DecimalWrapper DecimalProcess DecimalGraduation.
 Require Import WrapperSeed DecimalPrepared DecimalPaths DecimalClassified.
-Require Import DecimalFinalFrame DecimalMustStartup DecimalRamPaths DecimalAnsweredCall DecimalExecution.
+Require Import DecimalFinalFrame DecimalMustStartup DecimalRamPaths DecimalAnsweredCall DecimalExecution DecimalProgress.
 Require Segment DecimalEndPath EntryMemory armv9_types.
 Require QuietMemory FrameBytes DecimalQuietCopy DecimalQuietSetter DecimalOptionRam DecimalOptionRun.
 Open Scope Z_scope.
@@ -41,7 +41,10 @@ Theorem matched_source_paths P W respond tick (w:W) x y :
       wrapper_registers /\
     status = pair_status x y /\ chunks = pair_chunks x y /\
     wrapper_result write wrapper_registers ram status chunks level cell /\
-    parsed_runs x y ram write /\
+    (forall initial, decimal_prepared x y ram initial ->
+      prefix_progress write initial ram /\
+      wrapper_result write initial ram status chunks level cell) /\
+    parsed_runs x y ram write wrapper_registers /\
     FrameBytes.load 8 (dispatch_memory x y ram) slot = cell /\
     ((~ I64 (x+y) /\ observe v = Some (expected overflow "unwind") /\
       status = 1 /\ chunks = [prefix;site] /\ List.concat chunks = diagnostic /\
@@ -86,7 +89,16 @@ Proof.
   split;[exact Status|]. split;[exact Chunks|].
   split.
   { rewrite Status,Chunks,<- Log,<- Cell. exact (execution_result x y ram write X Y F Ready). }
+  split.
+  { intros initial Prepared. split;[exact (parser_progress x y ram write X Y F Prepared)|].
+    rewrite Status,Chunks,<- Log,<- Cell.
+    exact (execution_result x y ram write X Y F Prepared). }
   split;[exact (answer_to_call x y ram write X Y F Ready)|].
   exact (conj Cell Verdict).
 Qed.
+(* Share loading of the retained dependencies across assumption reports. *)
+Print Assumptions DecimalAnsweredStartup.prepared_runs.
+Print Assumptions answer_to_call.
+Print Assumptions execution_result.
+Print Assumptions parser_progress.
 Print Assumptions matched_source_paths.

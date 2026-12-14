@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 import tempfile
 
+from assumption_check import check as check_assumptions
 from decimal_body import body_sources
 from decimal_options import option_sources
 from decimal_parser import PARSER, parser_sources, answered_parser
@@ -62,7 +63,7 @@ MODULES = ("DecimalImage", "DecimalPacked", "DecimalLoaded", "DecimalCall",
            "DecimalMustDigit", "DecimalMustWrite", "DecimalReplies", "DecimalAnsweredStartup",
            "DecimalAnsweredParser", "DecimalAnsweredCall", "DecimalAnsweredExit",
            "DecimalSuccessRun", "DecimalDiagnosticRun", "DecimalTerminal",
-           "DecimalReporterRun", "DecimalCallRun", "DecimalExecution", "DecimalMatchedPaths")
+           "DecimalReporterRun", "DecimalCallRun", "DecimalExecution", "DecimalProgress", "DecimalMatchedPaths")
 
 
 def diagnostic_calls(words):
@@ -244,6 +245,9 @@ done
 """ + "check coqchk -silent " + " ".join("-norec " + n for n in MODULES) + "\n" + controls(work, sources))
     container(root, f"cd /proof/{work.name}; sh check.sh " + " ".join(MODULES),
               work / "check.log", timeout=14400)
+    for name in ("DecimalMust", "DecimalRuns", "DecimalReplies",
+                 "DecimalAnsweredStartup", "DecimalMatchedPaths"):
+        check_assumptions(name, sources[name], (work / (name + ".audit")).read_text())
     for name, _, _, _, expected in CONTROLS:
         log = (work / (name + ".log")).read_text()
         require("Error:" in log and expected in log, f"wrong failure for {name}")

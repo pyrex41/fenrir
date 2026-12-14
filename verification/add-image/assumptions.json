@@ -1392,6 +1392,33 @@
       "quiet_compare_prefix_iff": "b1",
       "quiet_compare_zero": "b1",
       "quiet_compare_and_separator": "b1"
+    },
+    "DecimalMust": {
+      "must_stage": "b1",
+      "must_store": "b1",
+      "must_load": "b1",
+      "must_progress": "b1"
+    },
+    "DecimalReplies": {
+      "replies_complete": "b1",
+      "replies_witness": "b1",
+      "answered_all": "b1"
+    },
+    "DecimalRuns": {
+      "must_all": "b1",
+      "must_inhabited": "b1",
+      "ram_sound": "b1",
+      "all_ram_traces": "b1"
+    },
+    "DecimalAnsweredStartup": {
+      "startup_runs": "b2"
+    },
+    "DecimalMatchedPaths": {
+      "DecimalAnsweredStartup.prepared_runs": "b2",
+      "answer_to_call": "b2",
+      "execution_result": "b2",
+      "parser_progress": "b2",
+      "matched_source_paths": "b2"
     }
   }
 }

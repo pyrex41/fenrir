@@ -776,3 +776,21 @@ in the 209-module manifest. Fresh export and verification agreed on source
 hashes, order and retained imports. Both execution_result and
 matched_source_paths report sig_not_dec, sig_forall_dec and
 functional_extensionality_dep. The checks trust the retained dependencies.
+
+### Continuations from every parser prefix
+
+The prepared wrapper proof now accepts any register state satisfying
+`decimal_prepared`. [DecimalProgress](DecimalProgress.v) fixes the actual
+startup result and any prefix of the parser transitions. Every remaining
+parser choice can continue to a call, and each completed call has a terminal
+continuation. This leaves boot reachability and coverage of architectural
+steps outside the modeled relations open.
+
+The incremental check recompiled DecimalAnsweredStartup, DecimalAnsweredCall,
+DecimalExecution, DecimalProgress and DecimalMatchedPaths and ran
+`coqchk -silent -norec` on the group. The 210-module source manifest passed
+export and verification. The assumption policy now checks 17 reports across
+five modules. The first 11 are closed. The other six list sig_not_dec,
+sig_forall_dec and functional_extensionality_dep. The retained rejection
+logs for WrongRAMReply, WrongReadPosition and WrongByteUpdate match their
+current mutations. This check reused imported objects.

@@ -55,6 +55,7 @@ def preflight(native, replay):
         "format": "fenrir-decimal-preflight/1",
         "join": digest(replay / "join.sh"),
         "driver": {p.name: digest(p) for p in (
+            HERE / "assumption_check.py", HERE / "assumptions.json",
             HERE / "check_decimal.py", HERE / "decimal_scan.py", HERE / "decimal_body.py",
             HERE / "decimal_reporter.py", HERE / "decimal_parser.py",
             HERE / "decimal_spill.py", HERE / "decimal_options.py",

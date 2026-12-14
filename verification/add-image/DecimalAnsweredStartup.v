@@ -48,21 +48,21 @@ Print Assumptions startup_runs.
 
 Require Import Link CheckedAdd DecimalClassified DecimalPrepared WrapperSeed.
 Require DecimalApplication.
-Theorem prepared_runs x y ram write :
+Theorem prepared_runs x y ram write {initial : regstate} :
   I64 x -> I64 y -> DecimalApplication.full_write write ->
-  decimal_prepared x y ram wrapper_registers ->
-  (exists q out, startup_run wrapper_registers ram q out) /\
-  forall q out, startup_run wrapper_registers ram q out ->
+  decimal_prepared x y ram initial ->
+  (exists q out, startup_run initial ram q out) /\
+  forall q out, startup_run initial ram q out ->
     out = link_ram ram /\ command_ready q /\
     progresses regstate (parse_checked out)
       (ram_call write x y ram (pair_status x y) (pair_chunks x y)) q.
 Proof.
   intros X Y W Ready.
-  destruct (classified_paths x y ram wrapper_registers write X Y W Ready) as (Paths&_).
+  destruct (classified_paths x y ram initial write X Y W Ready) as (Paths&_).
   destruct (startup_runs _ _ _ (wrapper_ram_paths _ _ _ _ _ _ _ X Y Paths))
     as (Run&All).
   split;[exact Run|]. intros q out Q.
   destruct (All q out Q) as (->&Cmd&Rest).
   exact (conj eq_refl (conj Cmd Rest)).
 Qed.
-Print Assumptions prepared_runs.
+(* Assumptions reported together in DecimalMatchedPaths. *)

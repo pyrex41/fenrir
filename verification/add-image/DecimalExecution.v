@@ -23,10 +23,10 @@ Definition wrapper_result write rs ram status chunks level cell :=
     observe_exit (exit_projection last) = Some (0x1029c4,94,status,-48,true) /\
     load 8 out DecimalImage.slot = cell /\ log_level out = level.
 
-Theorem execution_result x y ram write :
+Theorem execution_result x y ram write {initial : regstate} :
   I64 x -> I64 y -> DecimalApplication.full_write write ->
-  decimal_prepared x y ram wrapper_registers ->
-  wrapper_result write wrapper_registers ram (pair_status x y) (pair_chunks x y)
+  decimal_prepared x y ram initial ->
+  wrapper_result write initial ram (pair_status x y) (pair_chunks x y)
     (log_level (dispatch_memory x y ram)) (load 8 (dispatch_memory x y ram) DecimalImage.slot).
 Proof.
   intros X Y W Ready.
@@ -34,7 +34,7 @@ Proof.
   destruct (prepared_runs _ _ _ _ X Y W Ready) as (_&Commands).
   destruct Ready as (_&Req&_).
   pose proof (proj1 (preserved_request x y ram X Y Req)) as Buffer.
-  assert (Call:forall u mem start, startup_run wrapper_registers ram u mem ->
+  assert (Call:forall u mem start, startup_run initial ram u mem ->
       follows_segment regstate (answered_parse_checked mem) u start ->
       pair_call_ready x y start).
   { intros u mem start Step Path. destruct (Commands u mem Step) as (->&Cmd&_).
@@ -58,4 +58,4 @@ Proof.
       next dispatched C) as (Same&End).
     rewrite <- Same. exact (proj2 (terminal_result _ _ _ _ _ _ _ End) last out bytes T).
 Qed.
-Print Assumptions execution_result.
+(* Assumptions reported together in DecimalMatchedPaths. *)
