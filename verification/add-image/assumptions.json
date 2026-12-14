@@ -1297,6 +1297,18 @@
     },
     "SpaceDispatch": {
       "classifier_dispatch": "b2"
+    },
+    "SpaceDecode": {
+      "space_cmp": "b5",
+      "space_sub": "b5",
+      "space_ccmp": "b5",
+      "space_cset": "b5"
+    },
+    "SpaceReturn": {
+      "space_ret": "b5",
+      "space_safe_return": "b5",
+      "space_return_iff": "b5",
+      "space_linked_call": "b1"
     }
   }
 }

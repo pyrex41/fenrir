@@ -555,7 +555,7 @@
       "source": "WidthRun.v",
       "sha256": "ae380abfc878be6f92ab2b1267c2e22ea1bb410d0cffadef75c48ad323c5bec2",
       "status": "compiled",
-      "kernel": "incremental replay pending",
+      "kernel": "incremental replay passed",
       "scope": "lift an endpoint equivalence through a stage for a fixed write width and explicit RAM update function",
       "next": "execution"
     },
@@ -564,7 +564,7 @@
       "source": "LevelExecution.v",
       "sha256": "7787fd03b47e458d58dd932d27ad11d5257d4b92ef4194b5315b3ebc63480e05",
       "status": "compiled",
-      "kernel": "incremental replay pending",
+      "kernel": "incremental replay passed",
       "scope": "existence and exact returned RAM and projection for every successful setter fragment execution from ready A64 handler entry",
       "next": "execution"
     },
@@ -611,6 +611,24 @@
       "status": "compiled",
       "kernel": "incremental replay pending",
       "scope": "successful path assuming ready A64 classifier return and correspondence to local result",
+      "next": "execution"
+    },
+    {
+      "id": "space_decode",
+      "source": "SpaceDecode.v",
+      "sha256": "c93b0ecd914085ec24bf5a16f0e31235358107d5fc53a32c8b96dccc0f4e9d96",
+      "status": "compiled",
+      "kernel": "incremental replay pending",
+      "scope": "Arm decode equations for CMP, SUB, CCMP and CSET on the linked classifier words",
+      "next": "execution"
+    },
+    {
+      "id": "space_return",
+      "source": "SpaceReturn.v",
+      "sha256": "9aefeafe469d929791cf89479cb96bd6c8d9f75ef289bf4f3674c2c6528103a6",
+      "status": "compiled",
+      "kernel": "incremental replay pending",
+      "scope": "linked classifier call target and return fragment given direct execution and correct link",
       "next": "execution"
     },
     {

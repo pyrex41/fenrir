@@ -1646,3 +1646,21 @@ Replay in space_replay runs the generator then sail/join.sh with
 SpaceCover SpaceSlice SpaceDispatch against dispatch_replay dependencies.
 Kernel status remains pending. Next discharge the returned-register
 premise by relating the four flag operations and RET to the Arm model.
+
+### Refine the whitespace classifier in Arm
+
+Bind the four selected words to the actual decoder. Use the concrete
+ASCII space separating the option from the operands to specialize the
+flag updates. Keep the universal arithmetic theorem distinct. Reuse
+the existing return proof shape and check the actual link, PC, encoding,
+write policy and preservation of readiness before applying whitespace_exact.
+
+WidthRun and LevelExecution passed independent incremental replay.
+Their ten reports match policy and the sources match the register.
+
+SpaceDecode checks all four Arm decoder equations. SpaceReturn uses
+return_instance.py to instantiate OptionReturn at the classifier call
+and RET. Its linked call theorem checks the actual target. This still
+requires the call's effects to establish the link. The generated source
+reproduced exactly. The 305-module audit rejected 1,220 mutations.
+The decoder and return proofs await joint replay with the arithmetic.

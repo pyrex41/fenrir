@@ -91,7 +91,8 @@ MODULES = ("DerivedPair", "PlainSave", "TagIdentity", "CheckedOutput",
            "OptionReturn", "LevelWord", "FourWrite", "LevelStore",
            "IssueLevel", "LevelStage", "AfterLevel", "SetterFragments", "WidthRun",
            "LevelExecution", "DispatchWords", "DispatchPath",
-           "SpaceCover", "SpaceSlice", "SpaceDispatch")
+           "SpaceCover", "SpaceSlice", "SpaceDispatch",
+           "SpaceDecode", "SpaceReturn")
 
 
 def replay(root):
@@ -112,6 +113,9 @@ def replay(root):
         root / "pair/image", HERE / "dispatch.py", HERE / "dispatch.shen",
         HERE / "test_dispatch.py", HERE / "ScanIncrement.v", HERE / "ScanBranch.v",
         HERE / "ScanDecision.v")}
+    subprocess.run([sys.executable, "-B", HERE / "return_instance.py", root / "pair/image",
+                    out / "SpaceReturn.v"], timeout=30, check=True)
+    require(digest(out / "SpaceReturn.v") == digest(HERE / "SpaceReturn.v"), "return drift")
     cover_env = dict(os.environ, SHEN_JIT=str(jit.resolve() / "bin/shen-jit"))
     subprocess.run([sys.executable, "-B", HERE / "clean_search.py", out],
                    env=cover_env, timeout=40, check=True)
@@ -125,7 +129,7 @@ def replay(root):
     for name in ("SailAlignmentCheck.vo", "SailSize.vo"):
         shutil.copyfile(root / "sequential" / name, out / name)
     shutil.copyfile(root / "guard_change/SailGuardDelta.vo", out / "SailGuardDelta.vo")
-    for name in [n + ".v" for n in MODULES[1:] if n not in {"CleanCover", "SpaceCover"}] + ["sail/join.sh"]:
+    for name in [n + ".v" for n in MODULES[1:] if n not in {"CleanCover", "SpaceCover", "SpaceReturn"}] + ["sail/join.sh"]:
         shutil.copy(HERE / name, out)
     source = (out / "DerivedPair.v").read_text()
     require(source.count("exact T2") == 1, "mutation site")
