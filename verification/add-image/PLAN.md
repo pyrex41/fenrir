@@ -1047,3 +1047,14 @@ instruction proofs. Fetch, PC advancement and preservation of the
 profile between them still need composition before claiming word 11.
 Rocq compiled all four. The 153 module audits rejected 612 mutations.
 Independent incremental replay is pending.
+
+### Reaching the accumulator
+
+[ReadyFlags](ReadyFlags.v) shows arbitrary arithmetic flag updates
+preserve the parser profile. [CompareRoute](CompareRoute.v) uses this
+to justify both steps of the comparison and branch. [ToAccumulator](ToAccumulator.v)
+proves progress through fetch of word 11 for either bit and composes
+the first iteration from command readiness and request buffer.
+[AppendStep](AppendStep.v) separately checks the accumulator instruction
+and its permitted writes. All 158 audits passed with 632 rejected
+mutations. Incremental kernel replay is pending.

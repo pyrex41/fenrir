@@ -660,6 +660,25 @@
     "BitDecision": {
       "comparison_flags": "b1",
       "comparison_result": "b5"
+    },
+    "ReadyFlags": {
+      "ready_nzcv": "b1"
+    },
+    "CompareRoute": {
+      "test_ready": "b1",
+      "test_run": "b5",
+      "high_run": "b5"
+    },
+    "ToAccumulator": {
+      "to_accumulator": "b5",
+      "first_accumulator": "b5"
+    },
+    "AppendWord": {
+      "append_word": "b5"
+    },
+    "AppendStep": {
+      "append_step": "b5",
+      "append_safe": "b5"
     }
   }
 }
