@@ -46,6 +46,15 @@ starts with an empty spill history and assumes log level zero. Proving
 startup selects that level and relating the slice to full machine
 execution remain open.
 
+[WrapperSuccess](WrapperSuccess.v) starts one call earlier, at the
+modeled wrapper call site. For every signed pair whose sum fits in I64,
+[WrapperSeed](WrapperSeed.v) supplies the register state and
+[WrapperRam](WrapperRam.v) places the 129-byte request and its pointer
+in memory. [StartupBind](StartupBind.v) carries the wrapper's own save
+into the parser, so the caller's return address follows from that write.
+The constructed state and full-write witness establish consistency at
+this boundary. Reachability from Solo5 launch remains open.
+
 The [earlier call theorem](SailPair.v) starts at a constructed state.
 The [reporter and diagnostic writes](OutputReturn.v) have separate
 layout, memory and host assumptions. We still need to connect those

@@ -1401,3 +1401,16 @@ establish quiet mode. Full Sail correspondence for that slice remains open.
 
 All 256 audits passed with 1,024 mutations rejected. Independent replay
 of these ten modules is running.
+
+### Construct the wrapper call for successful addition
+
+SuccessExit required a ready parser and the right caller word in RAM.
+StartupBind threads the actual save into a continuation. WrapperSeed and
+WrapperRam construct registers and the request independently of the sum.
+WrapperSuccess derives the caller word and instantiates a full-write host.
+Rocq compiled the four modules. The assumption audit covered 260 modules
+and rejected 1,040 mutations. Independent replay is pending for this
+extension. The seven-module formatter loop replay passed with matching sources.
+
+This proof starts at the wrapper call. Connecting launch, quiet mode,
+successful RAM replies and the overflow reporter remains open.

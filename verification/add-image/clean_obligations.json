@@ -479,6 +479,14 @@
       "next": "operand_parser"
     },
     {
+      "id": "wrapper_success",
+      "source": "WrapperSuccess.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "constructed wrapper call for every in-range I64 sum through quiet exit under successful RAM and a modeled full write",
+      "next": "execution"
+    },
+    {
       "id": "success_exit",
       "source": "SuccessExit.v",
       "status": "compiled",
@@ -514,7 +522,7 @@
       "id": "format_loop",
       "source": "BufferReady.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "all 64 compiled iterations progress from formatter entry under successful RAM, reach word 29 and leave exactly Request.bits in the buffer with the exterior frame preserved",
       "next": "execution"
     },

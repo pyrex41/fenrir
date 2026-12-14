@@ -1080,6 +1080,21 @@
       "release_to_zero": "b5",
       "complete_sum": "b5",
       "parsed_success_exit": "b5"
+    },
+    "StartupBind": {
+      "continue_startup": "b2"
+    },
+    "WrapperSeed": {
+      "seed_profile": "b1",
+      "wrapper_initialized": "b1"
+    },
+    "WrapperRam": {
+      "wrapper_info": "b1",
+      "wrapper_request": "b1"
+    },
+    "WrapperSuccess": {
+      "wrapper_success": "b5",
+      "constructed_success": "b5"
     }
   }
 }
