@@ -418,7 +418,7 @@
       "id": "digit_unbias",
       "source": "BitFields.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "wrapper word 8 converts either ASCII digit to its bit, preserves both counters, operands and pointer, and fetches word 9",
       "next": "operand_parser"
     },
@@ -460,6 +460,14 @@
       "status": "compiled",
       "kernel": "pending",
       "scope": "decoded words 13 and 15 each subtract one from a positive count and set the zero flag exactly when the prior count was one",
+      "next": "operand_parser"
+    },
+    {
+      "id": "counter_link",
+      "source": "CountLink.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "given fetch and encoding, both decrements advance the PC and preserve readiness and counter results for positive counts",
       "next": "operand_parser"
     },
     {

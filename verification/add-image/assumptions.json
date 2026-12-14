@@ -719,6 +719,21 @@
       "count_flags_zero": "b1",
       "counter_result_3": "b5",
       "counter_result_6": "b5"
+    },
+    "CountLink": {
+      "flags_ready": "b1",
+      "decrease_run_3": "b5",
+      "decreased_fields_3": "b5",
+      "decrease_run_6": "b5",
+      "decreased_fields_6": "b5"
+    },
+    "RepeatWords": {
+      "repeat_digit": "b5",
+      "repeat_operand": "b5"
+    },
+    "Countdown": {
+      "countdown_progress": "b1",
+      "countdown_rejects_stuck": "b1"
     }
   }
 }

@@ -1097,3 +1097,16 @@ connects those facts to both decoded instructions. The proof still needs
 the linked fetches, both conditional branches and loop induction.
 All 167 assumption audits passed with 668 rejected mutations.
 Independent replay of the decrement modules is pending.
+
+### Countdown induction and linked decrements
+
+The digit conversion replay passed with all three directly checked
+sources matching the checkout. [CountLink](CountLink.v) connects
+both counter instructions to fetch and PC advancement and proves
+preservation of readiness and counter results. [RepeatWords](RepeatWords.v)
+decodes both loop branches. [Countdown](Countdown.v) matches meta-spec
+d2f28140 byte for byte. Its standalone kernel replay passed in meta-spec,
+including the negative result for a stuck final pass. Application to
+the actual parser requires the branch semantics and the loop invariant.
+The 170 assumption audits rejected 680 mutations. Independent incremental
+replay of these three modules in Fenrir is pending.
