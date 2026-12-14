@@ -967,7 +967,7 @@ Words 2 to 19 still need architectural proofs.
 The 129 module audits rejected 516 mutations. The inventory covering
 the two additional stages outcome_replay and entry_replay checked 45
 sources and 2,340 inherited object copies. Independent kernel replay of
-the seven input modules is pending.
+the seven input modules passed.
 
 ### Two operands, 64 digits apiece
 
@@ -981,7 +981,7 @@ pointer, prior value and remaining count.
 [Segment](Segment.v) and [SegmentBind](SegmentBind.v) are exact copies
 from meta-spec 1eeab690. They require progress along every branch, including
 those a check of completed runs would miss. The 137 module audits rejected
-548 mutations. Kernel replay of the counter modules is pending.
+548 mutations. Kernel replay of the counter modules passed.
 
 Next prove a single iteration of words 7 to 14 using the byte read,
 ASCII check, shift and counter semantics. Lift it through 64 iterations
@@ -1005,4 +1005,7 @@ and reaches word 8. The rest of the iteration still needs a proof.
 
 The entry replay passed. Rocq compiled the nine digit modules and all
 146 assumption audits passed with 584 rejected mutations. Independent
-kernel replay of the digit modules is pending.
+kernel replay of the digit modules passed. The input, counter and digit
+jobs each exited successfully after coqchk. All 25 directly compiled
+sources matched the checkout, including ParserGap. These incremental
+runs reuse earlier objects. A clean full replay remains open.

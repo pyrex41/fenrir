@@ -394,7 +394,7 @@
       "id": "input_pointer",
       "source": "InputPath.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "from the ready runtime call and points_to_input through the save and pointer load into R2 to fetch of wrapper word two",
       "next": "operand_parser"
     },
@@ -402,7 +402,7 @@
       "id": "counter_setup",
       "source": "CounterPath.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "wrapper words 2 to 6 after input load, with progress for all choices and a reusable operand initialization from word 4",
       "next": "operand_parser"
     },
@@ -410,7 +410,7 @@
       "id": "digit_load",
       "source": "DigitFields.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "fetch the first encoded digit after counter setup and any indexed digit under the cursor, request buffer and ordinary memory assumptions",
       "next": "operand_parser"
     },
