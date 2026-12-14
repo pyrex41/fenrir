@@ -1167,6 +1167,17 @@
       "quiet_initialized": "b1",
       "default_rejected": "b1",
       "quiet_pairs": "b5"
+    },
+    "OutputLevel": {
+      "buffer_level": "b1",
+      "diagnostic_level": "b5",
+      "parsed_level_sum": "b5"
+    },
+    "ErrorLevel": {
+      "extend_level_exit": "b5"
+    },
+    "LevelPair": {
+      "level_pair": "b5"
     }
   }
 }

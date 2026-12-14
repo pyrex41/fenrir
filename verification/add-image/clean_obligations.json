@@ -479,6 +479,14 @@
       "next": "operand_parser"
     },
     {
+      "id": "level_pair",
+      "source": "LevelPair.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "zero log level in the final console reply memory for both paths given quiet entry, successful RAM and full_write",
+      "next": "execution"
+    },
+    {
       "id": "quiet_entry",
       "source": "QuietEntry.v",
       "status": "compiled",
@@ -506,7 +514,7 @@
       "id": "wrapper_report",
       "source": "WrapperReport.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "constructed wrapper call through reporter return for every overflowing pair under successful RAM",
       "next": "execution"
     },
@@ -514,7 +522,7 @@
       "id": "parsed_site",
       "source": "ParsedSite.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "reporter readiness through ordered save and diagnostic location store under successful RAM",
       "next": "execution"
     },

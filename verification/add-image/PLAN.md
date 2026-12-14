@@ -1487,3 +1487,15 @@ Rocq compiled three modules. All 277 assumption audits passed and
 rejected 1,108 mutations. Independent replay is pending. The earlier
 two-module reporter readiness and decode replay passed with matching
 sources.
+
+### Track the log cell through both output paths
+
+OutputLevel derives the cell contents from the formatter and reporter
+frame conditions. ErrorLevel uses both console replies. LevelPair
+composes those facts with the parsed paths for any quiet entry.
+The exit interpreter still needs to consume this returned memory.
+
+Rocq compiled the three modules. The audit checked 280 modules and
+rejected 1,120 mutations. Independent replay is pending. Both the
+reporter stores and reporter return groups passed independent replay
+with matching sources.

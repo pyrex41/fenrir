@@ -94,9 +94,12 @@ memory witness still contains log level two. [QuietMemory](QuietMemory.v)
 proves that updating the four-byte log cell to zero preserves the input
 pointer, request and diagnostics. [QuietEntry](QuietEntry.v) relates
 the resulting memory to the quiet argument summary and rules out the
-unmodified witness. The caller save preserves the new level. Execution
-of the startup setter and preservation through to the exit load still
-need proof.
+unmodified witness. The caller save preserves the new level.
+[LevelPair](LevelPair.v) follows the cell through the final modeled
+console reply on both paths. [OutputLevel](OutputLevel.v) uses the
+formatter and reporter memory frames. [ErrorLevel](ErrorLevel.v)
+tracks both diagnostic writes. Startup setter execution and the
+architectural exit load remain open.
 
 Both paths still need launch justification, intervening machine steps
 and refinement of the host and exit models. The
