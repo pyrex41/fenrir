@@ -560,6 +560,15 @@
       "next": "execution"
     },
     {
+      "id": "level_execution",
+      "source": "LevelExecution.v",
+      "sha256": "7787fd03b47e458d58dd932d27ad11d5257d4b92ef4194b5315b3ebc63480e05",
+      "status": "compiled",
+      "kernel": "incremental replay pending",
+      "scope": "existence and exact returned RAM and projection for every successful setter fragment execution from ready A64 handler entry",
+      "next": "execution"
+    },
+    {
       "id": "setter_projection",
       "source": "SetterProjection.v",
       "status": "compiled",

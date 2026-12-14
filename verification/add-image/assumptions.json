@@ -1263,6 +1263,13 @@
       "width_stage": "b1",
       "width_only": "b1",
       "width_exact": "b1"
+    },
+    "LevelExecution": {
+      "level_exact": "b2",
+      "tail_execution": "b2",
+      "setter_execution_exact": "b2",
+      "reject_stale_level": "b2",
+      "reject_wrong_width": "b1"
     }
   }
 }

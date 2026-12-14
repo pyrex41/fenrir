@@ -89,7 +89,8 @@ MODULES = ("DerivedPair", "PlainSave", "TagIdentity", "CheckedOutput",
            "QuietSetter", "SetterEntry",
            "QuietMove", "SetterCall", "SetterPath", "SetterPage", "SetterProjection",
            "OptionReturn", "LevelWord", "FourWrite", "LevelStore",
-           "IssueLevel", "LevelStage", "AfterLevel", "SetterFragments", "WidthRun")
+           "IssueLevel", "LevelStage", "AfterLevel", "SetterFragments", "WidthRun",
+           "LevelExecution")
 
 
 def replay(root):

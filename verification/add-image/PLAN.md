@@ -1573,3 +1573,23 @@ request address and value. No RAM policy is justified by this lemma.
 The retained width_trial compile closed five assumption reports and
 the 297-module audit rejected 1,188 mutations. Replay WidthRun after
 the setter modules with sail/join.sh. Independent replay remains pending.
+
+### Connect the successful store to the option return
+
+LevelExecution instantiates WidthRun with the physical address, width
+and unsigned data of the request. Use the stage from SetterFragments
+to prove an equivalence for the decode. Feed its register endpoint into
+increment, then the return fragment, and use the returned RAM in the
+projection. Check progress and every permitted endpoint separately.
+Reject stale memory when the original level is nonzero and reject any
+non-four-byte write at the request boundary.
+
+The next missing premise is arrival at the quiet handler from actual
+option processing. The fragment relation still abstracts the surrounding
+fetch and cycle steps and assumes successful ordinary RAM responses.
+
+Rocq compiled all five LevelExecution results. Four use the existing
+b2 block and reject_wrong_width is closed. The source-matched audit
+covered 298 modules and rejected 1,192 mutations. Incremental replay
+is pending in level_execution_replay with the pinned toolchain and
+`sh join.sh WidthRun LevelExecution` after SetterFragments.

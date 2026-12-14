@@ -789,3 +789,11 @@ chooses a successful reply in `sexec`, which has no returned RAM argument.
 `after_level` starts at the specified register state and projects the
 return with `set_level ram 0` supplied separately. This leaves the
 memory-carrying composition and entry from launch open.
+
+`LevelExecution.setter_execution_exact` closes the memory composition
+gap above for the successful fragment model. Starting at 0x101EA8 with
+`ready_at` and A64 encoding, at least one execution exists. Every such
+execution returns exactly `set_level ram 0` and projects to the local
+option return on that RAM. The store uses the actual request. The
+register-only fragments leave RAM unchanged by construction. This
+does not cover failures, boot, or the intervening machine cycles.
