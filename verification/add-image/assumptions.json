@@ -1002,6 +1002,29 @@
     "ParsedBuffer": {
       "to_formatter_progress": "b5",
       "parsed_buffer": "b5"
+    },
+    "ResultWords": {
+      "result_address": "b5",
+      "result_size": "b5",
+      "result_call": "b5"
+    },
+    "ResultSteps": {
+      "result_reg_step": "b5",
+      "result_reg_safe": "b5",
+      "result_length_step": "b5",
+      "result_length_safe": "b5",
+      "result_console_safe": "b5",
+      "result_console_step": "b5"
+    },
+    "ResultCallPath": {
+      "result_call_progress": "b5"
+    },
+    "SendPayload": {
+      "send_payload": "b2"
+    },
+    "SendResult": {
+      "buffer_request": "b5",
+      "parsed_request": "b5"
     }
   }
 }

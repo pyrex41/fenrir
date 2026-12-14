@@ -1348,3 +1348,20 @@ or launch is assumed to follow from those bytes. The next step is
 words 29–31 and the write request. All 237 audits passed with 948
 mutations rejected. Replay of the eight modules is queued behind
 compilation of the loop dependencies.
+
+### From the result buffer to the host request
+
+CharacterWritten and ShiftPath passed kernel replay with six and five
+matching sources respectively. The first ParsedBuffer replay had only
+the formatter objects and lacked RepeatStep. The corrected run joins
+paths_replay and output_loop_replay after comparing all shared objects
+byte for byte. Its kernel result remains pending.
+
+[ResultCallPath](ResultCallPath.v) proves stepwise progress through the
+pointer, length and call instructions. [SendPayload](SendPayload.v)
+handles any nonempty console payload up to 64 bytes and distinguishes
+short replies. [SendResult](SendResult.v) reaches the request for
+Request.bits (x+y) from the ready command. Full delivery requires
+Application.full_write. Return and exit remain separate obligations.
+All 242 module audits passed with 968 mutations rejected. Independent
+replay of the five new modules is pending.

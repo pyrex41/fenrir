@@ -479,6 +479,14 @@
       "next": "operand_parser"
     },
     {
+      "id": "parsed_request",
+      "source": "SendResult.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "compiled in-range path from ready command through the console request, with exact bytes under full_write and short writes distinguished",
+      "next": "execution"
+    },
+    {
       "id": "parsed_buffer",
       "source": "ParsedBuffer.v",
       "status": "compiled",
@@ -498,7 +506,7 @@
       "id": "format_shift",
       "source": "ShiftPath.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "compiled word 27 computes the quotient for the next output position, preserves the index and stack, and fetches the branch",
       "next": "execution"
     },
@@ -506,7 +514,7 @@
       "id": "character_written",
       "source": "CharacterWritten.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "compiled words 23 through 26 progress from the loop invariant to the next suffix and fetch word 27 under successful byte RAM at the sample buffer",
       "next": "execution"
     },
