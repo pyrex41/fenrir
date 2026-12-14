@@ -399,10 +399,18 @@
       "next": "operand_parser"
     },
     {
+      "id": "counter_setup",
+      "source": "CounterPath.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "wrapper words 2 to 6 after input load, with progress for all choices and a reusable operand initialization from word 4",
+      "next": "operand_parser"
+    },
+    {
       "id": "operand_parser",
       "status": "OPEN",
       "requires": [
-        "derive points_to_input and request_buffer from actual launch and establish both counter initializations",
+        "derive points_to_input and request_buffer from actual launch and connect the second-pass branch to parser_head",
         "prove both compiled loops, terminator check and call for each signed operand pair",
         "relate actual argument registers, stack, memory and control state to both checked-add paths"
       ]

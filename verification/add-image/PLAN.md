@@ -968,3 +968,22 @@ The 129 module audits rejected 516 mutations. The inventory covering
 the two additional stages outcome_replay and entry_replay checked 45
 sources and 2,340 inherited object copies. Independent kernel replay of
 the seven input modules is pending.
+
+### Two operands, 64 digits apiece
+
+[CounterPath](CounterPath.v) follows the input load through wrapper words
+2 to 6 and fetches word 7 with the operand count at two, the digit count
+at 64, both values zero and the original command pointer. The same proof
+for words 4 to 6 copies any previous operand to R1 while resetting R0 and
+R3. The second pass still needs to arrive at word 4 with the correct
+pointer, prior value and remaining count.
+
+[Segment](Segment.v) and [SegmentBind](SegmentBind.v) are exact copies
+from meta-spec 1eeab690. They require progress along every branch, including
+those a check of completed runs would miss. The 137 module audits rejected
+548 mutations. Kernel replay of the counter modules is pending.
+
+Next prove a single iteration of words 7 to 14 using the byte read,
+ASCII check, shift and counter semantics. Lift it through 64 iterations
+and then both operands. Relate the resulting registers to ParserGap and
+justify the final terminator test and call.

@@ -551,6 +551,47 @@
     "InputPath": {
       "input_access": "b2",
       "startup_to_command": "b2"
+    },
+    "Segment": {
+      "segment_step": "b1",
+      "segment_compose": "b1",
+      "segment_result": "b1"
+    },
+    "SegmentBind": {
+      "segment_map": "b1",
+      "segment_bind": "b1",
+      "endpoints_are_insufficient": "b1"
+    },
+    "PairCount": {
+      "decode_PairCount": "b5",
+      "step_PairCount": "b5",
+      "safe_PairCount": "b5"
+    },
+    "ClearValue": {
+      "decode_ClearValue": "b5",
+      "step_ClearValue": "b5",
+      "safe_ClearValue": "b5"
+    },
+    "BitCount": {
+      "decode_BitCount": "b5",
+      "step_BitCount": "b5",
+      "safe_BitCount": "b5"
+    },
+    "CounterSteps": {
+      "setup_2_iff": "b2",
+      "setup_3_iff": "b2",
+      "setup_4_iff": "b2",
+      "setup_5_iff": "b2",
+      "setup_6_iff": "b2"
+    },
+    "CounterReady": {
+      "setup_operand": "b2",
+      "setup_pair": "b2"
+    },
+    "CounterPath": {
+      "counters_to_digit": "b2",
+      "second_operand": "b2",
+      "input_to_digit": "b2"
     }
   }
 }

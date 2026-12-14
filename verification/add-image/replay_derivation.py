@@ -47,7 +47,8 @@ MODULES = ("DerivedPair", "PlainSave", "TagIdentity", "CheckedOutput",
            "OutputReturn", "EntryWord",
            "EntryCall", "EntryStage", "EntryMemory", "EntryWrite", "EntryDecode", "EntryPath", "EntryParser", "EntryBuffer", "EntryControls",
            "ParserGap",
-           "InputWord", "InputStage", "InputRead", "InputFinish", "InputDecode", "InputAdvance", "InputPath")
+           "InputWord", "InputStage", "InputRead", "InputFinish", "InputDecode", "InputAdvance", "InputPath",
+           "Segment", "SegmentBind", "PairCount", "ClearValue", "BitCount", "CounterSteps", "CounterReady", "CounterPath")
 
 
 def replay(root):
