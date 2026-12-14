@@ -33,7 +33,7 @@ MODULES = ("DecimalImage", "DecimalPacked", "DecimalLoaded", "DecimalCall",
            "DecimalReleaseWords", "DecimalReleaseSteps", "DecimalReleasePath",
            "DecimalRuntimeReturn", "DecimalReturnStatus", "DecimalCallerCompletion",
            "DecimalQuietScratch", "DecimalExitProjection", "DecimalQuietWrapper",
-           "DecimalReturn", "DecimalObserve", "DecimalSuccess", "DecimalDispatch", "DecimalTotal")
+           "DecimalReturn", "DecimalObserve", "DecimalSuccess", "DecimalShort", "DecimalDispatch", "DecimalTotal")
 
 
 def console_sources():

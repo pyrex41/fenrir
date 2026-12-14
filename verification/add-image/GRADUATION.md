@@ -424,3 +424,20 @@ zero and a complete header followed by an error with status one and no
 location. This supports retaining full_write. The abstraction assumes
 each call returns, tracks only counts and status, and provides no
 architectural or liveness proof. No Maude dependency enters kernel replay.
+
+### Short writes and zero status
+
+DecimalShort.short_zero_exit lifts the bounded finding to any signed I64
+reply less than the decimal request length. Given send_ready and the
+saved runtime link, a constant reply host admits a modeled write path
+with the wrong chunk followed by release progress to zero_exit. The
+proof keeps the same request, constructs the alternate console_reply
+and checks the console return and release. It assumes neither full_write
+for the alternate host nor that a deployed host behaves this way.
+The exact requirement is full acceptance on reachable requests. The
+existing full_write for all requests of at most 64 bytes is sufficient
+and stronger. This is a conditional counterexample outside that contract.
+
+Incremental decimal_sp replay passed `coqc -time -q DecimalShort.v`
+and `coqchk -silent -norec DecimalShort` with the three Sail foundations
+and previously compiled dependencies. Maude is outside the proof chain.
