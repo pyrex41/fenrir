@@ -26,7 +26,29 @@ MODULES = ("DecimalImage", "DecimalPacked", "DecimalLoaded", "DecimalCall",
            "DecimalBuffer", "DecimalCursor", "DecimalSaveSign", "DecimalSetup", "DecimalReserve",
            "DecimalCompare", "DecimalNegate", "DecimalSignBit", "DecimalFlags", "DecimalAbsolute",
            "DecimalPrepare", "DecimalEntry", "DecimalSignWord", "DecimalTestFields",
-           "DecimalSignBranch", "DecimalSelect", "DecimalFormatted")
+           "DecimalSignBranch", "DecimalSelect", "DecimalFormatted",
+           "DecimalLimit", "DecimalPointer", "DecimalLength", "DecimalCount", "DecimalArguments",
+           "DecimalConsoleCall", "DecimalPayload", "DecimalConsoleRoute",
+           "DecimalWriteRequest", "DecimalHostReply", "DecimalSendPayload", "DecimalSend")
+
+
+def console_sources():
+    """Reuse the console proofs with decimal ELF fetches at every instruction."""
+    result = {}
+    for name in ("ConsoleRoute", "WriteRequest", "HostReply", "SendPayload"):
+        source = (HERE / (name + ".v")).read_text()
+        if name == "WriteRequest":
+            # The final binary reporter lemma uses a different return address.
+            source, marker, _ = source.partition("Lemma prefix_request ")
+            require(marker, "missing binary prefix boundary")
+        for dependency in result:
+            source = re.sub(r"\b" + dependency[7:] + r"\b", dependency, source)
+        source = source.replace("Loaded.console", "DecimalLoaded.console")
+        source = re.sub(r"\bfragment(_step)?\b", r"decimal_fragment\1", source)
+        source = re.sub(r"\bfetched\b", "decimal_fetch", source)
+        source = source.replace("Image Application.", "Image DecimalApplication.")
+        result["Decimal" + name] = "Require Import DecimalFetch.\nRequire DecimalLoaded.\n" + source
+    return result
 
 
 def inputs(native):
@@ -61,6 +83,7 @@ def inputs(native):
             require(source.count("[bits (x+y)]") == 1, "missing output contract")
             source = source.replace("[bits (x+y)]", "[decimal_output (x+y)]")
         result["Decimal" + name] = source
+    result.update(console_sources())
     for name in MODULES:
         if name not in result:
             result[name] = (HERE / (name + ".v")).read_text()

@@ -364,3 +364,22 @@ were strengthened and rechecked in decimal_sp using coqc and coqchk
 outcomes, all iterations and the optional prefix preserve it. send_ready
 now retains SP_EL0 = caller_slot minus 32 as an unsigned equality.
 No additional premise is required by formatter_from_success.
+
+### Console request and host reply
+
+DecimalLimit, DecimalPointer, DecimalLength, DecimalCount, DecimalArguments,
+DecimalConsoleCall, DecimalPayload, DecimalConsoleRoute, DecimalWriteRequest,
+DecimalHostReply, DecimalSendPayload and DecimalSend passed incremental
+coqc and coqchk -silent -norec in decimal_minus, decimal_control and
+decimal_sp. All twelve generated or copied sources matched inputs().
+The first console call proof missed the PC premise after clearing the
+branch flag. The corrected proof supplies both direct mode and PC.
+
+check_decimal.py specializes the existing console proof templates.
+Every fetch on this route including the write boundary uses DecimalLoaded.
+request_exact covers words 36–39 and the console stub to the host call.
+R1 receives the result pointer and R2 receives the exact length at the
+write boundary. The payload has 1 to 20 bytes. A short write cannot
+produce it. A full-write host produces it exactly once per modeled
+reply and preserves RAM. This host restriction needs separate launch
+justification. The same three Sail assumptions remain.
