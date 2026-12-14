@@ -37,7 +37,7 @@ def bits(n):
     return format(n % 2**64, "064b")
 
 
-def extract(out):
+def extract(out, decimal=False):
     """Use file-backed executable PT_LOAD bytes, not disassembly text."""
     data = (out/"image").read_bytes()
     require(data[:7] == b"\x7fELF\x02\x01\x01" and
@@ -78,11 +78,12 @@ def extract(out):
             and code(symbols["Lposition10"]+len(loc), 1) == b"\0", "wrong source location")
     return dict(symbols=symbols, loads=loads, location=loc.decode(),
                 body=words("fenrir_entry", 14), setter=words("fen_set_location", 3),
-                app=words("solo5_app_main", 49), console=words("solo5_console_write", 4),
+                app=words("solo5_app_main", 57 if decimal else 49), console=words("solo5_console_write", 4),
                 syscall=words("sys_write", 3))
 
 
-def build(out):
+def build(out, decimal=False):
+    wrapper = "verification/add-image/" + ("decimal.S" if decimal else "request.S")
     out.mkdir(parents=True)
     jit = JIT/"bin/shen-jit"
     require(sha(jit) == read(HERE.parent/"theorems/proof.json")["jit"], "different JIT")
@@ -106,14 +107,14 @@ def build(out):
     docker = ["docker", "run", "--rm", "--network", "none", "--platform", "linux/arm64",
               "--cpus=1", "--memory=1g", "--user", f"{os.getuid()}:{os.getgid()}",
               "--entrypoint", "sh"]
-    run(*docker, "-v", f"{ROOT}:/src:ro", "-v", f"{out}:/work", "-w", "/work", IMAGE, "-ec", """
+    run(*docker, "-v", f"{ROOT}:/src:ro", "-v", f"{out}:/work", "-w", "/work", IMAGE, "-ec", f"""
 export PATH=/opt/solo5-install/bin:$PATH FENRIR_MEMORY=rc
-export FENRIR_SOLO5_MAIN=/src/verification/add-image/request.S
+export FENRIR_SOLO5_MAIN=/src/{wrapper}
 sh /src/tools/aarch64/link-spt.sh program.s image
 nm -n image >symbols
 objdump -d image >disassembly
 """, check=True)
-    image = extract(out)
+    image = extract(out, decimal)
     results = []
     for (x,y), steps in zip(CASES, read(out/"runs.json"), strict=True):
         total = x+y
@@ -127,14 +128,14 @@ objdump -d image >disassembly
         result = run(*docker, "-v", f"{out}:/work:ro", IMAGE, "-ec",
                      'exec /opt/solo5-install/bin/solo5-spt /work/image --solo5:quiet "$1"',
                      "sh", bits(x)+bits(y), stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-        wanted = "trap: Overflow\n"+image["location"] if trap else bits(total)
+        wanted = "trap: Overflow\n"+image["location"] if trap else (str(total) if decimal else bits(total))
         require(result.returncode == int(trap) and result.stdout == wanted.encode()
                 and not result.stderr, f"guest disagreement on {x}, {y}")
         results.append([str(x),str(y),result.returncode,wanted])
-    write(out/"native.json", dict(profile="fenrir-pair-spt/1", jit=sha(jit), image=IMAGE,
+    write(out/"native.json", dict(profile="fenrir-pair-decimal/1" if decimal else "fenrir-pair-spt/1", jit=sha(jit), image=IMAGE,
           sources={n:sha(ROOT/n) for n in [SOURCE,"backends/arm64/scalar.shen",
           "verification/add-image/emit.shen","verification/add-image/model.shen",
-          "verification/add-image/request.S","runtime/native/managed.c","runtime/native/heap.c",
+          wrapper,"runtime/native/managed.c","runtime/native/heap.c",
           "tools/aarch64/link-spt.sh"]}, decoded=image, runs=results,
           files={n:sha(out/n) for n in ["artifact","typing.json","program.s","program.json",
                                          "image","runs.json"]}))
@@ -145,7 +146,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out", type=Path)
     parser.add_argument("--replay", action="store_true")
+    parser.add_argument("--decimal", action="store_true", help="signed decimal stdout, no newline")
     args = parser.parse_args()
-    build(args.out.resolve())
+    build(args.out.resolve(), args.decimal)
     if args.replay:
-        require(read(args.out/"native.json") == read(HERE/"native.json"), "different native evidence")
+        require(read(args.out/"native.json") == read(HERE/("decimal.json" if args.decimal else "native.json")), "different native evidence")

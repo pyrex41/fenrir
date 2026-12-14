@@ -65,3 +65,26 @@ Ubuntu image. This stronger replay remains pending.
 ```sh
 DOCKER_CONTEXT=orbstack python3 -B verification/add-image/check_graduation.py build/add-image/build/final
 ```
+
+## Decimal image · 14 December 2026
+
+The decimal profile uses canonical signed base ten, ASCII minus only for
+negative values, one zero byte character for zero and no trailing newline.
+The request remains the same two 64-bit fields. The overflow output remains
+the two original writes. The assembly uses unsigned division of the
+magnitude, so the magnitude of the most negative value fits a register.
+
+With the locked JIT and Solo5 image from README.md and fresh output paths,
+run from the repository root
+
+```sh
+python3 -B verification/add-image/native.py build/pair-decimal --decimal --replay
+python3 -B verification/add-image/native.py build/pair-binary --replay
+```
+
+Both replays passed ten cases. The new decimal.json and original native.json
+agree on the artifact, typing, emitted program, operand binding and model
+runs. The executable differs. The longer wrapper moves fenrir_entry,
+Lposition10 and fen_set_location by 32 bytes. Re-establish the image
+and instruction proofs for those addresses before using them for M5 or M6.
+Graduation.v still refers to the original binary profile.
