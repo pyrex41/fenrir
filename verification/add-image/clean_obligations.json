@@ -479,6 +479,14 @@
       "next": "operand_parser"
     },
     {
+      "id": "wrapper_pair",
+      "source": "WrapperPair.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "one modeled full-write host for all signed pairs from the constructed wrapper call under successful RAM and quiet exit projection",
+      "next": "execution"
+    },
+    {
       "id": "wrapper_error",
       "source": "WrapperError.v",
       "status": "compiled",
@@ -514,7 +522,7 @@
       "id": "wrapper_checked",
       "source": "WrapperChecked.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "all I64 pairs from the constructed wrapper call through arithmetic dispatch with both diagnostic strings preserved at parser entry",
       "next": "execution"
     },
@@ -522,7 +530,7 @@
       "id": "wrapper_success",
       "source": "WrapperSuccess.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "constructed wrapper call for every in-range I64 sum through quiet exit under successful RAM and a modeled full write",
       "next": "execution"
     },

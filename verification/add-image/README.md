@@ -81,6 +81,13 @@ contract the chunks are exactly the prefix and source location, in
 order. [ErrorCompletion](ErrorCompletion.v) carries status one into
 the quiet exit slice.
 
+[WrapperPair](WrapperPair.v) combines both cases. Its `wrapper_pair`
+theorem applies to any host satisfying `full_write`. The corollary
+`one_host_all_pairs` chooses one such host before quantifying over
+both operands. The checked overflow flag selects the branch, with
+`AddFlag.flag_correct` justifying the choice. The starting point is
+the constructed wrapper call, with the input bytes supplied in RAM.
+
 Both paths still need launch justification, intervening machine steps
 and refinement of the host and exit models. The
 [register](clean_obligations.json) distinguishes

@@ -1148,6 +1148,10 @@
     "WrapperError": {
       "parsed_diagnostics": "b5",
       "wrapper_error": "b5"
+    },
+    "WrapperPair": {
+      "wrapper_pair": "b5",
+      "one_host_all_pairs": "b5"
     }
   }
 }

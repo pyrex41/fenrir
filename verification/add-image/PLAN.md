@@ -1459,3 +1459,17 @@ full_write and a projected exit model.
 Rocq compiled the three modules. All 273 audits passed and rejected
 1,092 mutations. Independent replay is pending for the extension.
 The ten-module success exit replay passed with matching sources.
+
+### One host for all signed pairs
+
+WrapperPair selects the proved path using AddFlag.flag_correct. The
+universal host theorem applies to every full_write implementation.
+The corollary places the host witness outside the operand quantifiers.
+The input memory still depends on the operands. A reachable Solo5
+launch, complete machine steps and a justified exit projection remain
+open.
+
+Rocq compiled both proofs. The audit covered 274 modules and rejected
+1,096 mutations. The combined replay is pending. Independent replays
+of the four-module wrapper success and five-module checked dispatch
+groups passed with matching sources.
