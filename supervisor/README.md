@@ -141,6 +141,12 @@ fenrir_run     who chooses the next step: a schedule, a seed, or the clock
 fenrir_main    command line
 ```
 
+The relay sends the journal new log entries and changed `issued` and
+`attempts` keys together with the remaining restart state in one synchronous
+call. The journal merges these changes locally. Restart reads the full
+indexes and history once. Both processes retain them in memory; the journal
+does not survive VM loss.
+
 OTP restarts one thing here, the relay, and only as a step of the contract.
 Restarting an image is the step `restart`, taken and logged by the relay; OTP
 never restarts a member process. Restarting the supervisor is the step
