@@ -1691,3 +1691,16 @@ path with the exact projected result. The earlier correspondence premise
 is discharged for this separator. Next bind the LDRB at 0x101e90 to
 the byte at X19 + 13. Establish its value from the command layout
 and preserve the other state through the earlier option comparison.
+
+### Load the separator from the complete arguments
+
+Use an explicit model witness with the 14-byte prefix immediately
+before the existing 129-byte request. Require the read result for every
+memory satisfying the argument bytes, including the terminating zero.
+Separate this from the unproved SPT placement. Generalize the digit
+walk to any checked window and specialize the existing decoder and
+reply proofs for the separator load. Compose with space_invoke.
+
+dispatch_replay passed for DispatchWords and DispatchPath. The driver
+exited successfully, both source hashes matched, and the nine reports
+matched policy. This confirms the conditional dispatch portion only.

@@ -573,7 +573,7 @@
       "source": "DispatchWords.v",
       "sha256": "d40a4261dd0b6da19919ff7198b8f807c95ff8013f088da4f4d13042ffebb001",
       "status": "compiled",
-      "kernel": "incremental replay pending",
+      "kernel": "incremental replay passed",
       "scope": "Shen-selected CBNZ and ADD fragments from the linked parser, both branch outcomes",
       "next": "execution"
     },
@@ -582,7 +582,7 @@
       "source": "DispatchPath.v",
       "sha256": "240c8e8b152c4de00b1ab9d131c2021f4e52009f0b369d8131cf6da06a209df2",
       "status": "compiled",
-      "kernel": "incremental replay pending",
+      "kernel": "incremental replay passed",
       "scope": "nonzero whitespace result through cursor advance and successful setter return, assuming ready A64 classifier return",
       "next": "execution"
     },
