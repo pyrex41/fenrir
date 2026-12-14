@@ -944,3 +944,31 @@ do
 done
 python3 -B test_dispatch.py "$FENRIR_SHEN_JIT/bin/shen-jit" "$ROOT/pair/image"
 ```
+
+### Comparing a fresh Shen/JIT capture with the decimal proof
+
+From the Fenrir root, set `proof` to the proof directory mounted at
+`/proof`, `native` to the retained decimal build and `replay` to a
+`decimal_*` directory directly under `proof` containing the compiled
+decimal modules and their corresponding sources. The proof directory
+must also contain the original pair artifact, driver kernel and Sail
+dependencies.
+
+```sh
+export FENRIR_SHEN_JIT="$(nix build --no-link --print-out-paths .#shen-jit)"
+python3 -B verification/add-image/check_decimal_capture.py \
+    "$proof" "$native" "$replay" --compare-jit
+```
+
+The default check requires the executable digest in `decimal.json`.
+Use `--compare-jit` to compare data from another build, including 0.18.
+The checker still requires byte-identical interpreter readbacks and a
+proof that the function packet restores the retained store. It writes
+both executable hashes and the comparison result to `fresh/evidence.json`
+under the printed directory. A successful comparison leaves the original
+binary receipt unchanged.
+
+The readback represents the interpreter's input tuple. Native registers
+and RAM come from the separate prepared wrapper contract. The check
+reuses compiled dependencies and runs `coqchk -norec` on the new modules.
+Independent replay and proof of the native launch remain open.

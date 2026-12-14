@@ -794,3 +794,27 @@ five modules. The first 11 are closed. The other six list sig_not_dec,
 sig_forall_dec and functional_extensionality_dep. The retained rejection
 logs for WrongRAMReply, WrongReadPosition and WrongByteUpdate match their
 current mutations. This check reused imported objects.
+
+### Fresh interpreter readback and formatter termination
+
+[captured_wrapper](DecimalCaptured.v) now uses both the initial interpreter
+state rendered from JSON and the function store restored from the packet.
+[readback_injective](DecimalOperands.v) separates the two input positions
+even when the sum cannot distinguish them. [wrapper_finite_digits](DecimalFinite.v)
+excludes an infinite stream of continuing formatter iterations after every
+modeled startup, parser segment, call and digit entry. It uses the successor
+branch and the actual memory carried by the loop.
+
+The 0.18 comparison passed incremental kernel checks of CaptureWire,
+LivePacket, LiveInitial, DecimalFinite, DecimalCaptured and DecimalOperands.
+The readback equality and operand lemmas are closed. The formatter and
+wrapper reports list the same three assumptions as matched_source_paths.
+The binary digest differs from the original receipt. The comparison
+retains the old receipt and trusts inherited objects. After adding
+preflight checks for sys.kl, writer.kl and core.kl, the newly generated
+packet, readbacks, checker script and six proof sources matched the checked
+run byte for byte. Mutating any one of those kernel files was rejected.
+
+This discharges readback identity within the captured interpreter model.
+The JIT capture boundary, the correctness of production compilation, native
+boot, and coverage of faulting and incomplete architectural runs remain open.
