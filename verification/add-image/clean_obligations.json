@@ -479,6 +479,14 @@
       "next": "operand_parser"
     },
     {
+      "id": "signed_operands",
+      "source": "SignedPair.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "both compiled loops from command readiness and request buffer through fetch of word 17 with R1 and R0 interpreted as the two signed inputs",
+      "next": "operand_parser"
+    },
+    {
       "id": "operand_loop",
       "source": "ReadOperand.v",
       "status": "compiled",
@@ -498,8 +506,8 @@
       "id": "operand_parser",
       "status": "OPEN",
       "requires": [
-        "derive points_to_input and request_buffer from actual launch and connect the second-pass branch to parser_head",
-        "prove both compiled loops, terminator check and call for each signed operand pair",
+        "derive points_to_input and request_buffer from actual launch",
+        "independently replay both compiled loops and prove the terminator check and call for each signed operand pair",
         "relate actual argument registers, stack, memory and control state to both checked-add paths"
       ]
     },

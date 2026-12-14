@@ -769,6 +769,14 @@
     },
     "PairBranch": {
       "pair_branch": "b5"
+    },
+    "ParsePair": {
+      "operand_path_progress": "b5",
+      "parse_pair_progress": "b5"
+    },
+    "SignedPair": {
+      "parsed_signed": "b1",
+      "compiled_operands": "b5"
     }
   }
 }

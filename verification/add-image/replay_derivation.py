@@ -59,7 +59,8 @@ MODULES = ("DerivedPair", "PlainSave", "TagIdentity", "CheckedOutput",
            "CountLink", "RepeatWords", "Countdown",
            "ParserSuffix", "ParserInvariant", "PrefixPass",
            "RepeatStep", "RepeatLink", "OuterCount",
-           "PassLoop", "ReadOperand", "PairBranch")
+           "PassLoop", "ReadOperand", "PairBranch",
+           "ParsePair", "SignedPair")
 
 
 def replay(root):

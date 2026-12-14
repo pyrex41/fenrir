@@ -1143,3 +1143,14 @@ the suffix equation. [PairBranch](PairBranch.v) checks the outer
 decision separately. The decrement kernel replay passed with all
 four direct sources matching. The 179 audits rejected 716 mutations.
 Independent replay of the induction and outer decision is pending.
+
+### Two signed inputs at the terminator
+
+[ParsePair](ParsePair.v) composes both 64-pass loops and the outer
+branch. The first pass leaves the cursor at 64 and its value becomes
+the saved operand on the second pass. [SignedPair](SignedPair.v)
+establishes for every I64 pair that R1 denotes x and R0 denotes y
+at fetch of word 17. This requires command readiness and the request
+buffer. It does not include the terminator load, call or launch proof.
+All 181 audits passed with 724 rejected mutations. Independent kernel
+replay of the five operand modules is queued after the branch replay.
