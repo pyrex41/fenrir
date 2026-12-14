@@ -14,17 +14,22 @@ illustrative. The input is two signed words. Neither raccoon is an axiom.
 
 **The full source-to-image theorem is open.** Rocq checks the executable
 Búri semantics of the captured Shen driver, a local process model, and
-selected instruction fragments of the linked Solo5 binary. The
-[call theorem](SailPair.v) starts the instruction proof at a constructed
-call state. It covers the in-range return
-and reaches the first spill on overflow. The rest of the overflow path uses
-[three explicit memory summaries](SailReporter.v). We can now check
-[what each instruction asks memory to do](#what-does-the-reporter-ask-for)
-from those states. The [joint result](SailJointMemory.v) connects the
-source observation to five word operations. **Completion depends on
-translation.** The [first save](#the-one-bit-bakery) exposed a bad
-default in our constructed state. We kept that case and checked a separate
-candidate through the parameter lookup and guard write for each stack word.
+selected instruction fragments of the linked Solo5 binary.
+
+The [compiled parser](SignedPair.v) starts with the command pointer ready
+and a correctly encoded request in memory. It reads both operands over
+128 digit iterations. The [call proof](AddLink.v) checks the terminator
+and derives the actual function entry state. The [in-range proof](ParsedSum.v)
+returns the mathematical sum. On overflow, [the parser and arithmetic
+proof](ParsedOverflow.v) reaches the first reporter instruction.
+
+The [earlier call theorem](SailPair.v) starts at a constructed state.
+The [reporter and diagnostic writes](OutputReturn.v) have separate
+layout, memory and host assumptions. We still need to connect those
+proofs to the parser's actual state, justify the initial request from
+launch, prove success formatting, and follow both paths through observable
+output and exit. The [register](clean_obligations.json) distinguishes
+Rocq compilation from independent kernel replay.
 See the [source-to-exit plan](PLAN.md) and the [remaining obligations](#next-gates).
 
 ## Plan and evidence matrix

@@ -466,7 +466,7 @@
       "id": "counter_link",
       "source": "CountLink.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "given fetch and encoding, both decrements advance the PC and preserve readiness and counter results for positive counts",
       "next": "operand_parser"
     },
@@ -476,6 +476,14 @@
       "status": "compiled",
       "kernel": "pending",
       "scope": "given the invariant for n+1 remaining digits, words 7 through 13 establish the prefix state for n, advance to word 14 and signal whether n is zero",
+      "next": "operand_parser"
+    },
+    {
+      "id": "checked_paths",
+      "source": "CheckedPaths.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "all signed pairs from command readiness and request buffer to either exact in-range return or overflow reporter entry via the executed branch",
       "next": "operand_parser"
     },
     {
@@ -523,8 +531,8 @@
       "status": "OPEN",
       "requires": [
         "derive points_to_input and request_buffer from actual launch",
-        "independently replay both compiled loops and prove the terminator check and call for each signed operand pair",
-        "relate actual argument registers, stack, memory and control state to both checked-add paths"
+        "independently replay both compiled loops, terminator check, call and arithmetic paths",
+        "carry the actual post-call state and memory into formatting and the overflow reporter"
       ]
     },
     {

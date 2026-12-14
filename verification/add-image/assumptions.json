@@ -806,6 +806,16 @@
     },
     "ParsedSum": {
       "parsed_sum": "b5"
+    },
+    "ParsedOverflow": {
+      "parsed_overflow": "b5"
+    },
+    "AddDispatch": {
+      "callee_dispatch": "b5"
+    },
+    "CheckedPaths": {
+      "parsed_checked_paths": "b5",
+      "parsed_result_exists": "b5"
     }
   }
 }

@@ -1179,3 +1179,16 @@ This result stops before formatting or process exit. It leaves launch,
 overflow and full execution coverage open. The cursor replay passed
 with all three sources matching. All 188 audits passed with 752 rejected
 mutations. The combined twelve-module replay is pending.
+
+### A single path relation for all input pairs
+
+[AddDispatch](AddDispatch.v) selects a continuation from the PC produced
+by the executable opening. No input value or overflow prediction appears
+in the continuation selector. An unexpected address has no successor.
+[CheckedPaths](CheckedPaths.v) proves progress, existence of a run and
+the arithmetic alternative for every endpoint under the command and
+request premises. The overflow endpoint is entry to the reporter.
+This does not yet establish a diagnostic, process exit or progress
+outside the modeled segments. The counter link replay passed with three
+matching sources. All 191 audits passed with 764 mutations rejected.
+Independent replay of the combined theorem is queued after sum_replay.
