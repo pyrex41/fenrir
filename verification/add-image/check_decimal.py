@@ -49,7 +49,7 @@ MODULES = ("DecimalImage", "DecimalPacked", "DecimalLoaded", "DecimalCall",
            "DecimalInRange", "DecimalCallEntry", "DecimalToReporter",
            "DecimalMaterialize", "DecimalResume", "DecimalLinkStrings",
            *("Decimal" + n for n in PARSER), "DecimalStartup", "DecimalMemory",
-           "DecimalPrepared")
+           "DecimalPrepared", "DecimalParsed", "DecimalAtWrapper")
 
 
 def diagnostic_calls(words):

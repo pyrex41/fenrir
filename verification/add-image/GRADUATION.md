@@ -14,7 +14,7 @@ complete diagnostic including pair.fen:3:10 and status one.
 | M2 → M7 | Source.exact_source and Program.local_program cover the fixed schema. Link executable Shen and compiler to the loaded image. | Terra 2 |
 | M3 → M4 | DecimalPrepared constructs the post-option state and DecimalEndPath derives signed operands. Prove actual startup and quiet-option reachability. | Sol 1, Terra 3 |
 | M4 → M5, M6 | WrapperPair.wrapper_pair covers fragments. Derive continuous permitted steps including environmental responses and exit. | Sol 4, Sol 5 |
-| M5 → M7 | DecimalCallEntry derives the modeled success observation from the prepared call. Establish those inputs from launch and parsing. | Sol 2 |
+| M5 → M7 | DecimalAtWrapper derives the modeled success observation from a prepared wrapper. Establish boot reachability and architectural coverage of the formatter. | Sol 2 |
 | M6 → M7 | DecimalToReporter reaches reporter entry from the prepared call. DecimalOverflow joins both writes and scan through quiet release. Derive the reporter RAM and link from the executed setter and reload. | Sol 3 |
 | M7 → M8 | Fresh replay, transitive assumptions, semantic negative controls and independent review remain open. | Sol 6, Terra 4 |
 
@@ -584,3 +584,19 @@ read to a continuation. DecimalPrepared.prepared_pair gives a concrete
 register and memory witness for all I64 pairs, including the request,
 decimal strings, and quiet parse result. This builds a state after option
 handling. Proving the runtime reaches that state from launch is OPEN.
+
+### Prepared wrapper through parsed call
+
+DecimalAtWrapper.decimal_wrapper_witness uses prepared_pair, the startup
+continuation and DecimalParsed.parsed_arithmetic. For all I64 pairs under
+full_write it starts at the runtime call at 0x1000ec. It covers both
+operands, the checked call, modeled success exit or overflow reporter
+entry, and preserves the diagnostic strings across the wrapper save.
+This is a witness at a constructed post-option state. It still needs
+architectural coverage of each stage and reachability from boot.
+
+Incremental `coqc -time -q` passed for DecimalParsed and DecimalAtWrapper.
+`coqchk -silent -norec DecimalParsed -norec DecimalAtWrapper` passed with
+retained imports. Both assumption reports contain sig_not_dec,
+sig_forall_dec and functional_extensionality_dep. No independent full
+replay is claimed.
