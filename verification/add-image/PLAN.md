@@ -1132,3 +1132,14 @@ to the linked addresses and PC advancement. [OuterCount](OuterCount.v)
 preserves the parsed operand while decrementing the pair count.
 All 176 audits passed with 704 rejected mutations. Independent kernel
 replay is pending.
+
+### Induction over an entire operand
+
+[PassLoop](PassLoop.v) uses the concrete branch to reestablish the
+invariant or exit. [ReadOperand](ReadOperand.v) applies meta-spec's
+countdown theorem for 64 passes, including progress for every allowed
+choice. It requires the starting parser state, the request buffer and
+the suffix equation. [PairBranch](PairBranch.v) checks the outer
+decision separately. The decrement kernel replay passed with all
+four direct sources matching. The 179 audits rejected 716 mutations.
+Independent replay of the induction and outer decision is pending.

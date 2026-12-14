@@ -760,6 +760,15 @@
     },
     "OuterCount": {
       "outer_decrement": "b5"
+    },
+    "PassLoop": {
+      "iteration_progress": "b5"
+    },
+    "ReadOperand": {
+      "operand_progress": "b5"
+    },
+    "PairBranch": {
+      "pair_branch": "b5"
     }
   }
 }

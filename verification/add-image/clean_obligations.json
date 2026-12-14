@@ -458,7 +458,7 @@
       "id": "counter_decrement",
       "source": "CountResult.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "decoded words 13 and 15 each subtract one from a positive count and set the zero flag exactly when the prior count was one",
       "next": "operand_parser"
     },
@@ -476,6 +476,14 @@
       "status": "compiled",
       "kernel": "pending",
       "scope": "given the invariant for n+1 remaining digits, words 7 through 13 establish the prefix state for n, advance to word 14 and signal whether n is zero",
+      "next": "operand_parser"
+    },
+    {
+      "id": "operand_loop",
+      "source": "ReadOperand.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "all 64 digit iterations from parser head given request buffer and suffix representing the operand through word 15 entry",
       "next": "operand_parser"
     },
     {
