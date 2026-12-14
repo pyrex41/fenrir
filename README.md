@@ -8,6 +8,32 @@ The idea is to develop applications and their semantics together. Write down wha
 
 [Walk the repository](docs/WALKTHROUGH.md) · [Build a native program](#build-a-native-arm64-program) · [Walk through a service](docs/PREVIEW.md) · [Explore the models](models/tc1)
 
+## How far does the compiler proof go?
+
+**The first end-to-end theorem is open as of 14 December 2026.** We are
+following [one three-line program](verification/add-image/pair.fen) from
+Fenrir source to a linked Solo5 ARM64 image. It adds two signed 64-bit
+integers. The target covers all 2¹²⁸ input pairs. Each pair must admit a
+launch, and every permitted execution must terminate with the exact output
+and exit status, without unexpected writes, effects or faults.
+
+| Example inputs | Required observation | What Rocq has checked so far |
+| --- | --- | --- |
+| `-7` and `2` | Print `-5` and exit 0 | For every in-range sum, [the proof from the wrapper call](verification/add-image/DecimalCallEntry.v) derives the result and follows the modeled decimal output and exit path, given prepared registers, a saved return address and full console writes. |
+| `9223372036854775807` and `1` | Report overflow at `pair.fen:3:10` and exit 1 | For every overflowing sum, [the call reaches the reporter](verification/add-image/DecimalToReporter.v). A [separate proof](verification/add-image/DecimalOverflow.v) covers both diagnostic writes and exit under its entry conditions. Connecting the reporter’s stack save, source location update and return remains open. |
+
+The console assumption matters. Maude found a case where the console
+accepts zero bytes and the program still exits successfully.
+[A Rocq proof](verification/add-image/DecimalShort.v) generalizes that
+example to short replies in the model.
+
+The [proof dashboard](verification/add-image/GRADUATION.md) tracks the
+remaining work. We still need to connect executable Shen semantics and the
+compiler to this image, show how launch and parsing establish the call
+conditions, and cover every permitted machine execution. The latest
+fragments passed incremental checks using existing dependencies. Fresh
+independent replay and review of the complete theorem are pending.
+
 ## Can both raccoons get breakfast?
 
 [Bandit and Waffles](examples/raccoons) race for the last doughnut. The bakery closes the bag before they arrive. Closing a channel leaves its queued item available. Which raccoon gets it depends on the schedule.

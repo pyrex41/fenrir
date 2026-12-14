@@ -14,11 +14,17 @@ complete diagnostic including pair.fen:3:10 and status one.
 | M2 → M7 | Source.exact_source and Program.local_program cover the fixed schema. Link executable Shen and compiler to the loaded image. | Terra 2 |
 | M3 → M4 | Request.placement, register_order and sample_layout. Connect startup through option parsing to wrapper entry. | Sol 1, Terra 3 |
 | M4 → M5, M6 | WrapperPair.wrapper_pair covers fragments. Derive continuous permitted steps including environmental responses and exit. | Sol 4, Sol 5 |
-| M5 → M7 | DecimalSuccessDispatch reaches the modeled quiet exit from a classified success return. Connect the parser, call and arithmetic result. | Sol 2 |
-| M6 → M7 | DecimalOverflow joins both writes and scan through quiet release. Derive the reporter RAM and link from the executed setter and reload. | Sol 3 |
+| M5 → M7 | DecimalCallEntry derives the modeled success observation from the prepared call. Establish those inputs from launch and parsing. | Sol 2 |
+| M6 → M7 | DecimalToReporter reaches reporter entry from the prepared call. DecimalOverflow joins both writes and scan through quiet release. Derive the reporter RAM and link from the executed setter and reload. | Sol 3 |
 | M7 → M8 | Fresh replay, transitive assumptions, semantic negative controls and independent review remain open. | Sol 6, Terra 4 |
 
 ## Review and replay
+
+At dcd0a36, the in-range and overflow call proofs passed incremental
+`coqc -time -q` and `coqchk -silent -norec` checks with retained imports.
+The decimal parser generator, DecimalParsed and reporter specializations
+are checkpointed drafts outside the replay manifest. The call proofs
+start with operands already in registers at PC 0x102a44.
 
 The historical checkpoint af30007 records incremental evidence only. No
 independently qualified application commit exists. See assumptions.json
