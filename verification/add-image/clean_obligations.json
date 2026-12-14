@@ -519,7 +519,7 @@
       "source": "IssueLevel.v",
       "sha256": "4fe7fcd07b09060ec15c5f574ab7f4e7e553d370fe1ca9e358965d9d11e85517",
       "status": "compiled",
-      "kernel": "incremental replay pending",
+      "kernel": "incremental replay passed",
       "scope": "issue the decoded store with zero and page registers",
       "next": "execution"
     },
@@ -528,7 +528,7 @@
       "source": "LevelStage.v",
       "sha256": "eabe5eaee97ce3a2363794b9a59784eb928b301bc38a5d6cd3a28042f537b5fe",
       "status": "compiled",
-      "kernel": "incremental replay pending",
+      "kernel": "incremental replay passed",
       "scope": "reach the four-byte event with the specified RAM update",
       "next": "execution"
     },
@@ -537,7 +537,7 @@
       "source": "AfterLevel.v",
       "sha256": "a6b5d1330abbe107c5b1c3af191abc55f88d72f2896fc7af8ba337d150ae595d",
       "status": "compiled",
-      "kernel": "incremental replay pending",
+      "kernel": "incremental replay passed",
       "scope": "successful decode witness and separate increment and return projection",
       "next": "execution"
     },
@@ -546,7 +546,7 @@
       "source": "SetterFragments.v",
       "sha256": "3ab0e1c12ce1db44c75637d8d3468345316b11bdf295c38575af771c2afe3140",
       "status": "compiled",
-      "kernel": "incremental replay pending",
+      "kernel": "incremental replay passed",
       "scope": "conditional fetched fragments through return with separate store witness",
       "next": "execution"
     },

@@ -1619,3 +1619,16 @@ low W0. The proof obtains both the existence and the universal projection
 of successful fragment executions. Next derive that test from the
 classifier at 0x101960 on the separator byte. The preceding command
 comparison, byte load, call, launch state and host policies remain open.
+
+### Infer the classifier predicate
+
+Use the ordered predicate search from meta-spec to propose intervals
+from byte observations of the linked whitespace classifier. Independently
+decode its immediate fields and check the proposed predicate for all
+unsigned 32-bit inputs in Rocq. Keep architectural refinement of the
+flag operations and return separate from this local instruction slice.
+
+The setter_fragments_replay wait and driver both exited 0. IssueLevel,
+LevelStage, AfterLevel and SetterFragments matched registered source
+digests and all seven assumption reports. This incremental check does
+not yet cover LevelExecution or DispatchPath.
