@@ -33,7 +33,33 @@ MODULES = ("DecimalImage", "DecimalPacked", "DecimalLoaded", "DecimalCall",
            "DecimalReleaseWords", "DecimalReleaseSteps", "DecimalReleasePath",
            "DecimalRuntimeReturn", "DecimalReturnStatus", "DecimalCallerCompletion",
            "DecimalQuietScratch", "DecimalExitProjection", "DecimalQuietWrapper",
-           "DecimalReturn", "DecimalObserve", "DecimalSuccess", "DecimalShort", "DecimalDispatch", "DecimalTotal")
+           "DecimalReturn", "DecimalObserve", "DecimalSuccess", "DecimalShort", "DecimalDispatch", "DecimalTotal",
+           "DecimalWriteAll", "DecimalSuccessDispatch", "DecimalConsoleRound",
+           "DecimalHeaderPointer", "DecimalHeaderLength", "DecimalHeaderCall",
+           "DecimalSiteCall", "DecimalOne", "DecimalStrings", "DecimalHeaderEntry",
+           "DecimalFailureExit")
+
+
+def diagnostic_calls(words):
+    """Instantiate the checked BL proof for both overflow calls."""
+    template = (HERE / "DecimalConsoleCall.v").read_text()
+    result = {}
+    for name, index in (("Header", 45), ("Site", 53)):
+        pc = 0x1029F8 + 4 * index
+        offset = 0x1022A0 - pc
+        opcode = 0x94000000 | ((offset // 4) & 0x3FFFFFF)
+        require(words[index] == opcode, f"unexpected console call at {pc:#x}")
+        source = template
+        for old, new in (("decimal_console", f"decimal_{name.lower()}_call"),
+                         ("word 39", f"word {index}"),
+                         ("97FFFE03", f"{opcode:08X}"),
+                         ("FFFFFFFFFFFFF80C", f"{offset % (1 << 64):016X}"),
+                         ("0000000000102A94", f"{pc:016X}"),
+                         ("0000000000102A98", f"{pc + 4:016X}")):
+            require(old in source, f"missing call template value {old}")
+            source = source.replace(old, new)
+        result[f"Decimal{name}Call"] = source
+    return result
 
 
 def console_sources():
@@ -125,6 +151,7 @@ def inputs(native):
             require(source.count("[bits (x+y)]") == 1, "missing output contract")
             source = source.replace("[bits (x+y)]", "[decimal_output (x+y)]")
         result["Decimal" + name] = source
+    result.update(diagnostic_calls(receipt["decoded"]["app"]))
     result.update(console_sources())
     result.update(return_sources())
     for name in MODULES:

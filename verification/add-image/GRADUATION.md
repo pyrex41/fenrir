@@ -441,3 +441,30 @@ and stronger. This is a conditional counterexample outside that contract.
 Incremental decimal_sp replay passed `coqc -time -q DecimalShort.v`
 and `coqchk -silent -norec DecimalShort` with the three Sail foundations
 and previously compiled dependencies. Maude is outside the proof chain.
+
+### Dispatch, stores and overflow boundaries
+
+Incremental decimal_sp coqc and coqchk -silent -norec passed for the
+following groups, with inherited dependencies and the same Sail foundations.
+
+* DecimalWriteAll, DecimalHeaderCall, DecimalSiteCall, DecimalSuccessDispatch.
+  The first dispatch draft failed to expose pc_next. After unfolding it,
+  the successful R1=0 branch reaches formatter entry and decimal_success.
+  write_all records SEE, InGuardedPage and R5 plus the physical byte
+  address and value for every choice and successful RAM response of
+  word 30. Applying this stronger judgment throughout the loop is open.
+* DecimalHeaderPointer, DecimalHeaderLength, DecimalOne. The correct PC
+  for status one is 0x102ad0. It follows the site call at 0x102acc.
+* DecimalConsoleRound proves progress, exact payload, stack preservation
+  and the return PC for a ready console with a full-write host.
+* DecimalStrings, DecimalHeaderEntry, DecimalFailureExit. After exposing
+  pc_next in the encoding proof, the three header instructions compose.
+  The loaded bytes at app+228 and message yield the prefix and NUL-bound
+  site given RAM agreement. The status-one path uses the original caller
+  SP directly. It does not perform the formatter's 32-byte stack release.
+
+The two overflow BL modules now come from DecimalConsoleCall.v via
+diagnostic_calls. Their proof tokens matched the incrementally checked
+drafts after comment and whitespace normalization. Replay of the exact
+generated files together with all dependencies is pending. The two writes
+still need the intervening site-pointer load and byte scan on this image.
