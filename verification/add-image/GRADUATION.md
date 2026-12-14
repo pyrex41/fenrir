@@ -481,3 +481,18 @@ status-one quiet path. Both quantify over every modeled round and
 construct progress under full_write. The intermediate load and loop
 must still establish the second theorem's entry conditions. The site
 address changed from 0x102b08 to 0x102b28 in the decimal ELF.
+
+### Site load and scan
+
+The 21 generated decimal_scan.py sources matched the incremental inputs.
+coqc -time -q passed in three batches, then coqchk -silent -norec passed
+for stages 1–12 and 13–21 in decimal_sp. The scan reuses the generic
+byte reply and all_scans semantics. It preserves its incoming SP, reads
+the linked location pointer at 0x108058, counts the 46 characters plus
+NUL in the matching RAM and subtracts one before the call. The negative
+control WrongScan substitutes 0x102a94 for 0x102ab4 and failed against
+DecimalWrapper.addr 47 as expected. The immutable fetch and successful
+memory reply boundaries remain. DecimalFailureDispatch and
+DecimalAfterHeader passed the same incremental checks. DecimalPreserve
+proves string and link preservation conditional on the spill and slot
+frame and is closed under the global context.

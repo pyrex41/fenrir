@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 import tempfile
 
+from decimal_scan import STAGES, scan_sources
 from pack import pack
 from source_data import data
 
@@ -37,7 +38,9 @@ MODULES = ("DecimalImage", "DecimalPacked", "DecimalLoaded", "DecimalCall",
            "DecimalWriteAll", "DecimalSuccessDispatch", "DecimalConsoleRound",
            "DecimalHeaderPointer", "DecimalHeaderLength", "DecimalHeaderCall",
            "DecimalSiteCall", "DecimalOne", "DecimalStrings", "DecimalHeaderEntry",
-           "DecimalFailureExit", "DecimalReport")
+           "DecimalFailureExit", "DecimalReport", "DecimalFailureDispatch",
+           *("Decimal" + name for name in STAGES), "DecimalAfterHeader",
+           "DecimalPreserve")
 
 
 def diagnostic_calls(words):
@@ -154,6 +157,7 @@ def inputs(native):
     result.update(diagnostic_calls(receipt["decoded"]["app"]))
     result.update(console_sources())
     result.update(return_sources())
+    result.update(scan_sources())
     for name in MODULES:
         if name not in result:
             result[name] = (HERE / (name + ".v")).read_text()
@@ -161,6 +165,8 @@ def inputs(native):
 
 
 CONTROLS = (
+    ("WrongScan", "DecimalScanEntry", "0000000000102AB4", "0000000000102A94",
+     'HexString.Raw.to_N "0000000000102A94"'),
     ("WrongDivisor", "DecimalWrapper", "0xd2800144", "0xd2800124",
      "in proof decimal_wrapper_loaded"),
     ("WrongSite", "DecimalGraduation", "pair.fen:3:10", "pair.fen:3:11",
