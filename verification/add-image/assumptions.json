@@ -831,6 +831,26 @@
       "emit_progress": "b1",
       "format_sum": "b1",
       "wrong_direction": "b1"
+    },
+    "FormatWords": {
+      "ascii_word": "b5",
+      "low_digit_word": "b5"
+    },
+    "FormatMask": {
+      "single_mask": "b1",
+      "low_digit_decode": "b5"
+    },
+    "FormatStep": {
+      "low_step": "b5",
+      "low_safe": "b5",
+      "ascii_step": "b5",
+      "ascii_safe": "b5"
+    },
+    "FormatValue": {
+      "ascii_position": "b1"
+    },
+    "FormatPath": {
+      "compiled_character": "b5"
     }
   }
 }

@@ -479,6 +479,14 @@
       "next": "operand_parser"
     },
     {
+      "id": "format_character",
+      "source": "FormatPath.v",
+      "status": "compiled",
+      "kernel": "pending",
+      "scope": "words 23 and 24 establish the ASCII digit for the current quotient, preserving the value, stack pointer and count through fetch of word 25",
+      "next": "execution"
+    },
+    {
       "id": "format_bytes",
       "source": "OutputCountdown.v",
       "status": "compiled",

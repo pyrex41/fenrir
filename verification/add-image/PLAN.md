@@ -1231,3 +1231,15 @@ checkout, covering 21 distinct modules. Five operand modules were checked
 again in the sum replay. This verifies the conditional arithmetic split
 and the separate mathematical formatter. These incremental runs inherit
 objects. A full clean replay and the compiled output loop remain open.
+
+### The first two instructions of the output loop
+
+[FormatMask](FormatMask.v) proves the immediate selects exactly the
+low bit. [FormatStep](FormatStep.v) checks the two decoded instructions
+and permitted register writes. [FormatValue](FormatValue.v) connects
+the result to output_digit for any quotient at position j.
+[FormatPath](FormatPath.v) proves progress through fetch of word 25
+and preserves the quotient, stack pointer and counter. The next proof
+must decrease the index, store the byte, shift the quotient and establish
+the next iteration or exit. All 199 assumption audits passed with 796
+rejected mutations. Incremental kernel replay is pending.
