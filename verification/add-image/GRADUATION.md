@@ -639,3 +639,28 @@ confirmed that reporter_end is derived from report_start. The local
 verdict selects a case of the modeled observation. This leaves universal
 machine coverage open. The decimal replay budget is now four hours for
 182 modules, object checking and negative controls.
+
+### Quiet argument comparison and memory handoff
+
+At 88a48ac a frozen 182-module replay was launched from a Git archive,
+with a preflight snapshot and retained compare_option_replay imports.
+The following work is newer than that snapshot.
+
+DecimalQuietCopy checks the linked instruction words and the two
+overlapping loads and stores of the quiet literal at the byte level.
+DecimalOptionMatch proves exact agreement in a single memory containing
+the 143-byte command and stack copy. DecimalQuietCompare evaluates a
+147-step register projection of the linked strncmp path for the 13-byte
+match. This model takes the call return address and two bounded byte
+windows as fixed inputs. DecimalOptionRun matches the separator, uses
+the decimal-linked setter and proves the wrapper preconditions after
+publishing the suffix pointer. DecimalOptionRam preserves the request
+and diagnostic strings in this memory.
+
+Incremental compilation and grouped object checks passed for
+DecimalQuietCopy, DecimalOptionMatch, DecimalOptionRam, DecimalQuietCompare,
+DecimalQuietSetter and DecimalOptionRun with retained imports.
+The local comparison and quiet_to_prepared reports are closed under the
+global context. The byte copy, selection of the call, creation of the
+stack frame, intervening runtime calls, publication of the pointer and
+the caller register state still need continuous architectural execution.

@@ -6,6 +6,7 @@ import sys
 import tempfile
 
 from decimal_body import body_sources
+from decimal_options import option_sources
 from decimal_parser import PARSER, parser_sources
 from decimal_reporter import reporter_sources
 from decimal_scan import STAGES, scan_sources
@@ -52,7 +53,9 @@ MODULES = ("DecimalImage", "DecimalPacked", "DecimalLoaded", "DecimalCall",
            *("Decimal" + n for n in PARSER), "DecimalStartup", "DecimalMemory",
            "DecimalPrepared", "DecimalParsed", "DecimalAtWrapper",
            "DecimalSpill", "DecimalStoreSite", "DecimalHelperReturn", "DecimalReload",
-           "DecimalReporterEnd", "DecimalPaths", "DecimalSourcePaths")
+           "DecimalReporterEnd", "DecimalPaths", "DecimalSourcePaths",
+           "DecimalQuietCopy", "DecimalOptionMatch", "DecimalOptionRam",
+           "DecimalQuietCompare", "DecimalQuietSetter", "DecimalOptionRun")
 
 
 def diagnostic_calls(words):
@@ -172,6 +175,7 @@ def inputs(native):
     result.update(scan_sources())
     result.update(body_sources())
     result.update(parser_sources())
+    result.update(option_sources())
     result.update(reporter_sources())
     for generate in (spill_sources, site_sources, helper_sources, reload_sources):
         result.update(generate())
