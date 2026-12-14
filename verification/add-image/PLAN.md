@@ -1536,3 +1536,26 @@ and return, retaining the explicit option-handler entry premises.
 
 Rocq compiled five modules. The audit checked 288 modules and rejected
 1,152 mutations. Independent replay is pending.
+
+### Recover the store and return fragments, 14 December 2026
+
+The seven earlier replay entries through SetterProjection have matching
+retained sources. FourWrite describes the write request, including its
+error continuation. LevelStore and IssueLevel through LevelStage reach
+that request. OptionReturn characterizes the return. AfterLevel and
+SetterFragments compose conditional register fragments.
+
+The 296 source-matched assumption audits rejected 1,184 mutations.
+The eight additions use existing assumption blocks b0, b1, b2, b3 and b5.
+See assumptions.json for the theorem mapping and clean_obligations.json
+for the source digests. Run sail/join.sh in the retained proof environment
+with OptionReturn LevelWord FourWrite LevelStore followed by IssueLevel
+LevelStage AfterLevel SetterFragments. See replay_derivation.py for the
+dependency order and verification/contracts/toolchain.py for the pinned
+image. Both incremental kernel checks were launched separately.
+
+Next prove a memory-carrying execution equivalence. The existing
+output_run admits only byte writes. Generalize the width while preserving
+the byte contract, invert the successful reply, and feed the very same
+returned RAM and registers into increment and return. Reject a stale RAM
+projection and a wrong-width write. Startup reachability remains open.

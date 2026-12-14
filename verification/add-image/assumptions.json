@@ -1221,6 +1221,41 @@
     "SetterProjection": {
       "setup_prefix": "b1",
       "setter_projection": "b5"
+    },
+    "OptionReturn": {
+      "option_ret": "b5",
+      "option_safe_return": "b5",
+      "option_return_iff": "b5"
+    },
+    "LevelWord": {
+      "decode_level_word": "b5"
+    },
+    "FourWrite": {
+      "deliver_four_event": "b1",
+      "store_dispatch": "b0",
+      "four_translation": "b0",
+      "store_possible": "b1",
+      "store_response": "b1",
+      "write_four": "b0"
+    },
+    "LevelStore": {
+      "cell_window": "b1",
+      "level_store": "b3"
+    },
+    "IssueLevel": {
+      "undef_four": "b0",
+      "issue_level": "b2"
+    },
+    "LevelStage": {
+      "decoded_level": "b2"
+    },
+    "AfterLevel": {
+      "level_run": "b2",
+      "after_level": "b2"
+    },
+    "SetterFragments": {
+      "tail_ready": "b2",
+      "setter_fragments": "b2"
     }
   }
 }

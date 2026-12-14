@@ -779,3 +779,13 @@ that the host provides those replies or that the guest reaches this state.
 4. Discharge or explicitly retain the capture, model-generation and host
    trust assumptions. Require a clean independent replay of the final
    composed theorem before marking the source-to-image milestone complete.
+
+### Quiet setter evidence boundary
+
+At the option handler, `setter_fragments` takes readiness, PC and A64
+encoding as premises. Its prefix covers all permitted path and page
+fragments. The decoded store reaches a four-byte request. `level_run`
+chooses a successful reply in `sexec`, which has no returned RAM argument.
+`after_level` starts at the specified register state and projects the
+return with `set_level ram 0` supplied separately. This leaves the
+memory-carrying composition and entry from launch open.

@@ -98,3 +98,11 @@ Exhausted search is UNKNOWN. Missing proofs are OPEN. Record certificate
 acceptance, checker refinement, conditional results and full proof separately.
 Continue independent tracks when blocked. Finish only when the complete
 theorem above passes independent kernel replay with justified assumptions.
+
+### Quiet setter review, 14 December 2026
+
+Check the transition from decoded request to return in one relation.
+Require progress and exact results for every permitted choice and
+successful reply. Keep error responses outside the success theorem
+and justify the success policy separately. Reuse the stage induction
+for byte and word stores. Then discharge the option dispatch premises.

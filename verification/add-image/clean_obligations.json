@@ -479,10 +479,82 @@
       "next": "operand_parser"
     },
     {
+      "id": "option_return",
+      "source": "OptionReturn.v",
+      "sha256": "d673b7d3271ad503914de645d307262c7bd64c880e2069fcda0cef7509f8d038",
+      "status": "compiled",
+      "kernel": "incremental replay pending",
+      "scope": "return fragment under the option link and instruction premises",
+      "next": "execution"
+    },
+    {
+      "id": "level_word",
+      "source": "LevelWord.v",
+      "sha256": "e9c59924fa7b849f66d95d8f370f22146e43321840f78529693ae8cc22143afc",
+      "status": "compiled",
+      "kernel": "incremental replay pending",
+      "scope": "decode the linked four-byte logging store",
+      "next": "execution"
+    },
+    {
+      "id": "four_write",
+      "source": "FourWrite.v",
+      "sha256": "61406470f75eecb1ffc3c3163531620ab768433a0d58caa4456b951c18d40ea1",
+      "status": "compiled",
+      "kernel": "incremental replay pending",
+      "scope": "four-byte request and a successful sexec witness",
+      "next": "execution"
+    },
+    {
+      "id": "level_store",
+      "source": "LevelStore.v",
+      "sha256": "b75f5967460445c7b1b184ceafded4dc6d84eeedefb195ce9e920a3ece58d37d",
+      "status": "compiled",
+      "kernel": "incremental replay pending",
+      "scope": "stage the logging store at the checked cell window",
+      "next": "execution"
+    },
+    {
+      "id": "issue_level",
+      "source": "IssueLevel.v",
+      "sha256": "4fe7fcd07b09060ec15c5f574ab7f4e7e553d370fe1ca9e358965d9d11e85517",
+      "status": "compiled",
+      "kernel": "incremental replay pending",
+      "scope": "issue the decoded store with zero and page registers",
+      "next": "execution"
+    },
+    {
+      "id": "level_stage",
+      "source": "LevelStage.v",
+      "sha256": "eabe5eaee97ce3a2363794b9a59784eb928b301bc38a5d6cd3a28042f537b5fe",
+      "status": "compiled",
+      "kernel": "incremental replay pending",
+      "scope": "reach the four-byte event with the specified RAM update",
+      "next": "execution"
+    },
+    {
+      "id": "after_level",
+      "source": "AfterLevel.v",
+      "sha256": "a6b5d1330abbe107c5b1c3af191abc55f88d72f2896fc7af8ba337d150ae595d",
+      "status": "compiled",
+      "kernel": "incremental replay pending",
+      "scope": "successful decode witness and separate increment and return projection",
+      "next": "execution"
+    },
+    {
+      "id": "setter_fragments",
+      "source": "SetterFragments.v",
+      "sha256": "3ab0e1c12ce1db44c75637d8d3468345316b11bdf295c38575af771c2afe3140",
+      "status": "compiled",
+      "kernel": "incremental replay pending",
+      "scope": "conditional fetched fragments through return with separate store witness",
+      "next": "execution"
+    },
+    {
       "id": "setter_projection",
       "source": "SetterProjection.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "first three fetched Arm fragments agree with the quiet setter register slice at the store",
       "next": "execution"
     },
@@ -490,7 +562,7 @@
       "id": "setter_entry",
       "source": "SetterEntry.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "five fetched quiet setter instructions in a local slice, with explicit intervening startup assumptions",
       "next": "execution"
     },
@@ -498,7 +570,7 @@
       "id": "read_log",
       "source": "ReadLog.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "projected exit reads log level from final write memory for either status under the existing quiet contract",
       "next": "execution"
     },
@@ -506,7 +578,7 @@
       "id": "level_pair",
       "source": "LevelPair.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "zero log level in the final console reply memory for both paths given quiet entry, successful RAM and full_write",
       "next": "execution"
     },
@@ -514,7 +586,7 @@
       "id": "quiet_entry",
       "source": "QuietEntry.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "arbitrary suitable wrapper state and quiet argument summary with concrete log-cell update preserved through caller save",
       "next": "execution"
     },
@@ -522,7 +594,7 @@
       "id": "wrapper_pair",
       "source": "WrapperPair.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "one modeled full-write host for all signed pairs from the constructed wrapper call under successful RAM and quiet exit projection",
       "next": "execution"
     },
@@ -530,7 +602,7 @@
       "id": "wrapper_error",
       "source": "WrapperError.v",
       "status": "compiled",
-      "kernel": "pending",
+      "kernel": "incremental replay passed",
       "scope": "constructed wrapper through both diagnostic chunks and quiet status one under successful RAM and full_write",
       "next": "execution"
     },
