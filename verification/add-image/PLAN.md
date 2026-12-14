@@ -926,3 +926,30 @@ call and exit after return remain open.
 
 Rocq compiled nine modules. The 121 module audits rejected 484 mutations.
 Independent replay is pending.
+
+### How much room is left in the parser accumulator?
+
+[ParserGap](ParserGap.v) proves a stronger result than agreement on
+encoded operand pairs. For every finite list of bytes, Request.registers
+and Request.parse agree on rejection and on both operands in the specified
+register order. This covers the two executable parser models. Connecting
+the compiled instructions to read_loop remains open.
+
+With the locked Shen/JIT 0.16 exported as SHEN_JIT, replay the discovery
+from the Fenrir root with sibling meta-spec at 9c62bbdc.
+
+```sh
+python3 -B verification/add-image/discover_gap.py
+```
+
+We chose the gap between the partial value and its exclusive bound as
+the feature. Shen tested 125 affine rules on six observations. Exactly
+one fit, twice the old gap minus the next bit. It matched 1,016 held-out
+observations. The independently written induction uses that recurrence
+to discharge the accumulator bound. Changing the multiplier to one
+failed at positivity. Rocq also checked explicit counterexamples to
+dropping the byte and width premises. No speedup claim follows.
+
+Standalone coqchk replay of ParserGap passed. All six results are closed
+under the global context. The 122 module audits rejected 488 mutations.
+The broader entry and output replays remain separate.

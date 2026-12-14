@@ -383,6 +383,14 @@
       "next": "operand_parser"
     },
     {
+      "id": "parser_equivalence",
+      "source": "ParserGap.v",
+      "status": "compiled",
+      "kernel": "standalone ParserGap replay passed",
+      "scope": "all finite byte lists, exact agreement including rejection and argument order between Request.registers and Request.parse. Compiled loop correspondence open.",
+      "next": "operand_parser"
+    },
+    {
       "id": "operand_parser",
       "status": "OPEN",
       "requires": [

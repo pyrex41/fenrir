@@ -516,6 +516,14 @@
       "different_link": "b1",
       "stale_link": "b1",
       "blank_stack": "b1"
+    },
+    "ParserGap": {
+      "gap_step": "b1",
+      "parser_equivalence": "b1",
+      "consume_tail_bytes": "b1",
+      "parser_registers": "b1",
+      "byte_premise_needed": "b1",
+      "width_premise_needed": "b1"
     }
   }
 }
