@@ -164,3 +164,22 @@ have separate incremental evidence pending a combined run.
 Terra 4 found no circular dependency in the local composition on review
 of 480ba93 and 6d37b5b. The reviewer confirmed that the local model still
 leaves architectural execution and compiler correspondence open.
+
+### Quotient and remainder · 14 December 2026
+
+The combined run decimal_gw9nyyi3 passed the first 18 modules and three
+controls. Four subsequent modules passed coqc and coqchk -norec separately
+in decimal_l9hoipyg. DecimalTen establishes the linked MOV immediate's
+register effects. DecimalQuotient and DecimalRemainder establish the exact
+successor state and the permitted write list for each decoder. The first
+quotient proof attempted a redundant rewrite after simplification. The
+corrected proof passed. DecimalPair composes the two decoder operations
+with PC advances and proves their unsigned outputs are u / 10 and u mod 10
+for every 64-bit u when R4 holds 10, A64 is selected and the branch flag
+is clear. The proofs report the same three foundational assumptions as
+DecimalWords. This pair lemma alone does not establish the input PC or fetch.
+
+The older recursive replay graduation_srnjop62 finished with exit zero
+for ParserBridge, StoreBridge, DispatchBridge and Graduation, including
+their retained dependencies. This is binary-profile evidence. It does
+not qualify the decimal application or a clean build.
