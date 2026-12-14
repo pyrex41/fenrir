@@ -1749,3 +1749,12 @@ and for ArgumentBytes and WindowRead in argument_bytes_replay. The seven
 retained sources match the registered digests and assumption reports.
 The concrete argument layout remains a model witness. Establishing that
 startup supplies and preserves it remains open.
+
+CompareOption proves a bounded comparison returns zero exactly when the
+two lists agree up to the first NUL within the bound. For a nonzero
+13-byte quiet reference this requires all 13 bytes. The argument witness
+supplies both this prefix and the following space. All twelve reports are
+closed (b1). The comparison is a mathematical specification. Its linked
+implementation, the stack copy and the startup pointer remain open.
+The existing wrapper info slot points at the operand suffix. The combined
+startup witness must also account for how the option prefix is supplied.

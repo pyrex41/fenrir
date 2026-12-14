@@ -1378,6 +1378,20 @@
       "argument_dispatch": "b5",
       "changed_separator": "b5",
       "stale_space_rejected": "b5"
+    },
+    "CompareOption": {
+      "bounded_compare_zero_iff": "b1",
+      "before_nul_exact": "b1",
+      "before_nul_maximal": "b1",
+      "bytes_length": "b1",
+      "bounded_compare_bytes_iff": "b1",
+      "bytes_firstn": "b1",
+      "quiet_length": "b1",
+      "quiet_nonzero": "b1",
+      "quiet_argument_prefix": "b1",
+      "quiet_compare_prefix_iff": "b1",
+      "quiet_compare_zero": "b1",
+      "quiet_compare_and_separator": "b1"
     }
   }
 }

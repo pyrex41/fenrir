@@ -96,7 +96,8 @@ MODULES = ("DerivedPair", "PlainSave", "TagIdentity", "CheckedOutput",
            "SpaceArithmetic", "SpaceConditional",
            "SpaceCall", "SpacePath", "SpaceChain", "SpaceSequence", "SpaceInvoke",
            "ArgumentBytes", "WindowRead",
-           "SeparatorWord", "SeparatorStage", "SeparatorRun", "SeparatorPath")
+           "SeparatorWord", "SeparatorStage", "SeparatorRun", "SeparatorPath",
+           "CompareOption")
 
 
 def replay(root):

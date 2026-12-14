@@ -749,6 +749,15 @@
       "next": "execution"
     },
     {
+      "id": "compare_option",
+      "source": "CompareOption.v",
+      "sha256": "84c3d7bbe81b8f7abc42eed1c5f5ddac280184120c3350b282ab709e1cb0c2fa",
+      "status": "compiled",
+      "kernel": "incremental replay pending",
+      "scope": "Bounded comparison against a nonzero reference window and the quiet argument prefix. Linked comparison execution and stack initialization remain open.",
+      "next": "execution"
+    },
+    {
       "id": "setter_projection",
       "source": "SetterProjection.v",
       "status": "compiled",
