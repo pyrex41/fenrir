@@ -655,8 +655,11 @@ machine coverage open. The decimal replay budget is now four hours for
 
 ### Quiet argument comparison and memory handoff
 
-At 88a48ac a frozen 182-module replay was launched from a Git archive,
-with a preflight snapshot and retained compare_option_replay imports.
+The frozen replay of 88a48ac passed using a Git archive and retained
+compare_option_replay imports. All 182 source and object digests matched
+the recorded run, and the preflight snapshot verified after replay.
+WrongScan, WrongDivisor, WrongSite and WrongOutput failed as expected.
+This replay used `coqchk -norec` and trusts inherited objects.
 The following work is newer than that snapshot.
 
 DecimalQuietCopy checks the linked instruction words and the two
@@ -775,7 +778,7 @@ The three new mutation checks ran against retained imports. WrongRAMReply
 changed the read value by one, WrongReadPosition selected the following
 byte and WrongByteUpdate claimed the store left RAM unchanged. Rocq rejected
 each at the corresponding equality. These tests supplement the image,
-site and output controls. The running frozen replay of 88a48ac contains
+site and output controls. The frozen replay of 88a48ac contains
 only the earlier controls.
 
 Incremental `coqc -time -q` and `coqchk -silent -norec` checks passed for
@@ -871,3 +874,33 @@ Terra 4 reviewed the composition and identified no circularity. The
 outstanding runtime obligation is to derive heap_return and runtime_frame
 for the actual same execution starting at the image entry. The independent
 clean replay of the complete theorem remains open.
+
+### Heap frame and return instruction
+
+[DecimalHeapStack](DecimalHeapStack.v) proves that the four saved 64-bit
+values survive the modeled heap-field writes. [DecimalHeapReturn](DecimalHeapReturn.v)
+checks the loaded RET at 0x101a48 and derives 0x1000e8 from X30.
+[DecimalHeapBoundary](DecimalHeapBoundary.v) connects those proofs to
+captured_live for every state whose restored registers agree with the
+saved memory and whose PC, stack and readiness meet the return contract.
+The abstract witness proves consistency only.
+
+The four actual pair instructions in [DecimalHeapPairs](DecimalHeapPairs.v)
+decode to the shared [frame_transfer](DecimalHeapTransfer.v). The offset
+form uses SP+16 and leaves SP unchanged. The post-index load advances SP
+by 32. In particular the offset load has tagchecked false, so requiring
+the earlier plain_gpr descriptor with tagchecked true would exclude it.
+[DecimalHeapReload](DecimalHeapReload.v) handles both descriptor values.
+Given the two word-read derivations, alignment and register premises,
+heap_load_must covers all modeled replies and proves exact destination
+registers and unchanged RAM.
+
+The remaining link is to establish those word reads from the live stack
+and execute both loads in sequence to derive reload_boundary. The earlier
+stores, runtime calls, entry and complete machine coverage remain open.
+The staged kernel checks passed with retained imports. Fresh capture data
+and all 17 module sources matched the checked stages. Assumption reports
+matched the policy. The byte-frame proof, loaded word identities, reload
+tail and consistency witness are closed. The descriptor stage and universal
+reload use sig_forall_dec. The Sail decodes, return composition and
+captured_live use the three previously listed assumptions.

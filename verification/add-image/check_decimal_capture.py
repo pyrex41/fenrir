@@ -17,6 +17,10 @@ REPORTS = {"CaptureWire": [[]] * 5, "LivePacket": [[], []], "LiveInitial": [[]],
            "DecimalBootMove": [AXIOMS] * 3, "DecimalBootJoin": [[], AXIOMS],
            "DecimalFinite": [AXIOMS], "DecimalCaptured": [[], AXIOMS],
            "DecimalOperands": [[], []], "DecimalRuntimeFrame": [[], AXIOMS],
+           "DecimalHeapReturn": [AXIOMS] * 4, "DecimalHeapStack": [[]],
+           "DecimalHeapPairs": [[]] + [AXIOMS] * 4, "DecimalHeapTransfer": [AXIOMS],
+           "DecimalHeapReload": [[]] + [["ClassicalDedekindReals.sig_forall_dec"]] * 2,
+           "DecimalHeapBoundary": [[], AXIOMS],
            "DecimalLive": [AXIOMS], "DecimalFrameControls": [[], []]}
 
 
@@ -99,7 +103,7 @@ check coqchk -silent """ + " ".join("-norec " + n for n in REPORTS) + "\n"
 def verify(base, native, replay, compare):
     out, actual, expected = prepare(base, native, replay, compare)
     container(base, f"cd /proof/{out.parent.name}/fresh; sh check.sh " + " ".join(REPORTS),
-              out / "check.log", 1800)
+              out / "check.log", 3600)
     for name, blocks in REPORTS.items():
         audit_ordered(out / (name + ".audit"), blocks)
     files = ["initial.json", "installed.json", "store.fkl", "live.shen", "check.sh"]
